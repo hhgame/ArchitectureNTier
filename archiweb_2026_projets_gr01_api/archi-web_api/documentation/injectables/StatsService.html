@@ -1,0 +1,574 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web_api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web_api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >StatsService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/stats/stats.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service dédié au calcul des indicateurs de performance (KPI) pour le Dashboard Coach.</p>
+<ul>
+<li>@description
+Ce service est un point de convergence cross-modules. Il aggrège des données provenant
+de la facturation (Billing), des contrats, des événements et des réservations
+pour fournir une vue analytique précise de l&#39;activité d&#39;un coach.</li>
+</ul>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#getCoachStats" >getCoachStats</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(invoiceRepo: <a href="../entitys/Invoice.html" target="_self">Repository&lt;Invoice&gt;</a>, contractRepo: <a href="../entitys/Contract.html" target="_self">Repository&lt;Contract&gt;</a>, eventRepo: <a href="../entitys/Event.html" target="_self">Repository&lt;Event&gt;</a>, bookingRepo: <a href="../entitys/Booking.html" target="_self">Repository&lt;Booking&gt;</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/stats/stats.service.ts:18</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du service StatsService.</p>
+<ul>
+<li>@param {Repository<Invoice>} invoiceRepo Dépôt pour le calcul du chiffre d&#39;affaires.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>invoiceRepo</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Invoice.html" target="_self" >Repository&lt;Invoice&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour le calcul du chiffre d&#39;affaires.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>contractRepo</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Contract.html" target="_self" >Repository&lt;Contract&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour le suivi des clients actifs.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>eventRepo</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Event.html" target="_self" >Repository&lt;Event&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour l&#39;analyse de la capacité du planning.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>bookingRepo</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Booking.html" target="_self" >Repository&lt;Booking&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour le comptage des réservations effectives.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCoachStats"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>getCoachStats</b></span>
+                        <a href="#getCoachStats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getCoachStats(coachId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="44"
+                                    class="link-to-prism">src/stats/stats.service.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calcule les statistiques globales pour un coach spécifique.</p>
+<ul>
+<li>@description
+Réalise quatre opérations analytiques majeures :</li>
+</ul>
+<ol>
+<li><strong>Chiffre d&#39;affaires</strong> : Somme HT de toutes les factures liées aux contrats des offres du coach.</li>
+<li><strong>Portefeuille client</strong> : Décompte des clients uniques possédant au moins un contrat actif.</li>
+<li><strong>Taux d&#39;occupation</strong> : Ratio entre le nombre de réservations confirmées et la capacité maximale théorique des séances (hors indisponibilités).</li>
+<li><strong>Volume d&#39;activité</strong> : Nombre total de séances créées dans l&#39;agenda.</li>
+</ol>
+<ul>
+<li>@param {number} coachId Identifiant unique du coach.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coachId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant unique du coach.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../classes/CoachStatsDto.html" target="_self" >Promise&lt;CoachStatsDto&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Objet contenant le CA total, le nombre de clients, le taux de remplissage et le total de séances.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@nestjs/common&#x27;;
+import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
+import { Repository } from &#x27;typeorm&#x27;;
+import { Invoice } from &#x27;../billing/entities/invoice.entity&#x27;;
+import { Contract, ContractStatus } from &#x27;../contracts/entities/contracts.entity&#x27;;
+import { Event, EventType } from &#x27;../events/entities/event.entity&#x27;;
+import { Booking, BookingStatus } from &#x27;../events/entities/booking.entity&#x27;;
+import { CoachStatsDto } from &#x27;./dto/coach-stats.dto&#x27;;
+
+/**
+ * Service dédié au calcul des indicateurs de performance (KPI) pour le Dashboard Coach.
+ * * @description
+ * Ce service est un point de convergence cross-modules. Il aggrège des données provenant 
+ * de la facturation (Billing), des contrats, des événements et des réservations 
+ * pour fournir une vue analytique précise de l&#x27;activité d&#x27;un coach.
+ */
+@Injectable()
+export class StatsService {
+  /**
+   * Constructeur du service StatsService.
+   * * @param {Repository&lt;Invoice&gt;} invoiceRepo Dépôt pour le calcul du chiffre d&#x27;affaires.
+   * @param {Repository&lt;Contract&gt;} contractRepo Dépôt pour le suivi des clients actifs.
+   * @param {Repository&lt;Event&gt;} eventRepo Dépôt pour l&#x27;analyse de la capacité du planning.
+   * @param {Repository&lt;Booking&gt;} bookingRepo Dépôt pour le comptage des réservations effectives.
+   */
+  constructor(
+    @InjectRepository(Invoice) private invoiceRepo: Repository&lt;Invoice&gt;,
+    @InjectRepository(Contract) private contractRepo: Repository&lt;Contract&gt;,
+    @InjectRepository(Event) private eventRepo: Repository&lt;Event&gt;,
+    @InjectRepository(Booking) private bookingRepo: Repository&lt;Booking&gt;,
+  ) {}
+
+  /**
+   * Calcule les statistiques globales pour un coach spécifique.
+   * * @description
+   * Réalise quatre opérations analytiques majeures :
+   * 1. **Chiffre d&#x27;affaires** : Somme HT de toutes les factures liées aux contrats des offres du coach.
+   * 2. **Portefeuille client** : Décompte des clients uniques possédant au moins un contrat actif.
+   * 3. **Taux d&#x27;occupation** : Ratio entre le nombre de réservations confirmées et la capacité maximale théorique des séances (hors indisponibilités).
+   * 4. **Volume d&#x27;activité** : Nombre total de séances créées dans l&#x27;agenda.
+   * * @param {number} coachId Identifiant unique du coach.
+   * @returns {Promise&lt;CoachStatsDto&gt;} Objet contenant le CA total, le nombre de clients, le taux de remplissage et le total de séances.
+   */
+  async getCoachStats(coachId: number): Promise&lt;CoachStatsDto&gt; {
+    
+    // 1. CHIFFRE D&#x27;AFFAIRES (Somme des factures liées aux offres de ce coach)
+    const { turnover } &#x3D; await this.invoiceRepo.createQueryBuilder(&#x27;invoice&#x27;)
+      .leftJoin(&#x27;invoice.contract&#x27;, &#x27;contract&#x27;)
+      .leftJoin(&#x27;contract.offer&#x27;, &#x27;offer&#x27;)
+      .where(&#x27;offer.coach_id &#x3D; :coachId&#x27;, { coachId })
+      .select(&#x27;SUM(invoice.montant_ht)&#x27;, &#x27;turnover&#x27;)
+      .getRawOne();
+
+    // 2. CLIENTS ACTIFS (Nombre de clients uniques ayant un contrat &#x27;ACTIF&#x27; chez ce coach)
+    const activeClients &#x3D; await this.contractRepo.createQueryBuilder(&#x27;contract&#x27;)
+      .leftJoin(&#x27;contract.offer&#x27;, &#x27;offer&#x27;)
+      .where(&#x27;offer.coach_id &#x3D; :coachId&#x27;, { coachId })
+      .andWhere(&#x27;contract.statut &#x3D; :status&#x27;, { status: ContractStatus.ACTIF })
+      .select(&#x27;COUNT(DISTINCT contract.client_id)&#x27;, &#x27;count&#x27;)
+      .getRawOne();
+
+    // 3. TAUX DE REMPLISSAGE
+    // A. Capacité Totale : Somme des max_participants des séances de ce coach (hors indisponibilités)
+    const { totalCapacity } &#x3D; await this.eventRepo.createQueryBuilder(&#x27;event&#x27;)
+      .where(&#x27;event.coach_id &#x3D; :coachId&#x27;, { coachId })
+      .andWhere(&#x27;event.type_event !&#x3D; :type&#x27;, { type: EventType.INDISPONIBILITE })
+      .select(&#x27;SUM(event.max_participants)&#x27;, &#x27;totalCapacity&#x27;)
+      .getRawOne();
+
+    // B. Total Inscrits : Nombre de bookings confirmés pour les events de ce coach
+    const { totalBookings } &#x3D; await this.bookingRepo.createQueryBuilder(&#x27;booking&#x27;)
+      .leftJoin(&#x27;booking.event&#x27;, &#x27;event&#x27;)
+      .where(&#x27;event.coach_id &#x3D; :coachId&#x27;, { coachId })
+      .andWhere(&#x27;booking.statut &#x3D; :status&#x27;, { status: BookingStatus.CONFIRME })
+      .select(&#x27;COUNT(booking.id)&#x27;, &#x27;totalBookings&#x27;)
+      .getRawOne();
+
+    // C. Calcul du pourcentage
+    const capacity &#x3D; Number(totalCapacity) || 0;
+    const bookings &#x3D; Number(totalBookings) || 0;
+    const occupancyRate &#x3D; capacity &gt; 0 ? (bookings / capacity) * 100 : 0;
+
+    // 4. NOMBRE TOTAL DE SÉANCES
+    const totalSessions &#x3D; await this.eventRepo.count({
+        where: { coach_id: coachId }
+    });
+
+    return {
+      total_turnover: Number(turnover) || 0,
+      active_clients: Number(activeClients.count) || 0,
+      occupancy_rate: Number(occupancyRate.toFixed(2)),
+      total_sessions: totalSessions
+    };
+  }
+}</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'StatsService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

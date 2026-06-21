@@ -1,0 +1,2310 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ClientCheckoutComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/client/pages/client-checkout/client-checkout.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de paiement (Checkout) pour les clients.</p>
+<ul>
+<li>@description
+Ce composant simule le processus de paiement d&#39;une offre (Abonnement ou Pack).
+Il récupère les informations de l&#39;offre depuis l&#39;état de navigation (Router state),
+valide le formulaire de carte bancaire, et enregistre localement l&#39;achat via
+le <code>LocalClientAccessService</code> avant de rediriger le client vers la boutique avec un message de succès.</li>
+</ul>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-client-checkout</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                <code><a href="https://angular.io/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                            <code>SafeCharsPipe</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./client-checkout.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./client-checkout.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#clientId" >clientId</a>
+                            </li>
+                            <li>
+                                <a href="#feedback" >feedback</a>
+                            </li>
+                            <li>
+                                <a href="#feedbackTone" >feedbackTone</a>
+                            </li>
+                            <li>
+                                <a href="#isSubmitting" >isSubmitting</a>
+                            </li>
+                            <li>
+                                <a href="#paymentForm" >paymentForm</a>
+                            </li>
+                            <li>
+                                <a href="#selectedPaymentMethod" >selectedPaymentMethod</a>
+                            </li>
+                            <li>
+                                <a href="#selectedProduct" >selectedProduct</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatPrice" >formatPrice</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getCurrentUserId" >getCurrentUserId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#loadSelectedProduct" >loadSelectedProduct</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#normalizeSelectedProduct" >normalizeSelectedProduct</a>
+                            </li>
+                            <li>
+                                <a href="#onCardNumberChange" >onCardNumberChange</a>
+                            </li>
+                            <li>
+                                <a href="#onCvcChange" >onCvcChange</a>
+                            </li>
+                            <li>
+                                <a href="#onExpiryDateChange" >onExpiryDateChange</a>
+                            </li>
+                            <li>
+                                <a href="#payNow" >payNow</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#resolveCoach" >resolveCoach</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#resolveSubtitle" >resolveSubtitle</a>
+                            </li>
+                            <li>
+                                <a href="#selectPaymentMethod" >selectPaymentMethod</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#isCardSelected" >isCardSelected</a>
+                                </li>
+                                <li>
+                                    <a href="#formattedPrice" >formattedPrice</a>
+                                </li>
+                                <li>
+                                    <a href="#canSubmit" >canSubmit</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(router: <a href="https://angular.io/api/router/Router" target="_blank">Router</a>, localClientAccessService: <a href="../injectables/LocalClientAccessService.html" target="_self">LocalClientAccessService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="82" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:82</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant ClientCheckoutComponent.</p>
+<ul>
+<li>@param router Service de navigation Angular.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service de navigation Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>localClientAccessService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/LocalClientAccessService.html" target="_self" >LocalClientAccessService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant l&#39;enregistrement optimiste (local) des achats.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service forçant la détection des changements d&#39;Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatPrice"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatPrice</b></span>
+                        <a href="#formatPrice"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatPrice(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="338"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:338</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Utilitaire privé pour formater une valeur numérique en prix FR (ex: 1 234,50).</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le prix à formater.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le prix sous forme de chaîne formatée.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCurrentUserId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getCurrentUserId</b></span>
+                        <a href="#getCurrentUserId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getCurrentUserId()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="350"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:350</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère de façon sécurisée l&#39;ID de l&#39;utilisateur en cours à partir du token JWT.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>L&#39;ID de l&#39;utilisateur, ou null s&#39;il n&#39;est pas connecté.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadSelectedProduct"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>loadSelectedProduct</b></span>
+                        <a href="#loadSelectedProduct"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadSelectedProduct()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="248"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:248</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Tente de récupérer les informations du produit transmises via l&#39;état de navigation du Router.
+Applique les données trouvées ou affiche un avertissement si un fallback est utilisé.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="100"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:100</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Hook de cycle de vie appelé à l&#39;initialisation.
+Récupère l&#39;ID du client et tente de charger le produit transmis depuis la boutique.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="normalizeSelectedProduct"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>normalizeSelectedProduct</b></span>
+                        <a href="#normalizeSelectedProduct"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>normalizeSelectedProduct(product: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="271"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:271</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Normalise les données hétérogènes d&#39;un produit en une structure <code>SelectedProduct</code> stricte.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>product</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet produit brut récupéré depuis le state.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/SelectedProduct.html" target="_self" >SelectedProduct</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le produit formaté.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onCardNumberChange"></a>
+                    <span class="name">
+                        <span ><b>onCardNumberChange</b></span>
+                        <a href="#onCardNumberChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onCardNumberChange(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="161"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:161</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formate le numéro de carte de crédit au fur et à mesure de la saisie (groupes de 4 chiffres).</p>
+<ul>
+<li>@param {string} value La valeur brute saisie dans le champ.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>La valeur brute saisie dans le champ.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onCvcChange"></a>
+                    <span class="name">
+                        <span ><b>onCvcChange</b></span>
+                        <a href="#onCvcChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onCvcChange(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="185"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:185</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formate le cryptogramme visuel (CVC) pour ne conserver que les 4 premiers chiffres.</p>
+<ul>
+<li>@param {string} value La valeur brute saisie.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>La valeur brute saisie.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onExpiryDateChange"></a>
+                    <span class="name">
+                        <span ><b>onExpiryDateChange</b></span>
+                        <a href="#onExpiryDateChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onExpiryDateChange(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="171"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:171</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formate la date d&#39;expiration au format MM/AA.</p>
+<ul>
+<li>@param {string} value La valeur brute saisie.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>La valeur brute saisie.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="payNow"></a>
+                    <span class="name">
+                        <span ><b>payNow</b></span>
+                        <a href="#payNow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>payNow()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="194"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:194</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Déclenche le processus de paiement.
+Vérifie la validité des données, enregistre l&#39;achat via le service local
+et redirige vers la boutique en cas de succès avec un message de confirmation.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolveCoach"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>resolveCoach</b></span>
+                        <a href="#resolveCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resolveCoach(product: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="298"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:298</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extrait et formate le nom du coach à partir des données brutes du produit.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>product</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet produit.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le nom complet du coach ou null.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resolveSubtitle"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>resolveSubtitle</b></span>
+                        <a href="#resolveSubtitle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>resolveSubtitle(product: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, coach: string | null)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="322"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:322</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extrait le sous-titre ou la description de l&#39;offre pour affichage sur le reçu.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>product</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet produit.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>coach</td>
+                                            <td>
+                                                        <code>string | null</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le nom du coach (pour éviter les doublons avec la description).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le sous-titre de l&#39;offre.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectPaymentMethod"></a>
+                    <span class="name">
+                        <span ><b>selectPaymentMethod</b></span>
+                        <a href="#selectPaymentMethod"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectPaymentMethod(method: <a href="../miscellaneous/typealiases.html#PaymentMethod" target="_self">PaymentMethod</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="152"
+                                    class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:152</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Change la méthode de paiement active.</p>
+<ul>
+<li>@param {PaymentMethod} method La nouvelle méthode de paiement sélectionnée.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>method</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#PaymentMethod" target="_self" >PaymentMethod</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>La nouvelle méthode de paiement sélectionnée.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clientId"></a>
+                    <span class="name">
+                        <span ><b>clientId</b></span>
+                        <a href="#clientId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:76</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant du client connecté</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="feedback"></a>
+                    <span class="name">
+                        <span ><b>feedback</b></span>
+                        <a href="#feedback"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="80" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:80</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message de retour utilisateur (succès ou erreur)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="feedbackTone"></a>
+                    <span class="name">
+                        <span ><b>feedbackTone</b></span>
+                        <a href="#feedbackTone"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;info&quot; | &quot;error&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;info&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="82" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:82</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Ton visuel du message de retour (&#39;info&#39; ou &#39;error&#39;)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isSubmitting"></a>
+                    <span class="name">
+                        <span ><b>isSubmitting</b></span>
+                        <a href="#isSubmitting"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="78" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:78</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état de chargement lors de la soumission du paiement</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="paymentForm"></a>
+                    <span class="name">
+                        <span ><b>paymentForm</b></span>
+                        <a href="#paymentForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    holderName: &#x27;&#x27;,
+    cardNumber: &#x27;&#x27;,
+    expiryDate: &#x27;&#x27;,
+    cvc: &#x27;&#x27;,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:68</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données pour le formulaire de carte bancaire</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedPaymentMethod"></a>
+                    <span class="name">
+                        <span ><b>selectedPaymentMethod</b></span>
+                        <a href="#selectedPaymentMethod"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#PaymentMethod" target="_self" >PaymentMethod</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;card&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:54</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Méthode de paiement actuellement sélectionnée par l&#39;utilisateur</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedProduct"></a>
+                    <span class="name">
+                        <span ><b>selectedProduct</b></span>
+                        <a href="#selectedProduct"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/SelectedProduct.html" target="_self" >SelectedProduct</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    id: null,
+    name: &#x27;Pack 10 séances de coaching&#x27;,
+    coach: &#x27;Thomas Rigaud&#x27;,
+    subtitle: &#x27;Apercu de demonstration du checkout client PulseFit.&#x27;,
+    totalPrice: 550,
+    type: &#x27;pack_seance&#x27;,
+    isFallback: true,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:57</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Produit en cours d&#39;achat (initialisé avec des valeurs par défaut pour la démo)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="isCardSelected"></a>
+                        <span class="name"><b>isCardSelected</b><a href="#isCardSelected"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>isCardSelected()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="115" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:115</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Indique si la méthode de paiement par carte bancaire est sélectionnée.</p>
+<ul>
+<li>@returns {boolean} True si &#39;card&#39; est sélectionné.</li>
+</ul>
+</div>
+
+                                <div>
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="formattedPrice"></a>
+                        <span class="name"><b>formattedPrice</b><a href="#formattedPrice"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>formattedPrice()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="123" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:123</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Retourne le prix total formaté avec les séparateurs appropriés (ex: 550,00).</p>
+<ul>
+<li>@returns {string} Le prix formaté.</li>
+</ul>
+</div>
+
+                                <div>
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="canSubmit"></a>
+                        <span class="name"><b>canSubmit</b><a href="#canSubmit"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>canSubmit()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="131" class="link-to-prism">src/app/features/client/pages/client-checkout/client-checkout.ts:131</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Évalue si le formulaire est valide et prêt à être soumis.</p>
+<ul>
+<li>@returns {boolean} True si toutes les conditions de soumission sont réunies.</li>
+</ul>
+</div>
+
+                                <div>
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Router, RouterModule } from &#x27;@angular/router&#x27;;
+import { ChangeDetectorRef, Component } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { LocalClientAccessService } from &#x27;../../../../core/services/local-client-access.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../../core/pipe/safe-chars.pipe&#x27;;
+
+/**
+ * Types de méthodes de paiement supportées par le checkout.
+ */
+type PaymentMethod &#x3D; &#x27;apple_pay&#x27; | &#x27;google_pay&#x27; | &#x27;card&#x27;;
+
+/**
+ * Interface représentant le produit sélectionné pour l&#x27;achat.
+ */
+interface SelectedProduct {
+  /** Identifiant unique de l&#x27;offre (null si mode fallback/démo) */
+  id: number | null;
+  /** Nom de l&#x27;offre ou du pack */
+  name: string;
+  /** Nom du coach associé, si applicable */
+  coach: string | null;
+  /** Description courte ou sous-titre de l&#x27;offre */
+  subtitle: string | null;
+  /** Prix total TTC calculé pour cette offre */
+  totalPrice: number;
+  /** Type d&#x27;item (ex: &#x27;pack_seance&#x27;, &#x27;abonnement&#x27;) */
+  type: string | null;
+  /** Nombre de séances incluses dans le pack (si type pack) */
+  sessionCount?: number | null;
+  /** Durée en jours de l&#x27;abonnement (si type abonnement) */
+  durationDays?: number | null;
+  /** Indique si le produit affiché est une version par défaut (suite à une erreur de transmission) */
+  isFallback?: boolean;
+}
+
+/**
+ * Composant de paiement (Checkout) pour les clients.
+ * * @description
+ * Ce composant simule le processus de paiement d&#x27;une offre (Abonnement ou Pack).
+ * Il récupère les informations de l&#x27;offre depuis l&#x27;état de navigation (Router state),
+ * valide le formulaire de carte bancaire, et enregistre localement l&#x27;achat via 
+ * le &#x60;LocalClientAccessService&#x60; avant de rediriger le client vers la boutique avec un message de succès.
+ */
+@Component({
+  selector: &#x27;app-client-checkout&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule, SafeCharsPipe],
+  templateUrl: &#x27;./client-checkout.html&#x27;,
+  styleUrl: &#x27;./client-checkout.scss&#x27;,
+})
+export class ClientCheckoutComponent {
+  /** Méthode de paiement actuellement sélectionnée par l&#x27;utilisateur */
+  selectedPaymentMethod: PaymentMethod &#x3D; &#x27;card&#x27;;
+
+  /** Produit en cours d&#x27;achat (initialisé avec des valeurs par défaut pour la démo) */
+  selectedProduct: SelectedProduct &#x3D; {
+    id: null,
+    name: &#x27;Pack 10 séances de coaching&#x27;,
+    coach: &#x27;Thomas Rigaud&#x27;,
+    subtitle: &#x27;Apercu de demonstration du checkout client PulseFit.&#x27;,
+    totalPrice: 550,
+    type: &#x27;pack_seance&#x27;,
+    isFallback: true,
+  };
+
+  /** Modèle de données pour le formulaire de carte bancaire */
+  paymentForm &#x3D; {
+    holderName: &#x27;&#x27;,
+    cardNumber: &#x27;&#x27;,
+    expiryDate: &#x27;&#x27;,
+    cvc: &#x27;&#x27;,
+  };
+
+  /** Identifiant du client connecté */
+  clientId: number | null &#x3D; null;
+  /** Indicateur d&#x27;état de chargement lors de la soumission du paiement */
+  isSubmitting &#x3D; false;
+  /** Message de retour utilisateur (succès ou erreur) */
+  feedback &#x3D; &#x27;&#x27;;
+  /** Ton visuel du message de retour (&#x27;info&#x27; ou &#x27;error&#x27;) */
+  feedbackTone: &#x27;info&#x27; | &#x27;error&#x27; &#x3D; &#x27;info&#x27;;
+
+  /**
+   * Constructeur du composant ClientCheckoutComponent.
+   * * @param router Service de navigation Angular.
+   * @param localClientAccessService Service gérant l&#x27;enregistrement optimiste (local) des achats.
+   * @param cdr Service forçant la détection des changements d&#x27;Angular.
+   */
+  constructor(
+    private readonly router: Router,
+    private readonly localClientAccessService: LocalClientAccessService,
+    private readonly cdr: ChangeDetectorRef,
+  ) {}
+
+  /**
+   * Hook de cycle de vie appelé à l&#x27;initialisation.
+   * Récupère l&#x27;ID du client et tente de charger le produit transmis depuis la boutique.
+   */
+  ngOnInit() {
+    this.clientId &#x3D; this.getCurrentUserId();
+    this.loadSelectedProduct();
+
+    if (!this.clientId) {
+      this.feedback &#x3D;
+        &quot;Impossible d&#x27;identifier votre compte client pour finaliser ce paiement.&quot;;
+      this.feedbackTone &#x3D; &#x27;error&#x27;;
+    }
+  }
+
+  /**
+   * Indique si la méthode de paiement par carte bancaire est sélectionnée.
+   * * @returns {boolean} True si &#x27;card&#x27; est sélectionné.
+   */
+  get isCardSelected() {
+    return this.selectedPaymentMethod &#x3D;&#x3D;&#x3D; &#x27;card&#x27;;
+  }
+
+  /**
+   * Retourne le prix total formaté avec les séparateurs appropriés (ex: 550,00).
+   * * @returns {string} Le prix formaté.
+   */
+  get formattedPrice() {
+    return this.formatPrice(this.selectedProduct.totalPrice);
+  }
+
+  /**
+   * Évalue si le formulaire est valide et prêt à être soumis.
+   * * @returns {boolean} True si toutes les conditions de soumission sont réunies.
+   */
+  get canSubmit() {
+    if (this.isSubmitting || !this.clientId || !this.selectedProduct.id) {
+      return false;
+    }
+
+    if (!this.isCardSelected) {
+      return true;
+    }
+
+    return Boolean(
+      this.paymentForm.holderName.trim() &amp;&amp;
+        this.paymentForm.cardNumber.trim() &amp;&amp;
+        this.paymentForm.expiryDate.trim() &amp;&amp;
+        this.paymentForm.cvc.trim(),
+    );
+  }
+
+  /**
+   * Change la méthode de paiement active.
+   * * @param {PaymentMethod} method La nouvelle méthode de paiement sélectionnée.
+   */
+  selectPaymentMethod(method: PaymentMethod) {
+    this.selectedPaymentMethod &#x3D; method;
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Formate le numéro de carte de crédit au fur et à mesure de la saisie (groupes de 4 chiffres).
+   * * @param {string} value La valeur brute saisie dans le champ.
+   */
+  onCardNumberChange(value: string) {
+    const digits &#x3D; value.replace(/\D/g, &#x27;&#x27;).slice(0, 16);
+    const groups &#x3D; digits.match(/.{1,4}/g) ?? [];
+    this.paymentForm.cardNumber &#x3D; groups.join(&#x27; &#x27;);
+  }
+
+  /**
+   * Formate la date d&#x27;expiration au format MM/AA.
+   * * @param {string} value La valeur brute saisie.
+   */
+  onExpiryDateChange(value: string) {
+    const digits &#x3D; value.replace(/\D/g, &#x27;&#x27;).slice(0, 4);
+    if (digits.length &lt;&#x3D; 2) {
+      this.paymentForm.expiryDate &#x3D; digits;
+      return;
+    }
+
+    this.paymentForm.expiryDate &#x3D; &#x60;${digits.slice(0, 2)}/${digits.slice(2)}&#x60;;
+  }
+
+  /**
+   * Formate le cryptogramme visuel (CVC) pour ne conserver que les 4 premiers chiffres.
+   * * @param {string} value La valeur brute saisie.
+   */
+  onCvcChange(value: string) {
+    this.paymentForm.cvc &#x3D; value.replace(/\D/g, &#x27;&#x27;).slice(0, 4);
+  }
+
+  /**
+   * Déclenche le processus de paiement.
+   * Vérifie la validité des données, enregistre l&#x27;achat via le service local
+   * et redirige vers la boutique en cas de succès avec un message de confirmation.
+   */
+  payNow() {
+    if (!this.clientId) {
+      this.feedback &#x3D;
+        &quot;Impossible d&#x27;identifier votre compte client pour finaliser ce paiement.&quot;;
+      this.feedbackTone &#x3D; &#x27;error&#x27;;
+      this.cdr.markForCheck();
+      return;
+    }
+
+    if (!this.selectedProduct.id) {
+      this.feedback &#x3D; &quot;Aucun produit reel n&#x27;a ete transmis depuis la boutique.&quot;;
+      this.feedbackTone &#x3D; &#x27;error&#x27;;
+      this.cdr.markForCheck();
+      return;
+    }
+
+    if (!this.canSubmit) {
+      this.feedback &#x3D;
+        &#x27;Veuillez completer les informations de paiement avant de confirmer.&#x27;;
+      this.feedbackTone &#x3D; &#x27;error&#x27;;
+      this.cdr.markForCheck();
+      return;
+    }
+
+    this.isSubmitting &#x3D; true;
+    this.feedback &#x3D; &#x27;&#x27;;
+    this.cdr.markForCheck();
+
+    try {
+      this.localClientAccessService.addPurchasedOffer(
+        this.clientId,
+        this.selectedProduct,
+      );
+
+      this.isSubmitting &#x3D; false;
+      this.router.navigate([&#x27;/client/boutique&#x27;], {
+        state: {
+          checkoutFeedback: &#x60;Paiement pris en compte pour ${this.selectedProduct.name}. Votre offre est maintenant disponible dans votre espace client.&#x60;,
+        },
+      });
+    } catch {
+      this.isSubmitting &#x3D; false;
+      this.feedback &#x3D;
+        &quot;Le paiement local n&#x27;a pas pu être enregistré pour le moment.&quot;;
+      this.feedbackTone &#x3D; &#x27;error&#x27;;
+      this.cdr.markForCheck();
+    }
+  }
+
+  /**
+   * Tente de récupérer les informations du produit transmises via l&#x27;état de navigation du Router.
+   * Applique les données trouvées ou affiche un avertissement si un fallback est utilisé.
+   * * @private
+   */
+  private loadSelectedProduct() {
+    const navigationState &#x3D;
+      this.router.getCurrentNavigation()?.extras?.state?.[&#x27;selectedProduct&#x27;];
+    const historyState &#x3D; history.state?.selectedProduct;
+    const rawProduct &#x3D; navigationState ?? historyState;
+
+    if (!rawProduct) {
+      this.feedback &#x3D;
+        &quot;Aucun produit n&#x27;a été transmis. Affichage de l&#x27;apercu par défaut.&quot;;
+      this.feedbackTone &#x3D; &#x27;info&#x27;;
+      this.selectedProduct &#x3D; { ...this.selectedProduct, isFallback: true };
+      return;
+    }
+
+    this.selectedProduct &#x3D; this.normalizeSelectedProduct(rawProduct);
+  }
+
+  /**
+   * Normalise les données hétérogènes d&#x27;un produit en une structure &#x60;SelectedProduct&#x60; stricte.
+   * * @private
+   * @param {any} product L&#x27;objet produit brut récupéré depuis le state.
+   * @returns {SelectedProduct} Le produit formaté.
+   */
+  private normalizeSelectedProduct(product: any): SelectedProduct {
+    const totalPrice &#x3D; Number(product?.totalPrice ?? product?.price ?? 550) || 550;
+    const coach &#x3D; this.resolveCoach(product);
+    const subtitle &#x3D; this.resolveSubtitle(product, coach);
+    const parsedId &#x3D; Number(product?.id);
+
+    return {
+      id: Number.isFinite(parsedId) ? parsedId : null,
+      name: String(product?.name ?? &#x27;Pack 10 séances de coaching&#x27;),
+      coach,
+      subtitle,
+      totalPrice,
+      type: product?.type ?? product?.type_item ?? null,
+      sessionCount:
+        Number(product?.sessionCount ?? product?.session_count ?? 0) || 0,
+      durationDays:
+        Number(product?.durationDays ?? product?.duree_jours ?? 0) || 0,
+      isFallback: false,
+    };
+  }
+
+  /**
+   * Extrait et formate le nom du coach à partir des données brutes du produit.
+   * * @private
+   * @param {any} product L&#x27;objet produit.
+   * @returns {string | null} Le nom complet du coach ou null.
+   */
+  private resolveCoach(product: any) {
+    if (typeof product?.coach &#x3D;&#x3D;&#x3D; &#x27;string&#x27; &amp;&amp; product.coach.trim()) {
+      return product.coach.trim();
+    }
+
+    if (product?.coach &amp;&amp; typeof product.coach &#x3D;&#x3D;&#x3D; &#x27;object&#x27;) {
+      const fullName &#x3D; &#x60;${product.coach.prenom ?? &#x27;&#x27;} ${
+        product.coach.nom ?? &#x27;&#x27;
+      }&#x60;.trim();
+      if (fullName) {
+        return fullName;
+      }
+    }
+
+    return product?.coachName?.trim() || null;
+  }
+
+  /**
+   * Extrait le sous-titre ou la description de l&#x27;offre pour affichage sur le reçu.
+   * * @private
+   * @param {any} product L&#x27;objet produit.
+   * @param {string | null} coach Le nom du coach (pour éviter les doublons avec la description).
+   * @returns {string | null} Le sous-titre de l&#x27;offre.
+   */
+  private resolveSubtitle(product: any, coach: string | null) {
+    const subtitle &#x3D; String(product?.subtitle ?? &#x27;&#x27;).trim();
+    if (subtitle) {
+      return subtitle;
+    }
+
+    const description &#x3D; String(product?.description ?? &#x27;&#x27;).trim();
+    return description &amp;&amp; description !&#x3D;&#x3D; coach ? description : null;
+  }
+
+  /**
+   * Utilitaire privé pour formater une valeur numérique en prix FR (ex: 1 234,50).
+   * * @private
+   * @param {number} value Le prix à formater.
+   * @returns {string} Le prix sous forme de chaîne formatée.
+   */
+  private formatPrice(value: number) {
+    return new Intl.NumberFormat(&#x27;fr-FR&#x27;, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(Number(value) || 0);
+  }
+
+  /**
+   * Récupère de façon sécurisée l&#x27;ID de l&#x27;utilisateur en cours à partir du token JWT.
+   * * @private
+   * @returns {number | null} L&#x27;ID de l&#x27;utilisateur, ou null s&#x27;il n&#x27;est pas connecté.
+   */
+  private getCurrentUserId() {
+    const token &#x3D;
+      localStorage.getItem(&#x27;access_token&#x27;) || localStorage.getItem(&#x27;token&#x27;);
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payload &#x3D; JSON.parse(atob(token.split(&#x27;.&#x27;)[1]));
+      return Number(payload.userId ?? payload.user_id ?? payload.sub ?? payload.id);
+    } catch {
+      return null;
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;checkout-page&quot;&gt;
+  &lt;div class&#x3D;&quot;checkout-shell&quot;&gt;
+    &lt;aside class&#x3D;&quot;summary-column&quot;&gt;
+      &lt;div class&#x3D;&quot;brand-row&quot;&gt;
+        &lt;div class&#x3D;&quot;brand-mark&quot;&gt;PF&lt;/div&gt;
+        &lt;div&gt;
+          &lt;p class&#x3D;&quot;brand-title&quot;&gt;PulseFit&lt;/p&gt;
+          &lt;p class&#x3D;&quot;brand-subtitle&quot;&gt;Paiement sécurisé&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;summary-copy&quot;&gt;
+        &lt;span class&#x3D;&quot;section-kicker&quot;&gt;Paiement sécurisé&lt;/span&gt;
+        &lt;h1&gt;Récapitulatif de la commande&lt;/h1&gt;
+        &lt;p&gt;
+          Vérifiez votre sélection avant de confirmer votre achat et finalisez
+          votre commande dans un environnement clair et sécurisé.
+        &lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;article class&#x3D;&quot;product-card&quot;&gt;
+        &lt;div class&#x3D;&quot;product-header&quot;&gt;
+          &lt;div&gt;
+            &lt;p class&#x3D;&quot;product-label&quot;&gt;Produit sélectionné&lt;/p&gt;
+            &lt;h2&gt;{{ selectedProduct.name | safeChars }}&lt;/h2&gt;
+          &lt;/div&gt;
+          &lt;strong class&#x3D;&quot;product-price&quot;&gt;{{ formattedPrice }} €&lt;/strong&gt;
+        &lt;/div&gt;
+
+        &lt;p class&#x3D;&quot;product-coach&quot; *ngIf&#x3D;&quot;selectedProduct.coach&quot;&gt;
+          {{ selectedProduct.coach | safeChars }}
+        &lt;/p&gt;
+        &lt;p class&#x3D;&quot;product-subtext&quot; *ngIf&#x3D;&quot;selectedProduct.subtitle&quot;&gt;
+          {{ selectedProduct.subtitle | safeChars }}
+        &lt;/p&gt;
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;total-card&quot;&gt;
+        &lt;div&gt;
+          &lt;p class&#x3D;&quot;total-label&quot;&gt;Total à payer&lt;/p&gt;
+          &lt;strong&gt;{{ formattedPrice }} €&lt;/strong&gt;
+        &lt;/div&gt;
+        &lt;span class&#x3D;&quot;total-badge&quot;&gt;Paiement unique&lt;/span&gt;
+      &lt;/article&gt;
+
+      &lt;p class&#x3D;&quot;security-note&quot;&gt;
+        Vos informations sont sécurisées et utilisées uniquement pour finaliser
+        votre achat.
+      &lt;/p&gt;
+    &lt;/aside&gt;
+
+    &lt;article class&#x3D;&quot;payment-column&quot;&gt;
+      &lt;div class&#x3D;&quot;payment-header&quot;&gt;
+        &lt;div&gt;
+          &lt;p class&#x3D;&quot;section-kicker&quot;&gt;Checkout&lt;/p&gt;
+          &lt;h2&gt;Mode de paiement&lt;/h2&gt;
+        &lt;/div&gt;
+        &lt;a class&#x3D;&quot;back-link&quot; routerLink&#x3D;&quot;/client/boutique&quot;&gt;Retour boutique&lt;/a&gt;
+      &lt;/div&gt;
+
+      &lt;p
+        class&#x3D;&quot;feedback&quot;
+        [class.error]&#x3D;&quot;feedbackTone &#x3D;&#x3D;&#x3D; &#x27;error&#x27;&quot;
+        *ngIf&#x3D;&quot;feedback&quot;
+      &gt;
+        {{ feedback | safeChars }}
+      &lt;/p&gt;
+
+      &lt;div class&#x3D;&quot;payment-options&quot;&gt;
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          class&#x3D;&quot;payment-option&quot;
+          [class.active]&#x3D;&quot;selectedPaymentMethod &#x3D;&#x3D;&#x3D; &#x27;apple_pay&#x27;&quot;
+          (click)&#x3D;&quot;selectPaymentMethod(&#x27;apple_pay&#x27;)&quot;
+        &gt;
+          &lt;span class&#x3D;&quot;option-title&quot;&gt;Apple Pay&lt;/span&gt;
+          &lt;span class&#x3D;&quot;option-caption&quot;&gt;Paiement rapide&lt;/span&gt;
+        &lt;/button&gt;
+
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          class&#x3D;&quot;payment-option&quot;
+          [class.active]&#x3D;&quot;selectedPaymentMethod &#x3D;&#x3D;&#x3D; &#x27;google_pay&#x27;&quot;
+          (click)&#x3D;&quot;selectPaymentMethod(&#x27;google_pay&#x27;)&quot;
+        &gt;
+          &lt;span class&#x3D;&quot;option-title&quot;&gt;Google Pay&lt;/span&gt;
+          &lt;span class&#x3D;&quot;option-caption&quot;&gt;Validation instantanée&lt;/span&gt;
+        &lt;/button&gt;
+
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          class&#x3D;&quot;payment-option&quot;
+          [class.active]&#x3D;&quot;selectedPaymentMethod &#x3D;&#x3D;&#x3D; &#x27;card&#x27;&quot;
+          (click)&#x3D;&quot;selectPaymentMethod(&#x27;card&#x27;)&quot;
+        &gt;
+          &lt;span class&#x3D;&quot;option-title&quot;&gt;Carte bancaire&lt;/span&gt;
+          &lt;span class&#x3D;&quot;option-caption&quot;&gt;Visa, Mastercard, CB&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;form class&#x3D;&quot;payment-form&quot; (ngSubmit)&#x3D;&quot;payNow()&quot;&gt;
+        &lt;div class&#x3D;&quot;wallet-panel&quot; *ngIf&#x3D;&quot;!isCardSelected&quot;&gt;
+          &lt;p class&#x3D;&quot;wallet-title&quot;&gt;
+            {{ selectedPaymentMethod &#x3D;&#x3D;&#x3D; &#x27;apple_pay&#x27; ? &#x27;Apple Pay sélectionné&#x27; : &#x27;Google Pay sélectionné&#x27; }}
+          &lt;/p&gt;
+          &lt;p&gt;
+            Confirmez votre achat pour finaliser la commande avec le mode de
+            paiement choisi.
+          &lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;card-form&quot; *ngIf&#x3D;&quot;isCardSelected&quot;&gt;
+          &lt;label class&#x3D;&quot;field&quot;&gt;
+            &lt;span&gt;Nom du titulaire&lt;/span&gt;
+            &lt;input
+              type&#x3D;&quot;text&quot;
+              name&#x3D;&quot;holderName&quot;
+              [(ngModel)]&#x3D;&quot;paymentForm.holderName&quot;
+              placeholder&#x3D;&quot;Nom complet&quot;
+              autocomplete&#x3D;&quot;cc-name&quot;
+            /&gt;
+          &lt;/label&gt;
+
+          &lt;label class&#x3D;&quot;field&quot;&gt;
+            &lt;span&gt;Numéro de carte&lt;/span&gt;
+            &lt;input
+              type&#x3D;&quot;text&quot;
+              name&#x3D;&quot;cardNumber&quot;
+              [ngModel]&#x3D;&quot;paymentForm.cardNumber&quot;
+              (ngModelChange)&#x3D;&quot;onCardNumberChange($event)&quot;
+              placeholder&#x3D;&quot;1234 5678 9012 3456&quot;
+              autocomplete&#x3D;&quot;cc-number&quot;
+              inputmode&#x3D;&quot;numeric&quot;
+            /&gt;
+          &lt;/label&gt;
+
+          &lt;div class&#x3D;&quot;field-row&quot;&gt;
+            &lt;label class&#x3D;&quot;field&quot;&gt;
+              &lt;span&gt;Date d’expiration&lt;/span&gt;
+              &lt;input
+                type&#x3D;&quot;text&quot;
+                name&#x3D;&quot;expiryDate&quot;
+                [ngModel]&#x3D;&quot;paymentForm.expiryDate&quot;
+                (ngModelChange)&#x3D;&quot;onExpiryDateChange($event)&quot;
+                placeholder&#x3D;&quot;MM/AA&quot;
+                autocomplete&#x3D;&quot;cc-exp&quot;
+                inputmode&#x3D;&quot;numeric&quot;
+              /&gt;
+            &lt;/label&gt;
+
+            &lt;label class&#x3D;&quot;field&quot;&gt;
+              &lt;span&gt;CVC&lt;/span&gt;
+              &lt;input
+                type&#x3D;&quot;text&quot;
+                name&#x3D;&quot;cvc&quot;
+                [ngModel]&#x3D;&quot;paymentForm.cvc&quot;
+                (ngModelChange)&#x3D;&quot;onCvcChange($event)&quot;
+                placeholder&#x3D;&quot;123&quot;
+                autocomplete&#x3D;&quot;cc-csc&quot;
+                inputmode&#x3D;&quot;numeric&quot;
+              /&gt;
+            &lt;/label&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;button class&#x3D;&quot;pay-button&quot; type&#x3D;&quot;submit&quot; [disabled]&#x3D;&quot;!canSubmit&quot;&gt;
+          {{ isSubmitting ? &#x27;Traitement du paiement...&#x27; : &#x27;Payer &#x27; + formattedPrice + &#x27; €&#x27; }}
+        &lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="checkout-page">  <div class="checkout-shell">    <aside class="summary-column">      <div class="brand-row">        <div class="brand-mark">PF</div>        <div>          <p class="brand-title">PulseFit</p>          <p class="brand-subtitle">Paiement sécurisé</p>        </div>      </div>      <div class="summary-copy">        <span class="section-kicker">Paiement sécurisé</span>        <h1>Récapitulatif de la commande</h1>        <p>          Vérifiez votre sélection avant de confirmer votre achat et finalisez          votre commande dans un environnement clair et sécurisé.        </p>      </div>      <article class="product-card">        <div class="product-header">          <div>            <p class="product-label">Produit sélectionné</p>            <h2>{{ selectedProduct.name | safeChars }}</h2>          </div>          <strong class="product-price">{{ formattedPrice }} €</strong>        </div>        <p class="product-coach" *ngIf="selectedProduct.coach">          {{ selectedProduct.coach | safeChars }}        </p>        <p class="product-subtext" *ngIf="selectedProduct.subtitle">          {{ selectedProduct.subtitle | safeChars }}        </p>      </article>      <article class="total-card">        <div>          <p class="total-label">Total à payer</p>          <strong>{{ formattedPrice }} €</strong>        </div>        <span class="total-badge">Paiement unique</span>      </article>      <p class="security-note">        Vos informations sont sécurisées et utilisées uniquement pour finaliser        votre achat.      </p>    </aside>    <article class="payment-column">      <div class="payment-header">        <div>          <p class="section-kicker">Checkout</p>          <h2>Mode de paiement</h2>        </div>        <a class="back-link" routerLink="/client/boutique">Retour boutique</a>      </div>      <p        class="feedback"        [class.error]="feedbackTone === \'error\'"        *ngIf="feedback"      >        {{ feedback | safeChars }}      </p>      <div class="payment-options">        <button          type="button"          class="payment-option"          [class.active]="selectedPaymentMethod === \'apple_pay\'"          (click)="selectPaymentMethod(\'apple_pay\')"        >          <span class="option-title">Apple Pay</span>          <span class="option-caption">Paiement rapide</span>        </button>        <button          type="button"          class="payment-option"          [class.active]="selectedPaymentMethod === \'google_pay\'"          (click)="selectPaymentMethod(\'google_pay\')"        >          <span class="option-title">Google Pay</span>          <span class="option-caption">Validation instantanée</span>        </button>        <button          type="button"          class="payment-option"          [class.active]="selectedPaymentMethod === \'card\'"          (click)="selectPaymentMethod(\'card\')"        >          <span class="option-title">Carte bancaire</span>          <span class="option-caption">Visa, Mastercard, CB</span>        </button>      </div>      <form class="payment-form" (ngSubmit)="payNow()">        <div class="wallet-panel" *ngIf="!isCardSelected">          <p class="wallet-title">            {{ selectedPaymentMethod === \'apple_pay\' ? \'Apple Pay sélectionné\' : \'Google Pay sélectionné\' }}          </p>          <p>            Confirmez votre achat pour finaliser la commande avec le mode de            paiement choisi.          </p>        </div>        <div class="card-form" *ngIf="isCardSelected">          <label class="field">            <span>Nom du titulaire</span>            <input              type="text"              name="holderName"              [(ngModel)]="paymentForm.holderName"              placeholder="Nom complet"              autocomplete="cc-name"            />          </label>          <label class="field">            <span>Numéro de carte</span>            <input              type="text"              name="cardNumber"              [ngModel]="paymentForm.cardNumber"              (ngModelChange)="onCardNumberChange($event)"              placeholder="1234 5678 9012 3456"              autocomplete="cc-number"              inputmode="numeric"            />          </label>          <div class="field-row">            <label class="field">              <span>Date d’expiration</span>              <input                type="text"                name="expiryDate"                [ngModel]="paymentForm.expiryDate"                (ngModelChange)="onExpiryDateChange($event)"                placeholder="MM/AA"                autocomplete="cc-exp"                inputmode="numeric"              />            </label>            <label class="field">              <span>CVC</span>              <input                type="text"                name="cvc"                [ngModel]="paymentForm.cvc"                (ngModelChange)="onCvcChange($event)"                placeholder="123"                autocomplete="cc-csc"                inputmode="numeric"              />            </label>          </div>        </div>        <button class="pay-button" type="submit" [disabled]="!canSubmit">          {{ isSubmitting ? \'Traitement du paiement...\' : \'Payer \' + formattedPrice + \' €\' }}        </button>      </form>    </article>  </div></section></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ClientCheckoutComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ClientCheckoutComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

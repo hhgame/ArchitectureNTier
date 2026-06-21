@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # --- Service 1 : Base de Données ---
+  db:
+    image: mysql:8.0
+    container_name: archiweb-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+    ports:
+      - "${DB_PORT_EXTERNAL}:3306"
+    volumes:
+      # L'initialisation classique de Docker (ne sert que si la BDD est 100% vide)
+      - ./archiweb_2026_projets_gr01_bdd:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+
+  # ==========================================================
+  # 🟢 NOUVEAU : LE GESTIONNAIRE DE MISES À JOUR AUTOMATIQUE (Flyway)
+  # ==========================================================
+  db-updater:
+    image: flyway/flyway:10-alpine
+    container_name: archiweb-db-updater
+    depends_on:
+      - db
+    environment:
+      # On se connecte à ton conteneur "db"
+      FLYWAY_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE}
+      FLYWAY_USER: root
+      FLYWAY_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      FLYWAY_CONNECT_RETRIES: 60
+    command: migrate
+    volumes:
+      # ⚠️ IMPORTANT : Flyway ira lire ce sous-dossier "/sql" spécifiquement
+      - ./archiweb_2026_projets_gr01_bdd/sql:/flyway/sql
+
+  # ==========================================================
+  # 🔵 NOUVEAU : LE SYSTÈME DE SAUVEGARDE AUTOMATIQUE (Backups)
+  # ==========================================================
+  db-backup:
+    image: fradelg/mysql-cron-backup
+    container_name: archiweb-db-backup
+    restart: always
+    depends_on:
+      - db
+    environment:
+      - MYSQL_HOST=db
+      - MYSQL_USER=root
+      - MYSQL_PASS=${MYSQL_ROOT_PASSWORD}
+      - CRON_TIME=0 2 * * *
+      - MAX_BACKUPS=7
+      - INIT_BACKUP=0
+    volumes:
+      - ./archiweb_backups:/backup
+  
+  # --- Service 2 : Backend API ---
+  api:
+    build: ./archiweb_2026_projets_gr01_api/archi-web_api 
+    container_name: archiweb-api
+    restart: on-failure
+    ports:
+      - "${API_PORT_EXTERNAL}:3000"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      DB_NAME: ${MYSQL_DATABASE}
+    volumes:
+      - ./archiweb_2026_projets_gr01_api/archi-web_api:/app
+      - /app/node_modules
+
+  # --- Service 3 : Frontend Angular ---
+  frontend:
+    build: ./archiweb_2026_projets_gr01_front/ArchiWeb_projet
+    container_name: archiweb-front
+    ports:
+      - "${FRONT_PORT_EXTERNAL}:4200"
+    volumes:
+      - ./archiweb_2026_projets_gr01_front/ArchiWeb_projet:/app
+      - /app/node_modules
+    depends_on:
+      - api
+
+volumes:
+  mysql_data:

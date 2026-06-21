@@ -1,0 +1,72 @@
+<div class="page">
+  <section class="login-card" aria-label="Connexion PulseFit">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">PF</div>
+
+      <div class="brand-copy">
+        <h1>PulseFit</h1>
+        <p>Transforme ton corps. Dépasse tes limites.</p>
+      </div>
+    </div>
+
+    <form class="form" (ngSubmit)="login()">
+      <label class="field">
+        <span>Email</span>
+        <input
+          type="email"
+          name="email"
+          autocomplete="username"
+          placeholder="coach@pulsefit.app"
+          [(ngModel)]="email"
+          (input)="error=''"
+        />
+      </label>
+
+      <label class="field">
+        <span>Password</span>
+        <div class="password-field">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            autocomplete="current-password"
+            placeholder="Mot de passe"
+            [(ngModel)]="password"
+            (input)="error=''"
+          />
+
+          <button
+            type="button"
+            class="toggle-password"
+            (click)="togglePasswordVisibility()"
+            [attr.aria-label]="showPassword ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+          >
+            {{ showPassword ? 'Masquer' : 'Afficher' }}
+          </button>
+        </div>
+      </label>
+
+      <button class="btn" type="submit" [disabled]="loading">
+        {{ loading ? 'Connexion...' : 'Se connecter' }}
+      </button>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+    </form>
+
+    <ul class="benefits" aria-label="Avantages">
+      <li>
+        <span>Coaching personnalise</span>
+      </li>
+      <li>
+        <span>Suivi de progression</span>
+      </li>
+      <li>
+        <span>Programmes adaptes</span>
+      </li>
+    </ul>
+
+    <div class="signup">
+      <span>Pas encore inscrit ?</span>
+      <a [routerLink]="['/register']">Créer un compte</a>
+    </div>
+  </section>
+</div>

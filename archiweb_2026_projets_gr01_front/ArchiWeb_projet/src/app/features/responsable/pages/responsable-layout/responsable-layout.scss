@@ -1,0 +1,84 @@
+$slate-dark: #0f172a;
+$bg-color: #f1f5f9;
+$primary: #2563eb;
+
+.executive-layout {
+  min-height: 100vh; font-family: 'Inter', sans-serif; background-color: $bg-color;
+}
+
+.top-nav {
+  position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; height: 70px; padding: 0 30px; background: white; box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+
+    .logo-box {
+      display: flex; justify-content: center; align-items: center; width: 40px; height: 40px; border-radius: 10px; font-size: 1.2rem; color: white; background: $slate-dark;
+    }
+
+    .brand-text {
+      font-size: 1.2rem; font-weight: 500; color: $slate-dark;
+
+      strong {
+        font-weight: 900;
+      }
+    }
+  }
+
+  .nav-links {
+    display: flex; gap: 10px;
+
+    a {
+      padding: 10px 20px; border-radius: 8px; font-size: 0.95rem; font-weight: 600; text-decoration: none; color: #64748b; transition: 0.2s;
+
+      &:hover {
+        color: $slate-dark; background: #f8fafc;
+      }
+
+      &.active {
+        color: $primary; background: #eff6ff;
+      }
+    }
+  }
+
+  .nav-profile {
+    display: flex; align-items: center; gap: 12px;
+
+    .avatar {
+      display: flex; justify-content: center; align-items: center; width: 40px; height: 40px; border-radius: 50%; font-weight: bold; color: white; background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    .role {
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #94a3b8;
+    }
+  }
+}
+
+.main-content {
+  max-width: 1600px; padding: 30px; margin: 0 auto;
+}
+
+/* --- BOUTON DÉCONNEXION --- */
+
+.nav-profile {
+  display: flex; align-items: center; gap: 15px;
+
+  // Assure l'espacement entre l'avatar, le rôle et le bouton
+
+  .btn-logout {
+    display: flex; justify-content: center; align-items: center; padding: 8px; border: 1px solid transparent; border-radius: 10px; margin-left: 10px; font-size: 1.4rem; background: transparent; transition: all 0.2s ease; cursor: pointer;
+
+    // Sépare le bouton du bloc info
+
+    &:hover {
+      background-color: #fee2e2;
+
+      // Rouge très clair
+      border-color: #fca5a5; transform: translateY(-2px);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+  }
+}

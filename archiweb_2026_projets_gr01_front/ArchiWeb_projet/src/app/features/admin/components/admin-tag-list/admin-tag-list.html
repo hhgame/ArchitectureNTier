@@ -1,0 +1,147 @@
+<div class="view-container">
+  <header class="main-header">
+    <div class="header-left">
+      <h1>Gestion CRM : Tags</h1>
+      <p>Créez des étiquettes personnalisées et segmentez votre base client</p>
+    </div>
+    
+    <div class="header-actions">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Rechercher un tag...">
+      </div>
+      <button class="btn-primary-gradient" (click)="openCreateModal()">
+        <span class="icon">🏷️</span> Nouveau Tag
+      </button>
+    </div>
+  </header>
+
+  <div class="table-card" *ngIf="!loading">
+    <table class="premium-table">
+      <thead>
+        <tr>
+          <th>Visuel du Tag</th>
+          <th>Coach Propriétaire</th>
+          <th>Taille du segment</th>
+          <th class="actions-col text-right">Actions CRM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of filteredTags">
+          <td>
+            <div class="main-info">
+              <span class="badge-tag" [style.backgroundColor]="t.couleur || '#3b82f6'">
+                {{ t.nom | safeChars }}
+              </span>
+            </div>
+          </td>
+          <td>
+            <div class="resp-identity" *ngIf="t.coach">
+              <div class="avatar-small">{{ t.coach.prenom[0] }}</div>
+              <span class="name">{{ t.coach.prenom | safeChars }} {{ t.coach.nom | safeChars }}</span>
+            </div>
+            <span class="text-muted" *ngIf="!t.coach">Non assigné</span>
+          </td>
+          <td>
+            <span class="badge-count">{{ t.clients?.length || 0 }} client(s)</span>
+          </td>
+          <td class="actions-cell text-right">
+            <div class="btn-group justify-end">
+              <button class="btn-assign" (click)="openAssignModal(t)" title="Gérer les clients de ce tag">
+                👥 Gérer Segment
+              </button>
+              <button class="btn-icon-only delete" (click)="deleteTag($event, t.id)" title="Supprimer (Cascade)">🗑️</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filteredTags.length === 0">
+          <td colspan="5" class="empty-state text-center">Aucun programme trouvé dans la bibliothèque.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="loader-backdrop" *ngIf="loading">
+    <div class="spinner-premium"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isCreateModalOpen">
+  <div class="modal-window shadow-xl">
+    <header class="modal-header premium-detail-header">
+      <div class="header-content">
+        <div class="icon-box-detail">🏷️</div>
+        <div class="title-wrapper">
+          <h2>Créer une étiquette CRM</h2>
+        </div>
+      </div>
+      <button class="btn-close-circle" (click)="isCreateModalOpen = false">&times;</button>
+    </header>
+    
+    <div class="modal-body form-grid">
+      <div class="field full-width">
+        <label>Nom du tag *</label>
+        <input type="text" [(ngModel)]="newTag.nom" placeholder="Ex: Blessure Genou, Client VIP..." class="premium-input">
+      </div>
+      
+      <div class="field">
+        <label>Couleur du tag</label>
+        <div class="color-picker-wrapper">
+          <input type="color" [(ngModel)]="newTag.couleur" class="color-picker">
+          <input type="text" [(ngModel)]="newTag.couleur" class="premium-input color-text">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Assigner à un Coach *</label>
+        <select [(ngModel)]="newTag.coach_id" class="premium-input">
+          <option [ngValue]="null">-- Sélectionner --</option>
+          <option *ngFor="let c of coaches" [ngValue]="c.id">{{ c.prenom | safeChars }} {{ c.nom | safeChars }}</option>
+        </select>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="btn-ghost" (click)="isCreateModalOpen = false">Annuler</button>
+      <button class="btn-primary-gradient" (click)="saveTag()">Créer le tag</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isAssignModalOpen">
+  <div class="modal-window shadow-xl">
+    <header class="modal-header premium-detail-header">
+      <div class="header-content">
+        <div class="icon-box-detail">👥</div>
+        <div class="title-wrapper">
+          <h2>Segmentation Client</h2>
+          <span class="badge-tag mt-2" [style.backgroundColor]="selectedTag?.couleur">
+            {{ selectedTag?.nom }}
+          </span>
+        </div>
+      </div>
+      <button class="btn-close-circle" (click)="isAssignModalOpen = false">&times;</button>
+    </header>
+    
+    <div class="modal-body scroll-modal">
+      <p class="text-muted mb-4">Cliquez sur un client pour lui assigner ou lui retirer ce tag.</p>
+      
+      <div class="client-toggle-list">
+        <div class="client-row" *ngFor="let client of clients" (click)="toggleClientTag(client)">
+          <div class="client-info">
+            <div class="avatar-small">{{ client.prenom[0] }}</div>
+            <span class="name">{{ client.prenom | safeChars }} {{ client.nom | safeChars }}</span>
+          </div>
+          
+          <div class="toggle-switch" [class.active]="clientHasTag(client.id)">
+            <span class="toggle-knob"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="btn-primary-gradient" (click)="isAssignModalOpen = false">Terminer la sélection</button>
+    </footer>
+  </div>
+</div>

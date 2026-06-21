@@ -1,0 +1,984 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  ProspectFavoriteCoach</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/features/prospect/pages/home-prospect/home-prospect.component.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Interface représentant un coach favori ou récemment consulté.</p>
+<ul>
+<li>@description
+Utilisée pour unifier l&#39;affichage de l&#39;historique et des favoris dans le widget latéral.</li>
+</ul>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#avatarUrl" 
+>
+                                            avatarUrl
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#fullName" 
+>
+                                            fullName
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#id" 
+>
+                                            id
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#lastSeen" 
+>
+                                            lastSeen
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#specialty" 
+>
+                                            specialty
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="avatarUrl"></a>
+                                        <span class="name "><b>avatarUrl</b>
+                                            <a href="#avatarUrl">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>avatarUrl:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>URL de l&#39;avatar du coach</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="fullName"></a>
+                                        <span class="name "><b>fullName</b>
+                                            <a href="#fullName">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>fullName:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Nom complet du coach</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="id"></a>
+                                        <span class="name "><b>id</b>
+                                            <a href="#id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Identifiant unique du coach</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="lastSeen"></a>
+                                        <span class="name "><b>lastSeen</b>
+                                            <a href="#lastSeen">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>lastSeen:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Libellé textuel indiquant à quand remonte la dernière consultation (ou &quot;Favori&quot;)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="specialty"></a>
+                                        <span class="name "><b>specialty</b>
+                                            <a href="#specialty">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>specialty:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Spécialité principale du coach</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CommonModule } from &#x27;@angular/common&#x27;;
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  HostListener,
+  OnInit,
+} from &#x27;@angular/core&#x27;;
+import { Router, RouterModule } from &#x27;@angular/router&#x27;;
+import {
+  ProspectCoach,
+  ProspectCoachReference,
+  ProspectDataService,
+  ProspectGym,
+  ProspectOffer,
+  ProspectRecentSearch,
+} from &#x27;../../services/prospect-data.service&#x27;;
+
+/**
+ * Interface représentant un coach favori ou récemment consulté.
+ * * @description
+ * Utilisée pour unifier l&#x27;affichage de l&#x27;historique et des favoris dans le widget latéral.
+ */
+interface ProspectFavoriteCoach {
+  /** Identifiant unique du coach */
+  id: number;
+  /** Nom complet du coach */
+  fullName: string;
+  /** Spécialité principale du coach */
+  specialty: string;
+  /** URL de l&#x27;avatar du coach */
+  avatarUrl: string;
+  /** Libellé textuel indiquant à quand remonte la dernière consultation (ou &quot;Favori&quot;) */
+  lastSeen: string;
+}
+
+/**
+ * Composant de la page d&#x27;accueil (Dashboard) du Prospect.
+ * * @description
+ * Ce composant centralise toutes les informations utiles pour un prospect connecté :
+ * - Ses recherches récentes et ses coachs favoris (depuis le stockage local).
+ * - Une sélection de coachs recommandés.
+ * - Les offres associées au coach sélectionné.
+ * - La liste des salles de sport (Gyms) disponibles.
+ */
+@Component({
+  selector: &#x27;app-home-prospect&#x27;,
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: &#x27;./home-prospect.component.html&#x27;,
+  styleUrl: &#x27;./home-prospect.component.scss&#x27;,
+})
+export class HomeProspectComponent implements OnInit {
+  /** Tableau utilitaire pour boucler sur l&#x27;affichage de 5 étoiles */
+  readonly stars &#x3D; [1, 2, 3, 4, 5];
+  
+  /** Images de couverture par défaut utilisées pour les fiches coachs */
+  private readonly coachBannerImages: string[] &#x3D; [
+    &#x27;https://images.unsplash.com/photo-1518611012118-696072aa579a?q&#x3D;80&amp;w&#x3D;1200&amp;auto&#x3D;format&amp;fit&#x3D;crop&#x27;,
+    &#x27;https://images.unsplash.com/photo-1534258936925-c58bed479fcb?q&#x3D;80&amp;w&#x3D;1200&amp;auto&#x3D;format&amp;fit&#x3D;crop&#x27;,
+    &#x27;https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q&#x3D;80&amp;w&#x3D;1200&amp;auto&#x3D;format&amp;fit&#x3D;crop&#x27;,
+  ];
+  
+  /** Images de profil par défaut utilisées si le coach n&#x27;a pas d&#x27;avatar */
+  private readonly coachPortraitFallbacks: string[] &#x3D; [
+    &#x27;https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+    &#x27;https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+    &#x27;https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+    &#x27;https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+  ];
+  
+  /** Prénom de l&#x27;utilisateur connecté affiché dans l&#x27;en-tête */
+  userFirstName &#x3D; &#x27;Prospect&#x27;;
+  /** État d&#x27;ouverture du menu déroulant du profil utilisateur */
+  isProfileMenuOpen &#x3D; false;
+  
+  /** Indicateur de chargement pour les coachs recommandés */
+  isLoadingRecommendedCoaches &#x3D; false;
+  /** Message d&#x27;erreur éventuel lors du chargement des coachs */
+  recommendedCoachesApiError: string | null &#x3D; null;
+  
+  /** Indicateur de chargement pour les offres */
+  isLoadingOffers &#x3D; false;
+  /** Message d&#x27;erreur éventuel lors du chargement des offres */
+  offersApiError: string | null &#x3D; null;
+  
+  /** Indicateur de chargement pour les salles de sport */
+  isLoadingGyms &#x3D; false;
+  /** Message d&#x27;erreur éventuel lors du chargement des salles */
+  gymsApiError: string | null &#x3D; null;
+
+  /** Liste combinant les coachs favoris et récemment consultés par le prospect */
+  favoriteOrRecentCoaches: ProspectFavoriteCoach[] &#x3D; [];
+  /** Liste des coachs recommandés par l&#x27;API */
+  recommendedCoaches: ProspectCoach[] &#x3D; [];
+  /** Liste de toutes les offres disponibles (brutes de l&#x27;API) */
+  allOffers: ProspectOffer[] &#x3D; [];
+  /** Liste des offres filtrées pour n&#x27;afficher que celles du coach actuellement sélectionné */
+  filteredOffers: ProspectOffer[] &#x3D; [];
+  /** Le coach actuellement mis en avant (dont on affiche les offres) */
+  selectedCoach: ProspectCoach | null &#x3D; null;
+  /** Liste des salles de sport disponibles */
+  gyms: ProspectGym[] &#x3D; [];
+
+  /** Récapitulatif de la dernière recherche effectuée par le prospect */
+  searchRecap: ProspectRecentSearch &#x3D; {
+    lastArea: &#x27;Toutes zones&#x27;,
+    favoriteSpecialties: [&#x27;Toutes les specialites&#x27;],
+    budgetRange: &#x27;Tous budgets&#x27;,
+  };
+
+  /**
+   * Constructeur du composant HomeProspectComponent.
+   * * @param {ProspectDataService} prospectDataService Service gérant l&#x27;état et les appels API pour les prospects.
+   * @param {Router} router Service de navigation d&#x27;Angular.
+   * @param {ElementRef} elementRef Référence à l&#x27;élément DOM du composant (utilisé pour les clics extérieurs).
+   * @param {ChangeDetectorRef} cdr Service forçant la détection des changements d&#x27;Angular.
+   */
+  constructor(
+    private readonly prospectDataService: ProspectDataService,
+    private readonly router: Router,
+    private readonly elementRef: ElementRef&lt;HTMLElement&gt;,
+    private readonly cdr: ChangeDetectorRef,
+  ) {}
+
+  /**
+   * Hook de cycle de vie appelé à l&#x27;initialisation.
+   * Déclenche le chargement de toutes les sections de données nécessaires au tableau de bord.
+   */
+  ngOnInit(): void {
+    this.loadUserProfile();
+    this.loadLocalSections();
+    this.loadRecommendedCoaches();
+    this.loadOffers();
+    this.loadGyms();
+  }
+
+  /**
+   * Récupère les coachs recommandés depuis l&#x27;API et initialise le coach sélectionné par défaut.
+   */
+  loadRecommendedCoaches(): void {
+    this.isLoadingRecommendedCoaches &#x3D; true;
+    this.recommendedCoachesApiError &#x3D; null;
+
+    this.prospectDataService.getCoaches().subscribe({
+      next: (coaches) &#x3D;&gt; {
+        // On ne conserve que les 3 premiers coachs pour la recommandation
+        this.recommendedCoaches &#x3D; coaches.slice(0, 3);
+        this.selectedCoach &#x3D; this.recommendedCoaches[0] ?? null;
+        this.applyOfferFilter();
+        this.isLoadingRecommendedCoaches &#x3D; false;
+        this.cdr.markForCheck();
+      },
+      error: () &#x3D;&gt; {
+        this.recommendedCoaches &#x3D; [];
+        this.selectedCoach &#x3D; null;
+        this.filteredOffers &#x3D; [];
+        this.recommendedCoachesApiError &#x3D;
+          &#x27;Nous ne pouvons pas afficher les recommandations pour le moment. Vous pouvez reessayer dans quelques instants.&#x27;;
+        this.isLoadingRecommendedCoaches &#x3D; false;
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  /**
+   * Récupère la liste globale des offres depuis l&#x27;API.
+   */
+  loadOffers(): void {
+    this.isLoadingOffers &#x3D; true;
+    this.offersApiError &#x3D; null;
+
+    this.prospectDataService.getOffers().subscribe({
+      next: (offers) &#x3D;&gt; {
+        this.allOffers &#x3D; offers;
+        this.applyOfferFilter();
+        this.isLoadingOffers &#x3D; false;
+        this.cdr.markForCheck();
+      },
+      error: () &#x3D;&gt; {
+        this.allOffers &#x3D; [];
+        this.filteredOffers &#x3D; [];
+        this.offersApiError &#x3D;
+          &#x27;Nous ne pouvons pas afficher les offres pour le moment. Merci de reessayer dans quelques instants.&#x27;;
+        this.isLoadingOffers &#x3D; false;
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  /**
+   * Récupère la liste globale des salles de sport (gyms) depuis l&#x27;API.
+   */
+  loadGyms(): void {
+    this.isLoadingGyms &#x3D; true;
+    this.gymsApiError &#x3D; null;
+
+    this.prospectDataService.getGyms().subscribe({
+      next: (gyms) &#x3D;&gt; {
+        this.gyms &#x3D; gyms;
+        this.isLoadingGyms &#x3D; false;
+        this.cdr.markForCheck();
+      },
+      error: () &#x3D;&gt; {
+        this.gyms &#x3D; [];
+        this.gymsApiError &#x3D;
+          &#x27;Nous ne pouvons pas afficher les salles pour le moment. Merci de reessayer dans quelques instants.&#x27;;
+        this.isLoadingGyms &#x3D; false;
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  /**
+   * Récupère l&#x27;initiale de l&#x27;utilisateur pour l&#x27;afficher dans l&#x27;avatar du header.
+   * * @returns {string} Première lettre du prénom en majuscule, ou &#x27;P&#x27; par défaut.
+   */
+  get userInitial(): string {
+    return this.userFirstName.trim().charAt(0).toUpperCase() || &#x27;P&#x27;;
+  }
+
+  /**
+   * Redirige l&#x27;utilisateur vers le profil détaillé d&#x27;un coach et l&#x27;ajoute à l&#x27;historique local.
+   * * @param {ProspectCoach} coach Le coach sélectionné.
+   */
+  goToCoachOffers(coach: ProspectCoach): void {
+    this.prospectDataService.addRecentCoachVisit(coach);
+    this.router.navigate([&#x27;/prospect/coach&#x27;, coach.name]);
+  }
+
+  /**
+   * Sélectionne un coach dans la vue, met à jour les offres affichées correspondantes,
+   * et fait défiler la page de manière fluide jusqu&#x27;à la section des offres.
+   * * @param {ProspectCoach} coach Le coach sélectionné dans l&#x27;interface.
+   */
+  selectCoach(coach: ProspectCoach): void {
+    this.selectedCoach &#x3D; coach;
+    this.filteredOffers &#x3D; this.allOffers.filter((offer) &#x3D;&gt; offer.coach?.id &#x3D;&#x3D;&#x3D; coach.id);
+
+    setTimeout(() &#x3D;&gt; {
+      document
+        .getElementById(&#x27;coach-offers-section&#x27;)
+        ?.scrollIntoView({ behavior: &#x27;smooth&#x27; });
+    }, 100);
+  }
+
+  /**
+   * Ajoute l&#x27;offre sélectionnée dans le panier local et redirige vers la page de checkout.
+   * * @param {ProspectOffer} offer L&#x27;offre (pack ou abonnement) que le prospect souhaite acheter.
+   */
+  subscribeToOffer(offer: ProspectOffer): void {
+    this.prospectDataService.setCheckoutItem(offer);
+    this.router.navigate([&#x27;/prospect/checkout&#x27;]);
+  }
+
+  /**
+   * Transforme et nettoie la chaîne de spécialités d&#x27;un coach en un tableau de mots-clés.
+   * * @param {ProspectCoach} coach Le coach dont on veut extraire les spécialités.
+   * @returns {string[]} Un tableau contenant jusqu&#x27;à 3 spécialités.
+   */
+  getCoachSpecialties(coach: ProspectCoach): string[] {
+    if (!coach.specialty) {
+      return [&#x27;Coaching sportif&#x27;];
+    }
+
+    return coach.specialty
+      .split(/[,&amp;/|]/)
+      .map((item) &#x3D;&gt; item.trim())
+      .filter((item) &#x3D;&gt; item.length &gt; 0)
+      .slice(0, 3);
+  }
+
+  /**
+   * Calcule un nombre d&#x27;avis estimé basé sur la note du coach.
+   * * @param {ProspectCoach} coach Le coach évalué.
+   * @returns {number} Nombre d&#x27;avis estimé (minimum 12).
+   */
+  getEstimatedReviewCount(coach: ProspectCoach): number {
+    return Math.max(12, Math.round(coach.rating * 18));
+  }
+
+  /**
+   * Récupère une image de couverture (bannière) de manière déterministe basée sur un index.
+   * * @param {number} index Index (généralement issu d&#x27;une boucle *ngFor).
+   * @returns {string} URL de l&#x27;image.
+   */
+  getCoachBannerImage(index: number): string {
+    return this.coachBannerImages[index % this.coachBannerImages.length];
+  }
+
+  /**
+   * Récupère la photo du coach, ou une image par défaut (fallback) de manière déterministe si absente.
+   * * @param {ProspectCoach} coach Le coach dont on veut afficher le portrait.
+   * @param {number} index Index (issu de la boucle) pour choisir le fallback.
+   * @returns {string} URL de l&#x27;avatar.
+   */
+  getCoachPortrait(coach: ProspectCoach, index: number): string {
+    return coach.photoUrl || this.coachPortraitFallbacks[index % this.coachPortraitFallbacks.length];
+  }
+
+  /**
+   * Ouvre ou ferme le menu déroulant de profil utilisateur.
+   */
+  toggleProfileMenu(): void {
+    this.isProfileMenuOpen &#x3D; !this.isProfileMenuOpen;
+  }
+
+  /**
+   * Écouteur global sur le document pour fermer le menu profil si l&#x27;utilisateur clique en dehors.
+   * * @param {MouseEvent} event L&#x27;événement de clic intercepté.
+   */
+  @HostListener(&#x27;document:click&#x27;, [&#x27;$event&#x27;])
+  onDocumentClick(event: MouseEvent): void {
+    if (!this.isProfileMenuOpen) {
+      return;
+    }
+
+    const target &#x3D; event.target as Node | null;
+    if (target &amp;&amp; !this.elementRef.nativeElement.contains(target)) {
+      this.isProfileMenuOpen &#x3D; false;
+    }
+  }
+
+  /**
+   * Efface l&#x27;historique local du prospect (recherches et visites) et recharge la section.
+   */
+  clearProspectHistory(): void {
+    this.prospectDataService.clearLocalHistory();
+    this.loadLocalSections();
+  }
+
+  /**
+   * Déconnecte l&#x27;utilisateur en purgeant le &#x60;localStorage&#x60; de ses tokens et données personnelles,
+   * puis le redirige vers la racine du site.
+   */
+  logout(): void {
+    const keysToRemove &#x3D; [
+      &#x27;token&#x27;,
+      &#x27;user&#x27;,
+      &#x27;userRole&#x27;,
+      &#x27;role&#x27;,
+      &#x27;prospect_recent_search&#x27;,
+      &#x27;prospect_favorite_coaches&#x27;,
+      &#x27;prospect_recent_coaches&#x27;,
+    ];
+
+    keysToRemove.forEach((key) &#x3D;&gt; localStorage.removeItem(key));
+    this.isProfileMenuOpen &#x3D; false;
+    this.router.navigate([&#x27;/&#x27;]);
+  }
+
+  /**
+   * Récupère le profil de l&#x27;utilisateur connecté via l&#x27;API et extrait son prénom pour l&#x27;affichage.
+   * * @private
+   */
+  private loadUserProfile(): void {
+    this.prospectDataService.getUserProfile().subscribe({
+      next: (profile) &#x3D;&gt; {
+        const firstName &#x3D; this.extractFirstName(profile);
+        this.userFirstName &#x3D; firstName || &#x27;Prospect&#x27;;
+        this.cdr.markForCheck();
+      },
+      error: () &#x3D;&gt; {
+        this.userFirstName &#x3D; &#x27;Prospect&#x27;;
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  /**
+   * Tente d&#x27;extraire le prénom de l&#x27;utilisateur en gérant les différentes structures 
+   * possibles de l&#x27;objet profil retourné par l&#x27;API.
+   * * @private
+   * @param {any} profile L&#x27;objet profil brut.
+   * @returns {string} Le prénom ou une chaîne vide.
+   */
+  private extractFirstName(profile: any): string {
+    const directFirstName &#x3D;
+      profile?.prenom ||
+      profile?.firstName ||
+      profile?.firstname ||
+      profile?.given_name ||
+      &#x27;&#x27;;
+
+    if (directFirstName) {
+      return String(directFirstName).trim();
+    }
+
+    const fullName &#x3D; profile?.name || profile?.nomComplet || profile?.fullName || &#x27;&#x27;;
+    if (!fullName) {
+      return &#x27;&#x27;;
+    }
+
+    return String(fullName).trim().split(&#x27; &#x27;)[0] || &#x27;&#x27;;
+  }
+
+  /**
+   * Charge les données stockées localement (historique de recherche, coachs favoris et récents).
+   * Construit la liste fusionnée à afficher dans le widget latéral (limité à 4 éléments).
+   * * @private
+   */
+  private loadLocalSections(): void {
+    this.searchRecap &#x3D; this.prospectDataService.getRecentSearch() || {
+      lastArea: &#x27;Toutes zones&#x27;,
+      favoriteSpecialties: [&#x27;Toutes les specialites&#x27;],
+      budgetRange: &#x27;Tous budgets&#x27;,
+    };
+
+    const favorites &#x3D; this.prospectDataService
+      .getFavoriteCoaches()
+      .map((coach) &#x3D;&gt; this.mapToFavoriteCoachView(coach, &#x27;Favori&#x27;));
+    const favoriteIds &#x3D; new Set(favorites.map((coach) &#x3D;&gt; coach.id));
+    const recents &#x3D; this.prospectDataService
+      .getRecentCoaches()
+      .filter((coach) &#x3D;&gt; !favoriteIds.has(coach.id))
+      .map((coach) &#x3D;&gt;
+        this.mapToFavoriteCoachView(coach, this.formatSeenDate(coach.viewedAt)),
+      );
+
+    this.favoriteOrRecentCoaches &#x3D; [...favorites, ...recents].slice(0, 4);
+  }
+
+  /**
+   * Normalise un coach venant du LocalStorage en objet d&#x27;interface &#x60;ProspectFavoriteCoach&#x60;.
+   * * @private
+   * @param {ProspectCoachReference} coach Données du coach.
+   * @param {string} lastSeen Label de la dernière vue (ex: &quot;Favori&quot;, &quot;Vu il y a 2h&quot;).
+   * @returns {ProspectFavoriteCoach} L&#x27;objet normalisé.
+   */
+  private mapToFavoriteCoachView(
+    coach: ProspectCoachReference,
+    lastSeen: string,
+  ): ProspectFavoriteCoach {
+    return {
+      id: coach.id,
+      fullName: coach.name,
+      specialty: coach.specialty,
+      avatarUrl: coach.photoUrl,
+      lastSeen,
+    };
+  }
+
+  /**
+   * Formate une date ISO en une chaîne de caractère relative compréhensible par l&#x27;humain 
+   * (ex: &quot;Vu il y a 15 min&quot;, &quot;Vu il y a 2 jours&quot;).
+   * * @private
+   * @param {string} isoDate La date au format ISO.
+   * @returns {string} Le texte relatif formaté.
+   */
+  private formatSeenDate(isoDate?: string): string {
+    if (!isoDate) {
+      return &#x27;Consulte recemment&#x27;;
+    }
+
+    const viewedAt &#x3D; new Date(isoDate).getTime();
+    const deltaMs &#x3D; Date.now() - viewedAt;
+
+    if (Number.isNaN(viewedAt) || deltaMs &lt; 0) {
+      return &#x27;Consulte recemment&#x27;;
+    }
+
+    const minutes &#x3D; Math.floor(deltaMs / 60000);
+    if (minutes &lt; 60) {
+      return minutes &lt;&#x3D; 1 ? &#x27;Vu il y a 1 min&#x27; : &#x60;Vu il y a ${minutes} min&#x60;;
+    }
+
+    const hours &#x3D; Math.floor(minutes / 60);
+    if (hours &lt; 24) {
+      return hours &#x3D;&#x3D;&#x3D; 1 ? &#x27;Vu il y a 1 h&#x27; : &#x60;Vu il y a ${hours} h&#x60;;
+    }
+
+    const days &#x3D; Math.floor(hours / 24);
+    return days &#x3D;&#x3D;&#x3D; 1 ? &#x27;Vu il y a 1 jour&#x27; : &#x60;Vu il y a ${days} jours&#x60;;
+  }
+
+  /**
+   * Filtre la liste des offres en fonction du coach actuellement sélectionné dans la vue.
+   * * @private
+   */
+  private applyOfferFilter(): void {
+    if (!this.selectedCoach) {
+      this.filteredOffers &#x3D; [];
+      return;
+    }
+
+    this.filteredOffers &#x3D; this.allOffers.filter(
+      (offer) &#x3D;&gt; offer.coach?.id &#x3D;&#x3D;&#x3D; this.selectedCoach?.id,
+    );
+  }
+
+}</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'ProspectFavoriteCoach.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

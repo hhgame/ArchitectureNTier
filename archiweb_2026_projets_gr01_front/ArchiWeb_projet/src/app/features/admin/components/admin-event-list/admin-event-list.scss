@@ -1,0 +1,89 @@
+@import '../../style.scss';
+
+.time-cell .date {
+  display: block; font-weight: 700; color: #0f172a;
+}
+
+.time-cell .time {
+  font-size: 0.85rem; font-weight: 600; color: #3b82f6;
+}
+
+.info-cell .title {
+  display: block; font-weight: 700;
+}
+
+.info-cell .type {
+  font-size: 0.75rem; color: #94a3b8;
+}
+
+.coach-tag {
+  padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; background: #f1f5f9;
+
+  &.missing {
+    color: #991b1b; background: #fef2f2;
+  }
+}
+
+.progress-wrapper {
+  display: flex; align-items: center; gap: 12px;
+
+  .progress-bar {
+    width: 100px; height: 8px; border-radius: 10px; background: #e2e8f0;
+
+    .progress {
+      height: 100%; border-radius: 10px; background: #10b981;
+    }
+  }
+}
+
+.add-participant-box {
+  display: flex; gap: 10px; margin-bottom: 20px;
+
+  select {
+    flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px;
+  }
+
+  .btn-secondary-small {
+    padding: 8px 12px; border: none; border-radius: 6px; font-weight: 600; background: #e2e8f0; cursor: pointer;
+
+    &:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+}
+
+.participants-list {
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.participant-item {
+  display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; background: white;
+
+  .p-info {
+    display: flex; flex-direction: column; gap: 4px;
+
+    .p-name {
+      font-size: 0.9rem; font-weight: 600; color: #0f172a;
+    }
+
+    .p-status {
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: #10b981;
+    }
+  }
+
+  .btn-remove {
+    border: none; font-size: 16px; color: #ef4444; background: none; cursor: pointer;
+
+    &:hover {
+      transform: scale(1.2);
+    }
+  }
+}
+
+.empty-list {
+  margin-top: 20px; font-size: 0.9rem; font-style: italic; text-align: center; color: #94a3b8;
+}

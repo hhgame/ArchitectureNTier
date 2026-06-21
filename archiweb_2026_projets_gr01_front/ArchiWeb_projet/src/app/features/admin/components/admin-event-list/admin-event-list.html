@@ -1,0 +1,160 @@
+<div class="view-container">
+  <header class="main-header">
+    <div class="text">
+      <h1>Planning Master</h1>
+      <p>Supervision et gestion complète de l'agenda des coachs</p>
+    </div>
+    <button class="btn-primary" (click)="openModal()">
+      <span class="plus-icon">+</span> Planifier une séance
+    </button>
+  </header>
+
+  <div class="table-card" *ngIf="!loading">
+    <table class="premium-table">
+      <thead>
+        <tr>
+          <th>Date & Heure</th>
+          <th>Détails Séance</th>
+          <th>Coach Assigné</th>
+          <th>Lieu</th>
+          <th>Remplissage</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let event of events" (click)="openModal(event)">
+          <td class="time-cell">
+            <span class="date">{{ event.start_time | date:'dd/MM/yyyy' }}</span>
+            <span class="time">{{ event.start_time | date:'HH:mm' }} - {{ event.end_time | date:'HH:mm' }}</span>
+          </td>
+          <td class="info-cell">
+            <span class="title">{{ event.titre }}</span>
+            <span class="type">{{ getTypeLabel(event.type_event) }}</span>
+          </td>
+          <td>
+            <span class="coach-tag" *ngIf="event.coach">👤 {{ event.coach.prenom }} {{ event.coach.nom }}</span>
+            <span class="coach-tag missing" *ngIf="!event.coach">⚠️ Non assigné</span>
+          </td>
+          <td class="text-muted">{{ event.lieu || 'Non défini' }}</td>
+          <td class="fill-cell">
+            <div class="progress-wrapper">
+              <div class="progress-bar">
+                <div class="progress" [style.width.%]="getFillRate(event)"></div>
+              </div>
+              <span class="count">{{ event.bookings?.length || 0 }}/{{ event.max_participants }}</span>
+            </div>
+          </td>
+          <td class="actions-cell">
+            <button class="btn-circle delete" (click)="deleteEvent($event, event.id)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal-window large-modal">
+    <header class="modal-header">
+      <div class="header-content">
+        <div class="icon-box">{{ currentEvent.id ? '⚙️' : '🗓️' }}</div>
+        <div>
+          <h2>{{ currentEvent.id ? 'Panneau de Contrôle Séance' : 'Nouvelle Planification' }}</h2>
+          <p class="subtitle">Gérez les détails, le coach et les participants</p>
+        </div>
+      </div>
+      <button class="btn-close" (click)="isModalOpen = false">&times;</button>
+    </header>
+
+    <div class="modal-body complex-body">
+      <div class="settings-column">
+        <div class="form-section">
+          <label class="section-title">1. Détails de l'événement</label>
+          <div class="field">
+            <label>Titre</label>
+            <input type="text" [(ngModel)]="currentEvent.titre">
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Type de séance</label>
+              <select [(ngModel)]="currentEvent.type_event">
+                <option value="seance_individuelle">Individuelle (1-to-1)</option>
+                <option value="seance_collective">Collective (Groupe)</option>
+                <option value="indisponibilite">Congé / Blocage</option>
+              </select>
+            </div>
+           <div class="field">
+              <label>Structure / Établissement</label>
+              <select [(ngModel)]="currentEvent.salle_id">
+                <option [value]="null">-- Aucune salle spécifique --</option>
+                <option *ngFor="let salle of salles" [value]="salle.id">{{ salle.nom }} ({{ salle.ville }})</option>
+              </select>
+            </div>
+            
+            <div class="field">
+              <label>Précision du lieu (Optionnel)</label>
+              <input type="text" [(ngModel)]="currentEvent.lieu" placeholder="ex: Studio de Yoga 2">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <label class="section-title">2. Planification & Assignation</label>
+          <div class="form-grid">
+            <div class="field">
+              <label>Début</label>
+              <input type="datetime-local" [(ngModel)]="currentEvent.start_time">
+            </div>
+            <div class="field">
+              <label>Fin</label>
+              <input type="datetime-local" [(ngModel)]="currentEvent.end_time">
+            </div>
+            <div class="field">
+              <label>Coach Responsable</label>
+              <select [(ngModel)]="currentEvent.coach_id">
+                <option [value]="null">-- Sélectionner un coach --</option>
+                <option *ngFor="let coach of coaches" [value]="coach.id">{{ coach.prenom }} {{ coach.nom }}</option>
+              </select>
+            </div>
+            <div class="field" *ngIf="currentEvent.type_event !== 'indisponibilite'">
+              <label>Capacité Max.</label>
+              <input type="number" [(ngModel)]="currentEvent.max_participants">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="participants-column" *ngIf="currentEvent.id && currentEvent.type_event !== 'indisponibilite'">
+        <label class="section-title">3. Gestion des Participants</label>
+        
+        <div class="add-participant-box">
+          <select [(ngModel)]="selectedClientToAdd">
+            <option [value]="null">Sélectionner un client...</option>
+            <option *ngFor="let client of clients" [value]="client.id">{{ client.prenom }} {{ client.nom }}</option>
+          </select>
+          <button class="btn-secondary-small" (click)="addParticipant()" [disabled]="!selectedClientToAdd">Ajouter</button>
+        </div>
+
+        <div class="participants-list">
+          <div class="participant-item" *ngFor="let booking of currentEvent.bookings">
+            <div class="p-info">
+             <span class="p-name">
+              👤 {{ booking.client?.nom | uppercase }} {{ booking.client?.prenom }} <span class="text-gray-400 font-normal text-xs">(ID: {{ booking.client_id }})</span>
+            </span>
+              <span class="p-status" [class]="booking.statut">{{ booking.statut }}</span>
+            </div>
+            <button class="btn-remove" (click)="removeParticipant(booking.id)" title="Désinscrire">✖</button>
+          </div>
+          <div class="empty-list" *ngIf="currentEvent.bookings?.length === 0">
+            Aucun inscrit pour le moment.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="btn-link" (click)="isModalOpen = false">Fermer</button>
+      <button class="btn-primary" (click)="saveEvent()">Sauvegarder l'Agenda</button>
+    </footer>
+  </div>
+</div>

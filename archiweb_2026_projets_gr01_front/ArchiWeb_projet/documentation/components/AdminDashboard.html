@@ -1,0 +1,1014 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminDashboard</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/components/admin-dashboard/admin-dashboard.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Tableau de bord (Dashboard) pour le Master Admin.</p>
+<ul>
+<li>@description
+Ce composant sert de point d&#39;entrée pour l&#39;administrateur système.
+Il affiche l&#39;état de santé du serveur API en temps réel (ping/latence)
+et consolide les métriques clés de l&#39;application (nombre d&#39;utilisateurs, coachs, programmes)
+en interrogeant la base de données en parallèle.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-dashboard</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-dashboard.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-dashboard.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#apiStatus" >apiStatus</a>
+                            </li>
+                            <li>
+                                <a href="#loadingStats" >loadingStats</a>
+                            </li>
+                            <li>
+                                <a href="#pingMs" >pingMs</a>
+                            </li>
+                            <li>
+                                <a href="#stats" >stats</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#checkApiHealth" >checkApiHealth</a>
+                            </li>
+                            <li>
+                                <a href="#loadRealBusinessData" >loadRealBusinessData</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(http: <a href="../interfaces/Client.html" target="_self">HttpClient</a>, userService: <a href="../injectables/UserService.html" target="_self">UserService</a>, programmeService: <a href="../injectables/ProgrammeService.html" target="_self">ProgrammeService</a>, exerciseService: <a href="../injectables/ExerciseService.html" target="_self">ExerciseService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/admin/components/admin-dashboard/admin-dashboard.ts:53</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant AdminDashboard.</p>
+<ul>
+<li>@param {HttpClient} http Client HTTP natif d&#39;Angular pour ping l&#39;API brute.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../interfaces/Client.html" target="_self" >HttpClient</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Client HTTP natif d&#39;Angular pour ping l&#39;API brute.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour récupérer les données des utilisateurs et leurs rôles.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>programmeService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ProgrammeService.html" target="_self" >ProgrammeService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour récupérer les statistiques des programmes.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>exerciseService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ExerciseService.html" target="_self" >ExerciseService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour récupérer les statistiques des exercices.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour forcer la détection des changements d&#39;Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkApiHealth"></a>
+                    <span class="name">
+                        <span ><b>checkApiHealth</b></span>
+                        <a href="#checkApiHealth"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>checkApiHealth()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="87"
+                                    class="link-to-prism">src/app/features/admin/components/admin-dashboard/admin-dashboard.ts:87</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si le serveur NestJS est joignable et mesure le temps de réponse (latence).</p>
+<ul>
+<li>@description
+Envoie une requête GET sur la route racine <code>/api</code>.
+Met à jour <code>apiStatus</code> à &#39;online&#39; si succès, ou &#39;offline&#39; si échec.
+Intercepte l&#39;erreur avec <code>catchError</code> pour éviter que l&#39;application ne plante si l&#39;API est tombée.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadRealBusinessData"></a>
+                    <span class="name">
+                        <span ><b>loadRealBusinessData</b></span>
+                        <a href="#loadRealBusinessData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadRealBusinessData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="110"
+                                    class="link-to-prism">src/app/features/admin/components/admin-dashboard/admin-dashboard.ts:110</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère les données réelles de la base de données en parallèle via <code>forkJoin</code>.</p>
+<ul>
+<li>@description
+Exécute 3 requêtes HTTP simultanément (Utilisateurs, Programmes, Exercices).
+Parse ensuite les résultats pour alimenter l&#39;objet <code>stats</code>.
+Gère les erreurs par requête avec <code>catchError(() =&gt; of([]))</code> pour garantir que
+si une table échoue, les autres statistiques s&#39;affichent quand même.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="75"
+                                    class="link-to-prism">src/app/features/admin/components/admin-dashboard/admin-dashboard.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Méthode du cycle de vie Angular appelée à l&#39;initialisation.
+Lance le test de santé de l&#39;API et la collecte des statistiques métier.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="apiStatus"></a>
+                    <span class="name">
+                        <span ><b>apiStatus</b></span>
+                        <a href="#apiStatus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;checking&quot; | &quot;online&quot; | &quot;offline&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;checking&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/features/admin/components/admin-dashboard/admin-dashboard.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>État actuel de la connexion avec le serveur backend (NestJS).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadingStats"></a>
+                    <span class="name">
+                        <span ><b>loadingStats</b></span>
+                        <a href="#loadingStats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/admin/components/admin-dashboard/admin-dashboard.ts:53</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur de chargement pendant la récupération asynchrone des statistiques métier.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="pingMs"></a>
+                    <span class="name">
+                        <span ><b>pingMs</b></span>
+                        <a href="#pingMs"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/admin/components/admin-dashboard/admin-dashboard.ts:37</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Latence calculée en millisecondes pour joindre l&#39;API.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="stats"></a>
+                    <span class="name">
+                        <span ><b>stats</b></span>
+                        <a href="#stats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    totalUsers: 0,
+    coaches: 0,
+    clients: 0,
+    programmes: 0,
+    exercices: 0
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/features/admin/components/admin-dashboard/admin-dashboard.ts:42</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Objet consolidant les statistiques réelles extraites de la base de données.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { catchError, map } from &#x27;rxjs/operators&#x27;;
+import { of, forkJoin } from &#x27;rxjs&#x27;;
+
+// Import de tes vrais services métier
+import { UserService } from &#x27;../../../../core/services/RequetesServices/user.service&#x27;;
+import { ProgrammeService } from &#x27;../../../../core/services/RequetesServices/programme.service&#x27;;
+import { ExerciseService } from &#x27;../../../../core/services/RequetesServices/exercise.service&#x27;;
+
+/**
+ * Tableau de bord (Dashboard) pour le Master Admin.
+ * * @description 
+ * Ce composant sert de point d&#x27;entrée pour l&#x27;administrateur système.
+ * Il affiche l&#x27;état de santé du serveur API en temps réel (ping/latence) 
+ * et consolide les métriques clés de l&#x27;application (nombre d&#x27;utilisateurs, coachs, programmes) 
+ * en interrogeant la base de données en parallèle.
+ */
+@Component({
+  selector: &#x27;app-admin-dashboard&#x27;,
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: &#x27;./admin-dashboard.html&#x27;,
+  styleUrl: &#x27;./admin-dashboard.scss&#x27;
+})
+export class AdminDashboard implements OnInit {
+  
+  /** * État actuel de la connexion avec le serveur backend (NestJS).
+   * @type {&#x27;checking&#x27; | &#x27;online&#x27; | &#x27;offline&#x27;} 
+   */
+  apiStatus: &#x27;checking&#x27; | &#x27;online&#x27; | &#x27;offline&#x27; &#x3D; &#x27;checking&#x27;;
+
+  /** * Latence calculée en millisecondes pour joindre l&#x27;API.
+   * @type {number} 
+   */
+  pingMs: number &#x3D; 0;
+
+  /** * Objet consolidant les statistiques réelles extraites de la base de données.
+   * @type {{ totalUsers: number, coaches: number, clients: number, programmes: number, exercices: number }} 
+   */
+  stats &#x3D; {
+    totalUsers: 0,
+    coaches: 0,
+    clients: 0,
+    programmes: 0,
+    exercices: 0
+  };
+
+  /** * Indicateur de chargement pendant la récupération asynchrone des statistiques métier.
+   * @type {boolean} 
+   */
+  loadingStats: boolean &#x3D; true;
+
+  /**
+   * Constructeur du composant AdminDashboard.
+   * * @param {HttpClient} http Client HTTP natif d&#x27;Angular pour ping l&#x27;API brute.
+   * @param {UserService} userService Service pour récupérer les données des utilisateurs et leurs rôles.
+   * @param {ProgrammeService} programmeService Service pour récupérer les statistiques des programmes.
+   * @param {ExerciseService} exerciseService Service pour récupérer les statistiques des exercices.
+   * @param {ChangeDetectorRef} cdr Service pour forcer la détection des changements d&#x27;Angular.
+   */
+  constructor(
+    private http: HttpClient,
+    private userService: UserService,
+    private programmeService: ProgrammeService,
+    private exerciseService: ExerciseService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  /**
+   * Méthode du cycle de vie Angular appelée à l&#x27;initialisation.
+   * Lance le test de santé de l&#x27;API et la collecte des statistiques métier.
+   */
+  ngOnInit(): void {
+    this.checkApiHealth();
+    this.loadRealBusinessData();
+  }
+
+  /**
+   * Vérifie si le serveur NestJS est joignable et mesure le temps de réponse (latence).
+   * * @description
+   * Envoie une requête GET sur la route racine &#x60;/api&#x60;.
+   * Met à jour &#x60;apiStatus&#x60; à &#x27;online&#x27; si succès, ou &#x27;offline&#x27; si échec.
+   * Intercepte l&#x27;erreur avec &#x60;catchError&#x60; pour éviter que l&#x27;application ne plante si l&#x27;API est tombée.
+   */
+  checkApiHealth(): void {
+    const startTime &#x3D; Date.now();
+    // On appelle GET /api (qui renvoie juste un texte type &quot;Hello World&quot; ou 200 OK)
+    this.http.get(&#x27;/api&#x27;, { responseType: &#x27;text&#x27; }).pipe(
+      map(() &#x3D;&gt; {
+        this.pingMs &#x3D; Date.now() - startTime;
+        this.apiStatus &#x3D; &#x27;online&#x27;;
+      }),
+      catchError(() &#x3D;&gt; {
+        this.apiStatus &#x3D; &#x27;offline&#x27;;
+        return of(null); // On attrape l&#x27;erreur de manière silencieuse pour le front
+      })
+    ).subscribe(() &#x3D;&gt; this.cdr.detectChanges());
+  }
+
+  /**
+   * Récupère les données réelles de la base de données en parallèle via &#x60;forkJoin&#x60;.
+   * * @description
+   * Exécute 3 requêtes HTTP simultanément (Utilisateurs, Programmes, Exercices).
+   * Parse ensuite les résultats pour alimenter l&#x27;objet &#x60;stats&#x60;.
+   * Gère les erreurs par requête avec &#x60;catchError(() &#x3D;&gt; of([]))&#x60; pour garantir que 
+   * si une table échoue, les autres statistiques s&#x27;affichent quand même.
+   */
+  loadRealBusinessData(): void {
+    // forkJoin permet de lancer les 3 requêtes en même temps et d&#x27;attendre qu&#x27;elles finissent
+    forkJoin({
+      users: this.userService.getAllUsers().pipe(catchError(() &#x3D;&gt; of([]))),
+      programmes: this.programmeService.getProgrammes().pipe(catchError(() &#x3D;&gt; of([]))),
+      exercises: this.exerciseService.getExercises().pipe(catchError(() &#x3D;&gt; of([])))
+    }).subscribe((data: any) &#x3D;&gt; {
+      
+      const usersList &#x3D; data.users || [];
+      this.stats.totalUsers &#x3D; usersList.length;
+      
+      // Extraction et comptage par rôles (Basé sur le dictionnaire SQL : 2 &#x3D; Coach, 3 &#x3D; Client)
+      this.stats.coaches &#x3D; usersList.filter((u: any) &#x3D;&gt; u.role_id &#x3D;&#x3D;&#x3D; 2).length;
+      this.stats.clients &#x3D; usersList.filter((u: any) &#x3D;&gt; u.role_id &#x3D;&#x3D;&#x3D; 3).length;
+      
+      this.stats.programmes &#x3D; (data.programmes || []).length;
+      this.stats.exercices &#x3D; (data.exercises || []).length;
+
+      this.loadingStats &#x3D; false;
+      this.cdr.detectChanges();
+    });
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;view-container&quot;&gt;
+  &lt;header class&#x3D;&quot;main-header&quot;&gt;
+    &lt;div class&#x3D;&quot;header-left&quot;&gt;
+      &lt;h1&gt;Dashboard Master&lt;/h1&gt;
+      &lt;p&gt;Vue globale, état de l&#x27;infrastructure et statistiques en temps réel.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;section class&#x3D;&quot;dashboard-section&quot;&gt;
+    &lt;h2 class&#x3D;&quot;section-title&quot;&gt;État de l&#x27;Infrastructure&lt;/h2&gt;
+    
+    &lt;div class&#x3D;&quot;cards-grid health-grid&quot;&gt;
+      &lt;div class&#x3D;&quot;stat-card health-card&quot; [ngClass]&#x3D;&quot;apiStatus&quot;&gt;
+        &lt;div class&#x3D;&quot;card-icon&quot;&gt;
+          &lt;span class&#x3D;&quot;pulse-dot&quot; *ngIf&#x3D;&quot;apiStatus &#x3D;&#x3D;&#x3D; &#x27;online&#x27;&quot;&gt;&lt;/span&gt;
+          &lt;span class&#x3D;&quot;icon-text&quot; *ngIf&#x3D;&quot;apiStatus !&#x3D;&#x3D; &#x27;online&#x27;&quot;&gt;🖥️&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;card-info&quot;&gt;
+          &lt;h3&gt;Serveur API (NestJS)&lt;/h3&gt;
+          
+          &lt;p class&#x3D;&quot;value checking&quot; *ngIf&#x3D;&quot;apiStatus &#x3D;&#x3D;&#x3D; &#x27;checking&#x27;&quot;&gt;Ping en cours...&lt;/p&gt;
+          
+          &lt;div *ngIf&#x3D;&quot;apiStatus &#x3D;&#x3D;&#x3D; &#x27;online&#x27;&quot;&gt;
+            &lt;p class&#x3D;&quot;value text-success&quot;&gt;En ligne&lt;/p&gt;
+            &lt;span class&#x3D;&quot;sub-text&quot;&gt;Temps de réponse : &lt;strong&gt;{{ pingMs }} ms&lt;/strong&gt;&lt;/span&gt;
+          &lt;/div&gt;
+          
+          &lt;div *ngIf&#x3D;&quot;apiStatus &#x3D;&#x3D;&#x3D; &#x27;offline&#x27;&quot;&gt;
+            &lt;p class&#x3D;&quot;value text-danger&quot;&gt;Hors ligne&lt;/p&gt;
+            &lt;span class&#x3D;&quot;sub-text&quot;&gt;Vérifiez le conteneur Docker&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;stat-card health-card&quot; [ngClass]&#x3D;&quot;!loadingStats ? &#x27;online&#x27; : &#x27;checking&#x27;&quot;&gt;
+        &lt;div class&#x3D;&quot;card-icon&quot;&gt;🗄️&lt;/div&gt;
+        &lt;div class&#x3D;&quot;card-info&quot;&gt;
+          &lt;h3&gt;Base de données MySQL&lt;/h3&gt;
+          &lt;p class&#x3D;&quot;value text-success&quot; *ngIf&#x3D;&quot;!loadingStats&quot;&gt;Connectée &amp; Sync&lt;/p&gt;
+          &lt;p class&#x3D;&quot;value checking&quot; *ngIf&#x3D;&quot;loadingStats&quot;&gt;Analyse...&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;div class&#x3D;&quot;divider&quot;&gt;&lt;/div&gt;
+
+  &lt;section class&#x3D;&quot;dashboard-section&quot;&gt;
+    
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="view-container">  <header class="main-header">    <div class="header-left">      <h1>Dashboard Master</h1>      <p>Vue globale, état de l\'infrastructure et statistiques en temps réel.</p>    </div>  </header>  <section class="dashboard-section">    <h2 class="section-title">État de l\'Infrastructure</h2>        <div class="cards-grid health-grid">      <div class="stat-card health-card" [ngClass]="apiStatus">        <div class="card-icon">          <span class="pulse-dot" *ngIf="apiStatus === \'online\'"></span>          <span class="icon-text" *ngIf="apiStatus !== \'online\'">🖥️</span>        </div>        <div class="card-info">          <h3>Serveur API (NestJS)</h3>                    <p class="value checking" *ngIf="apiStatus === \'checking\'">Ping en cours...</p>                    <div *ngIf="apiStatus === \'online\'">            <p class="value text-success">En ligne</p>            <span class="sub-text">Temps de réponse : <strong>{{ pingMs }} ms</strong></span>          </div>                    <div *ngIf="apiStatus === \'offline\'">            <p class="value text-danger">Hors ligne</p>            <span class="sub-text">Vérifiez le conteneur Docker</span>          </div>        </div>      </div>      <div class="stat-card health-card" [ngClass]="!loadingStats ? \'online\' : \'checking\'">        <div class="card-icon">🗄️</div>        <div class="card-info">          <h3>Base de données MySQL</h3>          <p class="value text-success" *ngIf="!loadingStats">Connectée & Sync</p>          <p class="value checking" *ngIf="loadingStats">Analyse...</p>        </div>      </div>    </div>  </section>  <div class="divider"></div>  <section class="dashboard-section">      </section></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminDashboard'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminDashboard.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

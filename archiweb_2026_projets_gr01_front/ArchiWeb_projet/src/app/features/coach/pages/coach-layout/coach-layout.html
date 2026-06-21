@@ -1,0 +1,42 @@
+<div class="coach-container">
+  <aside class="sidebar">
+    <div class="brand-block">
+      <p class="eyebrow">PulseFit</p>
+      <h2>Coach Console</h2>
+    </div>
+
+    <div class="profile-section">
+      <div class="avatar">{{ initiales || 'CO' }}</div>
+      <div class="profile-info">
+        <h3>{{ nomComplet || 'Coach' }}</h3>
+      </div>
+    </div>
+
+    <nav class="nav-menu">
+      <a routerLink="dashboard" routerLinkActive="active">
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="clients" routerLinkActive="active">
+        <span>Clients</span>
+      </a>
+      <a routerLink="agenda" routerLinkActive="active">
+        <span>Agenda</span>
+      </a>
+      <a routerLink="billing" routerLinkActive="active">
+        <span>Offres et facturation</span>
+      </a>
+      <a routerLink="exercises" routerLinkActive="active">
+        <span>Programmes et exercices</span>
+      </a>
+      <a routerLink="tracking" routerLinkActive="active">
+        <span>Tracking et communication</span>
+      </a>
+    </nav>
+
+    <button class="logout-btn" type="button" (click)="logout()">Se deconnecter</button>
+  </aside>
+
+  <main class="content-area">
+    <router-outlet></router-outlet>
+  </main>
+</div>

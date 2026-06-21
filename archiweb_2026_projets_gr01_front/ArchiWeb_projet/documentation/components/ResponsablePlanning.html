@@ -1,0 +1,2114 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ResponsablePlanning</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/responsable/components/responsable-planning/responsable-planning.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de gestion avancée du planning pour le Responsable (Vue Calendrier Interactif).</p>
+<ul>
+<li>@description
+Ce composant offre une vue &quot;Tour de contrôle&quot; sur l&#39;agenda des salles gérées par le responsable.</li>
+<li><strong>Corrections et améliorations apportées :</strong></li>
+</ul>
+<ul>
+<li>Détection de changement forcée (ChangeDetectorRef) pour assurer la réactivité des clics FullCalendar.</li>
+<li>Utilisation de <code>decodeUtf8</code> pour garantir l&#39;affichage correct des accents de la base de données.</li>
+<li>Modale unifiée Premium : Permet l&#39;édition de la séance ET la visualisation en lecture seule des réservations.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-responsable-planning</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/ReactiveFormsModule" target="_blank" >ReactiveFormsModule</a></code>
+                            <code>FullCalendarModule</code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./responsable-planning.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./responsable-planning.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#calendarOptions" >calendarOptions</a>
+                            </li>
+                            <li>
+                                <a href="#coachsDisponibles" >coachsDisponibles</a>
+                            </li>
+                            <li>
+                                <a href="#currentEvent" >currentEvent</a>
+                            </li>
+                            <li>
+                                <a href="#eventForm" >eventForm</a>
+                            </li>
+                            <li>
+                                <a href="#isEditMode" >isEditMode</a>
+                            </li>
+                            <li>
+                                <a href="#isModalOpen" >isModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#salles" >salles</a>
+                            </li>
+                            <li>
+                                <a href="#seances" >seances</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#decodeUtf8" >decodeUtf8</a>
+                            </li>
+                            <li>
+                                <a href="#deleteEvent" >deleteEvent</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatForDateTimeLocal" >formatForDateTimeLocal</a>
+                            </li>
+                            <li>
+                                <a href="#getFillRate" >getFillRate</a>
+                            </li>
+                            <li>
+                                <a href="#handleDateSelect" >handleDateSelect</a>
+                            </li>
+                            <li>
+                                <a href="#handleEventClick" >handleEventClick</a>
+                            </li>
+                            <li>
+                                <a href="#loadDropdownData" >loadDropdownData</a>
+                            </li>
+                            <li>
+                                <a href="#loadPlanning" >loadPlanning</a>
+                            </li>
+                            <li>
+                                <a href="#mapEventsToCalendar" >mapEventsToCalendar</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#saveEvent" >saveEvent</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(eventService: <a href="../injectables/EventService.html" target="_self">EventService</a>, salleService: <a href="../injectables/SalleService.html" target="_self">SalleService</a>, userService: <a href="../injectables/UserService.html" target="_self">UserService</a>, fb: <a href="https://angular.io/api/forms/FormBuilder" target="_blank">FormBuilder</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:79</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur avec injection des dépendances.</p>
+<ul>
+<li>@param eventService Service API pour les événements.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>eventService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/EventService.html" target="_self" >EventService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service API pour les événements.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>salleService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SalleService.html" target="_self" >SalleService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service API pour les salles.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service API pour récupérer les utilisateurs (Coachs).</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>fb</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/forms/FormBuilder" target="_blank" >FormBuilder</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>FormBuilder d&#39;Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service Angular pour forcer la mise à jour de l&#39;interface (Crucial pour FullCalendar).</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="decodeUtf8"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>decodeUtf8</b></span>
+                        <a href="#decodeUtf8"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>decodeUtf8(str: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="120"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:120</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Corrige les erreurs d&#39;encodage UTF-8 provenant de la base de données.</p>
+<ul>
+<li>@param str La chaîne à décoder.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>str</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>La chaîne à décoder.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteEvent"></a>
+                    <span class="name">
+                        <span ><b>deleteEvent</b></span>
+                        <a href="#deleteEvent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteEvent()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="314"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:314</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime définitivement la séance en cours.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatForDateTimeLocal"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatForDateTimeLocal</b></span>
+                        <a href="#formatForDateTimeLocal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatForDateTimeLocal(date: Date | string)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="200"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:200</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formate une date ISO en format lisible par les inputs <code>&lt;input type=&quot;datetime-local&quot;&gt;</code>.</p>
+<ul>
+<li>@param date L&#39;objet Date ou la chaîne ISO.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                        <code>Date | string</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet Date ou la chaîne ISO.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getFillRate"></a>
+                    <span class="name">
+                        <span ><b>getFillRate</b></span>
+                        <a href="#getFillRate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getFillRate()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="332"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:332</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calcule le taux de remplissage pour la jauge visuelle.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleDateSelect"></a>
+                    <span class="name">
+                        <span ><b>handleDateSelect</b></span>
+                        <a href="#handleDateSelect"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>handleDateSelect(selectInfo: DateSelectArg)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="213"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:213</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Callback FullCalendar : Déclenché lors du glisser-déposer sur le calendrier.
+Ouvre la modale en mode &quot;Création&quot; avec les dates pré-remplies.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>selectInfo</td>
+                                            <td>
+                                                        <code>DateSelectArg</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="handleEventClick"></a>
+                    <span class="name">
+                        <span ><b>handleEventClick</b></span>
+                        <a href="#handleEventClick"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>handleEventClick(clickInfo: EventClickArg)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="232"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:232</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Callback FullCalendar : Déclenché au clic sur une séance existante.
+Récupère les détails (inclus les bookings) et ouvre la modale en mode &quot;Édition/Vue&quot;.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clickInfo</td>
+                                            <td>
+                                                        <code>EventClickArg</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadDropdownData"></a>
+                    <span class="name">
+                        <span ><b>loadDropdownData</b></span>
+                        <a href="#loadDropdownData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadDropdownData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="126"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:126</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge les Coachs et les Salles pour les menus déroulants.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadPlanning"></a>
+                    <span class="name">
+                        <span ><b>loadPlanning</b></span>
+                        <a href="#loadPlanning"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadPlanning()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="146"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:146</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère le planning complet depuis l&#39;API et met à jour FullCalendar.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mapEventsToCalendar"></a>
+                    <span class="name">
+                        <span ><b>mapEventsToCalendar</b></span>
+                        <a href="#mapEventsToCalendar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>mapEventsToCalendar(seancesData: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="161"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:161</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Convertit les données de l&#39;API au format natif FullCalendar avec code couleur.</p>
+<ul>
+<li>@param seancesData Données brutes de l&#39;API.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>seancesData</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Données brutes de l&#39;API.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="111"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:111</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialisation du composant.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveEvent"></a>
+                    <span class="name">
+                        <span ><b>saveEvent</b></span>
+                        <a href="#saveEvent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveEvent()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="281"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:281</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sauvegarde les modifications ou crée une nouvelle séance.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="calendarOptions"></a>
+                    <span class="name">
+                        <span ><b>calendarOptions</b></span>
+                        <a href="#calendarOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>CalendarOptions</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
+    initialView: &#x27;timeGridWeek&#x27;,
+    headerToolbar: {
+      left: &#x27;prev,next today&#x27;,
+      center: &#x27;title&#x27;,
+      right: &#x27;dayGridMonth,timeGridWeek,timeGridDay&#x27;
+    },
+    locale: &#x27;fr&#x27;,
+    slotMinTime: &#x27;06:00:00&#x27;,
+    slotMaxTime: &#x27;23:00:00&#x27;,
+    allDaySlot: false,
+    selectable: true, 
+    selectMirror: true, 
+    select: this.handleDateSelect.bind(this), 
+    events: [],
+    eventClick: this.handleEventClick.bind(this),
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Configuration de FullCalendar.
+<code>selectable: true</code> active la création par glisser-déposer.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="coachsDisponibles"></a>
+                    <span class="name">
+                        <span ><b>coachsDisponibles</b></span>
+                        <a href="#coachsDisponibles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:64</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des coachs affiliés au responsable.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentEvent"></a>
+                    <span class="name">
+                        <span ><b>currentEvent</b></span>
+                        <a href="#currentEvent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:77</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Stocke les données de la séance en cours de consultation/modification.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="eventForm"></a>
+                    <span class="name">
+                        <span ><b>eventForm</b></span>
+                        <a href="#eventForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.io/api/forms/FormGroup" target="_blank" >FormGroup</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:79</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Formulaire réactif gérant les données de la séance.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isEditMode"></a>
+                    <span class="name">
+                        <span ><b>isEditMode</b></span>
+                        <a href="#isEditMode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:75</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indique si nous sommes en train de créer (false) ou de modifier (true) une séance.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isModalOpen</b></span>
+                        <a href="#isModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:73</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indique si la modale principale (Création ou Édition) est ouverte.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="salles"></a>
+                    <span class="name">
+                        <span ><b>salles</b></span>
+                        <a href="#salles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:66</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des salles gérées par le responsable.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="seances"></a>
+                    <span class="name">
+                        <span ><b>seances</b></span>
+                        <a href="#seances"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/features/responsable/components/responsable-planning/responsable-planning.ts:62</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste brute des séances affichées sur le calendrier.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from &#x27;@angular/forms&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { EventService } from &#x27;../../../../core/services/RequetesServices/event.service&#x27;;
+import { SalleService } from &#x27;../../../../core/services/RequetesServices/salle.service&#x27;;
+import { UserService } from &#x27;../../../../core/services/RequetesServices/user.service&#x27;;
+import { FullCalendarModule } from &#x27;@fullcalendar/angular&#x27;;
+import { CalendarOptions, EventClickArg, DateSelectArg } from &#x27;@fullcalendar/core&#x27;;
+import dayGridPlugin from &#x27;@fullcalendar/daygrid&#x27;;
+import timeGridPlugin from &#x27;@fullcalendar/timegrid&#x27;;
+import interactionPlugin from &#x27;@fullcalendar/interaction&#x27;;
+
+/**
+ * Composant de gestion avancée du planning pour le Responsable (Vue Calendrier Interactif).
+ * * @description
+ * Ce composant offre une vue &quot;Tour de contrôle&quot; sur l&#x27;agenda des salles gérées par le responsable.
+ * * **Corrections et améliorations apportées :**
+ * - Détection de changement forcée (ChangeDetectorRef) pour assurer la réactivité des clics FullCalendar.
+ * - Utilisation de &#x60;decodeUtf8&#x60; pour garantir l&#x27;affichage correct des accents de la base de données.
+ * - Modale unifiée Premium : Permet l&#x27;édition de la séance ET la visualisation en lecture seule des réservations.
+ */
+@Component({
+  selector: &#x27;app-responsable-planning&#x27;,
+  standalone: true, 
+  imports: [CommonModule, ReactiveFormsModule, FullCalendarModule],
+  templateUrl: &#x27;./responsable-planning.html&#x27;,
+  styleUrls: [&#x27;./responsable-planning.scss&#x27;]
+})
+export class ResponsablePlanning implements OnInit {
+  
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+  // CONFIGURATION DU CALENDRIER
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  /** * Configuration de FullCalendar. 
+   * &#x60;selectable: true&#x60; active la création par glisser-déposer.
+   */
+  calendarOptions: CalendarOptions &#x3D; {
+    plugins: [dayGridPlugin, timeGridPlugin, interactionPlugin],
+    initialView: &#x27;timeGridWeek&#x27;,
+    headerToolbar: {
+      left: &#x27;prev,next today&#x27;,
+      center: &#x27;title&#x27;,
+      right: &#x27;dayGridMonth,timeGridWeek,timeGridDay&#x27;
+    },
+    locale: &#x27;fr&#x27;,
+    slotMinTime: &#x27;06:00:00&#x27;,
+    slotMaxTime: &#x27;23:00:00&#x27;,
+    allDaySlot: false,
+    selectable: true, 
+    selectMirror: true, 
+    select: this.handleDateSelect.bind(this), 
+    events: [],
+    eventClick: this.handleEventClick.bind(this),
+  };
+
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+  // DONNÉES MÉTIER
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  /** Liste brute des séances affichées sur le calendrier. */
+  seances: any[] &#x3D; [];
+  /** Liste des coachs affiliés au responsable. */
+  coachsDisponibles: any[] &#x3D; [];
+  /** Liste des salles gérées par le responsable. */
+  salles: any[] &#x3D; [];
+  
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+  // ÉTATS DE L&#x27;INTERFACE &amp; MODALES
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  /** Indique si la modale principale (Création ou Édition) est ouverte. */
+  isModalOpen: boolean &#x3D; false;
+  /** Indique si nous sommes en train de créer (false) ou de modifier (true) une séance. */
+  isEditMode: boolean &#x3D; false;
+  /** Stocke les données de la séance en cours de consultation/modification. */
+  currentEvent: any &#x3D; null;
+  /** Formulaire réactif gérant les données de la séance. */
+  eventForm: FormGroup;
+
+  /**
+   * Constructeur avec injection des dépendances.
+   * * @param eventService Service API pour les événements.
+   * @param salleService Service API pour les salles.
+   * @param userService Service API pour récupérer les utilisateurs (Coachs).
+   * @param fb FormBuilder d&#x27;Angular.
+   * @param cdr Service Angular pour forcer la mise à jour de l&#x27;interface (Crucial pour FullCalendar).
+   */
+  constructor(
+    private eventService: EventService,
+    private salleService: SalleService,
+    private userService: UserService,
+    private fb: FormBuilder,
+    private cdr: ChangeDetectorRef 
+  ) {
+    this.eventForm &#x3D; this.fb.group({
+      id: [null],
+      type_event: [&#x27;seance_collective&#x27;, Validators.required], 
+      titre: [&#x27;&#x27;, Validators.required],
+      description: [&#x27;&#x27;],
+      start_time: [&#x27;&#x27;, Validators.required],
+      end_time: [&#x27;&#x27;, Validators.required],
+      max_participants: [20, [Validators.required, Validators.min(1)]],
+      lieu: [&#x27;&#x27;],
+      coach_id: [null, Validators.required],
+      salle_id: [null]
+    });
+  }
+
+  /** Initialisation du composant. */
+  ngOnInit(): void {
+    this.loadDropdownData();
+    this.loadPlanning();
+  }
+
+  /**
+   * Corrige les erreurs d&#x27;encodage UTF-8 provenant de la base de données.
+   * * @param str La chaîne à décoder.
+   */
+  private decodeUtf8(str: string): string {
+    if (!str) return &#x27;&#x27;;
+    try { return decodeURIComponent(escape(str)); } catch { return str; }
+  }
+
+  /** Charge les Coachs et les Salles pour les menus déroulants. */
+  loadDropdownData(): void {
+    this.userService.getAllUsers().subscribe(users &#x3D;&gt; {
+      // Filtre uniquement les coachs (role_id &#x3D;&#x3D;&#x3D; 2)
+      this.coachsDisponibles &#x3D; users.filter(u &#x3D;&gt; u.role_id &#x3D;&#x3D;&#x3D; 2).map(c &#x3D;&gt; ({
+        ...c,
+        nom: this.decodeUtf8(c.nom),
+        prenom: this.decodeUtf8(c.prenom)
+      }));
+    });
+
+    this.salleService.getSalles().subscribe(salles &#x3D;&gt; {
+      this.salles &#x3D; salles.map(s &#x3D;&gt; ({
+        ...s,
+        nom: this.decodeUtf8(s.nom)
+      }));
+    });
+  }
+
+  /** * Récupère le planning complet depuis l&#x27;API et met à jour FullCalendar. 
+   */
+  loadPlanning(): void {
+    this.eventService.getEvents().subscribe({
+      next: (data) &#x3D;&gt; {
+        this.seances &#x3D; data;
+        this.mapEventsToCalendar(data);
+        this.cdr.detectChanges(); // Force Angular à afficher les nouveaux événements immédiatement
+      },
+      error: (err) &#x3D;&gt; console.error(&#x27;Erreur chargement planning&#x27;, err)
+    });
+  }
+
+  /**
+   * Convertit les données de l&#x27;API au format natif FullCalendar avec code couleur.
+   * * @param seancesData Données brutes de l&#x27;API.
+   */
+  mapEventsToCalendar(seancesData: any[]): void {
+    const calendarEvents &#x3D; seancesData.map(seance &#x3D;&gt; {
+      let bgColor &#x3D; &#x27;#3b82f6&#x27;; 
+      let borderColor &#x3D; &#x27;#2563eb&#x27;;
+
+      if (seance.type_event &#x3D;&#x3D;&#x3D; &#x27;indisponibilite&#x27;) {
+        bgColor &#x3D; &#x27;#6b7280&#x27;; 
+        borderColor &#x3D; &#x27;#4b5563&#x27;;
+      } else if (seance.type_event &#x3D;&#x3D;&#x3D; &#x27;seance_individuelle&#x27;) {
+        bgColor &#x3D; &#x27;#8b5cf6&#x27;; 
+        borderColor &#x3D; &#x27;#7c3aed&#x27;;
+      } 
+      
+      const inscritsCount &#x3D; seance.bookings ? seance.bookings.length : (seance.inscrits_count || 0);
+      if (seance.type_event !&#x3D;&#x3D; &#x27;indisponibilite&#x27; &amp;&amp; inscritsCount &gt;&#x3D; seance.max_participants) {
+        bgColor &#x3D; &#x27;#ef4444&#x27;; 
+        borderColor &#x3D; &#x27;#dc2626&#x27;;
+      }
+
+      return {
+        id: seance.id.toString(),
+        title: seance.type_event &#x3D;&#x3D;&#x3D; &#x27;indisponibilite&#x27; 
+          ? this.decodeUtf8(seance.titre) 
+          : &#x60;${this.decodeUtf8(seance.titre)} (${inscritsCount}/${seance.max_participants})&#x60;,
+        start: seance.start_time, 
+        end: seance.end_time,
+        extendedProps: { ...seance },
+        backgroundColor: bgColor,
+        borderColor: borderColor,
+      };
+    });
+
+    this.calendarOptions &#x3D; { ...this.calendarOptions, events: calendarEvents };
+  }
+
+  /**
+   * Formate une date ISO en format lisible par les inputs &#x60;&lt;input type&#x3D;&quot;datetime-local&quot;&gt;&#x60;.
+   * * @param date L&#x27;objet Date ou la chaîne ISO.
+   */
+  private formatForDateTimeLocal(date: Date | string): string {
+    const d &#x3D; new Date(date);
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  }
+
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+  // ACTIONS DU CALENDRIER
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  /**
+   * Callback FullCalendar : Déclenché lors du glisser-déposer sur le calendrier.
+   * Ouvre la modale en mode &quot;Création&quot; avec les dates pré-remplies.
+   */
+  handleDateSelect(selectInfo: DateSelectArg): void {
+    this.isEditMode &#x3D; false;
+    this.currentEvent &#x3D; null;
+    
+    this.eventForm.reset({
+      type_event: &#x27;seance_collective&#x27;,
+      max_participants: 20,
+      start_time: this.formatForDateTimeLocal(selectInfo.start),
+      end_time: this.formatForDateTimeLocal(selectInfo.end)
+    });
+
+    this.isModalOpen &#x3D; true;
+    this.cdr.detectChanges(); // INDISPENSABLE pour ouvrir la modale depuis FullCalendar
+  }
+
+  /**
+   * Callback FullCalendar : Déclenché au clic sur une séance existante.
+   * Récupère les détails (inclus les bookings) et ouvre la modale en mode &quot;Édition/Vue&quot;.
+   */
+  handleEventClick(clickInfo: EventClickArg): void {
+    const seanceId &#x3D; Number(clickInfo.event.id);
+    
+    this.eventService.getEventById(seanceId).subscribe({
+      next: (data) &#x3D;&gt; {
+        this.isEditMode &#x3D; true;
+        
+        // Nettoyage UTF-8 des participants pour l&#x27;affichage visuel
+        if (data.bookings) {
+          data.bookings &#x3D; data.bookings.map((b: any) &#x3D;&gt; ({
+            ...b,
+            client: b.client ? {
+              ...b.client,
+              prenom: this.decodeUtf8(b.client.prenom),
+              nom: this.decodeUtf8(b.client.nom)
+            } : b.client
+          }));
+        }
+
+        this.currentEvent &#x3D; data;
+        
+        // Pré-remplissage du formulaire
+        this.eventForm.patchValue({
+          id: data.id,
+          titre: this.decodeUtf8(data.titre),
+          description: this.decodeUtf8(data.description),
+          type_event: data.type_event,
+          start_time: this.formatForDateTimeLocal(data.start_time),
+          end_time: this.formatForDateTimeLocal(data.end_time),
+          max_participants: data.max_participants,
+          lieu: this.decodeUtf8(data.lieu),
+          coach_id: data.coach_id,
+          salle_id: data.salle_id
+        });
+
+        this.isModalOpen &#x3D; true;
+        this.cdr.detectChanges(); // INDISPENSABLE
+      },
+      error: () &#x3D;&gt; alert(&#x27;Erreur lors de la récupération des détails.&#x27;)
+    });
+  }
+
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+  // SAUVEGARDE ET SUPPRESSION
+  // &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+
+  /**
+   * Sauvegarde les modifications ou crée une nouvelle séance.
+   */
+  saveEvent(): void {
+    if (this.eventForm.invalid) return;
+
+    const formValue &#x3D; this.eventForm.value;
+    const payload &#x3D; {
+      titre: formValue.titre,
+      description: formValue.description,
+      type_event: formValue.type_event,
+      // Conversion des dates locales en ISO strict pour NestJS
+      start_time: new Date(formValue.start_time).toISOString(),
+      end_time: new Date(formValue.end_time).toISOString(),
+      lieu: formValue.lieu,
+      max_participants: Number(formValue.max_participants),
+      coach_id: formValue.coach_id ? Number(formValue.coach_id) : undefined,
+      salle_id: formValue.salle_id ? Number(formValue.salle_id) : undefined
+    };
+
+    const request &#x3D; this.isEditMode 
+      ? this.eventService.updateEvent(formValue.id, payload)
+      : this.eventService.createEvent(payload);
+
+    request.subscribe({
+      next: () &#x3D;&gt; {
+        this.isModalOpen &#x3D; false;
+        this.loadPlanning();
+      },
+      error: (err) &#x3D;&gt; alert(&#x27;Erreur lors de la sauvegarde : &#x27; + (err.error?.message || &#x27;Erreur API&#x27;))
+    });
+  }
+
+  /**
+   * Supprime définitivement la séance en cours.
+   */
+  deleteEvent(): void {
+    const id &#x3D; this.eventForm.value.id;
+    if (!id) return;
+
+    if (confirm(&#x27;⚠️ Voulez-vous vraiment supprimer cet événement ? Les réservations seront annulées.&#x27;)) {
+      this.eventService.deleteEvent(id).subscribe({
+        next: () &#x3D;&gt; {
+          this.isModalOpen &#x3D; false;
+          this.loadPlanning();
+        },
+        error: () &#x3D;&gt; alert(&#x27;Erreur lors de la suppression.&#x27;)
+      });
+    }
+  }
+
+  /**
+   * Calcule le taux de remplissage pour la jauge visuelle.
+   */
+  getFillRate(): number {
+    if (!this.currentEvent || !this.currentEvent.max_participants) return 0;
+    const count &#x3D; this.currentEvent.bookings?.length || 0;
+    return (count / this.currentEvent.max_participants) * 100;
+  }
+  
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;view-container&quot;&gt;
+  &lt;header class&#x3D;&quot;main-header flex justify-between items-center mb-6&quot;&gt;
+    &lt;div class&#x3D;&quot;text&quot;&gt;
+      &lt;h1 class&#x3D;&quot;text-3xl font-extrabold text-gray-800 tracking-tight&quot;&gt;Agenda Interactif&lt;/h1&gt;
+      &lt;p class&#x3D;&quot;text-gray-500 mt-1&quot;&gt;Cliquez sur une case vide pour créer, ou sur une séance pour l&#x27;éditer.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class&#x3D;&quot;calendar-wrapper bg-white p-4 rounded-xl shadow border border-gray-200&quot;&gt;
+    &lt;full-calendar [options]&#x3D;&quot;calendarOptions&quot;&gt;&lt;/full-calendar&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;isModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window large-modal&quot;&gt;
+    
+    &lt;header class&#x3D;&quot;modal-header&quot;&gt;
+      &lt;div class&#x3D;&quot;header-content&quot;&gt;
+        &lt;div class&#x3D;&quot;icon-box&quot;&gt;{{ isEditMode ? &#x27;⚙️&#x27; : &#x27;🗓️&#x27; }}&lt;/div&gt;
+        &lt;div&gt;
+          &lt;h2&gt;{{ isEditMode ? &#x27;Détails &amp; Édition de la Séance&#x27; : &#x27;Nouvelle Planification&#x27; }}&lt;/h2&gt;
+          &lt;p class&#x3D;&quot;subtitle&quot;&gt;Gérez les paramètres et supervisez les inscriptions&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn-close&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;/header&gt;
+
+    &lt;div class&#x3D;&quot;modal-body complex-body&quot;&gt;
+      
+      &lt;div class&#x3D;&quot;settings-column flex-grow&quot;&gt;
+        &lt;form [formGroup]&#x3D;&quot;eventForm&quot;&gt;
+          
+          &lt;div class&#x3D;&quot;form-section mb-6&quot;&gt;
+            &lt;label class&#x3D;&quot;section-title block font-bold text-gray-700 mb-4 border-b pb-2&quot;&gt;1. Informations générales&lt;/label&gt;
+            
+            &lt;div class&#x3D;&quot;field mb-4&quot;&gt;
+              &lt;label class&#x3D;&quot;block text-sm font-semibold mb-1&quot;&gt;Titre de la séance&lt;/label&gt;
+              &lt;input type&#x3D;&quot;text&quot; formControlName&#x3D;&quot;titre&quot; class&#x3D;&quot;w-full border p-2 rounded&quot; placeholder&#x3D;&quot;ex: CrossFit, Yoga...&quot;&gt;
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;form-grid grid grid-cols-2 gap-4 mb-4&quot;&gt;
+              &lt;div class&#x3D;&quot;field&quot;&gt;
+                &lt;label class&#x3D;&quot;block text-sm font-semibold mb-1&quot;&gt;Type de séance&lt;/label&gt;
+                &lt;select formControlName&#x3D;&quot;type_event&quot; class&#x3D;&quot;w-full border p-2 rounded&quot;&gt;
+                  &lt;option value&#x3D;&quot;seance_collective&quot;&gt;Collective (Groupe)&lt;/option&gt;
+                  &lt;option value&#x3D;&quot;seance_individuelle&quot;&gt;Individuelle (1-to-1)&lt;/option&gt;
+                  &lt;option value&#x3D;&quot;indisponibilite&quot;&gt;Congé / Blocage&lt;/option&gt;
+                &lt;/select&gt;
+              &lt;/div&gt;
+              &lt;div class&#x3D;&quot;field&quot;&gt;
+                &lt;label class&#x3D;&quot;block text-sm font-semibold mb-1&quot;&gt;Salle rattachée&lt;/label&gt;
+                &lt;select formControlName&#x3D;&quot;salle_id&quot; class&#x3D;&quot;w-full border p-2 rounded&quot;&gt;
+                  &lt;option [value]&#x3D;&quot;null&quot;&gt;-- Aucune salle --&lt;/option&gt;
+                  &lt;option *ngFor&#x3D;&quot;let salle of salles&quot; [value]&#x3D;&quot;salle.id&quot;&gt;{{ salle.nom }}&lt;/option&gt;
+                &lt;/select&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;form-section mb-4&quot;&gt;
+            &lt;label class&#x3D;&quot;section-title block font-bold text-gray-700 mb-4 border-b pb-2&quot;&gt;2. Planification&lt;/label&gt;
+            
+            &lt;div class&#x3D;&quot;form-grid grid grid-cols-2 gap-4 mb-4&quot;&gt;
+              &lt;div class&#x3D;&quot;field&quot;&gt;
+                &lt;label class&#x3D;&quot;block text-sm font-semibold mb-1&quot;&gt;Début&lt;/label&gt;
+                &lt;input type&#x3D;&quot;datetime-local&quot; formControlName&#x3D;&quot;start_time&quot; class&#x3D;&quot;w-full border p-2 rounded&quot;&gt;
+              &lt;/div&gt;
+              &lt;div class&#x3D;&quot;field&quot;&gt;
+                &lt;label class&#x3D;&quot;block text-sm font-semibold mb-1&quot;&gt;Fin&lt;/label&gt;
+                &lt;input type&#x3D;&quot;datetime-local&quot; formControlName&#x3D;&quot;end_time&quot; class&#x3D;&quot;w-full border p-2 rounded&quot;&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;form-grid grid grid-cols-2 gap-4&quot;&gt;
+              &lt;div class&#x3D;&quot;field&quot;&gt;
+                &lt;label class&#x3D;&quot;block text-sm font-semibold mb-1&quot;&gt;Coach Responsable&lt;/label&gt;
+                &lt;select formControlName&#x3D;&quot;coach_id&quot; class&#x3D;&quot;w-full border p-2 rounded&quot;&gt;
+                  &lt;option [value]&#x3D;&quot;null&quot;&gt;-- Choisir un coach --&lt;/option&gt;
+                  &lt;option *ngFor&#x3D;&quot;let coach of coachsDisponibles&quot; [value]&#x3D;&quot;coach.id&quot;&gt;{{ coach.prenom }} {{ coach.nom }}&lt;/option&gt;
+                &lt;/select&gt;
+              &lt;/div&gt;
+              &lt;div class&#x3D;&quot;field&quot; *ngIf&#x3D;&quot;eventForm.get(&#x27;type_event&#x27;)?.value !&#x3D;&#x3D; &#x27;indisponibilite&#x27;&quot;&gt;
+                &lt;label class&#x3D;&quot;block text-sm font-semibold mb-1&quot;&gt;Capacité Max.&lt;/label&gt;
+                &lt;input type&#x3D;&quot;number&quot; formControlName&#x3D;&quot;max_participants&quot; class&#x3D;&quot;w-full border p-2 rounded&quot;&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/form&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;participants-column w-1/3 bg-gray-50 p-4 rounded-lg border ml-4&quot; *ngIf&#x3D;&quot;isEditMode &amp;&amp; currentEvent?.type_event !&#x3D;&#x3D; &#x27;indisponibilite&#x27;&quot;&gt;
+        &lt;label class&#x3D;&quot;section-title block font-bold text-gray-700 mb-4 border-b pb-2&quot;&gt;3. État des Réservations&lt;/label&gt;
+        
+        &lt;div class&#x3D;&quot;mb-6&quot;&gt;
+          &lt;div class&#x3D;&quot;flex justify-between text-sm font-bold text-gray-600 mb-1&quot;&gt;
+            &lt;span&gt;Remplissage&lt;/span&gt;
+            &lt;span&gt;{{ currentEvent.bookings?.length || 0 }} / {{ currentEvent.max_participants }}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;w-full bg-gray-200 rounded-full h-2.5&quot;&gt;
+            &lt;div class&#x3D;&quot;bg-blue-600 h-2.5 rounded-full&quot; [style.width.%]&#x3D;&quot;getFillRate()&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;participants-list flex flex-col gap-2 overflow-y-auto max-h-64 pr-2&quot;&gt;
+          &lt;div class&#x3D;&quot;participant-item flex items-center p-3 bg-white border border-gray-200 rounded shadow-sm&quot; *ngFor&#x3D;&quot;let booking of currentEvent.bookings&quot;&gt;
+            &lt;div class&#x3D;&quot;p-info flex flex-col&quot;&gt;
+              &lt;span class&#x3D;&quot;p-name font-semibold text-gray-800 text-sm&quot;&gt;👤 {{ booking.client?.prenom }} {{ booking.client?.nom }}&lt;/span&gt;
+              &lt;span class&#x3D;&quot;p-status text-xs font-bold text-green-600 uppercase&quot;&gt;{{ booking.statut || &#x27;Confirmé&#x27; }}&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          
+          &lt;div class&#x3D;&quot;empty-list text-center text-gray-500 italic text-sm mt-4&quot; *ngIf&#x3D;&quot;currentEvent.bookings?.length &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+            Aucun client n&#x27;est inscrit.
+          &lt;/div&gt;
+        &lt;/div&gt;
+        
+        &lt;div class&#x3D;&quot;mt-4 p-3 bg-blue-50 text-blue-800 text-xs rounded border border-blue-100&quot;&gt;
+          ℹ️ La gestion manuelle des participants (ajout/retrait) se fait depuis le Dashboard &quot;Agenda Admin&quot;.
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+    &lt;footer class&#x3D;&quot;modal-footer flex justify-between mt-6 border-t pt-4&quot;&gt;
+      &lt;button *ngIf&#x3D;&quot;isEditMode&quot; class&#x3D;&quot;px-4 py-2 text-red-600 font-bold hover:bg-red-50 rounded transition&quot; (click)&#x3D;&quot;deleteEvent()&quot;&gt;
+        🗑️ Supprimer la séance
+      &lt;/button&gt;
+      &lt;div class&#x3D;&quot;flex gap-2 ml-auto&quot;&gt;
+        &lt;button class&#x3D;&quot;px-4 py-2 text-gray-600 font-bold bg-gray-100 hover:bg-gray-200 rounded transition&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;Annuler&lt;/button&gt;
+        &lt;button class&#x3D;&quot;px-6 py-2 text-white font-bold bg-blue-600 hover:bg-blue-700 rounded shadow transition&quot; (click)&#x3D;&quot;saveEvent()&quot; [disabled]&#x3D;&quot;eventForm.invalid&quot;&gt;
+          {{ isEditMode ? &#x27;Mettre à jour&#x27; : &#x27;Planifier&#x27; }}
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/footer&gt;
+
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./responsable-planning.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">@import &#x27;../../style.scss&#x27;; /* Assure-toi que le chemin est correct selon ton projet */
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   PERSONNALISATION DE FULLCALENDAR
+   &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+::ng-deep {
+  .fc {
+    font-family: inherit;
+    
+    .fc-button-primary {
+      background-color: #f3f4f6 !important;
+      border-color: #e5e7eb !important;
+      color: #374151 !important;
+      text-transform: capitalize;
+      font-weight: 600;
+
+      &amp;:hover { background-color: #e5e7eb !important; }
+    }
+
+    .fc-button-active {
+      background-color: #2563eb !important;
+      color: white !important;
+      border-color: #2563eb !important;
+    }
+
+    .fc-event {
+      border-radius: 6px;
+      padding: 2px 4px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.1s ease-in-out;
+      
+      &amp;:hover {
+        transform: scale(1.02);
+        z-index: 10;
+      }
+      .fc-event-title { font-weight: 700; font-size: 0.85rem; }
+    }
+  }
+}
+
+/* &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   STYLE DE LA MODALE PREMIUM (Tirée de Admin Event List)
+   &#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D; */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999; /* Extrêmement haut pour passer par-dessus FullCalendar */
+  animation: fadeIn 0.2s ease-out;
+
+  .large-modal {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 900px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    animation: scaleIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border-bottom: 1px solid #e2e8f0;
+      
+      .header-content {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .icon-box {
+          font-size: 24px;
+          background: #eff6ff;
+          padding: 10px;
+          border-radius: 10px;
+        }
+        h2 { font-size: 1.5rem; font-weight: 800; color: #1e293b; margin: 0; }
+        .subtitle { font-size: 0.9rem; color: #64748b; margin: 0; }
+      }
+
+      .btn-close {
+        font-size: 28px;
+        color: #94a3b8;
+        background: none;
+        border: none;
+        cursor: pointer;
+        &amp;:hover { color: #0f172a; }
+      }
+    }
+
+    .complex-body {
+      display: flex;
+      padding: 24px;
+      overflow-y: auto;
+      gap: 24px;
+
+      &amp;::-webkit-scrollbar { width: 6px; }
+      &amp;::-webkit-scrollbar-track { background: #f1f5f9; }
+      &amp;::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      background: #f8fafc;
+      border-bottom-left-radius: 12px;
+      border-bottom-right-radius: 12px;
+    }
+  }
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="view-container">  <header class="main-header flex justify-between items-center mb-6">    <div class="text">      <h1 class="text-3xl font-extrabold text-gray-800 tracking-tight">Agenda Interactif</h1>      <p class="text-gray-500 mt-1">Cliquez sur une case vide pour créer, ou sur une séance pour l\'éditer.</p>    </div>  </header>  <div class="calendar-wrapper bg-white p-4 rounded-xl shadow border border-gray-200">    <full-calendar [options]="calendarOptions"></full-calendar>  </div></div><div class="modal-overlay" *ngIf="isModalOpen">  <div class="modal-window large-modal">        <header class="modal-header">      <div class="header-content">        <div class="icon-box">{{ isEditMode ? \'⚙️\' : \'🗓️\' }}</div>        <div>          <h2>{{ isEditMode ? \'Détails & Édition de la Séance\' : \'Nouvelle Planification\' }}</h2>          <p class="subtitle">Gérez les paramètres et supervisez les inscriptions</p>        </div>      </div>      <button class="btn-close" (click)="isModalOpen = false">&times;</button>    </header>    <div class="modal-body complex-body">            <div class="settings-column flex-grow">        <form [formGroup]="eventForm">                    <div class="form-section mb-6">            <label class="section-title block font-bold text-gray-700 mb-4 border-b pb-2">1. Informations générales</label>                        <div class="field mb-4">              <label class="block text-sm font-semibold mb-1">Titre de la séance</label>              <input type="text" formControlName="titre" class="w-full border p-2 rounded" placeholder="ex: CrossFit, Yoga...">            </div>            <div class="form-grid grid grid-cols-2 gap-4 mb-4">              <div class="field">                <label class="block text-sm font-semibold mb-1">Type de séance</label>                <select formControlName="type_event" class="w-full border p-2 rounded">                  <option value="seance_collective">Collective (Groupe)</option>                  <option value="seance_individuelle">Individuelle (1-to-1)</option>                  <option value="indisponibilite">Congé / Blocage</option>                </select>              </div>              <div class="field">                <label class="block text-sm font-semibold mb-1">Salle rattachée</label>                <select formControlName="salle_id" class="w-full border p-2 rounded">                  <option [value]="null">-- Aucune salle --</option>                  <option *ngFor="let salle of salles" [value]="salle.id">{{ salle.nom }}</option>                </select>              </div>            </div>          </div>          <div class="form-section mb-4">            <label class="section-title block font-bold text-gray-700 mb-4 border-b pb-2">2. Planification</label>                        <div class="form-grid grid grid-cols-2 gap-4 mb-4">              <div class="field">                <label class="block text-sm font-semibold mb-1">Début</label>                <input type="datetime-local" formControlName="start_time" class="w-full border p-2 rounded">              </div>              <div class="field">                <label class="block text-sm font-semibold mb-1">Fin</label>                <input type="datetime-local" formControlName="end_time" class="w-full border p-2 rounded">              </div>            </div>            <div class="form-grid grid grid-cols-2 gap-4">              <div class="field">                <label class="block text-sm font-semibold mb-1">Coach Responsable</label>                <select formControlName="coach_id" class="w-full border p-2 rounded">                  <option [value]="null">-- Choisir un coach --</option>                  <option *ngFor="let coach of coachsDisponibles" [value]="coach.id">{{ coach.prenom }} {{ coach.nom }}</option>                </select>              </div>              <div class="field" *ngIf="eventForm.get(\'type_event\')?.value !== \'indisponibilite\'">                <label class="block text-sm font-semibold mb-1">Capacité Max.</label>                <input type="number" formControlName="max_participants" class="w-full border p-2 rounded">              </div>            </div>          </div>        </form>      </div>      <div class="participants-column w-1/3 bg-gray-50 p-4 rounded-lg border ml-4" *ngIf="isEditMode && currentEvent?.type_event !== \'indisponibilite\'">        <label class="section-title block font-bold text-gray-700 mb-4 border-b pb-2">3. État des Réservations</label>                <div class="mb-6">          <div class="flex justify-between text-sm font-bold text-gray-600 mb-1">            <span>Remplissage</span>            <span>{{ currentEvent.bookings?.length || 0 }} / {{ currentEvent.max_participants }}</span>          </div>          <div class="w-full bg-gray-200 rounded-full h-2.5">            <div class="bg-blue-600 h-2.5 rounded-full" [style.width.%]="getFillRate()"></div>          </div>        </div>        <div class="participants-list flex flex-col gap-2 overflow-y-auto max-h-64 pr-2">          <div class="participant-item flex items-center p-3 bg-white border border-gray-200 rounded shadow-sm" *ngFor="let booking of currentEvent.bookings">            <div class="p-info flex flex-col">              <span class="p-name font-semibold text-gray-800 text-sm">👤 {{ booking.client?.prenom }} {{ booking.client?.nom }}</span>              <span class="p-status text-xs font-bold text-green-600 uppercase">{{ booking.statut || \'Confirmé\' }}</span>            </div>          </div>                    <div class="empty-list text-center text-gray-500 italic text-sm mt-4" *ngIf="currentEvent.bookings?.length === 0">            Aucun client n\'est inscrit.          </div>        </div>                <div class="mt-4 p-3 bg-blue-50 text-blue-800 text-xs rounded border border-blue-100">          ℹ️ La gestion manuelle des participants (ajout/retrait) se fait depuis le Dashboard "Agenda Admin".        </div>      </div>    </div>    <footer class="modal-footer flex justify-between mt-6 border-t pt-4">      <button *ngIf="isEditMode" class="px-4 py-2 text-red-600 font-bold hover:bg-red-50 rounded transition" (click)="deleteEvent()">        🗑️ Supprimer la séance      </button>      <div class="flex gap-2 ml-auto">        <button class="px-4 py-2 text-gray-600 font-bold bg-gray-100 hover:bg-gray-200 rounded transition" (click)="isModalOpen = false">Annuler</button>        <button class="px-6 py-2 text-white font-bold bg-blue-600 hover:bg-blue-700 rounded shadow transition" (click)="saveEvent()" [disabled]="eventForm.invalid">          {{ isEditMode ? \'Mettre à jour\' : \'Planifier\' }}        </button>      </div>    </footer>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ResponsablePlanning'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ResponsablePlanning.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

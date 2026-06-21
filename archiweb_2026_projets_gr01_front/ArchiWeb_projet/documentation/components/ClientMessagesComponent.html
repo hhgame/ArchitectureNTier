@@ -1,0 +1,1356 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ClientMessagesComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/client/pages/client-messages/client-messages.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de Messagerie Client.</p>
+<ul>
+<li>@description
+Ce composant permet à un client de communiquer directement avec son coach attitré.
+Il gère l&#39;affichage des conversations passées et l&#39;envoi de nouveaux messages.</li>
+<li><h3>Fonctionnalités clés :</h3>
+</li>
+</ul>
+<ol>
+<li><strong>Récupération automatique du Coach</strong> : Identifie le coach lié au client dès l&#39;initialisation.</li>
+<li><strong>Historique des conversations</strong> : Charge les messages échangés via le <code>MessageRequestsService</code>.</li>
+<li><strong>Envoi en temps réel</strong> : Permet l&#39;envoi de messages avec mise à jour instantanée de l&#39;interface.</li>
+<li><strong>Distinction visuelle</strong> : Identifie les messages envoyés par l&#39;utilisateur connecté via <code>isMine()</code>.</li>
+</ol>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-client-messages</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                            <code>SafeCharsPipe</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./client-messages.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./client-messages.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#contacts" >contacts</a>
+                            </li>
+                            <li>
+                                <a href="#conversation" >conversation</a>
+                            </li>
+                            <li>
+                                <a href="#currentUserId" >currentUserId</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#messageContent" >messageContent</a>
+                            </li>
+                            <li>
+                                <a href="#notice" >notice</a>
+                            </li>
+                            <li>
+                                <a href="#selectedContact" >selectedContact</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getCurrentUserId" >getCurrentUserId</a>
+                            </li>
+                            <li>
+                                <a href="#isMine" >isMine</a>
+                            </li>
+                            <li>
+                                <a href="#loadConversation" >loadConversation</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#sendMessage" >sendMessage</a>
+                            </li>
+                            <li>
+                                <a href="#switchContact" >switchContact</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(messagesService: <a href="../injectables/MessageRequestsService.html" target="_self">MessageRequestsService</a>, clientService: <a href="../injectables/ClientService.html" target="_self">ClientService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:53</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>messagesService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/MessageRequestsService.html" target="_self" >MessageRequestsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>clientService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ClientService.html" target="_self" >ClientService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCurrentUserId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getCurrentUserId</b></span>
+                        <a href="#getCurrentUserId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getCurrentUserId()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="176"
+                                    class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:176</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extrait l&#39;identifiant de l&#39;utilisateur à partir du Token JWT.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>L&#39;ID utilisateur ou null si non trouvé.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isMine"></a>
+                    <span class="name">
+                        <span ><b>isMine</b></span>
+                        <a href="#isMine"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isMine(message: <a href="../interfaces/MessagePayload.html" target="_self">MessagePayload | any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="167"
+                                    class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:167</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si le message a été envoyé par l&#39;utilisateur actuel.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="../interfaces/MessagePayload.html" target="_self" >MessagePayload | any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le message à tester.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True si l&#39;expéditeur est l&#39;utilisateur connecté.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadConversation"></a>
+                    <span class="name">
+                        <span ><b>loadConversation</b></span>
+                        <a href="#loadConversation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadConversation()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="106"
+                                    class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:106</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge l&#39;historique des messages avec le contact sélectionné.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="68"
+                                    class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:68</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialisation du composant.</p>
+<ul>
+<li>@description</li>
+</ul>
+<ol>
+<li>Récupère l&#39;ID utilisateur.</li>
+<li>Appelle le service client pour identifier le coach rattaché.</li>
+<li>Initialise la liste des contacts.</li>
+</ol>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sendMessage"></a>
+                    <span class="name">
+                        <span ><b>sendMessage</b></span>
+                        <a href="#sendMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>sendMessage()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="141"
+                                    class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:141</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Envoie le message saisi au destinataire sélectionné.</p>
+<ul>
+<li>@description</li>
+</ul>
+<ul>
+<li>Vérifie que le contenu n&#39;est pas vide.</li>
+<li>Ajoute le nouveau message à la liste locale en cas de succès API.</li>
+<li>Réinitialise le champ de saisie.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="switchContact"></a>
+                    <span class="name">
+                        <span ><b>switchContact</b></span>
+                        <a href="#switchContact"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>switchContact(contact: <a href="../miscellaneous/typealiases.html#MessageContact" target="_self">MessageContact</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="129"
+                                    class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:129</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Change de destinataire et recharge la conversation associée.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contact</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#MessageContact" target="_self" >MessageContact</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le nouveau contact à sélectionner.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contacts"></a>
+                    <span class="name">
+                        <span ><b>contacts</b></span>
+                        <a href="#contacts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#MessageContact" target="_self" >MessageContact[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:45</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des contacts disponibles (principalement le coach associé)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="conversation"></a>
+                    <span class="name">
+                        <span ><b>conversation</b></span>
+                        <a href="#conversation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/MessagePayload.html" target="_self" >MessagePayload[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:51</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des messages constituant la conversation active</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUserId"></a>
+                    <span class="name">
+                        <span ><b>currentUserId</b></span>
+                        <a href="#currentUserId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>ID de l&#39;utilisateur courant extrait du JWT</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur de chargement des messages ou du profil</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="messageContent"></a>
+                    <span class="name">
+                        <span ><b>messageContent</b></span>
+                        <a href="#messageContent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contenu textuel du message en cours de saisie</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notice"></a>
+                    <span class="name">
+                        <span ><b>notice</b></span>
+                        <a href="#notice"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:53</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message d&#39;information ou de statut pour l&#39;utilisateur</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedContact"></a>
+                    <span class="name">
+                        <span ><b>selectedContact</b></span>
+                        <a href="#selectedContact"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#MessageContact" target="_self" >MessageContact | null</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/features/client/pages/client-messages/client-messages.ts:47</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contact actuellement sélectionné pour la discussion</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { of } from &#x27;rxjs&#x27;;
+import { catchError } from &#x27;rxjs/operators&#x27;;
+import { ClientService } from &#x27;../../../../core/services/RequetesServices/client.service&#x27;;
+import {
+  MessagePayload,
+  MessageRequestsService,
+} from &#x27;../../../../core/services/RequetesServices/message-requests.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../../core/pipe/safe-chars.pipe&#x27;;
+
+/** * Type local représentant un contact dans la liste de messagerie. */
+type MessageContact &#x3D; {
+  /** Identifiant unique du contact (Coach) */
+  id: number;
+  /** Nom complet affiché dans la liste */
+  label: string;
+};
+
+/**
+ * Composant de Messagerie Client.
+ * * @description
+ * Ce composant permet à un client de communiquer directement avec son coach attitré.
+ * Il gère l&#x27;affichage des conversations passées et l&#x27;envoi de nouveaux messages.
+ * * ### Fonctionnalités clés :
+ * 1. **Récupération automatique du Coach** : Identifie le coach lié au client dès l&#x27;initialisation.
+ * 2. **Historique des conversations** : Charge les messages échangés via le &#x60;MessageRequestsService&#x60;.
+ * 3. **Envoi en temps réel** : Permet l&#x27;envoi de messages avec mise à jour instantanée de l&#x27;interface.
+ * 4. **Distinction visuelle** : Identifie les messages envoyés par l&#x27;utilisateur connecté via &#x60;isMine()&#x60;.
+ */
+@Component({
+  selector: &#x27;app-client-messages&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, SafeCharsPipe],
+  templateUrl: &#x27;./client-messages.html&#x27;,
+  styleUrl: &#x27;./client-messages.scss&#x27;,
+})
+export class ClientMessagesComponent {
+  /** Indicateur de chargement des messages ou du profil */
+  loading &#x3D; true;
+  /** ID de l&#x27;utilisateur courant extrait du JWT */
+  currentUserId: number | null &#x3D; null;
+  /** Liste des contacts disponibles (principalement le coach associé) */
+  contacts: MessageContact[] &#x3D; [];
+  /** Contact actuellement sélectionné pour la discussion */
+  selectedContact: MessageContact | null &#x3D; null;
+  /** Contenu textuel du message en cours de saisie */
+  messageContent &#x3D; &#x27;&#x27;;
+  /** Liste des messages constituant la conversation active */
+  conversation: MessagePayload[] &#x3D; [];
+  /** Message d&#x27;information ou de statut pour l&#x27;utilisateur */
+  notice &#x3D; &#x27;&#x27;;
+
+  constructor(
+    private messagesService: MessageRequestsService,
+    private clientService: ClientService,
+    private readonly cdr: ChangeDetectorRef
+  ) {}
+
+  /**
+   * Initialisation du composant.
+   * * @description
+   * 1. Récupère l&#x27;ID utilisateur.
+   * 2. Appelle le service client pour identifier le coach rattaché.
+   * 3. Initialise la liste des contacts.
+   */
+  ngOnInit() {
+    this.currentUserId &#x3D; this.getCurrentUserId();
+
+    if (!this.currentUserId) {
+      this.loading &#x3D; false;
+      this.notice &#x3D; &#x27;Impossible de récuperer votre session.&#x27;;
+      return;
+    }
+
+    this.clientService
+      .getClientById(this.currentUserId)
+      .pipe(catchError(() &#x3D;&gt; of(null)))
+      .subscribe((client) &#x3D;&gt; {
+        const coach &#x3D; client?.coach;
+
+        if (!coach?.id) {
+          this.loading &#x3D; false;
+          this.notice &#x3D; &quot;Aucun coach associé a votre compte pour le moment.&quot;;
+          this.cdr.markForCheck();
+          return;
+        }
+
+        this.contacts &#x3D; [
+          {
+            id: coach.id,
+            label: &#x60;${coach.prenom} ${coach.nom}&#x60;,
+          },
+        ];
+        this.selectedContact &#x3D; this.contacts[0];
+        this.notice &#x3D; &#x27;&#x27;;
+        this.loadConversation();
+      });
+  }
+
+  /**
+   * Charge l&#x27;historique des messages avec le contact sélectionné.
+   * @description Appelle le service de messagerie et met à jour le tableau &#x60;conversation&#x60;.
+   */
+  loadConversation() {
+    if (!this.selectedContact) {
+      this.conversation &#x3D; [];
+      this.loading &#x3D; false;
+      this.cdr.markForCheck();
+      return;
+    }
+
+    this.loading &#x3D; true;
+    this.messagesService
+      .getConversation(this.selectedContact.id)
+      .pipe(catchError(() &#x3D;&gt; of([])))
+      .subscribe((messages) &#x3D;&gt; {
+        this.conversation &#x3D; Array.isArray(messages) ? messages : [];
+        this.loading &#x3D; false;
+        this.cdr.markForCheck();
+      });
+  }
+
+  /**
+   * Change de destinataire et recharge la conversation associée.
+   * @param {MessageContact} contact Le nouveau contact à sélectionner.
+   */
+  switchContact(contact: MessageContact) {
+    this.selectedContact &#x3D; contact;
+    this.loadConversation();
+  }
+
+  /**
+   * Envoie le message saisi au destinataire sélectionné.
+   * * @description
+   * - Vérifie que le contenu n&#x27;est pas vide.
+   * - Ajoute le nouveau message à la liste locale en cas de succès API.
+   * - Réinitialise le champ de saisie.
+   */
+  sendMessage() {
+    const content &#x3D; this.messageContent.trim();
+
+    if (!content || !this.selectedContact) {
+      return;
+    }
+
+    this.messagesService.sendMessage(this.selectedContact.id, content).subscribe({
+      next: (message) &#x3D;&gt; {
+        this.conversation &#x3D; [...this.conversation, message];
+        this.messageContent &#x3D; &#x27;&#x27;;
+        this.notice &#x3D; &#x27;Message envoyé&#x27;;
+        this.cdr.markForCheck();
+      },
+      error: () &#x3D;&gt; {
+        this.notice &#x3D; &quot;Impossible d&#x27;envoyer le message pour le moment.&quot;;
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  /**
+   * Vérifie si le message a été envoyé par l&#x27;utilisateur actuel.
+   * @param {MessagePayload | any} message Le message à tester.
+   * @returns {boolean} True si l&#x27;expéditeur est l&#x27;utilisateur connecté.
+   */
+  isMine(message: MessagePayload | any) {
+    return Number(message.sender?.id) &#x3D;&#x3D;&#x3D; Number(this.currentUserId);
+  }
+
+  /**
+   * Extrait l&#x27;identifiant de l&#x27;utilisateur à partir du Token JWT.
+   * @private
+   * @returns {number | null} L&#x27;ID utilisateur ou null si non trouvé.
+   */
+  private getCurrentUserId() {
+    const token &#x3D;
+      localStorage.getItem(&#x27;access_token&#x27;) || localStorage.getItem(&#x27;token&#x27;);
+
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payload &#x3D; JSON.parse(atob(token.split(&#x27;.&#x27;)[1]));
+      return Number(payload.userId ?? payload.user_id ?? payload.sub ?? payload.id);
+    } catch {
+      return null;
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;page&quot;&gt;
+  &lt;header class&#x3D;&quot;hero&quot;&gt;
+    &lt;div&gt;
+      &lt;p class&#x3D;&quot;eyebrow&quot;&gt;Communication &amp; messagerie&lt;/p&gt;
+      &lt;h1&gt;Canal direct avec votre équipe&lt;/h1&gt;
+      &lt;p&gt;Conversation avec le coach.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;p class&#x3D;&quot;notice&quot; *ngIf&#x3D;&quot;notice&quot;&gt;{{ notice | safeChars }}&lt;/p&gt;
+
+  &lt;section class&#x3D;&quot;messaging&quot;&gt;
+    &lt;aside class&#x3D;&quot;card contacts&quot;&gt;
+      &lt;p class&#x3D;&quot;empty&quot; *ngIf&#x3D;&quot;!contacts.length&quot;&gt;Aucun contact disponible.&lt;/p&gt;
+      &lt;button
+        type&#x3D;&quot;button&quot;
+        *ngFor&#x3D;&quot;let contact of contacts&quot;
+        class&#x3D;&quot;contact&quot;
+        [class.active]&#x3D;&quot;contact.id &#x3D;&#x3D;&#x3D; selectedContact?.id&quot;
+        (click)&#x3D;&quot;switchContact(contact)&quot;
+      &gt;
+        {{ contact.label | safeChars }}
+      &lt;/button&gt;
+    &lt;/aside&gt;
+
+    &lt;section class&#x3D;&quot;card conversation&quot;&gt;
+      &lt;h2&gt;{{ (selectedContact?.label || &#x27;Messagerie&#x27;) | safeChars }}&lt;/h2&gt;
+      &lt;div class&#x3D;&quot;messages&quot;&gt;
+        &lt;p class&#x3D;&quot;empty&quot; *ngIf&#x3D;&quot;loading&quot;&gt;Chargement de la conversation...&lt;/p&gt;
+        &lt;p class&#x3D;&quot;empty&quot; *ngIf&#x3D;&quot;!loading &amp;&amp; selectedContact &amp;&amp; !conversation.length&quot;&gt;
+          Aucun message pour le moment.
+        &lt;/p&gt;
+        &lt;p class&#x3D;&quot;empty&quot; *ngIf&#x3D;&quot;!loading &amp;&amp; !selectedContact&quot;&gt;
+          Aucun coach associé, la messagerie n&#x27;est pas disponible.
+        &lt;/p&gt;
+       &lt;article
+          *ngFor&#x3D;&quot;let message of conversation&quot;
+          class&#x3D;&quot;message&quot;
+          [class.mine]&#x3D;&quot;isMine(message)&quot;
+        &gt;
+          &lt;p&gt;{{ message.content | safeChars }}&lt;/p&gt;
+          
+          &lt;small&gt;{{ message.sentAt | date:&#x27;dd/MM/yyyy HH:mm&#x27; }}&lt;/small&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;composer&quot;&gt;
+        &lt;textarea
+          rows&#x3D;&quot;3&quot;
+          [(ngModel)]&#x3D;&quot;messageContent&quot;
+          placeholder&#x3D;&quot;Poser une question technique ou administrative&quot;
+          [disabled]&#x3D;&quot;!selectedContact&quot;
+        &gt;&lt;/textarea&gt;
+        &lt;button class&#x3D;&quot;btn&quot; type&#x3D;&quot;button&quot; (click)&#x3D;&quot;sendMessage()&quot; [disabled]&#x3D;&quot;!selectedContact&quot;&gt;
+          Envoyer
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/section&gt;
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="page">  <header class="hero">    <div>      <p class="eyebrow">Communication & messagerie</p>      <h1>Canal direct avec votre équipe</h1>      <p>Conversation avec le coach.</p>    </div>  </header>  <p class="notice" *ngIf="notice">{{ notice | safeChars }}</p>  <section class="messaging">    <aside class="card contacts">      <p class="empty" *ngIf="!contacts.length">Aucun contact disponible.</p>      <button        type="button"        *ngFor="let contact of contacts"        class="contact"        [class.active]="contact.id === selectedContact?.id"        (click)="switchContact(contact)"      >        {{ contact.label | safeChars }}      </button>    </aside>    <section class="card conversation">      <h2>{{ (selectedContact?.label || \'Messagerie\') | safeChars }}</h2>      <div class="messages">        <p class="empty" *ngIf="loading">Chargement de la conversation...</p>        <p class="empty" *ngIf="!loading && selectedContact && !conversation.length">          Aucun message pour le moment.        </p>        <p class="empty" *ngIf="!loading && !selectedContact">          Aucun coach associé, la messagerie n\'est pas disponible.        </p>       <article          *ngFor="let message of conversation"          class="message"          [class.mine]="isMine(message)"        >          <p>{{ message.content | safeChars }}</p>                    <small>{{ message.sentAt | date:\'dd/MM/yyyy HH:mm\' }}</small>        </article>      </div>      <div class="composer">        <textarea          rows="3"          [(ngModel)]="messageContent"          placeholder="Poser une question technique ou administrative"          [disabled]="!selectedContact"        ></textarea>        <button class="btn" type="button" (click)="sendMessage()" [disabled]="!selectedContact">          Envoyer        </button>      </div>    </section>  </section></section></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ClientMessagesComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ClientMessagesComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

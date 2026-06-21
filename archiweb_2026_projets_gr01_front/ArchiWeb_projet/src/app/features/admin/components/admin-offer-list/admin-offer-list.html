@@ -1,0 +1,126 @@
+<div class="view-container">
+  <header class="main-header">
+    <div class="text">
+      <h1>Catalogue & Tarifs</h1>
+      <p>Configurez les prestations et produits PulseFit</p>
+    </div>
+    <button class="btn-primary" (click)="openModal()">
+      <span class="plus-icon">+</span> Ajouter une offre
+    </button>
+  </header>
+
+  <div class="offers-grid" *ngIf="!loading">
+    <div class="premium-card" *ngFor="let offer of offers" (click)="openModal(offer)">
+      <div class="badge-row">
+        <span [class]="'badge-type ' + offer.type_item">{{ getLabel(offer.type_item) }}</span>
+        <div class="actions">
+          <button class="btn-circle edit">✏️</button>
+          <button class="btn-circle delete" (click)="deleteOffer($event, offer.id)">🗑️</button>
+        </div>
+      </div>
+      <div class="content">
+        <h3>{{ offer.name }}</h3>
+        <p class="desc">{{ offer.description || 'Pas de description renseignée.' }}</p>
+        <div class="price-box">
+          <span class="currency">{{ offer.price }}€</span>
+          <span class="vat">HT + {{ offer.taux_tva }}% TVA</span>
+        </div>
+      </div>
+      <div class="footer">
+        <div class="spec" *ngIf="offer.type_item === 'pack_seance'">🎯 {{ offer.session_count }} séances</div>
+        <div class="spec" *ngIf="offer.type_item === 'abonnement'">📅 {{ offer.duree_jours }} jours</div>
+        <div class="status" [class.active]="offer.is_active">{{ offer.is_active ? '● Actif' : '○ Inactif' }}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal-window">
+    <header class="modal-header">
+      <div class="header-content">
+        <div class="icon-box" [class.edit-mode]="currentOffer.id">
+          {{ currentOffer.id ? '✏️' : '✨' }}
+        </div>
+        <div>
+          <h2>{{ currentOffer.id ? 'Éditer l\'offre' : 'Nouvelle offre' }}</h2>
+          <p class="subtitle">Remplissez les détails techniques de votre prestation</p>
+        </div>
+      </div>
+      <button class="btn-close" (click)="isModalOpen = false">&times;</button>
+    </header>
+
+    <div class="modal-body">
+      <div class="form-section">
+        <label class="section-title">Informations Générales</label>
+        <div class="field">
+          <label>Nom commercial de l'offre</label>
+          <input type="text" [(ngModel)]="currentOffer.name" placeholder="ex: Pack Yoga Découverte">
+        </div>
+        <div class="field">
+          <label>Description (visible par le client)</label>
+          <textarea [(ngModel)]="currentOffer.description" rows="3" placeholder="Décrivez les bénéfices..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label class="section-title">Configuration & Prix</label>
+        <div class="form-grid">
+          <div class="field">
+            <label>Type de prestation</label>
+            <select [(ngModel)]="currentOffer.type_item">
+              <option value="pack_seance">📦 Pack de Séances</option>
+              <option value="abonnement">⏳ Abonnement Temps</option>
+              <option value="produit_physique">👕 Produit Boutique</option>
+              <option value="programme_digital">💻 Programme Digital</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Prix de vente (HT)</label>
+            <div class="input-with-icon">
+              <input type="number" [(ngModel)]="currentOffer.price">
+              <span class="input-suffix">€</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Taux de TVA</label>
+            <div class="input-with-icon">
+              <input type="number" [(ngModel)]="currentOffer.taux_tva">
+              <span class="input-suffix">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label>Visibilité</label>
+            <div class="toggle-container" (click)="currentOffer.is_active = !currentOffer.is_active">
+              <div class="toggle-track" [class.active]="currentOffer.is_active">
+                <div class="toggle-handle"></div>
+              </div>
+              <span>{{ currentOffer.is_active ? 'Offre Active' : 'Offre Masquée' }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-section" *ngIf="currentOffer.type_item === 'pack_seance' || currentOffer.type_item === 'abonnement'">
+        <label class="section-title">Paramètres Techniques</label>
+        <div class="form-grid">
+          <div class="field" *ngIf="currentOffer.type_item === 'pack_seance'">
+            <label>Nombre de séances (session_count)</label>
+            <input type="number" [(ngModel)]="currentOffer.session_count">
+          </div>
+          <div class="field" *ngIf="currentOffer.type_item === 'abonnement'">
+            <label>Durée de validité (jours)</label>
+            <input type="number" [(ngModel)]="currentOffer.duree_jours">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="btn-link" (click)="isModalOpen = false">Abandonner</button>
+      <button class="btn-primary btn-save" (click)="saveOffer()">
+        <span class="save-icon">💾</span> Sauvegarder
+      </button>
+    </footer>
+  </div>
+</div>

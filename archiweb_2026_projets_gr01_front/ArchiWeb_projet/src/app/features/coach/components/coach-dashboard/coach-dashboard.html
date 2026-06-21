@@ -1,0 +1,173 @@
+@if (loading) {
+  <section class="state-card">
+    <h1>Chargement du cockpit coach...</h1>
+    <p>Consolidation du CRM, de l'agenda, des ventes et du contenu.</p>
+  </section>
+} @else {
+  <section class="dashboard-shell">
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span>CA 7 jours</span>
+        <strong>{{ stats.weeklyRevenue | currency:'EUR':'symbol':'1.0-0' }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span>CA 30 jours</span>
+        <strong>{{ stats.monthlyRevenue | currency:'EUR':'symbol':'1.0-0' }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span>CA annuel</span>
+        <strong>{{ stats.yearlyRevenue | currency:'EUR':'symbol':'1.0-0' }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Taux de remplissage</span>
+        <strong>{{ stats.occupancyRate | number:'1.0-0' }}%</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Clients actifs</span>
+        <strong>{{ stats.activeClients }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Fidelisation</span>
+        <strong>{{ stats.retentionRate | number:'1.0-0' }}%</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Panier moyen</span>
+        <strong>{{ stats.averageBasket | currency:'EUR':'symbol':'1.0-0' }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Programmes digitaux vendus</span>
+        <strong>{{ stats.digitalProgramSales }}</strong>
+      </article>
+    </section>
+
+    <section class="visual-grid">
+      <article class="panel-card trend-card">
+        <div class="panel-head">
+          <h2>CA 6 derniers mois</h2>
+          <span class="panel-caption">{{ stats.yearlyRevenue | currency:'EUR':'symbol':'1.0-0' }}</span>
+        </div>
+
+        <div class="trend-chart">
+          @for (point of revenueTrend; track point.label) {
+            <div class="trend-col">
+              <span class="trend-value">{{ point.value | currency:'EUR':'symbol':'1.0-0' }}</span>
+              <div class="trend-bar-shell">
+                <div class="trend-bar" [style.height.%]="point.height"></div>
+              </div>
+              <span class="trend-label">{{ point.label }}</span>
+            </div>
+          }
+        </div>
+      </article>
+
+      <article class="panel-card occupancy-card">
+        <div class="panel-head">
+          <h2>Remplissage</h2>
+          <span class="panel-caption">{{ stats.occupancyRate | number:'1.0-0' }}%</span>
+        </div>
+
+        <div class="occupancy-visual">
+          <svg viewBox="0 0 140 140" class="occupancy-ring" aria-hidden="true">
+            <circle class="ring-track" cx="70" cy="70" r="52"></circle>
+            <circle
+              class="ring-progress"
+              cx="70"
+              cy="70"
+              r="52"
+              [style.stroke-dashoffset]="occupancyRingOffset"
+            ></circle>
+          </svg>
+          <div class="ring-center">
+            <strong>{{ stats.occupancyRate | number:'1.0-0' }}%</strong>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel-card mix-card">
+        <div class="panel-head">
+          <h2>Repartition des futures seances</h2>
+        </div>
+
+        <div class="mix-stack">
+          @for (item of sessionMix; track item.label) {
+            <div class="mix-row">
+              <div class="mix-meta">
+                <strong>{{ item.label }}</strong>
+                <span>{{ item.count }} creneau(x)</span>
+              </div>
+              <div class="mix-bar-shell">
+                <div class="mix-bar" [class.collective]="item.tone === 'collective'" [class.individual]="item.tone === 'individual'" [class.blocked]="item.tone === 'blocked'" [style.width.%]="item.share"></div>
+              </div>
+              <span class="mix-share">{{ item.share | number:'1.0-0' }}%</span>
+            </div>
+          }
+        </div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel-card alerts">
+        <div class="panel-head">
+          <h2>Alertes automatiques</h2>
+          <a routerLink="/coach/billing">Voir les contrats</a>
+        </div>
+
+        @for (alert of alerts; track alert.title) {
+          <div class="alert-row" [class.critical]="alert.level === 'critical'" [class.warning]="alert.level === 'warning'">
+            <strong>{{ alert.title }}</strong>
+            <p>{{ alert.detail }}</p>
+          </div>
+        }
+      </article>
+
+      <article class="panel-card">
+        <div class="panel-head">
+          <h2>Agenda proche</h2>
+          <a routerLink="/coach/agenda">Gerer le calendrier</a>
+        </div>
+
+        @if (!upcomingEvents.length) {
+          <p class="empty-state">Aucune seance planifiee a venir.</p>
+        } @else {
+          <div class="mini-table">
+            @for (event of upcomingEvents; track event.id) {
+              <div class="mini-row">
+                <div>
+                  <strong>{{ event.titre }}</strong>
+                  <p>
+                    {{ formatEventType(event.type_event) }}
+                    @if (showEventLocation(event)) {
+                      - {{ event.lieu || 'Lieu a confirmer' }}
+                    }
+                  </p>
+                </div>
+                <span>{{ event.start_time | date:'dd/MM HH:mm' }}</span>
+              </div>
+            }
+          </div>
+        }
+      </article>
+
+      <article class="panel-card">
+        <div class="panel-head">
+          <h2>Catalogue coach</h2>
+          <a routerLink="/coach/exercises">Produire du contenu</a>
+        </div>
+        <div class="summary-stack">
+          <div>
+            <strong>{{ offers.length }}</strong>
+            <span>offres actives ou administrees</span>
+          </div>
+          <div>
+            <strong>{{ programmes.length }}</strong>
+            <span>programmes disponibles</span>
+          </div>
+          <div>
+            <strong>{{ contracts.length }}</strong>
+            <span>contrats suivis</span>
+          </div>
+        </div>
+      </article>
+    </section>
+  </section>
+}

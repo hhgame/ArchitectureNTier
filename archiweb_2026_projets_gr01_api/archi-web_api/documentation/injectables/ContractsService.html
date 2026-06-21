@@ -1,0 +1,1194 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web_api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web_api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >ContractsService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/contracts/contracts.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service gérant le cycle de vie des contrats clients.</p>
+<ul>
+<li>@description
+Ce service permet la création de contrats (abonnements ou packs de séances),
+la gestion des expirations, la consultation des droits restants et l&#39;annulation
+avec impact sur la facturation.</li>
+</ul>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#assertClientOwnership" >assertClientOwnership</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#cancel" >cancel</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#create" >create</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#decorateContract" >decorateContract</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findAll" >findAll</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findByClient" >findByClient</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findOne" >findOne</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(contractRepo: <a href="../entitys/Contract.html" target="_self">Repository&lt;Contract&gt;</a>, offerRepo: <a href="../entitys/Offer.html" target="_self">Repository&lt;Offer&gt;</a>, userRepo: <a href="../entitys/User.html" target="_self">Repository&lt;User&gt;</a>, billingService: <a href="../injectables/BillingService.html" target="_self">BillingService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/contracts/contracts.service.ts:23</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du service ContractsService.</p>
+<ul>
+<li>@param {Repository<Contract>} contractRepo Dépôt pour l&#39;entité Contract.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>contractRepo</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Contract.html" target="_self" >Repository&lt;Contract&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour l&#39;entité Contract.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>offerRepo</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Offer.html" target="_self" >Repository&lt;Offer&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour l&#39;entité Offer.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userRepo</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/User.html" target="_self" >Repository&lt;User&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour l&#39;entité User.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>billingService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/BillingService.html" target="_self" >BillingService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service de facturation pour la génération des factures liées.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="assertClientOwnership"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>assertClientOwnership</b></span>
+                        <a href="#assertClientOwnership"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>assertClientOwnership(targetClientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, actor?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="183"
+                                    class="link-to-prism">src/contracts/contracts.service.ts:183</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Assure qu&#39;un client ne peut accéder qu&#39;à ses propres données de contrat.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>targetClientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>actor</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancel"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>cancel</b></span>
+                        <a href="#cancel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>cancel(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="162"
+                                    class="link-to-prism">src/contracts/contracts.service.ts:162</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Annule un contrat actif.</p>
+<ul>
+<li>@description
+Change le statut du contrat en &quot;ANNULE&quot;, remet les séances restantes à zéro
+et demande l&#39;annulation de la facture associée.</li>
+<li>@param {number} id Identifiant unique du contrat à annuler.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant unique du contrat à annuler.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le contrat mis à jour et décoré.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>create(dto: <a href="../classes/CreateContractDto.html" target="_self">CreateContractDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="49"
+                                    class="link-to-prism">src/contracts/contracts.service.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crée un nouveau contrat pour un client basé sur une offre du catalogue.</p>
+<ul>
+<li>@description
+Vérifie la validité du client et de l&#39;offre. Calcule automatiquement la date
+d&#39;expiration pour les abonnements ou le nombre de crédits pour les packs.
+Déclenche automatiquement la génération d&#39;une facture associée via le BillingService.</li>
+<li>@param {CreateContractDto} dto Données contenant l&#39;ID du client et l&#39;ID de l&#39;offre choisie.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                            <code><a href="../classes/CreateContractDto.html" target="_self" >CreateContractDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Données contenant l&#39;ID du client et l&#39;ID de l&#39;offre choisie.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le contrat créé et sauvegardé.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="decorateContract"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>decorateContract</b></span>
+                        <a href="#decorateContract"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>decorateContract(contract: <a href="../entitys/Contract.html" target="_self">Contract</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="204"
+                                    class="link-to-prism">src/contracts/contracts.service.ts:204</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ajoute des propriétés calculées ou des alias pour faciliter la consommation par le Front-end.</p>
+<ul>
+<li>@description
+Mappe les noms de colonnes de la base de données vers les clés attendues par les composants Angular.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contract</td>
+                                            <td>
+                                                            <code><a href="../entitys/Contract.html" target="_self" >Contract</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findAll"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findAll</b></span>
+                        <a href="#findAll"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findAll()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="108"
+                                    class="link-to-prism">src/contracts/contracts.service.ts:108</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère la liste de tous les contrats du système.</p>
+<ul>
+<li>@returns {Promise&lt;Contract[]&gt;} Un tableau de contrats avec leurs relations clients et offres.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Un tableau de contrats avec leurs relations clients et offres.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findByClient"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findByClient</b></span>
+                        <a href="#findByClient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findByClient(clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, actor?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="141"
+                                    class="link-to-prism">src/contracts/contracts.service.ts:141</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Liste tous les contrats appartenant à un client spécifique.</p>
+<ul>
+<li>@param {number} clientId Identifiant utilisateur du client.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant utilisateur du client.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>actor</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant la requête.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Un tableau de contrats décorés, triés par date d&#39;achat décroissante.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findOne"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findOne</b></span>
+                        <a href="#findOne"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findOne(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, actor?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="121"
+                                    class="link-to-prism">src/contracts/contracts.service.ts:121</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère un contrat spécifique par son identifiant.</p>
+<ul>
+<li>@description
+Vérifie également si l&#39;acteur de la requête a le droit d&#39;accéder à ce contrat.</li>
+<li>@param {number} id Identifiant unique du contrat.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant unique du contrat.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>actor</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant la requête (pour contrôle de propriété).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le contrat décoré avec des alias de propriétés pour le Front-end.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from &#x27;@nestjs/common&#x27;;
+import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
+import { Repository } from &#x27;typeorm&#x27;;
+import { BillingService } from &#x27;../billing/billing.service&#x27;;
+import { Offer } from &#x27;../offers/entities/offer.entity&#x27;;
+import { User, UserRole } from &#x27;../users/entities/user.entity&#x27;;
+import { CreateContractDto } from &#x27;./dto/create-contract.dto&#x27;;
+import { Contract, ContractStatus } from &#x27;./entities/contracts.entity&#x27;;
+
+/**
+ * Service gérant le cycle de vie des contrats clients.
+ * * @description
+ * Ce service permet la création de contrats (abonnements ou packs de séances), 
+ * la gestion des expirations, la consultation des droits restants et l&#x27;annulation 
+ * avec impact sur la facturation.
+ */
+@Injectable()
+export class ContractsService {
+  /**
+   * Constructeur du service ContractsService.
+   * * @param {Repository&lt;Contract&gt;} contractRepo Dépôt pour l&#x27;entité Contract.
+   * @param {Repository&lt;Offer&gt;} offerRepo Dépôt pour l&#x27;entité Offer.
+   * @param {Repository&lt;User&gt;} userRepo Dépôt pour l&#x27;entité User.
+   * @param {BillingService} billingService Service de facturation pour la génération des factures liées.
+   */
+  constructor(
+    @InjectRepository(Contract) private contractRepo: Repository&lt;Contract&gt;,
+    @InjectRepository(Offer) private offerRepo: Repository&lt;Offer&gt;,
+    @InjectRepository(User) private userRepo: Repository&lt;User&gt;,
+    private readonly billingService: BillingService,
+  ) {}
+
+  /**
+   * Crée un nouveau contrat pour un client basé sur une offre du catalogue.
+   * * @description
+   * Vérifie la validité du client et de l&#x27;offre. Calcule automatiquement la date 
+   * d&#x27;expiration pour les abonnements ou le nombre de crédits pour les packs.
+   * Déclenche automatiquement la génération d&#x27;une facture associée via le BillingService.
+   * * @param {CreateContractDto} dto Données contenant l&#x27;ID du client et l&#x27;ID de l&#x27;offre choisie.
+   * @returns {Promise&lt;Contract&gt;} Le contrat créé et sauvegardé.
+   * @throws {NotFoundException} Si le client ou l&#x27;offre n&#x27;existe pas.
+   * @throws {BadRequestException} Si l&#x27;offre sélectionnée n&#x27;est plus active.
+   */
+  async create(dto: CreateContractDto) {
+    const client &#x3D; await this.userRepo.findOne({ 
+      where: { id: dto.client_id } 
+    });
+    
+    if (!client) {
+      throw new NotFoundException(&#x27;Client introuvable.&#x27;);
+    }
+
+    const offer &#x3D; await this.offerRepo.findOne({ where: { id: dto.item_id } });
+    if (!offer) {
+      throw new NotFoundException(&#x27;Offre introuvable.&#x27;);
+    }
+    if (!offer.is_active) {
+      throw new BadRequestException(&quot;Cette offre n&#x27;est plus disponible.&quot;);
+    }
+
+    const contract &#x3D; new Contract();
+    contract.client_id &#x3D; dto.client_id;
+    contract.item_id &#x3D; dto.item_id;
+    contract.statut &#x3D; ContractStatus.ACTIF;
+
+    if (offer.type_item &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27;) {
+      contract.seances_totales &#x3D; offer.session_count;
+      contract.seances_restantes &#x3D; offer.session_count;
+      contract.date_expiration &#x3D; null;
+    } else if (offer.type_item &#x3D;&#x3D;&#x3D; &#x27;abonnement&#x27;) {
+      contract.seances_totales &#x3D; 0;
+      contract.seances_restantes &#x3D; 0;
+      if (offer.duree_jours &gt; 0) {
+        const expiration &#x3D; new Date();
+        expiration.setDate(expiration.getDate() + offer.duree_jours);
+        contract.date_expiration &#x3D; expiration;
+      } else {
+        contract.date_expiration &#x3D; null;
+      }
+    } else {
+      contract.seances_totales &#x3D; 0;
+      contract.seances_restantes &#x3D; 0;
+      contract.date_expiration &#x3D; null;
+    }
+
+    const savedContract &#x3D; await this.contractRepo.save(contract);
+    
+    await this.billingService.generateInvoiceForContract(savedContract.id);
+
+    // BASCULE PROSPECT -&gt; CLIENT
+    if (client.role_id &#x3D;&#x3D;&#x3D; 4) { 
+      client.role_id &#x3D; 3; 
+      await this.userRepo.save(client); 
+    }
+
+    return this.decorateContract(savedContract);
+  }
+
+  /**
+   * Récupère la liste de tous les contrats du système.
+   * * @returns {Promise&lt;Contract[]&gt;} Un tableau de contrats avec leurs relations clients et offres.
+   */
+  async findAll() {
+    return this.contractRepo.find({ relations: [&#x27;client&#x27;, &#x27;offer&#x27;] });
+  }
+
+  /**
+   * Récupère un contrat spécifique par son identifiant.
+   * * @description
+   * Vérifie également si l&#x27;acteur de la requête a le droit d&#x27;accéder à ce contrat.
+   * * @param {number} id Identifiant unique du contrat.
+   * @param {any} [actor] Utilisateur effectuant la requête (pour contrôle de propriété).
+   * @returns {Promise&lt;any&gt;} Le contrat décoré avec des alias de propriétés pour le Front-end.
+   * @throws {NotFoundException} Si le contrat n&#x27;existe pas.
+   */
+  async findOne(id: number, actor?: any) {
+    const contract &#x3D; await this.contractRepo.findOne({
+      where: { id },
+      relations: [&#x27;client&#x27;, &#x27;offer&#x27;],
+    });
+
+    if (!contract) {
+      throw new NotFoundException(&#x27;Contrat introuvable.&#x27;);
+    }
+
+    this.assertClientOwnership(contract.client_id, actor);
+    return this.decorateContract(contract);
+  }
+
+  /**
+   * Liste tous les contrats appartenant à un client spécifique.
+   * * @param {number} clientId Identifiant utilisateur du client.
+   * @param {any} [actor] Utilisateur effectuant la requête.
+   * @returns {Promise&lt;any[]&gt;} Un tableau de contrats décorés, triés par date d&#x27;achat décroissante.
+   */
+  async findByClient(clientId: number, actor?: any) {
+    this.assertClientOwnership(clientId, actor);
+
+    const contracts &#x3D; await this.contractRepo.find({
+      where: { client_id: clientId },
+      relations: [&#x27;client&#x27;, &#x27;offer&#x27;],
+      order: { date_achat: &#x27;DESC&#x27; },
+    });
+
+    return contracts.map((contract) &#x3D;&gt; this.decorateContract(contract));
+  }
+
+  /**
+   * Annule un contrat actif.
+   * * @description
+   * Change le statut du contrat en &quot;ANNULE&quot;, remet les séances restantes à zéro 
+   * et demande l&#x27;annulation de la facture associée.
+   * * @param {number} id Identifiant unique du contrat à annuler.
+   * @returns {Promise&lt;any&gt;} Le contrat mis à jour et décoré.
+   * @throws {NotFoundException} Si le contrat n&#x27;existe pas.
+   */
+  async cancel(id: number) {
+    const contract &#x3D; await this.contractRepo.findOne({
+      where: { id },
+      relations: [&#x27;client&#x27;, &#x27;offer&#x27;],
+    });
+
+    if (!contract) {
+      throw new NotFoundException(&#x27;Contrat introuvable.&#x27;);
+    }
+
+    contract.statut &#x3D; ContractStatus.ANNULE;
+    contract.seances_restantes &#x3D; 0;
+    const savedContract &#x3D; await this.contractRepo.save(contract);
+    await this.billingService.cancelInvoiceForContract(savedContract.id);
+    return this.decorateContract(savedContract);
+  }
+
+  /**
+   * Assure qu&#x27;un client ne peut accéder qu&#x27;à ses propres données de contrat.
+   * @private
+   */
+  private assertClientOwnership(targetClientId: number, actor?: any) {
+    if (!actor) {
+      return;
+    }
+
+    const roleId &#x3D; Number(actor.role_id ?? actor.role ?? 0);
+    const actorUserId &#x3D; Number(actor.userId ?? actor.sub ?? actor.id ?? 0);
+
+    if (roleId &#x3D;&#x3D;&#x3D; 3 &amp;&amp; actorUserId !&#x3D;&#x3D; targetClientId) {
+      throw new ForbiddenException(
+        &#x27;Vous ne pouvez consulter que vos propres contrats.&#x27;,
+      );
+    }
+  }
+
+  /**
+   * Ajoute des propriétés calculées ou des alias pour faciliter la consommation par le Front-end.
+   * * @description
+   * Mappe les noms de colonnes de la base de données vers les clés attendues par les composants Angular.
+   * @private
+   */
+  private decorateContract(contract: Contract) {
+    return {
+      ...contract,
+      total_sessions: contract.seances_totales,
+      remaining_sessions: contract.seances_restantes,
+      sessions_remaining: contract.seances_restantes,
+      end_date: contract.date_expiration,
+      expires_at: contract.date_expiration,
+    };
+  }
+}</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'ContractsService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,105 @@
+<section class="profile-page">
+  <header class="hero">
+    <div class="identity">
+      <div class="avatar">{{ initials }}</div>
+      <div>
+        <p class="eyebrow">Mon profil & santé</p>
+        <h1>{{ (me?.user?.prenom || 'Client') | safeChars }} {{ (me?.user?.nom || '') | safeChars }}</h1>
+        <p class="muted">
+          Données visibles par vous et votre coach référent uniquement.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <section class="loading card" *ngIf="loading">Chargement du profil...</section>
+  <section class="card error" *ngIf="!loading && error">{{ error | safeChars }}</section>
+
+  <ng-container *ngIf="!loading && !error">
+    <p class="success card" *ngIf="success">{{ success | safeChars }}</p>
+
+    <section class="grid">
+      <article class="card summary">
+        <h2>Confidentialité santé</h2>
+        <div class="row">
+          <span>Coach associé</span>
+          <strong>{{ coachDisplayName }}</strong>
+        </div>
+        <div class="row">
+          <span>Consentement RGPD</span>
+          <strong>{{ form.rgpd_consent ? 'Accordé' : 'Révoqué' }}</strong>
+        </div>
+        <div class="row">
+          <span>Niveau</span>
+          <strong>{{ form.niveau_sportif | safeChars }}</strong>
+        </div>
+      </article>
+
+      <article class="card form-card">
+        <h2>Objectifs & informations médicales</h2>
+
+        <label>
+          <span>Objectifs sportifs</span>
+          <textarea
+            rows="4"
+            [(ngModel)]="form.objectifs"
+            placeholder="Ex: Préparation marathon"
+          ></textarea>
+        </label>
+
+        <label>
+          <span>Pathologies / restrictions</span>
+          <textarea
+            rows="4"
+            [(ngModel)]="form.pathologies"
+            placeholder="Ex: Hernie discale, asthme"
+          ></textarea>
+        </label>
+
+        <div class="two-cols">
+          <label>
+            <span>Téléphone</span>
+            <input type="text" [(ngModel)]="form.telephone" />
+          </label>
+
+          <label>
+            <span>Adresse</span>
+            <input type="text" [(ngModel)]="form.adresse" />
+          </label>
+        </div>
+
+        <label>
+          <span>Niveau sportif</span>
+          <select [(ngModel)]="form.niveau_sportif">
+            <option value="debutant">Débutant</option>
+            <option value="intermediaire">Intermédiaire</option>
+            <option value="avance">Avancé</option>
+          </select>
+        </label>
+
+        <button class="btn primary" type="button" (click)="saveProfile()" [disabled]="saving">
+          {{ saving ? 'Enregistrement...' : 'Mettre à jour mon profil' }}
+        </button>
+      </article>
+    </section>
+
+    <section class="card rgpd">
+      <div>
+        <p class="eyebrow">Conformité RGPD</p>
+        <h2>Gestion du consentement santé</h2>
+        <p class="muted">
+          Vous pouvez consulter et révoquer le traitement de vos données de santé à tout moment.
+        </p>
+      </div>
+
+      <div class="rgpd-actions">
+        <button class="btn primary" type="button" (click)="updateRgpdConsent(true)">
+          Autoriser le traitement
+        </button>
+        <button class="btn ghost" type="button" (click)="updateRgpdConsent(false)">
+          Révoquer le consentement
+        </button>
+      </div>
+    </section>
+  </ng-container>
+</section>

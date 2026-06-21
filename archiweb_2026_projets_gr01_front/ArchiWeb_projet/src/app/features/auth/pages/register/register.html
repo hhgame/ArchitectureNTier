@@ -1,0 +1,71 @@
+<div class="page">
+  <div class="card">
+    <ng-container *ngIf="!isSuccess">
+      <h1>Devenir Prospect</h1>
+      <p class="muted">Cree ton compte et definis ton mot de passe pour acceder aux offres.</p>
+
+      <div class="row">
+        <label>Email *</label>
+        <input [(ngModel)]="form.email" name="email" type="email" placeholder="votre@email.com" />
+      </div>
+
+      <div class="row-grid">
+        <div class="row">
+          <label>Prenom *</label>
+          <input [(ngModel)]="form.prenom" name="prenom" />
+        </div>
+        <div class="row">
+          <label>Nom *</label>
+          <input [(ngModel)]="form.nom" name="nom" />
+        </div>
+      </div>
+
+      <div class="row-grid">
+        <div class="row">
+          <label>Mot de passe *</label>
+          <input [(ngModel)]="form.password" name="password" type="password" placeholder="Min. 8 caracteres" />
+        </div>
+        <div class="row">
+          <label>Confirmer *</label>
+          <input [(ngModel)]="form.confirmPassword" name="confirmPassword" type="password" />
+        </div>
+      </div>
+
+      <div class="row">
+        <label>Telephone</label>
+        <input [(ngModel)]="form.telephone" name="telephone" />
+      </div>
+
+      <div class="row">
+        <label>Niveau sportif</label>
+        <select [(ngModel)]="form.niveau_sportif" name="niveau">
+          <option value="debutant">Debutant</option>
+          <option value="intermediaire">Intermediaire</option>
+          <option value="avance">Avance</option>
+          <option value="athlete">Athlete</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Objectifs</label>
+        <textarea [(ngModel)]="form.objectifs" name="objectifs" rows="2"></textarea>
+      </div>
+
+      <p class="error" *ngIf="error">{{ error }}</p>
+
+      <button class="btn primary" (click)="submit()" [disabled]="loading">
+        {{ loading ? 'Creation en cours...' : 'Creer mon profil' }}
+      </button>
+
+      <div class="login-link">
+        <a (click)="goLogin()">Deja un compte ? Se connecter</a>
+      </div>
+    </ng-container>
+
+    <div class="success" *ngIf="isSuccess">
+      <h2>Inscription reussie !</h2>
+      <p>Votre profil a ete cree avec succes. Vous pouvez maintenant vous connecter avec l'email et le mot de passe que vous venez de definir.</p>
+      <button class="btn ghost" (click)="goLogin()">Aller a la page de connexion</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<section class="page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Boutique & finances</p>
+      <h1>Abonnements, packs et factures</h1>
+      <p>
+        Achat des offres avec calcul TVA, préservation intelligente des contrats et
+        accès à vos justificatifs.
+      </p>
+    </div>
+  </header>
+
+  <p class="feedback" *ngIf="feedback">{{ feedback | safeChars }}</p>
+  <section class="card" *ngIf="loading">Chargement des offres...</section>
+
+  <ng-container *ngIf="!loading">
+    <section class="card">
+      <h2>Achat d'offres</h2>
+      <div class="offers">
+        <p class="empty" *ngIf="!offers.length">Aucune offre disponible pour le moment.</p>
+        <article class="offer-card" *ngFor="let offer of offers">
+          <strong>{{ offer.name | safeChars }}</strong>
+          <span class="type">{{ offer.type_item | safeChars }}</span>
+          <p>{{ offer.description | safeChars }}</p>
+          <div class="price-line">
+            <span>{{ offer.price }} EUR HT</span>
+            <strong>{{ computeVatIncludedPrice(offer.price, offer.taux_tva) | number:'1.2-2' }} EUR TTC</strong>
+          </div>
+          <small>TVA dynamique: {{ offer.taux_tva }}%</small>
+          <button class="btn" type="button" (click)="buy(offer)">Acheter</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mes factures</h2>
+      <ul class="invoices">
+        <li *ngIf="!invoices.length">Aucune facture disponible pour le moment.</li>
+        <li *ngFor="let invoice of invoices">
+          <div>
+            <span>{{ (invoice.reference || ('Facture #' + invoice.id)) | safeChars }}</span>
+            <small style="display:block; color: gray;">
+              Achat : {{ (invoice.contract?.offer?.name || 'Offre PulseFit') | safeChars }}
+            </small>
+          </div>
+          <strong>{{ invoice.montant_ttc || invoice.amount_ttc || invoice.total_ttc || '-' }} EUR</strong>
+          <span>{{ (invoice.date_emission || invoice.issued_at || invoice.created_at) ? ((invoice.date_emission || invoice.issued_at || invoice.created_at) | date:'dd/MM/yyyy') : '-' }}</span>
+        </li>
+      </ul>
+    </section>
+  </ng-container>
+</section>

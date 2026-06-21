@@ -1,0 +1,3400 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CoachDashboard</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/coach/components/coach-dashboard/coach-dashboard.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant Tableau de bord du Coach (Dashboard).</p>
+<ul>
+<li>@description
+Ce composant constitue la page d&#39;accueil de l&#39;espace Coach. Il agrège les données
+de multiples services pour offrir une vue d&#39;ensemble sur :</li>
+</ul>
+<ol>
+<li><strong>Indicateurs de performance</strong> (Revenus, Taux d&#39;occupation, Rétention).</li>
+<li><strong>Prochaines séances</strong> programmées.</li>
+<li><strong>Système d&#39;alertes</strong> (Contrats expirant bientôt, soldes de séances faibles).</li>
+</ol>
+<ul>
+<li>Le composant filtre automatiquement toutes les données pour ne présenter que celles
+rattachées à l&#39;identifiant du coach connecté.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-coach-dashboard</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                                <code><a href="https://angular.io/api/common/CurrencyPipe" target="_blank" >CurrencyPipe</a></code>
+                                <code><a href="https://angular.io/api/common/DecimalPipe" target="_blank" >DecimalPipe</a></code>
+                                <code><a href="https://angular.io/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./coach-dashboard.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./coach-dashboard.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#alerts" >alerts</a>
+                            </li>
+                            <li>
+                                <a href="#clients" >clients</a>
+                            </li>
+                            <li>
+                                <a href="#coachId" >coachId</a>
+                            </li>
+                            <li>
+                                <a href="#contracts" >contracts</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#offers" >offers</a>
+                            </li>
+                            <li>
+                                <a href="#programmes" >programmes</a>
+                            </li>
+                            <li>
+                                <a href="#revenueTrend" >revenueTrend</a>
+                            </li>
+                            <li>
+                                <a href="#sessionMix" >sessionMix</a>
+                            </li>
+                            <li>
+                                <a href="#stats" >stats</a>
+                            </li>
+                            <li>
+                                <a href="#upcomingEvents" >upcomingEvents</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#buildAlerts" >buildAlerts</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#buildRevenueTrend" >buildRevenueTrend</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#buildSessionMix" >buildSessionMix</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#computeStats" >computeStats</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#ensureArray" >ensureArray</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#filterClientsForCoach" >filterClientsForCoach</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#filterContractsForCoach" >filterContractsForCoach</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#filterEventsForCoach" >filterEventsForCoach</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#filterOffersForCoach" >filterOffersForCoach</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#filterProgrammesForCoach" >filterProgrammesForCoach</a>
+                            </li>
+                            <li>
+                                <a href="#formatEventType" >formatEventType</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getConfirmedBookingCount" >getConfirmedBookingCount</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getOfferPrice" >getOfferPrice</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#isActiveContract" >isActiveContract</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#isBillableContract" >isBillableContract</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#isReservableEvent" >isReservableEvent</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#loadDashboard" >loadDashboard</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#showEventLocation" >showEventLocation</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#withTimeout" >withTimeout</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#occupancyRingOffset" >occupancyRingOffset</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(authService: <a href="../injectables/Auth.html" target="_self">Auth</a>, trackingStatsService: <a href="../injectables/TrackingStatsService.html" target="_self">TrackingStatsService</a>, clientService: <a href="../injectables/ClientService.html" target="_self">ClientService</a>, eventService: <a href="../injectables/EventService.html" target="_self">EventService</a>, offerService: <a href="../injectables/OfferService.html" target="_self">OfferService</a>, programmeService: <a href="../injectables/ProgrammeService.html" target="_self">ProgrammeService</a>, contractBillingService: <a href="../injectables/ContractBillingService.html" target="_self">ContractBillingService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="87" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:87</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/Auth.html" target="_self" >Auth</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>trackingStatsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TrackingStatsService.html" target="_self" >TrackingStatsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>clientService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ClientService.html" target="_self" >ClientService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>eventService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/EventService.html" target="_self" >EventService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>offerService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/OfferService.html" target="_self" >OfferService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>programmeService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ProgrammeService.html" target="_self" >ProgrammeService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>contractBillingService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ContractBillingService.html" target="_self" >ContractBillingService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildAlerts"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>buildAlerts</b></span>
+                        <a href="#buildAlerts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildAlerts()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="269"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:269</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Analyse les contrats et le contenu pour générer des alertes opérationnelles.</p>
+<ul>
+<li>@description</li>
+</ul>
+<ul>
+<li>Alertes critiques : Contrats expirant sous 14 jours.</li>
+<li>Alertes warnings : Clients ayant moins de 2 séances restantes.</li>
+<li>Alertes info : Présence de contenu non publié.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildRevenueTrend"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>buildRevenueTrend</b></span>
+                        <a href="#buildRevenueTrend"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildRevenueTrend(contracts: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="359"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:359</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contracts</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/RevenueTrendPoint.html" target="_self" >RevenueTrendPoint[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildSessionMix"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>buildSessionMix</b></span>
+                        <a href="#buildSessionMix"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildSessionMix(events: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="393"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:393</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>events</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/SessionMixItem.html" target="_self" >SessionMixItem[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="computeStats"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>computeStats</b></span>
+                        <a href="#computeStats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>computeStats(events: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="207"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:207</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calcule les statistiques financières et opérationnelles.</p>
+<ul>
+<li>@description
+En complément des données reçues du service <code>TrackingStats</code>, cette méthode
+effectue des calculs manuels sur les contrats et les événements pour
+assurer des stats fraîches (Revenu, Taux de rétention, Panier moyen).</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>events</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ensureArray"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>ensureArray</b></span>
+                        <a href="#ensureArray"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>ensureArray(value: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="420"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:420</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sécurise le type array d&#39;une valeur inconnue. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterClientsForCoach"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>filterClientsForCoach</b></span>
+                        <a href="#filterClientsForCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>filterClientsForCoach(clients: <a href="../interfaces/Client.html" target="_self">Client[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="170"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:170</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre la liste des clients pour ne garder que ceux suivis par le coach connecté. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clients</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Client.html" target="_self" >Client[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Client.html" target="_self" >Client[]</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterContractsForCoach"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>filterContractsForCoach</b></span>
+                        <a href="#filterContractsForCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>filterContractsForCoach(contracts: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="194"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:194</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre les contrats en fonction de la liste des clients filtrés. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contracts</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterEventsForCoach"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>filterEventsForCoach</b></span>
+                        <a href="#filterEventsForCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>filterEventsForCoach(events: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="176"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:176</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre les événements d&#39;agenda rattachés au coach. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>events</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterOffersForCoach"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>filterOffersForCoach</b></span>
+                        <a href="#filterOffersForCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>filterOffersForCoach(offers: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="182"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre les offres commerciales créées par le coach. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>offers</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterProgrammesForCoach"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>filterProgrammesForCoach</b></span>
+                        <a href="#filterProgrammesForCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>filterProgrammesForCoach(programmes: any[])</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="188"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:188</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre les programmes d&#39;entraînement appartenant au coach. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>programmes</td>
+                                            <td>
+                                                        <code>any[]</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatEventType"></a>
+                    <span class="name">
+                        <span ><b>formatEventType</b></span>
+                        <a href="#formatEventType"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>formatEventType(type: string | null | undefined)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="312"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:312</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Encapsule un Observable avec un timeout et un repli en cas d&#39;erreur. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>type</td>
+                                            <td>
+                                                        <code>string | null | undefined</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getConfirmedBookingCount"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getConfirmedBookingCount</b></span>
+                        <a href="#getConfirmedBookingCount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getConfirmedBookingCount(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="349"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:349</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getOfferPrice"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getOfferPrice</b></span>
+                        <a href="#getOfferPrice"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getOfferPrice(offer: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="307"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:307</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retourne le prix d&#39;une offre. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>offer</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isActiveContract"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>isActiveContract</b></span>
+                        <a href="#isActiveContract"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>isActiveContract(contract: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="341"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:341</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contract</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isBillableContract"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>isBillableContract</b></span>
+                        <a href="#isBillableContract"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>isBillableContract(contract: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="337"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:337</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contract</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isReservableEvent"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>isReservableEvent</b></span>
+                        <a href="#isReservableEvent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>isReservableEvent(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="345"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:345</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadDashboard"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>loadDashboard</b></span>
+                        <a href="#loadDashboard"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>loadDashboard()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="125"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Orchestre le chargement de toutes les données du dashboard.</p>
+<ul>
+<li>@description
+Utilise <code>forkJoin</code> pour exécuter 6 requêtes API en parallèle. Chaque requête est
+protégée par un timeout et une valeur de repli pour garantir l&#39;affichage même
+en cas d&#39;échec partiel d&#39;un service.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="104"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialisation : Récupère le profil utilisateur pour obtenir le coachId
+et lance le chargement des données.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showEventLocation"></a>
+                    <span class="name">
+                        <span ><b>showEventLocation</b></span>
+                        <a href="#showEventLocation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>showEventLocation(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="327"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:327</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="withTimeout"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>withTimeout</b></span>
+                        <a href="#withTimeout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>withTimeout(source$: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, fallback: T)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="412"
+                                    class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:412</a></div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="col-md-4">
+                            <b>Type parameters :</b>
+                            <ul class="type-parameters">
+                                    <li>T</li>
+                            </ul>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>source$</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>fallback</td>
+                                            <td>
+                                                        <code>T</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="alerts"></a>
+                    <span class="name">
+                        <span ><b>alerts</b></span>
+                        <a href="#alerts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/CoachAlert.html" target="_self" >CoachAlert[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="85" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:85</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des notifications prioritaires générées</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clients"></a>
+                    <span class="name">
+                        <span ><b>clients</b></span>
+                        <a href="#clients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Client.html" target="_self" >Client[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:75</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des clients rattachés au coach</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="coachId"></a>
+                    <span class="name">
+                        <span ><b>coachId</b></span>
+                        <a href="#coachId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:60</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant unique du coach extrait de la session</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contracts"></a>
+                    <span class="name">
+                        <span ><b>contracts</b></span>
+                        <a href="#contracts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:79</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Historique des contrats liés à la clientèle du coach</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:58</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>État de chargement global du tableau de bord</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="offers"></a>
+                    <span class="name">
+                        <span ><b>offers</b></span>
+                        <a href="#offers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:77</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Catalogue des offres du coach</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="programmes"></a>
+                    <span class="name">
+                        <span ><b>programmes</b></span>
+                        <a href="#programmes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="81" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:81</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des programmes d&#39;entraînement créés</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="revenueTrend"></a>
+                    <span class="name">
+                        <span ><b>revenueTrend</b></span>
+                        <a href="#revenueTrend"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/RevenueTrendPoint.html" target="_self" >RevenueTrendPoint[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="86" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:86</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sessionMix"></a>
+                    <span class="name">
+                        <span ><b>sessionMix</b></span>
+                        <a href="#sessionMix"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/SessionMixItem.html" target="_self" >SessionMixItem[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="87" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:87</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="stats"></a>
+                    <span class="name">
+                        <span ><b>stats</b></span>
+                        <a href="#stats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    weeklyRevenue: 0,
+    monthlyRevenue: 0,
+    yearlyRevenue: 0,
+    occupancyRate: 0,
+    activeClients: 0,
+    retentionRate: 0,
+    averageBasket: 0,
+    digitalProgramSales: 0,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:63</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Objet regroupant les indicateurs clés de performance (KPI)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upcomingEvents"></a>
+                    <span class="name">
+                        <span ><b>upcomingEvents</b></span>
+                        <a href="#upcomingEvents"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:83</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Les 5 prochaines séances à venir chronologiquement</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="occupancyRingOffset"></a>
+                        <span class="name"><b>occupancyRingOffset</b><a href="#occupancyRingOffset"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>occupancyRingOffset()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="331" class="link-to-prism">src/app/features/coach/components/coach-dashboard/coach-dashboard.ts:331</a></div>
+                                </td>
+                            </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, OnInit } from &#x27;@angular/core&#x27;;
+import { CommonModule, CurrencyPipe, DatePipe, DecimalPipe } from &#x27;@angular/common&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+import { catchError, forkJoin, of, timeout } from &#x27;rxjs&#x27;;
+import { Client, ClientService } from &#x27;../../../../core/services/RequetesServices/client.service&#x27;;
+import { ContractBillingService } from &#x27;../../../../core/services/RequetesServices/contract-billing.service&#x27;;
+import { EventService } from &#x27;../../../../core/services/RequetesServices/event.service&#x27;;
+import { OfferService } from &#x27;../../../../core/services/RequetesServices/offer.service&#x27;;
+import { ProgrammeService } from &#x27;../../../../core/services/RequetesServices/programme.service&#x27;;
+import { TrackingStatsService } from &#x27;../../../../core/services/RequetesServices/tracking-stats.service&#x27;;
+import { Auth } from &#x27;../../../../core/services/auth.service&#x27;;
+
+/**
+ * Interface représentant une alerte opérationnelle pour le coach.
+ */
+interface CoachAlert {
+  /** Niveau de sévérité de l&#x27;alerte */
+  level: &#x27;critical&#x27; | &#x27;warning&#x27; | &#x27;info&#x27;;
+  /** Titre synthétique de l&#x27;alerte */
+  title: string;
+  /** Description détaillée de l&#x27;événement */
+  detail: string;
+}
+
+interface RevenueTrendPoint {
+  label: string;
+  value: number;
+  height: number;
+}
+
+interface SessionMixItem {
+  label: string;
+  count: number;
+  share: number;
+  tone: &#x27;collective&#x27; | &#x27;individual&#x27; | &#x27;blocked&#x27;;
+}
+
+/**
+ * Composant Tableau de bord du Coach (Dashboard).
+ * * @description
+ * Ce composant constitue la page d&#x27;accueil de l&#x27;espace Coach. Il agrège les données 
+ * de multiples services pour offrir une vue d&#x27;ensemble sur :
+ * 1. **Indicateurs de performance** (Revenus, Taux d&#x27;occupation, Rétention).
+ * 2. **Prochaines séances** programmées.
+ * 3. **Système d&#x27;alertes** (Contrats expirant bientôt, soldes de séances faibles).
+ * * Le composant filtre automatiquement toutes les données pour ne présenter que celles 
+ * rattachées à l&#x27;identifiant du coach connecté.
+ */
+@Component({
+  selector: &#x27;app-coach-dashboard&#x27;,
+  standalone: true,
+  imports: [CommonModule, RouterModule, CurrencyPipe, DecimalPipe, DatePipe],
+  templateUrl: &#x27;./coach-dashboard.html&#x27;,
+  styleUrls: [&#x27;./coach-dashboard.scss&#x27;]
+})
+export class CoachDashboard implements OnInit {
+  /** État de chargement global du tableau de bord */
+  loading &#x3D; true;
+  /** Identifiant unique du coach extrait de la session */
+  coachId: number | null &#x3D; null;
+
+  /** Objet regroupant les indicateurs clés de performance (KPI) */
+  stats &#x3D; {
+    weeklyRevenue: 0,
+    monthlyRevenue: 0,
+    yearlyRevenue: 0,
+    occupancyRate: 0,
+    activeClients: 0,
+    retentionRate: 0,
+    averageBasket: 0,
+    digitalProgramSales: 0,
+  };
+
+  /** Liste des clients rattachés au coach */
+  clients: Client[] &#x3D; [];
+  /** Catalogue des offres du coach */
+  offers: any[] &#x3D; [];
+  /** Historique des contrats liés à la clientèle du coach */
+  contracts: any[] &#x3D; [];
+  /** Liste des programmes d&#x27;entraînement créés */
+  programmes: any[] &#x3D; [];
+  /** Les 5 prochaines séances à venir chronologiquement */
+  upcomingEvents: any[] &#x3D; [];
+  /** Liste des notifications prioritaires générées */
+  alerts: CoachAlert[] &#x3D; [];
+  revenueTrend: RevenueTrendPoint[] &#x3D; [];
+  sessionMix: SessionMixItem[] &#x3D; [];
+
+  constructor(
+    private authService: Auth,
+    private trackingStatsService: TrackingStatsService,
+    private clientService: ClientService,
+    private eventService: EventService,
+    private offerService: OfferService,
+    private programmeService: ProgrammeService,
+    private contractBillingService: ContractBillingService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  /**
+   * Initialisation : Récupère le profil utilisateur pour obtenir le coachId 
+   * et lance le chargement des données.
+   */
+  ngOnInit(): void {
+    this.authService.getProfile().subscribe({
+      next: (profile) &#x3D;&gt; {
+        this.coachId &#x3D; profile.userId;
+        this.loadDashboard();
+      },
+      error: () &#x3D;&gt; {
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  /**
+   * Orchestre le chargement de toutes les données du dashboard.
+   * * @description
+   * Utilise &#x60;forkJoin&#x60; pour exécuter 6 requêtes API en parallèle. Chaque requête est 
+   * protégée par un timeout et une valeur de repli pour garantir l&#x27;affichage même 
+   * en cas d&#x27;échec partiel d&#x27;un service.
+   * @private
+   */
+  private loadDashboard(): void {
+    forkJoin({
+      dashboard: this.withTimeout(this.trackingStatsService.getCoachDashboardStats(), {}),
+      clients: this.withTimeout(this.clientService.getClients(), []),
+      events: this.withTimeout(this.eventService.getEvents(), []),
+      offers: this.withTimeout(this.offerService.getAllAdmin(), []),
+      programmes: this.withTimeout(this.programmeService.getProgrammes(), []),
+      contracts: this.withTimeout(this.contractBillingService.getContracts(), []),
+    }).subscribe({
+      next: (data: any) &#x3D;&gt; {
+        const clients &#x3D; this.ensureArray(data.clients);
+        const offers &#x3D; this.ensureArray(data.offers);
+        const programmes &#x3D; this.ensureArray(data.programmes);
+        const contracts &#x3D; this.ensureArray(data.contracts);
+        const events &#x3D; this.ensureArray(data.events);
+
+        // Filtrage des données par périmètre Coach
+        this.clients &#x3D; this.filterClientsForCoach(clients);
+        this.offers &#x3D; this.filterOffersForCoach(offers);
+        this.programmes &#x3D; this.filterProgrammesForCoach(programmes);
+        this.contracts &#x3D; this.filterContractsForCoach(contracts);
+
+        // Traitement du planning
+        const filteredEvents &#x3D; this.filterEventsForCoach(events);
+        this.upcomingEvents &#x3D; filteredEvents
+          .filter((event: any) &#x3D;&gt; new Date(event.start_time).getTime() &gt;&#x3D; Date.now())
+          .sort((a: any, b: any) &#x3D;&gt; new Date(a.start_time).getTime() - new Date(b.start_time).getTime())
+          .slice(0, 5);
+
+        // Calcul final des indicateurs et alertes
+        this.computeStats(filteredEvents);
+
+        this.buildAlerts();
+        
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; {
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  /** Filtre la liste des clients pour ne garder que ceux suivis par le coach connecté. @private */
+  private filterClientsForCoach(clients: Client[]): Client[] {
+    if (!this.coachId) return clients;
+    return clients.filter((client) &#x3D;&gt; !client.coach?.id || client.coach.id &#x3D;&#x3D;&#x3D; this.coachId);
+  }
+
+  /** Filtre les événements d&#x27;agenda rattachés au coach. @private */
+  private filterEventsForCoach(events: any[]): any[] {
+    if (!this.coachId) return events;
+    return events.filter((event) &#x3D;&gt; !event.coach_id || event.coach_id &#x3D;&#x3D;&#x3D; this.coachId);
+  }
+
+  /** Filtre les offres commerciales créées par le coach. @private */
+  private filterOffersForCoach(offers: any[]): any[] {
+    if (!this.coachId) return offers;
+    return offers.filter((offer) &#x3D;&gt; !offer.coach_id || offer.coach_id &#x3D;&#x3D;&#x3D; this.coachId);
+  }
+
+  /** Filtre les programmes d&#x27;entraînement appartenant au coach. @private */
+  private filterProgrammesForCoach(programmes: any[]): any[] {
+    if (!this.coachId) return programmes;
+    return programmes.filter((programme) &#x3D;&gt; !programme.coach_id || programme.coach_id &#x3D;&#x3D;&#x3D; this.coachId);
+  }
+
+  /** Filtre les contrats en fonction de la liste des clients filtrés. @private */
+  private filterContractsForCoach(contracts: any[]): any[] {
+    const clientIds &#x3D; new Set(this.clients.map((client) &#x3D;&gt; client.user_id));
+    return contracts.filter((contract) &#x3D;&gt; clientIds.has(contract.client_id));
+  }
+
+  /**
+   * Calcule les statistiques financières et opérationnelles.
+   * * @description
+   * En complément des données reçues du service &#x60;TrackingStats&#x60;, cette méthode 
+   * effectue des calculs manuels sur les contrats et les événements pour 
+   * assurer des stats fraîches (Revenu, Taux de rétention, Panier moyen).
+   * @private
+   */
+  private computeStats(events: any[]): void {
+    const now &#x3D; new Date();
+    const weekAgo &#x3D; new Date(now); weekAgo.setDate(now.getDate() - 7);
+    const monthAgo &#x3D; new Date(now); monthAgo.setMonth(now.getMonth() - 1);
+    const yearAgo &#x3D; new Date(now); yearAgo.setFullYear(now.getFullYear() - 1);
+
+
+    /** Helper pour calculer le revenu sur une période donnée à partir des contrats */
+    const billableContracts &#x3D; this.contracts.filter((contract) &#x3D;&gt; this.isBillableContract(contract));
+    const revenueFromContracts &#x3D; (since: Date) &#x3D;&gt;
+      billableContracts
+        .filter((contract) &#x3D;&gt; new Date(contract.date_achat).getTime() &gt;&#x3D; since.getTime())
+        .reduce((sum, contract) &#x3D;&gt; sum + this.getOfferPrice(contract.offer), 0);
+
+    const reservableEvents &#x3D; events.filter((event) &#x3D;&gt; this.isReservableEvent(event));
+    const totalCapacity &#x3D; reservableEvents.reduce((sum, event) &#x3D;&gt; sum + Number(event.max_participants || 0), 0);
+    const totalBookings &#x3D; reservableEvents.reduce((sum, event) &#x3D;&gt; sum + this.getConfirmedBookingCount(event), 0);
+
+    const activeClientIds &#x3D; new Set(
+      this.contracts
+        .filter((contract) &#x3D;&gt; this.isActiveContract(contract))
+        .map((contract) &#x3D;&gt; Number(contract.client_id || contract.client?.id || 0))
+        .filter(Boolean),
+    );
+
+    const contractsByClient &#x3D; new Map&lt;number, number&gt;();
+    for (const contract of billableContracts) {
+      const clientId &#x3D; Number(contract.client_id || contract.client?.id || 0);
+      if (!clientId) {
+        continue;
+      }
+      contractsByClient.set(clientId, (contractsByClient.get(clientId) || 0) + 1);
+    }
+
+    const repeatClients &#x3D; Array.from(contractsByClient.values()).filter((count) &#x3D;&gt; count &gt;&#x3D; 2).length;
+    const digitalContracts &#x3D; billableContracts.filter((contract) &#x3D;&gt; contract.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;programme_digital&#x27;).length;
+    const totalRevenueAllTime &#x3D; billableContracts.reduce((sum, contract) &#x3D;&gt; sum + this.getOfferPrice(contract.offer), 0);
+
+    this.stats.weeklyRevenue &#x3D; revenueFromContracts(weekAgo);
+    this.stats.monthlyRevenue &#x3D; revenueFromContracts(monthAgo);
+    this.stats.yearlyRevenue &#x3D; revenueFromContracts(yearAgo);
+    this.stats.occupancyRate &#x3D; totalCapacity ? (totalBookings / totalCapacity) * 100 : 0;
+    this.stats.activeClients &#x3D; activeClientIds.size;
+    this.stats.retentionRate &#x3D; contractsByClient.size ? (repeatClients / contractsByClient.size) * 100 : 0;
+    this.stats.averageBasket &#x3D; billableContracts.length ? totalRevenueAllTime / billableContracts.length : 0;
+    this.stats.digitalProgramSales &#x3D; digitalContracts;
+    this.revenueTrend &#x3D; this.buildRevenueTrend(billableContracts);
+    this.sessionMix &#x3D; this.buildSessionMix(
+      events.filter((event) &#x3D;&gt;
+        this.isReservableEvent(event) &amp;&amp; new Date(event.start_time).getTime() &gt;&#x3D; Date.now(),
+      ),
+    );
+  }
+
+  /**
+   * Analyse les contrats et le contenu pour générer des alertes opérationnelles.
+   * * @description
+   * - Alertes critiques : Contrats expirant sous 14 jours.
+   * - Alertes warnings : Clients ayant moins de 2 séances restantes.
+   * - Alertes info : Présence de contenu non publié.
+   * @private
+   */
+  private buildAlerts(): void {
+    const expiringContracts &#x3D; this.contracts.filter((contract) &#x3D;&gt; {
+      if (!contract.date_expiration) return false;
+      const daysLeft &#x3D; Math.ceil((new Date(contract.date_expiration).getTime() - Date.now()) / 86400000);
+      return daysLeft &gt;&#x3D; 0 &amp;&amp; daysLeft &lt;&#x3D; 14;
+    });
+
+    const almostEmptyContracts &#x3D; this.contracts.filter(
+      (contract) &#x3D;&gt; Number(contract.seances_restantes ?? 0) &gt; 0 &amp;&amp; Number(contract.seances_restantes) &lt;&#x3D; 2,
+    );
+
+    const unpublishedContent &#x3D; this.programmes.filter((programme) &#x3D;&gt; !programme.is_public).length;
+
+    this.alerts &#x3D; [
+      ...expiringContracts.slice(0, 3).map((contract) &#x3D;&gt; ({
+        level: &#x27;critical&#x27; as const,
+        title: &#x60;Expiration proche: ${contract.offer?.name || &#x27;contrat&#x27;}&#x60;,
+        detail: &#x60;${contract.client?.prenom || &#x27;Client&#x27;} expire le ${contract.date_expiration}.&#x60;,
+      })),
+      ...almostEmptyContracts.slice(0, 2).map((contract) &#x3D;&gt; ({
+        level: &#x27;warning&#x27; as const,
+        title: &#x60;Solde faible: ${contract.offer?.name || &#x27;pack&#x27;}&#x60;,
+        detail: &#x60;${contract.seances_restantes} seance(s) restante(s) pour ${contract.client?.prenom || &#x27;un client&#x27;}.&#x60;,
+      })),
+    ];
+
+    if (!this.alerts.length) {
+      this.alerts.push({
+        level: &#x27;info&#x27;,
+        title: &#x27;Alerte operationnelle&#x27;,
+        detail: unpublishedContent
+          ? &#x60;${unpublishedContent} programme(s) restent en prive avant diffusion.&#x60;
+          : &#x27;Aucune expiration critique detectee cette semaine.&#x27;,
+      });
+    }
+  }
+
+  /** Retourne le prix d&#x27;une offre. @private */
+  private getOfferPrice(offer: any): number {
+    return Number(offer?.price || 0);
+  }
+
+  /** Encapsule un Observable avec un timeout et un repli en cas d&#x27;erreur. @private */
+  formatEventType(type: string | null | undefined): string {
+    switch (type) {
+      case &#x27;seance_individuelle&#x27;:
+        return &#x27;Seance individuelle&#x27;;
+      case &#x27;seance_collective&#x27;:
+        return &#x27;Seance collective&#x27;;
+      case &#x27;indisponibilite&#x27;:
+        return &#x27;Indisponibilite&#x27;;
+      case &#x27;conge&#x27;:
+        return &#x27;Conge&#x27;;
+      default:
+        return type || &#x27;Type inconnu&#x27;;
+    }
+  }
+
+  showEventLocation(event: any): boolean {
+    return ![&#x27;indisponibilite&#x27;, &#x27;conge&#x27;].includes(String(event?.type_event || &#x27;&#x27;));
+  }
+
+  get occupancyRingOffset(): number {
+    const safeRate &#x3D; Math.max(0, Math.min(100, Number(this.stats.occupancyRate || 0)));
+    const circumference &#x3D; 2 * Math.PI * 52;
+    return circumference - (safeRate / 100) * circumference;
+  }
+
+  private isBillableContract(contract: any): boolean {
+    return contract?.statut !&#x3D;&#x3D; &#x27;annule&#x27;;
+  }
+
+  private isActiveContract(contract: any): boolean {
+    return [&#x27;actif&#x27;, &#x27;epuise&#x27;].includes(String(contract?.statut || &#x27;&#x27;));
+  }
+
+  private isReservableEvent(event: any): boolean {
+    return [&#x27;seance_individuelle&#x27;, &#x27;seance_collective&#x27;].includes(String(event?.type_event || &#x27;&#x27;));
+  }
+
+  private getConfirmedBookingCount(event: any): number {
+    if (!Array.isArray(event?.bookings)) {
+      return Number(event?.confirmed_bookings || event?.current_bookings || 0);
+    }
+
+    return event.bookings.filter((booking: any) &#x3D;&gt;
+      [&#x27;confirme&#x27;, &#x27;realise&#x27;].includes(String(booking?.statut || &#x27;&#x27;)),
+    ).length;
+  }
+
+  private buildRevenueTrend(contracts: any[]): RevenueTrendPoint[] {
+    const monthLabels &#x3D; [&#x27;Jan&#x27;, &#x27;Fev&#x27;, &#x27;Mar&#x27;, &#x27;Avr&#x27;, &#x27;Mai&#x27;, &#x27;Juin&#x27;, &#x27;Juil&#x27;, &#x27;Aou&#x27;, &#x27;Sep&#x27;, &#x27;Oct&#x27;, &#x27;Nov&#x27;, &#x27;Dec&#x27;];
+    const now &#x3D; new Date();
+    const buckets: Array&lt;{ label: string; key: string; value: number }&gt; &#x3D; [];
+
+    for (let offset &#x3D; 5; offset &gt;&#x3D; 0; offset -&#x3D; 1) {
+      const date &#x3D; new Date(now.getFullYear(), now.getMonth() - offset, 1);
+      const year &#x3D; date.getFullYear();
+      const month &#x3D; date.getMonth();
+      buckets.push({
+        label: monthLabels[month],
+        key: &#x60;${year}-${month}&#x60;,
+        value: 0,
+      });
+    }
+
+    for (const contract of contracts) {
+      const purchaseDate &#x3D; new Date(contract.date_achat);
+      const bucketKey &#x3D; &#x60;${purchaseDate.getFullYear()}-${purchaseDate.getMonth()}&#x60;;
+      const bucket &#x3D; buckets.find((item) &#x3D;&gt; item.key &#x3D;&#x3D;&#x3D; bucketKey);
+      if (bucket) {
+        bucket.value +&#x3D; this.getOfferPrice(contract.offer);
+      }
+    }
+
+    const maxValue &#x3D; Math.max(...buckets.map((item) &#x3D;&gt; item.value), 0);
+
+    return buckets.map((bucket) &#x3D;&gt; ({
+      label: bucket.label,
+      value: bucket.value,
+      height: maxValue ? Math.max(14, (bucket.value / maxValue) * 100) : 14,
+    }));
+  }
+
+  private buildSessionMix(events: any[]): SessionMixItem[] {
+    const definitions: Array&lt;{ label: string; type: string; tone: SessionMixItem[&#x27;tone&#x27;] }&gt; &#x3D; [
+      { label: &#x27;Collectives&#x27;, type: &#x27;seance_collective&#x27;, tone: &#x27;collective&#x27; },
+      { label: &#x27;Individuelles&#x27;, type: &#x27;seance_individuelle&#x27;, tone: &#x27;individual&#x27; },
+    ];
+
+    const total &#x3D; events.length || 1;
+
+    return definitions.map((definition) &#x3D;&gt; {
+      const count &#x3D; events.filter((event) &#x3D;&gt; String(event?.type_event || &#x27;&#x27;) &#x3D;&#x3D;&#x3D; definition.type).length;
+      return {
+        label: definition.label,
+        count,
+        share: (count / total) * 100,
+        tone: definition.tone,
+      };
+    });
+  }
+
+  private withTimeout&lt;T&gt;(source$: any, fallback: T) {
+    return source$.pipe(
+      timeout(8000),
+      catchError(() &#x3D;&gt; of(fallback)),
+    );
+  }
+
+  /** Sécurise le type array d&#x27;une valeur inconnue. @private */
+  private ensureArray(value: unknown): any[] {
+    return Array.isArray(value) ? value : [];
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">@if (loading) {
+  &lt;section class&#x3D;&quot;state-card&quot;&gt;
+    &lt;h1&gt;Chargement du cockpit coach...&lt;/h1&gt;
+    &lt;p&gt;Consolidation du CRM, de l&#x27;agenda, des ventes et du contenu.&lt;/p&gt;
+  &lt;/section&gt;
+} @else {
+  &lt;section class&#x3D;&quot;dashboard-shell&quot;&gt;
+    &lt;section class&#x3D;&quot;kpi-grid&quot;&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;CA 7 jours&lt;/span&gt;
+        &lt;strong&gt;{{ stats.weeklyRevenue | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;CA 30 jours&lt;/span&gt;
+        &lt;strong&gt;{{ stats.monthlyRevenue | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;CA annuel&lt;/span&gt;
+        &lt;strong&gt;{{ stats.yearlyRevenue | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;Taux de remplissage&lt;/span&gt;
+        &lt;strong&gt;{{ stats.occupancyRate | number:&#x27;1.0-0&#x27; }}%&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;Clients actifs&lt;/span&gt;
+        &lt;strong&gt;{{ stats.activeClients }}&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;Fidelisation&lt;/span&gt;
+        &lt;strong&gt;{{ stats.retentionRate | number:&#x27;1.0-0&#x27; }}%&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;Panier moyen&lt;/span&gt;
+        &lt;strong&gt;{{ stats.averageBasket | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;Programmes digitaux vendus&lt;/span&gt;
+        &lt;strong&gt;{{ stats.digitalProgramSales }}&lt;/strong&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;section class&#x3D;&quot;visual-grid&quot;&gt;
+      &lt;article class&#x3D;&quot;panel-card trend-card&quot;&gt;
+        &lt;div class&#x3D;&quot;panel-head&quot;&gt;
+          &lt;h2&gt;CA 6 derniers mois&lt;/h2&gt;
+          &lt;span class&#x3D;&quot;panel-caption&quot;&gt;{{ stats.yearlyRevenue | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;trend-chart&quot;&gt;
+          @for (point of revenueTrend; track point.label) {
+            &lt;div class&#x3D;&quot;trend-col&quot;&gt;
+              &lt;span class&#x3D;&quot;trend-value&quot;&gt;{{ point.value | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/span&gt;
+              &lt;div class&#x3D;&quot;trend-bar-shell&quot;&gt;
+                &lt;div class&#x3D;&quot;trend-bar&quot; [style.height.%]&#x3D;&quot;point.height&quot;&gt;&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;span class&#x3D;&quot;trend-label&quot;&gt;{{ point.label }}&lt;/span&gt;
+            &lt;/div&gt;
+          }
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;panel-card occupancy-card&quot;&gt;
+        &lt;div class&#x3D;&quot;panel-head&quot;&gt;
+          &lt;h2&gt;Remplissage&lt;/h2&gt;
+          &lt;span class&#x3D;&quot;panel-caption&quot;&gt;{{ stats.occupancyRate | number:&#x27;1.0-0&#x27; }}%&lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;occupancy-visual&quot;&gt;
+          &lt;svg viewBox&#x3D;&quot;0 0 140 140&quot; class&#x3D;&quot;occupancy-ring&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+            &lt;circle class&#x3D;&quot;ring-track&quot; cx&#x3D;&quot;70&quot; cy&#x3D;&quot;70&quot; r&#x3D;&quot;52&quot;&gt;&lt;/circle&gt;
+            &lt;circle
+              class&#x3D;&quot;ring-progress&quot;
+              cx&#x3D;&quot;70&quot;
+              cy&#x3D;&quot;70&quot;
+              r&#x3D;&quot;52&quot;
+              [style.stroke-dashoffset]&#x3D;&quot;occupancyRingOffset&quot;
+            &gt;&lt;/circle&gt;
+          &lt;/svg&gt;
+          &lt;div class&#x3D;&quot;ring-center&quot;&gt;
+            &lt;strong&gt;{{ stats.occupancyRate | number:&#x27;1.0-0&#x27; }}%&lt;/strong&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;panel-card mix-card&quot;&gt;
+        &lt;div class&#x3D;&quot;panel-head&quot;&gt;
+          &lt;h2&gt;Repartition des futures seances&lt;/h2&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;mix-stack&quot;&gt;
+          @for (item of sessionMix; track item.label) {
+            &lt;div class&#x3D;&quot;mix-row&quot;&gt;
+              &lt;div class&#x3D;&quot;mix-meta&quot;&gt;
+                &lt;strong&gt;{{ item.label }}&lt;/strong&gt;
+                &lt;span&gt;{{ item.count }} creneau(x)&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;div class&#x3D;&quot;mix-bar-shell&quot;&gt;
+                &lt;div class&#x3D;&quot;mix-bar&quot; [class.collective]&#x3D;&quot;item.tone &#x3D;&#x3D;&#x3D; &#x27;collective&#x27;&quot; [class.individual]&#x3D;&quot;item.tone &#x3D;&#x3D;&#x3D; &#x27;individual&#x27;&quot; [class.blocked]&#x3D;&quot;item.tone &#x3D;&#x3D;&#x3D; &#x27;blocked&#x27;&quot; [style.width.%]&#x3D;&quot;item.share&quot;&gt;&lt;/div&gt;
+              &lt;/div&gt;
+              &lt;span class&#x3D;&quot;mix-share&quot;&gt;{{ item.share | number:&#x27;1.0-0&#x27; }}%&lt;/span&gt;
+            &lt;/div&gt;
+          }
+        &lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;section class&#x3D;&quot;content-grid&quot;&gt;
+      &lt;article class&#x3D;&quot;panel-card alerts&quot;&gt;
+        &lt;div class&#x3D;&quot;panel-head&quot;&gt;
+          &lt;h2&gt;Alertes automatiques&lt;/h2&gt;
+          &lt;a routerLink&#x3D;&quot;/coach/billing&quot;&gt;Voir les contrats&lt;/a&gt;
+        &lt;/div&gt;
+
+        @for (alert of alerts; track alert.title) {
+          &lt;div class&#x3D;&quot;alert-row&quot; [class.critical]&#x3D;&quot;alert.level &#x3D;&#x3D;&#x3D; &#x27;critical&#x27;&quot; [class.warning]&#x3D;&quot;alert.level &#x3D;&#x3D;&#x3D; &#x27;warning&#x27;&quot;&gt;
+            &lt;strong&gt;{{ alert.title }}&lt;/strong&gt;
+            &lt;p&gt;{{ alert.detail }}&lt;/p&gt;
+          &lt;/div&gt;
+        }
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;panel-card&quot;&gt;
+        &lt;div class&#x3D;&quot;panel-head&quot;&gt;
+          &lt;h2&gt;Agenda proche&lt;/h2&gt;
+          &lt;a routerLink&#x3D;&quot;/coach/agenda&quot;&gt;Gerer le calendrier&lt;/a&gt;
+        &lt;/div&gt;
+
+        @if (!upcomingEvents.length) {
+          &lt;p class&#x3D;&quot;empty-state&quot;&gt;Aucune seance planifiee a venir.&lt;/p&gt;
+        } @else {
+          &lt;div class&#x3D;&quot;mini-table&quot;&gt;
+            @for (event of upcomingEvents; track event.id) {
+              &lt;div class&#x3D;&quot;mini-row&quot;&gt;
+                &lt;div&gt;
+                  &lt;strong&gt;{{ event.titre }}&lt;/strong&gt;
+                  &lt;p&gt;
+                    {{ formatEventType(event.type_event) }}
+                    @if (showEventLocation(event)) {
+                      - {{ event.lieu || &#x27;Lieu a confirmer&#x27; }}
+                    }
+                  &lt;/p&gt;
+                &lt;/div&gt;
+                &lt;span&gt;{{ event.start_time | date:&#x27;dd/MM HH:mm&#x27; }}&lt;/span&gt;
+              &lt;/div&gt;
+            }
+          &lt;/div&gt;
+        }
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;panel-card&quot;&gt;
+        &lt;div class&#x3D;&quot;panel-head&quot;&gt;
+          &lt;h2&gt;Catalogue coach&lt;/h2&gt;
+          &lt;a routerLink&#x3D;&quot;/coach/exercises&quot;&gt;Produire du contenu&lt;/a&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;summary-stack&quot;&gt;
+          &lt;div&gt;
+            &lt;strong&gt;{{ offers.length }}&lt;/strong&gt;
+            &lt;span&gt;offres actives ou administrees&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;strong&gt;{{ programmes.length }}&lt;/strong&gt;
+            &lt;span&gt;programmes disponibles&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div&gt;
+            &lt;strong&gt;{{ contracts.length }}&lt;/strong&gt;
+            &lt;span&gt;contrats suivis&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  &lt;/section&gt;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./coach-dashboard.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.dashboard-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.state-card,
+.panel-card,
+.kpi-card {
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 24px 60px -48px rgba(15, 23, 42, 0.35);
+}
+
+.state-card,
+.panel-card,
+.kpi-card {
+  padding: 1.25rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+
+  span {
+    color: #64748b;
+  }
+
+  strong {
+    font-size: 1.8rem;
+    color: #0f172a;
+  }
+}
+
+.visual-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 1fr;
+  gap: 1rem;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.9fr;
+  gap: 1rem;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+
+  h2,
+  a {
+    margin: 0;
+  }
+
+  a {
+    color: #0f6cbd;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.panel-caption {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.trend-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+  min-height: 220px;
+}
+
+.trend-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trend-value,
+.trend-label {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.trend-bar-shell {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 130px;
+  padding: 0.4rem;
+  border-radius: 1rem;
+  background: linear-gradient(180deg, #eff6ff, #f8fafc);
+}
+
+.trend-bar {
+  width: 100%;
+  border-radius: 0.85rem;
+  background: linear-gradient(180deg, #0f6cbd, #0f766e);
+}
+
+.occupancy-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.occupancy-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+}
+
+.occupancy-ring {
+  width: 180px;
+  height: 180px;
+  transform: rotate(-90deg);
+}
+
+.ring-track,
+.ring-progress {
+  fill: none;
+  stroke-width: 12;
+}
+
+.ring-track {
+  stroke: #e2e8f0;
+}
+
+.ring-progress {
+  stroke: url(#occupancyGradient);
+  stroke: #0f6cbd;
+  stroke-linecap: round;
+  stroke-dasharray: calc(2 * 3.141592653589793 * 52);
+  transition: stroke-dashoffset 240ms ease;
+}
+
+.ring-center {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+
+  strong {
+    font-size: 2rem;
+    color: #0f172a;
+  }
+}
+
+.ring-label {
+  margin: 0;
+  text-align: center;
+  color: #64748b;
+  font-weight: 700;
+}
+
+.mix-stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.mix-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 48px;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.mix-meta {
+  strong,
+  span {
+    display: block;
+  }
+
+  span {
+    margin-top: 0.2rem;
+    color: #64748b;
+    font-size: 0.9rem;
+  }
+}
+
+.mix-bar-shell {
+  overflow: hidden;
+  height: 14px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.mix-bar {
+  height: 100%;
+  border-radius: inherit;
+
+  &amp;.collective {
+    background: linear-gradient(135deg, #0f6cbd, #38bdf8);
+  }
+
+  &amp;.individual {
+    background: linear-gradient(135deg, #0f766e, #34d399);
+  }
+
+  &amp;.blocked {
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+  }
+}
+
+.mix-share {
+  text-align: right;
+  font-weight: 700;
+  color: #475569;
+}
+
+.alert-row {
+  padding: 1rem;
+  border-radius: 1rem;
+  background: #eff6ff;
+
+  &amp; + .alert-row {
+    margin-top: 0.75rem;
+  }
+
+  &amp;.critical {
+    background: #fef2f2;
+  }
+
+  &amp;.warning {
+    background: #fff7ed;
+  }
+
+  strong,
+  p {
+    margin: 0;
+  }
+
+  p {
+    margin-top: 0.4rem;
+    color: #475569;
+  }
+}
+
+.mini-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mini-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+
+  strong,
+  p,
+  span {
+    margin: 0;
+  }
+
+  p {
+    margin-top: 0.35rem;
+    color: #64748b;
+  }
+
+  span {
+    white-space: nowrap;
+    font-weight: 700;
+    color: #0f6cbd;
+  }
+}
+
+.summary-stack {
+  display: grid;
+  gap: 0.75rem;
+
+  div {
+    padding: 1rem;
+    border-radius: 1rem;
+    background: #f8fafc;
+  }
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    font-size: 1.8rem;
+    color: #0f172a;
+  }
+
+  span {
+    margin-top: 0.35rem;
+    color: #64748b;
+  }
+}
+
+.empty-state {
+  color: #64748b;
+}
+
+@media (max-width: 1180px) {
+  .kpi-grid,
+  .visual-grid,
+  .content-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .visual-grid,
+  .content-grid,
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trend-chart {
+    gap: 0.45rem;
+  }
+
+  .mix-row {
+    grid-template-columns: 1fr;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div>@if (loading) {  <section class="state-card">    <h1>Chargement du cockpit coach...</h1>    <p>Consolidation du CRM, de l\'agenda, des ventes et du contenu.</p>  </section>} @else {  <section class="dashboard-shell">    <section class="kpi-grid">      <article class="kpi-card">        <span>CA 7 jours</span>        <strong>{{ stats.weeklyRevenue | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>      </article>      <article class="kpi-card">        <span>CA 30 jours</span>        <strong>{{ stats.monthlyRevenue | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>      </article>      <article class="kpi-card">        <span>CA annuel</span>        <strong>{{ stats.yearlyRevenue | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>      </article>      <article class="kpi-card">        <span>Taux de remplissage</span>        <strong>{{ stats.occupancyRate | number:\'1.0-0\' }}%</strong>      </article>      <article class="kpi-card">        <span>Clients actifs</span>        <strong>{{ stats.activeClients }}</strong>      </article>      <article class="kpi-card">        <span>Fidelisation</span>        <strong>{{ stats.retentionRate | number:\'1.0-0\' }}%</strong>      </article>      <article class="kpi-card">        <span>Panier moyen</span>        <strong>{{ stats.averageBasket | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>      </article>      <article class="kpi-card">        <span>Programmes digitaux vendus</span>        <strong>{{ stats.digitalProgramSales }}</strong>      </article>    </section>    <section class="visual-grid">      <article class="panel-card trend-card">        <div class="panel-head">          <h2>CA 6 derniers mois</h2>          <span class="panel-caption">{{ stats.yearlyRevenue | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</span>        </div>        <div class="trend-chart">          @for (point of revenueTrend; track point.label) {            <div class="trend-col">              <span class="trend-value">{{ point.value | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</span>              <div class="trend-bar-shell">                <div class="trend-bar" [style.height.%]="point.height"></div>              </div>              <span class="trend-label">{{ point.label }}</span>            </div>          }        </div>      </article>      <article class="panel-card occupancy-card">        <div class="panel-head">          <h2>Remplissage</h2>          <span class="panel-caption">{{ stats.occupancyRate | number:\'1.0-0\' }}%</span>        </div>        <div class="occupancy-visual">          <svg viewBox="0 0 140 140" class="occupancy-ring" aria-hidden="true">            <circle class="ring-track" cx="70" cy="70" r="52"></circle>            <circle              class="ring-progress"              cx="70"              cy="70"              r="52"              [style.stroke-dashoffset]="occupancyRingOffset"            ></circle>          </svg>          <div class="ring-center">            <strong>{{ stats.occupancyRate | number:\'1.0-0\' }}%</strong>          </div>        </div>      </article>      <article class="panel-card mix-card">        <div class="panel-head">          <h2>Repartition des futures seances</h2>        </div>        <div class="mix-stack">          @for (item of sessionMix; track item.label) {            <div class="mix-row">              <div class="mix-meta">                <strong>{{ item.label }}</strong>                <span>{{ item.count }} creneau(x)</span>              </div>              <div class="mix-bar-shell">                <div class="mix-bar" [class.collective]="item.tone === \'collective\'" [class.individual]="item.tone === \'individual\'" [class.blocked]="item.tone === \'blocked\'" [style.width.%]="item.share"></div>              </div>              <span class="mix-share">{{ item.share | number:\'1.0-0\' }}%</span>            </div>          }        </div>      </article>    </section>    <section class="content-grid">      <article class="panel-card alerts">        <div class="panel-head">          <h2>Alertes automatiques</h2>          <a routerLink="/coach/billing">Voir les contrats</a>        </div>        @for (alert of alerts; track alert.title) {          <div class="alert-row" [class.critical]="alert.level === \'critical\'" [class.warning]="alert.level === \'warning\'">            <strong>{{ alert.title }}</strong>            <p>{{ alert.detail }}</p>          </div>        }      </article>      <article class="panel-card">        <div class="panel-head">          <h2>Agenda proche</h2>          <a routerLink="/coach/agenda">Gerer le calendrier</a>        </div>        @if (!upcomingEvents.length) {          <p class="empty-state">Aucune seance planifiee a venir.</p>        } @else {          <div class="mini-table">            @for (event of upcomingEvents; track event.id) {              <div class="mini-row">                <div>                  <strong>{{ event.titre }}</strong>                  <p>                    {{ formatEventType(event.type_event) }}                    @if (showEventLocation(event)) {                      - {{ event.lieu || \'Lieu a confirmer\' }}                    }                  </p>                </div>                <span>{{ event.start_time | date:\'dd/MM HH:mm\' }}</span>              </div>            }          </div>        }      </article>      <article class="panel-card">        <div class="panel-head">          <h2>Catalogue coach</h2>          <a routerLink="/coach/exercises">Produire du contenu</a>        </div>        <div class="summary-stack">          <div>            <strong>{{ offers.length }}</strong>            <span>offres actives ou administrees</span>          </div>          <div>            <strong>{{ programmes.length }}</strong>            <span>programmes disponibles</span>          </div>          <div>            <strong>{{ contracts.length }}</strong>            <span>contrats suivis</span>          </div>        </div>      </article>    </section>  </section>}</div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'CoachDashboard'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CoachDashboard.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

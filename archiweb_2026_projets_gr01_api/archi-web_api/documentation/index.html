@@ -1,0 +1,270 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web_api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">archi-web_api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content readme">
+                   <div class="content-data">
+
+
+<h1>🏋️‍♂️ PulseFit API - Backend (ArchiWeb 2026)</h1>
+<p>Bienvenue dans le dépôt du backend de <strong>PulseFit</strong>, la plateforme de gestion pour coachs sportifs. 
+Cette API RESTful est construite avec <strong>NestJS</strong> et gère la logique métier, la sécurité, et l&#39;accès aux données pour l&#39;ensemble des applications clientes (Admins, Coachs, Clients, Responsables).</p>
+<h2>Stack Technique</h2>
+<ul>
+<li><strong>Framework :</strong> NestJS (Node.js / TypeScript)</li>
+<li><strong>ORM :</strong> TypeORM</li>
+<li><strong>Base de données :</strong> MySQL (conteneurisée via Docker)</li>
+<li><strong>Migrations :</strong> Flyway (gestion stricte des versions de la base de données)</li>
+<li><strong>Authentification :</strong> JWT (JSON Web Tokens) &amp; Bcrypt</li>
+<li><strong>Documentation :</strong> Swagger / OpenAPI</li>
+</ul>
+<h2>Prérequis</h2>
+<p>Avant de commencer, assurez-vous d&#39;avoir installé les outils suivants sur votre machine :</p>
+<ul>
+<li><a href="https://nodejs.org/">Node.js</a> (v18 ou supérieur)</li>
+<li><a href="https://www.docker.com/products/docker-desktop">Docker Desktop</a> (actif et en cours d&#39;exécution)</li>
+<li><a href="https://git-scm.com/">Git</a></li>
+</ul>
+<h2>Installation &amp; Démarrage rapide</h2>
+<h3>1. Installation des dépendances</h3>
+<p>Placez-vous dans le dossier de l&#39;API et installez les paquets npm :</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm install</code></pre></div><h3>2. Configuration de l&#39;environnement</h3>
+<p>Créez un fichier <code>.env</code> à la racine du projet (au même niveau que <code>package.json</code>) en vous basant sur le fichier <code>.env.example</code> (s&#39;il existe), ou ajoutez les variables suivantes :</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-env">DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=votre_mot_de_passe
+DB_NAME=archiweb_db
+JWT_SECRET=votre_cle_secrete_tres_longue
+FRONT_PORT_EXTERNAL=4200</code></pre></div><h3>3. Lancement de l&#39;API</h3>
+<p>Pour lancer le serveur en mode développement (rechargement automatique à chaque modification) :</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm run start:dev</code></pre></div><p>L&#39;API sera accessible sur <code>http://localhost:3000</code>.</p>
+<h2>Gestion de la Base de Données (Docker &amp; Flyway)</h2>
+<p>Afin d&#39;assurer une traçabilité parfaite des évolutions de la base de données (pour l&#39;équipe de développement comme pour la production), nous utilisons <strong>Flyway</strong>.</p>
+<p>L&#39;infrastructure complète de la base de données est gérée via un dossier externe dédié aux scripts.</p>
+<h3>Outils à disposition (Dossier <code>scripts/</code>) :</h3>
+<ul>
+<li><strong><code>update_database</code></strong> : Exécute <code>docker-compose up db-updater</code>. Flyway lit le dossier <code>sql/</code> et applique les fichiers <code>V1__...</code>, <code>V2__...</code> séquentiellement pour mettre à jour la structure de la base sans perte de données.</li>
+<li><strong><code>backup_database</code></strong> : Lance une sauvegarde manuelle de la base de données en direct.</li>
+<li><strong><code>initDonneesTest</code></strong> : Injecte une migration <code>V3</code> contenant un <strong>jeu de données de test complet</strong> (Salles, Plannings, Réservations, Messages). <em>Idéal pour les tests et l&#39;évaluation du projet.</em></li>
+<li><strong><code>init_newBdD</code> (DANGER)</strong> : Procède à un <code>docker-compose down -v</code> pour détruire les volumes existants et recréer une base de données totalement vierge (auto-destruction du script après usage par mesure de sécurité).</li>
+</ul>
+<h2>Sécurité &amp; Gestion des Rôles</h2>
+<p>L&#39;API est hautement sécurisée. Chaque route sensible est protégée par un <code>JwtAuthGuard</code> et un système de contrôle d&#39;accès basé sur les rôles (<code>RolesGuard</code>).</p>
+<p>Les mots de passe en base de données sont systématiquement hachés via <strong>Bcrypt</strong>.</p>
+<h3>Les 5 Rôles du système :</h3>
+<ol>
+<li><strong>ADMIN (<code>role_id: 1</code>)</strong> : Accès total au système, gestion des utilisateurs, des configurations globales.</li>
+<li><strong>COACH (<code>role_id: 2</code>)</strong> : Gestion de son propre planning, de ses offres, et de ses clients.</li>
+<li><strong>CLIENT (<code>role_id: 3</code>)</strong> : Accès à son planning, réservation de séances, souscription aux contrats et messagerie.</li>
+<li><strong>PROSPECT (<code>role_id: 4</code>)</strong> : Compte limité en attente d&#39;inscription officielle (pas de contrat actif).</li>
+<li><strong>RESPONSABLE (<code>role_id: 5</code>)</strong> : Gestionnaire de salle(s). Vue globale sur les plannings et coachs de ses propres salles.</li>
+</ol>
+<blockquote>
+<p><strong>Données de test :</strong> Si vous avez utilisé le script d&#39;injection des données de test, tous les comptes par défaut utilisent le mot de passe : <code>123456</code>.</p>
+</blockquote>
+<h2>Documentation API (Swagger)</h2>
+<p>L&#39;API est entièrement documentée via Swagger. Une fois l&#39;API lancée, vous pouvez explorer toutes les routes, voir les schémas de données (DTOs) et tester les requêtes directement depuis votre navigateur.</p>
+<p><strong>Accéder à Swagger UI :</strong> <code>http://localhost:3000/api/docs</code> <em>(ou le chemin configuré dans le <code>main.ts</code>)</em></p>
+<p><em>Note : Pour tester les routes sécurisées depuis Swagger, générez d&#39;abord un token via la route <code>POST /auth/login</code>, puis utilisez le bouton &quot;Authorize&quot; en haut à droite en collant le token reçu.</em></p>
+<h2>Architecture des Modules Principaux</h2>
+<ul>
+<li><strong><code>AuthModule</code></strong> : Gestion du login, de la création de tokens JWT et des Guards de sécurité.</li>
+<li><strong><code>UsersModule</code></strong> : Gestion des comptes système et des identifiants de connexion.</li>
+<li><strong><code>ClientsModule</code></strong> : (CRM) Gestion des profils clients, des consentements RGPD et de l&#39;assignation aux coachs.</li>
+<li><strong><code>EventsModule</code></strong> : Cœur du planning. Gestion des séances (individuelles/collectives) et des réservations (<code>bookings</code>).</li>
+<li><strong><code>ChatModule</code></strong> : Système de messagerie interne bidirectionnelle entre les clients et leur équipe (coach/responsable).</li>
+<li><strong><code>ContractsModule</code></strong> : Suivi de la facturation, des abonnements et des packs de séances (catalogue d&#39;offres).</li>
+</ul>
+<h2>Contribution &amp; Bonnes Pratiques</h2>
+<ul>
+<li><strong>DTOs :</strong> Toute nouvelle donnée entrante doit être validée par un DTO (<code>class-validator</code>) pour prévenir les injections.</li>
+<li><strong>Relations TypeORM :</strong> Toujours faire attention aux contraintes <code>ON DELETE CASCADE</code> lors de la modification des entités.</li>
+<li><strong>Mises à jour Base de données :</strong> Interdiction de modifier les entités TypeORM sans créer le script de migration Flyway correspondant (<code>V_X__nom_de_la_modif.sql</code>).</li>
+</ul>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-none"></code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'readme';
+            var COMPODOC_CURRENT_PAGE_URL = 'index.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+       <script nomodule src="./js/menu-wc_es5.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

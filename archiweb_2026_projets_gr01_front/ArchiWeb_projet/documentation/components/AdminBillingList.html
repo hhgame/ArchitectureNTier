@@ -1,0 +1,1469 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminBillingList</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/components/admin-billing-list/admin-billing-list.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de consultation de l&#39;historique financier PulseFit.</p>
+<ul>
+<li>@description
+Permet à un administrateur de sélectionner un client spécifique pour consulter
+l&#39;intégralité de ses factures, d&#39;afficher les détails d&#39;une pièce comptable précise
+et de générer un export PDF officiel de la facture.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-billing-list</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-billing-list.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-billing-list.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#clientInvoices" >clientInvoices</a>
+                            </li>
+                            <li>
+                                <a href="#clients" >clients</a>
+                            </li>
+                            <li>
+                                <a href="#isInvoiceModalOpen" >isInvoiceModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#searchTerm" >searchTerm</a>
+                            </li>
+                            <li>
+                                <a href="#selectedClientId" >selectedClientId</a>
+                            </li>
+                            <li>
+                                <a href="#selectedInvoice" >selectedInvoice</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#decodeUtf8" >decodeUtf8</a>
+                            </li>
+                            <li>
+                                <a href="#downloadInvoicePDF" >downloadInvoicePDF</a>
+                            </li>
+                            <li>
+                                <a href="#loadClients" >loadClients</a>
+                            </li>
+                            <li>
+                                <a href="#loadHistory" >loadHistory</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#viewInvoiceDetails" >viewInvoiceDetails</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#filteredClients" >filteredClients</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(billingService: <a href="../injectables/ContractBillingService.html" target="_self">ContractBillingService</a>, clientService: <a href="../injectables/ClientService.html" target="_self">ClientService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:57</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant AdminBillingList.</p>
+<ul>
+<li>@param {ContractBillingService} billingService Service gérant les appels API liés à la facturation.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>billingService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ContractBillingService.html" target="_self" >ContractBillingService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant les appels API liés à la facturation.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>clientService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ClientService.html" target="_self" >ClientService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant les appels API liés aux clients.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service permettant de forcer la détection des changements d&#39;Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="decodeUtf8"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>decodeUtf8</b></span>
+                        <a href="#decodeUtf8"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>decodeUtf8(str: string | undefined)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="182"
+                                    class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Utilitaire privé pour décoder les chaînes de caractères UTF-8 mal formatées
+en provenance de la base de données.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>str</td>
+                                            <td>
+                                                        <code>string | undefined</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>La chaîne de caractères à décoder.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La chaîne décodée correctement, ou la chaîne originale en cas d&#39;erreur.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="downloadInvoicePDF"></a>
+                    <span class="name">
+                        <span ><b>downloadInvoicePDF</b></span>
+                        <a href="#downloadInvoicePDF"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>downloadInvoicePDF(invoice: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="146"
+                                    class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:146</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Génère et télécharge un document PDF professionnel pour la facture passée en paramètre
+en utilisant la librairie <code>jsPDF</code>.</p>
+<ul>
+<li>@param {any} invoice L&#39;objet contenant les données de la facture à exporter.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>invoice</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet contenant les données de la facture à exporter.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadClients"></a>
+                    <span class="name">
+                        <span ><b>loadClients</b></span>
+                        <a href="#loadClients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadClients()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="83"
+                                    class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:83</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge la liste complète des clients depuis l&#39;API pour alimenter la barre de recherche.
+Applique un décodage UTF-8 sur les noms et prénoms pour éviter les problèmes d&#39;affichage des accents.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadHistory"></a>
+                    <span class="name">
+                        <span ><b>loadHistory</b></span>
+                        <a href="#loadHistory"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadHistory()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère l&#39;historique complet des factures pour l&#39;adhérent sélectionné (<code>selectedClientId</code>).
+Met à jour la liste <code>clientInvoices</code> affichée dans le tableau.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="75"
+                                    class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Méthode du cycle de vie Angular appelée à l&#39;initialisation du composant.
+Déclenche le chargement initial de la liste des clients.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="viewInvoiceDetails"></a>
+                    <span class="name">
+                        <span ><b>viewInvoiceDetails</b></span>
+                        <a href="#viewInvoiceDetails"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>viewInvoiceDetails(invoiceId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="130"
+                                    class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:130</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère les détails spécifiques d&#39;une facture via l&#39;API et ouvre la modale de visualisation.</p>
+<ul>
+<li>@param {number} invoiceId L&#39;identifiant unique de la facture à consulter.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>invoiceId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;identifiant unique de la facture à consulter.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clientInvoices"></a>
+                    <span class="name">
+                        <span ><b>clientInvoices</b></span>
+                        <a href="#clientInvoices"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des factures associées au client actuellement sélectionné.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clients"></a>
+                    <span class="name">
+                        <span ><b>clients</b></span>
+                        <a href="#clients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste complète des clients récupérée depuis le backend, utilisée pour la recherche.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isInvoiceModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isInvoiceModalOpen</b></span>
+                        <a href="#isInvoiceModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:47</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle la visibilité de la modale des détails de la facture.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:42</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état de chargement global de la page.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchTerm"></a>
+                    <span class="name">
+                        <span ><b>searchTerm</b></span>
+                        <a href="#searchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:57</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Terme de recherche saisi par l&#39;utilisateur pour filtrer la liste des clients.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedClientId"></a>
+                    <span class="name">
+                        <span ><b>selectedClientId</b></span>
+                        <a href="#selectedClientId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:52</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant unique du client sélectionné dans le menu déroulant.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedInvoice"></a>
+                    <span class="name">
+                        <span ><b>selectedInvoice</b></span>
+                        <a href="#selectedInvoice"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:37</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contient les données détaillées de la facture sélectionnée pour l&#39;affichage dans la modale.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="filteredClients"></a>
+                        <span class="name"><b>filteredClients</b><a href="#filteredClients"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>filteredClients()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="106" class="link-to-prism">src/app/features/admin/components/admin-billing-list/admin-billing-list.ts:106</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Getter dynamique qui filtre la liste des clients en fonction du terme de recherche (<code>searchTerm</code>).</p>
+<ul>
+<li>@returns {any[]} Un tableau de clients filtré par nom ou prénom.</li>
+</ul>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>    <code>any[]</code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { ContractBillingService } from &#x27;../../../../core/services/RequetesServices/contract-billing.service&#x27;;
+import { ClientService } from &#x27;../../../../core/services/RequetesServices/client.service&#x27;;
+import jsPDF from &#x27;jspdf&#x27;;
+
+/**
+ * Composant de consultation de l&#x27;historique financier PulseFit.
+ * * @description
+ * Permet à un administrateur de sélectionner un client spécifique pour consulter 
+ * l&#x27;intégralité de ses factures, d&#x27;afficher les détails d&#x27;une pièce comptable précise 
+ * et de générer un export PDF officiel de la facture.
+ */
+@Component({
+  selector: &#x27;app-admin-billing-list&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: &#x27;./admin-billing-list.html&#x27;,
+  styleUrl: &#x27;./admin-billing-list.scss&#x27;
+})
+export class AdminBillingList implements OnInit {
+  
+  /** * Liste complète des clients récupérée depuis le backend, utilisée pour la recherche.
+   * @type {any[]} 
+   */
+  clients: any[] &#x3D; [];
+
+  /** * Liste des factures associées au client actuellement sélectionné.
+   * @type {any[]} 
+   */
+  clientInvoices: any[] &#x3D; [];
+
+  /** * Contient les données détaillées de la facture sélectionnée pour l&#x27;affichage dans la modale.
+   * @type {any | null} 
+   */
+  selectedInvoice: any &#x3D; null;
+
+  /** * Indicateur d&#x27;état de chargement global de la page.
+   * @type {boolean} 
+   */
+  loading: boolean &#x3D; true;
+
+  /** * Contrôle la visibilité de la modale des détails de la facture.
+   * @type {boolean} 
+   */
+  isInvoiceModalOpen: boolean &#x3D; false;
+
+  /** * Identifiant unique du client sélectionné dans le menu déroulant.
+   * @type {number | null} 
+   */
+  selectedClientId: number | null &#x3D; null;
+
+  /** * Terme de recherche saisi par l&#x27;utilisateur pour filtrer la liste des clients.
+   * @type {string} 
+   */
+  searchTerm: string &#x3D; &#x27;&#x27;;
+
+  /**
+   * Constructeur du composant AdminBillingList.
+   * * @param {ContractBillingService} billingService Service gérant les appels API liés à la facturation.
+   * @param {ClientService} clientService Service gérant les appels API liés aux clients.
+   * @param {ChangeDetectorRef} cdr Service permettant de forcer la détection des changements d&#x27;Angular.
+   */
+  constructor(
+    private billingService: ContractBillingService,
+    private clientService: ClientService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  /**
+   * Méthode du cycle de vie Angular appelée à l&#x27;initialisation du composant.
+   * Déclenche le chargement initial de la liste des clients.
+   */
+  ngOnInit(): void {
+    this.loadClients();
+  }
+
+  /**
+   * Charge la liste complète des clients depuis l&#x27;API pour alimenter la barre de recherche.
+   * Applique un décodage UTF-8 sur les noms et prénoms pour éviter les problèmes d&#x27;affichage des accents.
+   */
+  loadClients(): void {
+    this.loading &#x3D; true;
+    this.clientService.getClients().subscribe({
+      next: (data) &#x3D;&gt; {
+        this.clients &#x3D; data.map(c &#x3D;&gt; ({
+          ...c,
+          user: {
+            ...c.user,
+            prenom: this.decodeUtf8(c.user.prenom),
+            nom: this.decodeUtf8(c.user.nom)
+          }
+        }));
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; this.loading &#x3D; false
+    });
+  }
+
+  /**
+   * Getter dynamique qui filtre la liste des clients en fonction du terme de recherche (&#x60;searchTerm&#x60;).
+   * * @returns {any[]} Un tableau de clients filtré par nom ou prénom.
+   */
+  get filteredClients(): any[] {
+    if (!this.searchTerm) return this.clients;
+    return this.clients.filter(c &#x3D;&gt; 
+      c.user.nom.toLowerCase().includes(this.searchTerm.toLowerCase()) || 
+      c.user.prenom.toLowerCase().includes(this.searchTerm.toLowerCase())
+    );
+  }
+
+  /**
+   * Récupère l&#x27;historique complet des factures pour l&#x27;adhérent sélectionné (&#x60;selectedClientId&#x60;).
+   * Met à jour la liste &#x60;clientInvoices&#x60; affichée dans le tableau.
+   */
+  loadHistory(): void {
+    if (!this.selectedClientId) return;
+    this.billingService.getClientInvoices(this.selectedClientId).subscribe(data &#x3D;&gt; {
+      this.clientInvoices &#x3D; Array.isArray(data) ? data : [data];
+      this.cdr.detectChanges();
+    });
+  }
+
+  /**
+   * Récupère les détails spécifiques d&#x27;une facture via l&#x27;API et ouvre la modale de visualisation.
+   * * @param {number} invoiceId L&#x27;identifiant unique de la facture à consulter.
+   */
+  viewInvoiceDetails(invoiceId: number): void {
+    this.billingService.getInvoiceById(invoiceId).subscribe(data &#x3D;&gt; {
+      if (data.contract?.offer) {
+        data.contract.offer.name &#x3D; this.decodeUtf8(data.contract.offer.name);
+      }
+      this.selectedInvoice &#x3D; data;
+      this.isInvoiceModalOpen &#x3D; true;
+      this.cdr.detectChanges();
+    });
+  }
+
+  /**
+   * Génère et télécharge un document PDF professionnel pour la facture passée en paramètre
+   * en utilisant la librairie &#x60;jsPDF&#x60;.
+   * * @param {any} invoice L&#x27;objet contenant les données de la facture à exporter.
+   */
+  downloadInvoicePDF(invoice: any): void {
+    const doc &#x3D; new jsPDF();
+    
+    // Design du PDF
+    doc.setFillColor(15, 23, 42);
+    doc.rect(0, 0, 210, 40, &#x27;F&#x27;);
+    doc.setTextColor(255, 255, 255);
+    doc.setFontSize(22);
+    doc.text(&#x27;PulseFit - Facture Officielle&#x27;, 20, 25);
+
+    doc.setTextColor(40, 40, 40);
+    doc.setFontSize(10);
+    doc.text(&#x60;Référence : ${invoice.reference}&#x60;, 20, 55);
+    doc.text(&#x60;Date : ${new Date(invoice.date_emission).toLocaleDateString()}&#x60;, 20, 60);
+
+    doc.setFontSize(14);
+    doc.text(&#x27;Détail du règlement&#x27;, 20, 80);
+    doc.setFontSize(11);
+    doc.text(&#x60;Prestation : ${invoice.contract?.offer?.name || &#x27;Service PulseFit&#x27;}&#x60;, 20, 95);
+    doc.text(&#x60;Montant HT : ${invoice.montant_ht}€&#x60;, 20, 105);
+    doc.text(&#x60;TVA (${invoice.montant_tva}€)&#x60;, 20, 115);
+    
+    doc.setFontSize(14);
+    doc.setFont(&#x27;helvetica&#x27;, &#x27;bold&#x27;);
+    doc.text(&#x60;TOTAL TTC : ${invoice.montant_ttc}€&#x60;, 20, 135);
+
+    doc.save(&#x60;Facture_${invoice.reference}.pdf&#x60;);
+  }
+
+  /**
+   * Utilitaire privé pour décoder les chaînes de caractères UTF-8 mal formatées
+   * en provenance de la base de données.
+   * * @private
+   * @param {string | undefined} str La chaîne de caractères à décoder.
+   * @returns {string} La chaîne décodée correctement, ou la chaîne originale en cas d&#x27;erreur.
+   */
+  private decodeUtf8(str: string | undefined): string {
+    if (!str) return &#x27;&#x27;;
+    try { 
+      return decodeURIComponent(escape(str)); 
+    } catch { 
+      return str; 
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;view-container&quot;&gt;
+  &lt;header class&#x3D;&quot;main-header&quot;&gt;
+    &lt;div class&#x3D;&quot;text&quot;&gt;
+      &lt;h1&gt;Historique de Facturation&lt;/h1&gt;
+      &lt;p&gt;Consultez et téléchargez les factures de vos adhérents&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class&#x3D;&quot;search-section&quot;&gt;
+    &lt;div class&#x3D;&quot;search-card&quot;&gt;
+      &lt;div class&#x3D;&quot;input-group&quot;&gt;
+        &lt;label&gt;Rechercher un adhérent&lt;/label&gt;
+        &lt;div class&#x3D;&quot;search-row&quot;&gt;
+          &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;searchTerm&quot; placeholder&#x3D;&quot;Nom ou prénom du client...&quot;&gt;
+          &lt;select [(ngModel)]&#x3D;&quot;selectedClientId&quot; (change)&#x3D;&quot;loadHistory()&quot;&gt;
+            &lt;option [value]&#x3D;&quot;null&quot;&gt;-- Sélectionner dans la liste --&lt;/option&gt;
+            &lt;option *ngFor&#x3D;&quot;let c of filteredClients&quot; [value]&#x3D;&quot;c.user_id&quot;&gt;{{ c.user.prenom }} {{ c.user.nom }}&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;invoices-container&quot; *ngIf&#x3D;&quot;selectedClientId&quot;&gt;
+    &lt;div class&#x3D;&quot;section-header&quot;&gt;
+      &lt;h3&gt;Documents disponibles pour ce client ({{ clientInvoices.length }})&lt;/h3&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;invoices-grid&quot;&gt;
+      &lt;div class&#x3D;&quot;invoice-card&quot; *ngFor&#x3D;&quot;let inv of clientInvoices&quot;&gt;
+        &lt;div class&#x3D;&quot;card-left&quot;&gt;
+          &lt;div class&#x3D;&quot;icon&quot;&gt;📄&lt;/div&gt;
+          &lt;div class&#x3D;&quot;meta&quot;&gt;
+            &lt;span class&#x3D;&quot;ref&quot;&gt;{{ inv.reference }}&lt;/span&gt;
+            &lt;span class&#x3D;&quot;date&quot;&gt;{{ inv.date_emission | date:&#x27;dd MMMM yyyy&#x27; }}&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;card-right&quot;&gt;
+          &lt;div class&#x3D;&quot;amount&quot;&gt;{{ inv.montant_ttc }}€ TTC&lt;/div&gt;
+          &lt;div class&#x3D;&quot;actions&quot;&gt;
+            &lt;button class&#x3D;&quot;btn-detail&quot; (click)&#x3D;&quot;viewInvoiceDetails(inv.id)&quot;&gt;Détails&lt;/button&gt;
+            &lt;button class&#x3D;&quot;btn-pdf&quot; (click)&#x3D;&quot;downloadInvoicePDF(inv)&quot;&gt;📥 PDF&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;empty-state&quot; *ngIf&#x3D;&quot;clientInvoices.length &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+        Aucune facture trouvée pour cet adhérent.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;isInvoiceModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window&quot;&gt;
+    &lt;header class&#x3D;&quot;modal-header&quot;&gt;
+      &lt;h2&gt;Détail de la pièce n°{{ selectedInvoice?.reference }}&lt;/h2&gt;
+      &lt;button class&#x3D;&quot;btn-close&quot; (click)&#x3D;&quot;isInvoiceModalOpen &#x3D; false&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class&#x3D;&quot;modal-body&quot; *ngIf&#x3D;&quot;selectedInvoice&quot;&gt;
+      &lt;div class&#x3D;&quot;billing-details&quot;&gt;
+        &lt;div class&#x3D;&quot;detail-item&quot;&gt;&lt;span&gt;Prestation :&lt;/span&gt; &lt;strong&gt;{{ selectedInvoice.contract?.offer?.name }}&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class&#x3D;&quot;detail-item&quot;&gt;&lt;span&gt;Statut du paiement :&lt;/span&gt; &lt;span class&#x3D;&quot;status-badge&quot;&gt;{{ selectedInvoice.statut }}&lt;/span&gt;&lt;/div&gt;
+        &lt;hr&gt;
+        &lt;div class&#x3D;&quot;price-row&quot;&gt;&lt;span&gt;Base Hors Taxes :&lt;/span&gt; &lt;strong&gt;{{ selectedInvoice.montant_ht }}€&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class&#x3D;&quot;price-row&quot;&gt;&lt;span&gt;TVA appliquée :&lt;/span&gt; &lt;strong&gt;{{ selectedInvoice.montant_tva }}€&lt;/strong&gt;&lt;/div&gt;
+        &lt;div class&#x3D;&quot;price-row grand-total&quot;&gt;&lt;span&gt;Montant Total :&lt;/span&gt; &lt;strong&gt;{{ selectedInvoice.montant_ttc }}€ TTC&lt;/strong&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;footer class&#x3D;&quot;modal-footer&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-primary&quot; (click)&#x3D;&quot;isInvoiceModalOpen &#x3D; false&quot;&gt;Fermer&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="view-container">  <header class="main-header">    <div class="text">      <h1>Historique de Facturation</h1>      <p>Consultez et téléchargez les factures de vos adhérents</p>    </div>  </header>  <div class="search-section">    <div class="search-card">      <div class="input-group">        <label>Rechercher un adhérent</label>        <div class="search-row">          <input type="text" [(ngModel)]="searchTerm" placeholder="Nom ou prénom du client...">          <select [(ngModel)]="selectedClientId" (change)="loadHistory()">            <option [value]="null">-- Sélectionner dans la liste --</option>            <option *ngFor="let c of filteredClients" [value]="c.user_id">{{ c.user.prenom }} {{ c.user.nom }}</option>          </select>        </div>      </div>    </div>  </div>  <div class="invoices-container" *ngIf="selectedClientId">    <div class="section-header">      <h3>Documents disponibles pour ce client ({{ clientInvoices.length }})</h3>    </div>    <div class="invoices-grid">      <div class="invoice-card" *ngFor="let inv of clientInvoices">        <div class="card-left">          <div class="icon">📄</div>          <div class="meta">            <span class="ref">{{ inv.reference }}</span>            <span class="date">{{ inv.date_emission | date:\'dd MMMM yyyy\' }}</span>          </div>        </div>        <div class="card-right">          <div class="amount">{{ inv.montant_ttc }}€ TTC</div>          <div class="actions">            <button class="btn-detail" (click)="viewInvoiceDetails(inv.id)">Détails</button>            <button class="btn-pdf" (click)="downloadInvoicePDF(inv)">📥 PDF</button>          </div>        </div>      </div>      <div class="empty-state" *ngIf="clientInvoices.length === 0">        Aucune facture trouvée pour cet adhérent.      </div>    </div>  </div></div><div class="modal-overlay" *ngIf="isInvoiceModalOpen">  <div class="modal-window">    <header class="modal-header">      <h2>Détail de la pièce n°{{ selectedInvoice?.reference }}</h2>      <button class="btn-close" (click)="isInvoiceModalOpen = false">&times;</button>    </header>    <div class="modal-body" *ngIf="selectedInvoice">      <div class="billing-details">        <div class="detail-item"><span>Prestation :</span> <strong>{{ selectedInvoice.contract?.offer?.name }}</strong></div>        <div class="detail-item"><span>Statut du paiement :</span> <span class="status-badge">{{ selectedInvoice.statut }}</span></div>        <hr>        <div class="price-row"><span>Base Hors Taxes :</span> <strong>{{ selectedInvoice.montant_ht }}€</strong></div>        <div class="price-row"><span>TVA appliquée :</span> <strong>{{ selectedInvoice.montant_tva }}€</strong></div>        <div class="price-row grand-total"><span>Montant Total :</span> <strong>{{ selectedInvoice.montant_ttc }}€ TTC</strong></div>      </div>    </div>    <footer class="modal-footer">      <button class="btn-primary" (click)="isInvoiceModalOpen = false">Fermer</button>    </footer>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminBillingList'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminBillingList.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

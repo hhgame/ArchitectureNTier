@@ -1,0 +1,193 @@
+@import '../../style.scss';
+
+/* Toolbar spécifique */
+
+.search-toolbar .team-count {
+  font-size: 0.95rem; color: $text-muted;
+
+  strong {
+    font-size: 1.1rem; font-weight: 800; color: $primary-color;
+  }
+}
+
+/* --- GRILLE DES CARTES COACHS --- */
+
+.salle-grid-container {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px;
+}
+
+.salle-card-modern {
+  position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px; background: white; box-shadow: $card-shadow; transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: $card-hover-shadow; transform: translateY(-5px);
+  }
+
+  .status-badge {
+    position: absolute; top: 15px; right: 15px; padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+
+    &.active {
+      color: #166534; background: #dcfce7;
+    }
+  }
+
+  .card-body {
+    padding: 25px;
+
+    .visual-header {
+      display: flex; gap: 15px; margin-bottom: 25px;
+
+      .icon-box-gradient {
+        display: flex; justify-content: center; align-items: center; width: 60px; height: 60px; border-radius: 16px; font-size: 1.8rem; background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+      }
+
+      h3 {
+        margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 800; color: $text-dark;
+      }
+
+      .city-tag {
+        padding: 4px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; color: $text-muted; background: #f1f5f9;
+      }
+    }
+
+    .details-section {
+      .label-small {
+        display: block; margin-bottom: 10px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #94a3b8;
+      }
+
+      .chips-container {
+        display: flex; flex-wrap: wrap; gap: 8px;
+      }
+
+      .chip {
+        padding: 6px 12px; border: 1px solid $border-color; border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: $text-dark; background: $bg-color;
+
+        &.missing {
+          border-color: #fecaca; color: #ef4444; background: #fff1f2;
+        }
+      }
+    }
+  }
+
+  .card-footer {
+    display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; border-top: 1px solid #f1f5f9; background: #fafafa;
+
+    .action-buttons {
+      display: flex; gap: 10px;
+
+      .btn-status-off {
+        padding: 8px 15px; border: 1px solid #fecaca; border-radius: 10px; font-size: 0.9rem; font-weight: 700; color: #ef4444; background: #fff1f2;
+
+        &.disabled {
+          opacity: 0.5; cursor: not-allowed;
+        }
+      }
+    }
+  }
+}
+
+/* --- MODALE SPÉCIFIQUE COACH --- */
+
+.highlight-section {
+  padding: 25px; border: 1px solid #e0e7ff; border-radius: 16px; background: #f5f8ff;
+}
+
+/* Cryptage visuel MDP */
+
+.password-input-wrapper {
+  position: relative; display: flex; align-items: center;
+
+  .password-pad {
+    padding-right: 45px;
+  }
+
+  .btn-toggle-pwd {
+    position: absolute; right: 12px; display: flex; justify-content: center; align-items: center; padding: 4px; border: none; border-radius: 50%; font-size: 1.2rem; color: $text-muted; background: transparent; transition: 0.2s ease; cursor: pointer;
+
+    &:hover {
+      background: #f1f5f9; transform: scale(1.1);
+    }
+  }
+}
+
+.crypto-section {
+  margin-top: 10px; margin-bottom: 25px;
+}
+
+.crypto-terminal {
+  position: relative; display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border: 2px solid #334155; border-radius: 12px; background-color: #0f172a; transition: all 0.3s ease;
+
+  &.is-decrypting {
+    border-color: #10b981; box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.1), 0 0 15px rgba(16, 185, 129, 0.3);
+
+    .crypto-display {
+      color: #34d399; text-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+    }
+  }
+
+  &.is-decrypted {
+    border-color: #3b82f6; background-color: #0c1222;
+
+    .crypto-display {
+      letter-spacing: 2px; color: #93c5fd;
+    }
+  }
+
+  .crypto-display {
+    font-family: 'Courier New', Courier, monospace; font-size: 1.15rem; font-weight: 800; letter-spacing: 4px; color: $text-muted; user-select: all;
+  }
+
+  .btn-crypto-toggle {
+    padding: 8px 15px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 8px; font-size: 0.85rem; font-weight: 600; color: white; background: rgba(255, 255, 255, 0.1); cursor: pointer;
+
+    &:hover:not([disabled]) {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    &[disabled] {
+      opacity: 0.5; cursor: wait;
+    }
+  }
+}
+
+.crypto-hint {
+  margin-top: 8px; font-size: 0.8rem; font-weight: 500; font-style: italic; color: #ef4444;
+}
+
+/* Checkboxes affectation */
+
+.salle-toggle-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 15px;
+}
+
+.salle-toggle-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 15px; border: 2px solid $border-color; border-radius: 12px; background: white; transition: all 0.2s ease; cursor: pointer; user-select: none;
+
+  &:hover {
+    border-color: $primary-color; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); transform: translateY(-2px);
+  }
+
+  &.selected {
+    border-color: $primary-color; background: #eff6ff;
+
+    .checkbox-custom {
+      border-color: $primary-color; background: $primary-color;
+
+      &::after {
+        content: '✓'; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; font-size: 0.9rem; font-weight: bold; color: white;
+      }
+    }
+  }
+
+  .checkbox-custom {
+    flex-shrink: 0; width: 22px; height: 22px; border: 2px solid #cbd5e1; border-radius: 6px; transition: 0.2s ease;
+  }
+
+  .salle-name {
+    overflow: hidden; font-size: 0.95rem; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; color: $text-dark;
+  }
+}
+
+.hint {
+  margin-top: 10px; font-size: 0.85rem; font-style: italic; color: $text-muted;
+}

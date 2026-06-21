@@ -1,0 +1,271 @@
+/* ==========================================================================
+   FICHIER GLOBAL : _responsable-global.scss
+   Regroupe tous les styles réutilisables de l'espace Responsable
+   ========================================================================== */
+/* --- VARIABLES GLOBALES --- */
+$primary-color: #4f46e5;
+$primary-hover: #4338ca;
+$bg-color: #f8fafc;
+$text-dark: #1e293b;
+$text-muted: #64748b;
+$border-color: #e2e8f0;
+$card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$card-hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+/* --- ANIMATIONS --- */
+
+@keyframes slideUp {
+  from {
+    opacity: 0; transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1; transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* --- CONTAINERS & HEADERS --- */
+
+.master-page-container {
+  min-height: 100vh; padding: 40px; font-family: 'Inter', sans-serif; background-color: $bg-color;
+}
+
+.page-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;
+
+  h1 {
+    margin: 0; font-size: 2rem; font-weight: 800; color: $text-dark;
+  }
+
+  .subtitle {
+    margin-top: 8px; font-size: 1rem; color: $text-muted;
+  }
+}
+
+/* --- BOUTONS --- */
+
+.btn-primary,
+.btn-primary-action {
+  display: flex; justify-content: center; align-items: center; gap: 8px; padding: 12px 24px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; color: white; background: linear-gradient(135deg, $primary-color, #6366f1); box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2); transition: all 0.3s ease; cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4); transform: translateY(-2px);
+  }
+}
+
+.btn-ghost {
+  padding: 12px 24px; border: none; font-weight: 700; color: $text-muted; background: none; transition: 0.2s; cursor: pointer;
+
+  &:hover {
+    color: $text-dark;
+  }
+}
+
+.btn-manage-ghost {
+  padding: 8px 15px; border: 2px solid $border-color; border-radius: 10px; font-size: 0.9rem; font-weight: 700; color: $text-dark; background: white; transition: 0.2s; cursor: pointer;
+
+  &:hover {
+    border-color: $primary-color; color: $primary-color; background: #eff6ff;
+  }
+}
+
+/* --- BARRE DE RECHERCHE & FILTRES --- */
+
+.search-toolbar {
+  display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; border: 1px solid $border-color; border-radius: 16px; margin-bottom: 30px; background: white; box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+
+  .search-input-wrapper {
+    position: relative; width: 400px;
+
+    .search-icon {
+      position: absolute; top: 50%; left: 15px; font-size: 1.1rem; color: #94a3b8; transform: translateY(-50%);
+    }
+
+    .corporate-search-input {
+      width: 100%; padding: 12px 15px 12px 45px; border: 1px solid #cbd5e1; border-radius: 10px; background: $bg-color; transition: 0.3s; outline: none;
+
+      &:focus {
+        border-color: $primary-color; background: white; box-shadow: 0 0 0 3px rgba($primary-color, 0.15);
+      }
+    }
+  }
+
+  .filter-group {
+    display: flex; align-items: center; gap: 10px;
+
+    label {
+      font-size: 0.9rem; font-weight: 600; color: $text-dark;
+    }
+
+    .select-modern {
+      padding: 10px 15px; border: 1px solid #cbd5e1; border-radius: 10px; cursor: pointer; outline: none;
+    }
+  }
+}
+
+/* --- STATS OVERVIEW --- */
+
+.stats-overview {
+  margin-bottom: 25px;
+
+  .stat-card {
+    display: inline-flex; align-items: center; padding: 15px 25px; border-radius: 16px; background: white; box-shadow: $card-shadow;
+
+    .stat-icon {
+      display: flex; justify-content: center; align-items: center; width: 50px; height: 50px; border-radius: 12px; margin-right: 15px; font-size: 1.8rem; color: $primary-color; background: #e0e7ff;
+    }
+
+    .stat-value {
+      display: block; font-size: 1.5rem; font-weight: 800; color: $text-dark;
+    }
+
+    .stat-label {
+      font-size: 0.85rem; font-weight: 600; color: $text-muted;
+    }
+  }
+}
+
+/* --- TABLEAUX --- */
+
+.table-card {
+  overflow-x: auto; border-radius: 20px; background: white; box-shadow: $card-shadow;
+}
+
+.premium-table {
+  width: 100%; text-align: left; border-collapse: collapse;
+
+  th {
+    padding: 18px 24px; border-bottom: 2px solid $border-color; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: $text-muted; background: $bg-color;
+  }
+
+  td {
+    padding: 20px 24px; border-bottom: 1px solid #f1f5f9; cursor: pointer; vertical-align: middle;
+  }
+
+  tr:hover td {
+    background-color: $bg-color;
+  }
+}
+
+/* --- MODALES (Fusion Simple/Complexe) --- */
+
+.modal-overlay,
+.modal-backdrop {
+  position: fixed; top: 0; left: 0; z-index: 2000; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px);
+}
+
+.modal-window-modern,
+.large-modal {
+  display: flex; overflow: hidden; flex-direction: column; width: 550px; max-width: 95%; max-height: 90vh; border-radius: 24px; background: white; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); animation: slideUp 0.3s ease-out;
+}
+
+.large-modal {
+  width: 95%; max-width: 900px;
+}
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center; padding: 25px 30px; border-bottom: 1px solid #f1f5f9;
+
+  .header-content,
+  .header-title {
+    display: flex; align-items: center; gap: 10px;
+
+    .icon,
+    .icon-box {
+      font-size: 1.5rem;
+    }
+
+    .icon-box {
+      display: flex; justify-content: center; align-items: center; width: 48px; height: 48px; border-radius: 12px; font-size: 20px; background: #e0e7ff;
+    }
+  }
+
+  h2 {
+    margin: 0; font-size: 1.5rem; font-weight: 800; color: $text-dark;
+  }
+
+  .subtitle {
+    margin: 0; font-size: 0.9rem; color: $text-muted;
+  }
+
+  .btn-close-icon,
+  .btn-close {
+    border: none; font-size: 1.5rem; color: #94a3b8; background: none; cursor: pointer;
+
+    &:hover {
+      color: $text-dark;
+    }
+  }
+}
+
+.modal-body-scrollable {
+  overflow-y: auto; padding: 30px;
+}
+
+.complex-body {
+  display: flex; overflow: hidden; flex: 1; padding: 0;
+
+  .settings-column {
+    overflow-y: auto; flex: 1; padding: 32px; border-right: 1px solid $border-color;
+  }
+
+  .financial-column {
+    overflow-y: auto; flex: 1.2; padding: 32px; background: $bg-color;
+  }
+}
+
+.modal-footer-modern {
+  display: flex; justify-content: flex-end; gap: 15px; padding: 25px 30px; border-top: 1px solid #f1f5f9; background: #fafafa;
+}
+
+/* --- FORMULAIRES --- */
+
+.section-title {
+  display: block; padding-bottom: 8px; border-bottom: 2px solid $border-color; margin-bottom: 25px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: #94a3b8;
+}
+
+.form-grid-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+
+.form-section,
+.field {
+  margin-bottom: 20px;
+
+  label {
+    display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 700; color: $text-dark;
+
+    .required {
+      color: #ef4444;
+    }
+  }
+
+  .input-modern,
+  .select-modern {
+    width: 100%; padding: 12px 16px; border: 2px solid $border-color; border-radius: 12px; font-size: 1rem; transition: 0.3s; outline: none;
+
+    &:focus {
+      border-color: $primary-color; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+  }
+}
+
+/* --- LOADERS --- */
+
+.loading-container {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 50px;
+
+  p {
+    margin-top: 15px; font-weight: 600; color: $text-muted;
+  }
+}
+
+.spinner {
+  width: 40px; height: 40px; border: 4px solid $border-color; border-radius: 50%; animation: spin 1s linear infinite; border-top-color: $primary-color;
+}

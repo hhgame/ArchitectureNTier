@@ -1,0 +1,114 @@
+<div class="global-overlay" *ngIf="isGlobalLoading" style="z-index: 10000; background: white;">
+  <div class="spinner-premium"></div>
+  <p>Analyse de la base de données en cours...</p>
+  <span style="color: #64748b; font-size: 0.9rem;">Mise en cache des statistiques...</span>
+</div>
+
+<div class="powerbi-container" [class.app-blocked]="isSwitching" *ngIf="!isGlobalLoading">
+  
+  <div class="global-overlay" *ngIf="isSwitching">
+    <div class="spinner-premium"></div>
+    <p>Extraction des données...</p>
+  </div>
+
+  <div class="filter-ribbon shadow-sm">
+    <div class="filter-group">
+      <label>Analyse des performances pour le coach :</label>
+      <select class="pbi-select" [ngModel]="selectedCoachId" (ngModelChange)="onCoachSelection($event)">
+        <option *ngFor="let c of coaches" [ngValue]="c.id">{{ c.prenom | safeChars }} {{ c.nom | safeChars }}</option>
+      </select>
+    </div>
+    <button class="btn-refresh" (click)="loadAllData()">Actualiser la base 🔄</button>
+  </div>
+
+  <div class="kpi-grid" [class.faded]="isSwitching">
+    
+    <div class="kpi-card highlight-blue">
+      <div class="kpi-header">
+        <span class="title">Chiffre d'Affaires Généré (HT)</span>
+        <span class="icon">💶</span>
+      </div>
+      <div class="kpi-value">{{ stats.total_turnover | currency:'EUR':'symbol':'1.2-2' }}</div>
+      <div class="kpi-trend neutral">Cumul global facturé</div> 
+    </div>
+
+    <div class="kpi-card highlight-purple">
+      <div class="kpi-header">
+        <span class="title">Volume Clients Actifs</span>
+        <span class="icon">👥</span>
+      </div>
+      <div class="kpi-value">{{ stats.active_clients }}</div>
+      <div class="kpi-trend neutral">Contrats en cours de validité</div>
+    </div>
+
+    <div class="kpi-card highlight-green">
+      <div class="kpi-header">
+        <span class="title">Taux de Remplissage</span>
+        <span class="icon">📈</span>
+      </div>
+      <div class="kpi-value">{{ stats.occupancy_rate }}%</div>
+      <div class="pbi-progress-bg mt-2">
+        <div class="pbi-progress-fill" [style.width.%]="stats.occupancy_rate" [ngClass]="{'bg-warning': stats.occupancy_rate < 70, 'bg-success': stats.occupancy_rate >= 70}"></div>
+      </div>
+    </div>
+
+    <div class="kpi-card highlight-orange">
+      <div class="kpi-header">
+        <span class="title">Séances Dispensées</span>
+        <span class="icon">📅</span>
+      </div>
+      <div class="kpi-value">{{ stats.total_sessions }}</div>
+      <div class="kpi-trend neutral">Séances planifiées et réalisées</div>
+    </div>
+  </div>
+
+  <div class="table-container shadow-sm mt-4">
+    <div class="table-header">
+      <h3>Effectif des Coachs</h3>
+      <span class="badge-count">{{ filteredCoaches.length }} membres actifs</span>
+    </div>
+    
+    <div class="search-toolbar">
+      <div class="search-input-wrapper">
+        <span class="search-icon">🔍</span>
+        <input type="text" 
+               class="corporate-search-input" 
+               placeholder="Rechercher un coach par nom, prénom ou email..." 
+               [(ngModel)]="searchQuery">
+      </div>
+    </div>
+    
+    <div class="table-responsive">
+      <table class="corporate-table">
+        <thead>
+          <tr>
+            <th>ID Base</th>
+            <th>Identité du Coach</th>
+            <th>Email de Contact</th>
+            <th>Statut SQL</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let coach of filteredCoaches" [class.row-selected]="coach.id === selectedCoachId">
+            <td class="text-muted">#{{ coach.id }}</td>
+            <td class="fw-bold">{{ coach.prenom | safeChars }} {{ coach.nom | safeChars }}</td>
+            <td>{{ coach.email }}</td>
+            <td><span class="status-badge active">Actif (Rôle 2)</span></td>
+            <td>
+              <button class="btn-action" (click)="selectCoachFromTable(coach.id)" [disabled]="coach.id === selectedCoachId">
+                {{ coach.id === selectedCoachId ? 'Actuellement affiché' : '📊 Analyser les KPIs' }}
+              </button>
+            </td>
+          </tr>
+          
+          <tr *ngIf="filteredCoaches.length === 0">
+            <td colspan="5" class="empty-state">
+              Aucun coach trouvé pour "{{ searchQuery }}".
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

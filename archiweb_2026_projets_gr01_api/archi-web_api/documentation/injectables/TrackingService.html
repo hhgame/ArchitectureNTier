@@ -1,0 +1,973 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web_api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web_api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >TrackingService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/tracking/tracking.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service gérant la synchronisation et l&#39;analyse des données de performance (Tracking).</p>
+<ul>
+<li>@description
+Ce service permet d&#39;intégrer des données biométriques (distance, fréquence cardiaque, calories)
+provenant de sources variées et de générer des séries temporelles ou des résumés statistiques
+pour le suivi de la progression des clients.</li>
+</ul>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#buildSummary" >buildSummary</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#buildWeeklySeries" >buildWeeklySeries</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#findLatestValue" >findLatestValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#getStats" >getStats</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#syncPerformance" >syncPerformance</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(repo: <a href="../entitys/TrackingData.html" target="_self">Repository&lt;TrackingData&gt;</a>, userRepository: <a href="../entitys/User.html" target="_self">Repository&lt;User&gt;</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/tracking/tracking.service.ts:16</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du service TrackingService.</p>
+<ul>
+<li>@param {Repository<TrackingData>} repo Dépôt pour les données de mesures.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>repo</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/TrackingData.html" target="_self" >Repository&lt;TrackingData&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour les données de mesures.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/User.html" target="_self" >Repository&lt;User&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour vérifier l&#39;existence des clients.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildSummary"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>buildSummary</b></span>
+                        <a href="#buildSummary"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildSummary(entries: <a href="../entitys/TrackingData.html" target="_self">TrackingData[]</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="171"
+                                    class="link-to-prism">src/tracking/tracking.service.ts:171</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calcule les totaux et moyennes par type de donnée.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entries</td>
+                                            <td>
+                                                            <code><a href="../entitys/TrackingData.html" target="_self" >TrackingData[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildWeeklySeries"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>buildWeeklySeries</b></span>
+                        <a href="#buildWeeklySeries"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildWeeklySeries(entries: <a href="../entitys/TrackingData.html" target="_self">TrackingData[]</a>, type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="124"
+                                    class="link-to-prism">src/tracking/tracking.service.ts:124</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Construit une série de données sur les 7 derniers jours.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entries</td>
+                                            <td>
+                                                            <code><a href="../entitys/TrackingData.html" target="_self" >TrackingData[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Liste complète des entrées.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>type</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Type de donnée à filtrer (ex: &#39;calories&#39;).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Tableau de 7 valeurs correspondant aux 7 derniers jours.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findLatestValue"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>findLatestValue</b></span>
+                        <a href="#findLatestValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findLatestValue(entries: <a href="../entitys/TrackingData.html" target="_self">TrackingData[]</a>, type: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="159"
+                                    class="link-to-prism">src/tracking/tracking.service.ts:159</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Trouve la valeur la plus récente pour un type de donnée.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>entries</td>
+                                            <td>
+                                                            <code><a href="../entitys/TrackingData.html" target="_self" >TrackingData[]</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>type</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getStats"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>getStats</b></span>
+                        <a href="#getStats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getStats(clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="89"
+                                    class="link-to-prism">src/tracking/tracking.service.ts:89</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère les statistiques consolidées pour un client.</p>
+<ul>
+<li>@description
+Génère un objet complet contenant l&#39;historique récent, des séries hebdomadaires
+(pour graphiques), les dernières mesures connues et un résumé global (moyennes).</li>
+<li>@param {number} clientId Identifiant du client.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du client.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Un objet de statistiques agrégées.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="syncPerformance"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>syncPerformance</b></span>
+                        <a href="#syncPerformance"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>syncPerformance(dto: <a href="../classes/SyncTrackingDto.html" target="_self">SyncTrackingDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="39"
+                                    class="link-to-prism">src/tracking/tracking.service.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Synchronise les données de performance d&#39;un client.</p>
+<ul>
+<li>@description
+Crée simultanément trois types d&#39;entrées (distance, FC au repos, calories) à partir
+d&#39;un seul flux de synchronisation (souvent issu d&#39;une API de montre connectée).</li>
+<li>@param {SyncTrackingDto} dto Données de synchronisation incluant le clientId et la source.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>dto</td>
+                                            <td>
+                                                            <code><a href="../classes/SyncTrackingDto.html" target="_self" >SyncTrackingDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Données de synchronisation incluant le clientId et la source.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La liste des enregistrements sauvegardés.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { BadRequestException, Injectable, NotFoundException } from &#x27;@nestjs/common&#x27;;
+import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
+import { Repository } from &#x27;typeorm&#x27;;
+import { User } from &#x27;../users/entities/user.entity&#x27;;
+import { SyncTrackingDto } from &#x27;./dto/sync-tracking.dto&#x27;;
+import { TrackingData } from &#x27;./entities/tracking-data.entity&#x27;;
+
+/**
+ * Service gérant la synchronisation et l&#x27;analyse des données de performance (Tracking).
+ * * @description
+ * Ce service permet d&#x27;intégrer des données biométriques (distance, fréquence cardiaque, calories)
+ * provenant de sources variées et de générer des séries temporelles ou des résumés statistiques
+ * pour le suivi de la progression des clients.
+ */
+@Injectable()
+export class TrackingService {
+  /**
+   * Constructeur du service TrackingService.
+   * * @param {Repository&lt;TrackingData&gt;} repo Dépôt pour les données de mesures.
+   * @param {Repository&lt;User&gt;} userRepository Dépôt pour vérifier l&#x27;existence des clients.
+   */
+  constructor(
+    @InjectRepository(TrackingData)
+    private readonly repo: Repository&lt;TrackingData&gt;,
+    @InjectRepository(User)
+    private readonly userRepository: Repository&lt;User&gt;,
+  ) {}
+
+  /**
+   * Synchronise les données de performance d&#x27;un client.
+   * * @description
+   * Crée simultanément trois types d&#x27;entrées (distance, FC au repos, calories) à partir
+   * d&#x27;un seul flux de synchronisation (souvent issu d&#x27;une API de montre connectée).
+   * * @param {SyncTrackingDto} dto Données de synchronisation incluant le clientId et la source.
+   * @returns {Promise&lt;TrackingData[]&gt;} La liste des enregistrements sauvegardés.
+   * @throws {BadRequestException} Si l&#x27;ID client est invalide.
+   * @throws {NotFoundException} Si le client n&#x27;existe pas en base.
+   */
+  async syncPerformance(dto: SyncTrackingDto) {
+    const { clientId, source, distance, heartRate, calories } &#x3D; dto;
+
+    if (!clientId || clientId &lt; 1) {
+      throw new BadRequestException(&#x27;clientId must be a valid user id.&#x27;);
+    }
+
+    const clientExists &#x3D; await this.userRepository.exist({ where: { id: clientId } });
+    if (!clientExists) {
+      throw new NotFoundException(&#x60;Client ${clientId} not found.&#x60;);
+    }
+
+    const dateNow &#x3D; new Date();
+
+    const entries &#x3D; [
+      {
+        clientId,
+        source,
+        type_donnee: &#x27;distance_hebdo&#x27;,
+        valeur: distance,
+        date_mesure: dateNow,
+      },
+      {
+        clientId,
+        source,
+        type_donnee: &#x27;fc_repos&#x27;,
+        valeur: heartRate,
+        date_mesure: dateNow,
+      },
+      {
+        clientId,
+        source,
+        type_donnee: &#x27;calories&#x27;,
+        valeur: calories,
+        date_mesure: dateNow,
+      },
+    ];
+
+    const newRecords &#x3D; this.repo.create(entries);
+    return this.repo.save(newRecords);
+  }
+
+  /**
+   * Récupère les statistiques consolidées pour un client.
+   * * @description
+   * Génère un objet complet contenant l&#x27;historique récent, des séries hebdomadaires
+   * (pour graphiques), les dernières mesures connues et un résumé global (moyennes).
+   * * @param {number} clientId Identifiant du client.
+   * @returns {Promise&lt;any&gt;} Un objet de statistiques agrégées.
+   */
+  async getStats(clientId: number) {
+    const recentHistory &#x3D; await this.repo.find({
+      where: { clientId },
+      order: { date_mesure: &#x27;DESC&#x27; },
+      take: 20,
+    });
+
+    const allEntries &#x3D; await this.repo.find({
+      where: { clientId },
+      order: { date_mesure: &#x27;ASC&#x27; },
+    });
+
+    const weeklyCalories &#x3D; this.buildWeeklySeries(allEntries, &#x27;calories&#x27;);
+    const weeklyDistance &#x3D; this.buildWeeklySeries(allEntries, &#x27;distance_hebdo&#x27;);
+    const latestWeight &#x3D; this.findLatestValue(allEntries, &#x27;poids&#x27;);
+    const restingHeartRate &#x3D; this.findLatestValue(allEntries, &#x27;fc_repos&#x27;);
+
+    return {
+      weeklyCalories,
+      weeklyDistance,
+      latestWeight,
+      restingHeartRate,
+      points: weeklyCalories.reduce((total, value) &#x3D;&gt; total + value, 0),
+      summary: this.buildSummary(allEntries),
+      recentHistory,
+    };
+  }
+
+  /**
+   * Construit une série de données sur les 7 derniers jours.
+   * @private
+   * @param {TrackingData[]} entries Liste complète des entrées.
+   * @param {string} type Type de donnée à filtrer (ex: &#x27;calories&#x27;).
+   * @returns {number[]} Tableau de 7 valeurs correspondant aux 7 derniers jours.
+   */
+  private buildWeeklySeries(entries: TrackingData[], type: string) {
+    const start &#x3D; new Date();
+    start.setHours(0, 0, 0, 0);
+    start.setDate(start.getDate() - 6);
+
+    const result &#x3D; new Array(7).fill(0);
+
+    for (const entry of entries) {
+      if (entry.type_donnee !&#x3D;&#x3D; type) {
+        continue;
+      }
+
+      const measurementDate &#x3D; new Date(entry.date_mesure);
+      measurementDate.setHours(0, 0, 0, 0);
+
+      if (measurementDate &lt; start) {
+        continue;
+      }
+
+      const diffDays &#x3D; Math.floor(
+        (measurementDate.getTime() - start.getTime()) / 86400000,
+      );
+
+      if (diffDays &gt;&#x3D; 0 &amp;&amp; diffDays &lt; 7) {
+        result[diffDays] +&#x3D; Number(entry.valeur) || 0;
+      }
+    }
+
+    return result;
+  }
+
+  /**
+   * Trouve la valeur la plus récente pour un type de donnée.
+   * @private
+   */
+  private findLatestValue(entries: TrackingData[], type: string) {
+    const match &#x3D; [...entries]
+      .reverse()
+      .find((entry) &#x3D;&gt; entry.type_donnee &#x3D;&#x3D;&#x3D; type);
+
+    return match ? Number(match.valeur) || 0 : 0;
+  }
+
+  /**
+   * Calcule les totaux et moyennes par type de donnée.
+   * @private
+   */
+  private buildSummary(entries: TrackingData[]) {
+    const summary &#x3D; new Map&lt;string, { total: number; count: number }&gt;();
+
+    for (const entry of entries) {
+      const current &#x3D; summary.get(entry.type_donnee) || { total: 0, count: 0 };
+      current.total +&#x3D; Number(entry.valeur) || 0;
+      current.count +&#x3D; 1;
+      summary.set(entry.type_donnee, current);
+    }
+
+    return Array.from(summary.entries()).map(([type, data]) &#x3D;&gt; ({
+      type,
+      total: data.total,
+      moyenne: data.count ? data.total / data.count : 0,
+    }));
+  }
+}</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'TrackingService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

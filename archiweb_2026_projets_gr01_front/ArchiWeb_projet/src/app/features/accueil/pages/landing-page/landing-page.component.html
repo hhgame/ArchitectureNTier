@@ -1,0 +1,155 @@
+<main class="landing-page">
+  <div class="landing-page__container">
+    <header class="site-header" [class.site-header--compact]="headerScrolled">
+      <a routerLink="/" class="brand">
+        <span class="brand__logo">PF</span>
+        <span class="brand__text">PulseFit</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="#concept" class="site-nav__link">Concept</a>
+        <a routerLink="/login" class="site-nav__link site-nav__link--muted">Se connecter</a>
+        <a routerLink="/register" class="button button--primary">S'inscrire</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="concept">
+      <div class="hero__content">
+        <p class="section-label">
+          Plateforme de coaching fitness
+        </p>
+
+        <h1 class="hero__headline">
+          PulseFit connecte les sportifs ambitieux avec des coachs certifiés
+          pour un suivi personnalisé.
+        </h1>
+
+        <p class="hero__support">
+          Bilan initial, objectifs clarifiés, séances adaptées et suivi dans la durée.
+        </p>
+
+        <a
+          routerLink="/prospect/search"
+          class="button button--primary button--large"
+        >
+          Trouver mon coach
+        </a>
+
+        <div class="hero__benefits">
+          <article class="value-card hero__benefit-card">
+            <span class="value-card__index">01</span>
+            <h3>Coachs certifiés</h3>
+            <p>Des professionnels sélectionnés pour leur expertise et leur pédagogie.</p>
+          </article>
+
+          <article class="value-card hero__benefit-card">
+            <span class="value-card__index">02</span>
+            <h3>Programmes personnalisés</h3>
+            <p>Chaque plan s'adapte à ton niveau, ton rythme et tes objectifs.</p>
+          </article>
+
+          <article class="value-card hero__benefit-card">
+            <span class="value-card__index">03</span>
+            <h3>Suivi réel</h3>
+            <p>Un cadre clair pour progresser avec régularité.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="steps-section reveal-section" aria-labelledby="steps-title" data-reveal>
+      <div class="section-shell section-shell--dark">
+        <div class="section-header">
+          <div class="section-intro">
+            <p class="section-label reveal reveal--soft reveal--delay-1" data-reveal>
+              Comment &ccedil;a marche
+            </p>
+            <h2 id="steps-title" class="section-title">
+              <span>Trois &eacute;tapes pour d&eacute;marrer un coaching utile d&egrave;s la premi&egrave;re semaine.</span>
+            </h2>
+            <p class="section-copy reveal reveal--soft reveal--delay-3" data-reveal>
+              Du premier &eacute;change au suivi de progression, chaque &eacute;tape donne un
+              cadre clair &agrave; l'accompagnement.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card reveal reveal--lift reveal--delay-1" data-reveal>
+            <p class="step-card__index">01</p>
+            <h3>Bilan avec un coach</h3>
+            <p>
+              Vous &eacute;changez sur vos objectifs, votre niveau et vos contraintes pour
+              poser une base coh&eacute;rente.
+            </p>
+          </article>
+
+          <article class="step-card reveal reveal--lift reveal--delay-2" data-reveal>
+            <p class="step-card__index">02</p>
+            <h3>Programme personnalis&eacute;</h3>
+            <p>
+              Votre coach construit un accompagnement clair, progressif et adapt&eacute;
+              &agrave; votre quotidien.
+            </p>
+          </article>
+
+          <article class="step-card reveal reveal--lift reveal--delay-3" data-reveal>
+            <p class="step-card__index">03</p>
+            <h3>Suivi et progression</h3>
+            <p>
+              Vous avancez avec un plan lisible, des retours r&eacute;guliers et des
+              ajustements concrets.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonial-section reveal-section" aria-labelledby="testimonial-title" data-reveal>
+      <div class="section-shell section-shell--accent">
+        <div class="testimonial-layout">
+          <div class="testimonial-copy">
+            <p class="section-label reveal reveal--soft reveal--delay-1" data-reveal>
+              T&eacute;moignage
+            </p>
+            <h2
+              id="testimonial-title"
+              class="section-title reveal reveal--mask reveal--delay-2"
+              data-reveal
+            >
+              <span>Un accompagnement qui change la r&eacute;gularit&eacute;.</span>
+            </h2>
+
+            <figure class="testimonial reveal reveal--soft reveal--blur reveal--delay-3" data-reveal>
+              <blockquote>
+                "J'avais besoin d'un cadre simple et d'un coach qui comprenne mon rythme. En
+                quelques semaines, j'ai retrouv&eacute; une vraie continuit&eacute; dans mes
+                entra&icirc;nements."
+              </blockquote>
+              <figcaption>
+                <span class="testimonial__avatar" aria-hidden="true">C</span>
+                <span class="testimonial__meta">
+                  <strong>Camille, 31 ans</strong>
+                  <span>Remise en forme</span>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="testimonial-visual reveal reveal--scale reveal--delay-4" data-reveal>
+            <img
+              src="/images/gym-bg.png"
+              alt="Session PulseFit"
+              class="testimonial-visual__image"
+              loading="lazy"
+            />
+            <div class="testimonial-visual__caption">
+              <span>Session PulseFit</span>
+              <strong>Un coaching plus concret, plus suivi, plus durable.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,48 @@
+<div class="page">
+  <div class="shell">
+    <div class="header">
+      <div>
+        <h1>Catalogue d'offres</h1>
+        <!-- <p>Gérez vos programmes et tarifs depuis votre catalogue.</p> -->
+      </div>
+      <button class="btn" (click)="onCreate()">+ Nouvelle offre</button>
+    </div>
+
+    <div *ngIf="loading" class="state-container">
+      <div class="loader"></div>
+      <p>Chargement des offres...</p>
+    </div>
+
+    <div *ngIf="!loading && error" class="state-container error">
+      <p>{{ error }}</p>
+      <button class="ghost" (click)="refresh()">Réessayer</button>
+    </div>
+
+    <div *ngIf="!loading && !error && offers.length === 0" class="state-container">
+      <p>Aucune offre trouvée dans votre catalogue.</p>
+    </div>
+
+    <div class="cards-grid" *ngIf="!loading && !error && offers.length > 0">
+      <div class="offer-card" *ngFor="let offer of offers">
+        <div class="card-header">
+          <span class="badge" [ngClass]="offer.type_item">{{ offer.type_item }}</span>
+          <div class="price">{{ offer.price }} €</div>
+        </div>
+        
+        <div class="card-body">
+          <div class="who">
+            <div>
+              <div class="name">{{ offer.name }}</div>
+              
+              <div class="coach-info" *ngIf="offer.coach">
+                👤 {{ offer.coach.prenom }} {{ offer.coach.nom }}
+              </div>
+              
+              <div class="sub">TVA {{ offer.taux_tva }}%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

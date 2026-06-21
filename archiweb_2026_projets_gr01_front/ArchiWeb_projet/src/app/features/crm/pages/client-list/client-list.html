@@ -1,0 +1,78 @@
+<div class="page">
+  <div class="shell">
+    <div class="header">
+      <div>
+        <h1>Clients</h1>
+        <p>Click "View" to open client details.</p>
+      </div>
+      <button class="btn">+ Add client</button>
+    </div>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th class="right">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- Loading state -->
+          <tr *ngIf="loading">
+            <td colspan="3" style="text-align: center; padding: 2rem;">
+              Loading...
+            </td>
+          </tr>
+
+          <!-- Error state -->
+          <tr *ngIf="!loading && error">
+            <td colspan="3" style="text-align: center; padding: 2rem; color: red;">
+              {{ error }}
+              <br><br>
+              <button (click)="refresh()" style="padding: 0.5rem 1rem; cursor: pointer;">
+                Retry
+              </button>
+            </td>
+          </tr>
+
+          <!-- Empty state -->
+          <tr *ngIf="!loading && !error && clients.length === 0">
+            <td colspan="3" style="text-align: center; padding: 2rem;">
+              No clients found
+            </td>
+          </tr>
+
+          <!-- Data rows -->
+          <tr *ngFor="let c of clients">
+            <td>
+              {{ c.user?.prenom || 'N/A' }} {{ c.user?.nom || 'N/A' }}
+            </td>
+
+            <td>
+              {{ c.user?.email || 'N/A' }}
+            </td>
+
+            <td class="right">
+              <button class="ghost" [routerLink]="['/clients', c.user_id]">
+                View
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Debug info (remove in production) -->
+    <div style="margin-top: 2rem; padding: 1rem; background: #f0f0f0; border-radius: 8px; font-family: monospace; font-size: 12px;">
+      <strong>Debug Info:</strong><br>
+      Loading: {{ loading }}<br>
+      Error: {{ error || 'none' }}<br>
+      Clients count: {{ clients.length }}<br>
+      <button (click)="refresh()" style="margin-top: 0.5rem; padding: 0.5rem 1rem; cursor: pointer;">
+        🔄 Refresh
+      </button>
+    </div>
+  </div>
+</div>

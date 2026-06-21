@@ -1,0 +1,60 @@
+<section class="page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Communication & messagerie</p>
+      <h1>Canal direct avec votre équipe</h1>
+      <p>Conversation avec le coach.</p>
+    </div>
+  </header>
+
+  <p class="notice" *ngIf="notice">{{ notice | safeChars }}</p>
+
+  <section class="messaging">
+    <aside class="card contacts">
+      <p class="empty" *ngIf="!contacts.length">Aucun contact disponible.</p>
+      <button
+        type="button"
+        *ngFor="let contact of contacts"
+        class="contact"
+        [class.active]="contact.id === selectedContact?.id"
+        (click)="switchContact(contact)"
+      >
+        {{ contact.label | safeChars }}
+      </button>
+    </aside>
+
+    <section class="card conversation">
+      <h2>{{ (selectedContact?.label || 'Messagerie') | safeChars }}</h2>
+      <div class="messages">
+        <p class="empty" *ngIf="loading">Chargement de la conversation...</p>
+        <p class="empty" *ngIf="!loading && selectedContact && !conversation.length">
+          Aucun message pour le moment.
+        </p>
+        <p class="empty" *ngIf="!loading && !selectedContact">
+          Aucun coach associé, la messagerie n'est pas disponible.
+        </p>
+       <article
+          *ngFor="let message of conversation"
+          class="message"
+          [class.mine]="isMine(message)"
+        >
+          <p>{{ message.content | safeChars }}</p>
+          
+          <small>{{ message.sentAt | date:'dd/MM/yyyy HH:mm' }}</small>
+        </article>
+      </div>
+
+      <div class="composer">
+        <textarea
+          rows="3"
+          [(ngModel)]="messageContent"
+          placeholder="Poser une question technique ou administrative"
+          [disabled]="!selectedContact"
+        ></textarea>
+        <button class="btn" type="button" (click)="sendMessage()" [disabled]="!selectedContact">
+          Envoyer
+        </button>
+      </div>
+    </section>
+  </section>
+</section>

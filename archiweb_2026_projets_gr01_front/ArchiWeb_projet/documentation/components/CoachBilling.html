@@ -1,0 +1,3979 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CoachBilling</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/coach/components/coach-billing/coach-billing.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de gestion de la facturation et du catalogue pour les Coachs.</p>
+<ul>
+<li>@description
+Ce composant centralise toute la dimension commerciale de l&#39;espace Coach :</li>
+</ul>
+<ol>
+<li><strong>Catalogue</strong> : Création, modification et suppression des offres (Packs, Abonnements).</li>
+<li><strong>Contrats</strong> : Suivi des ventes et création manuelle de contrats pour les clients.</li>
+<li><strong>Facturation</strong> : Génération de factures et export comptable au format CSV.</li>
+<li><strong>Statistiques</strong> : Calcul du revenu (semaine, mois, an) et du panier moyen.</li>
+</ol>
+<ul>
+<li><h3>Architecture :</h3>
+</li>
+</ul>
+<p>Le composant utilise un système d&#39;onglets (<code>activeSection</code>) pour naviguer entre la vue d&#39;ensemble,
+le catalogue, la liste des contrats et la zone de facturation.</p>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-coach-billing</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                <code><a href="https://angular.io/api/common/CurrencyPipe" target="_blank" >CurrencyPipe</a></code>
+                                <code><a href="https://angular.io/api/common/DatePipe" target="_blank" >DatePipe</a></code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./coach-billing.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./coach-billing.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#activeSection" >activeSection</a>
+                            </li>
+                            <li>
+                                <a href="#clients" >clients</a>
+                            </li>
+                            <li>
+                                <a href="#coachId" >coachId</a>
+                            </li>
+                            <li>
+                                <a href="#contractForm" >contractForm</a>
+                            </li>
+                            <li>
+                                <a href="#contracts" >contracts</a>
+                            </li>
+                            <li>
+                                <a href="#contractSearchTerm" >contractSearchTerm</a>
+                            </li>
+                            <li>
+                                <a href="#contractStatusFilter" >contractStatusFilter</a>
+                            </li>
+                            <li>
+                                <a href="#isOfferModalOpen" >isOfferModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#offerForm" >offerForm</a>
+                            </li>
+                            <li>
+                                <a href="#offers" >offers</a>
+                            </li>
+                            <li>
+                                <a href="#selectedClientId" >selectedClientId</a>
+                            </li>
+                            <li>
+                                <a href="#selectedClientInvoices" >selectedClientInvoices</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#buildOfferPayload" >buildOfferPayload</a>
+                            </li>
+                            <li>
+                                <a href="#cancelContract" >cancelContract</a>
+                            </li>
+                            <li>
+                                <a href="#closeOfferModal" >closeOfferModal</a>
+                            </li>
+                            <li>
+                                <a href="#createContract" >createContract</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#createOfferForm" >createOfferForm</a>
+                            </li>
+                            <li>
+                                <a href="#deleteOffer" >deleteOffer</a>
+                            </li>
+                            <li>
+                                <a href="#editOffer" >editOffer</a>
+                            </li>
+                            <li>
+                                <a href="#exportAccounting" >exportAccounting</a>
+                            </li>
+                            <li>
+                                <a href="#focusInvoicesForClient" >focusInvoicesForClient</a>
+                            </li>
+                            <li>
+                                <a href="#generateInvoice" >generateInvoice</a>
+                            </li>
+                            <li>
+                                <a href="#getAverageBasket" >getAverageBasket</a>
+                            </li>
+                            <li>
+                                <a href="#getContractCountByStatus" >getContractCountByStatus</a>
+                            </li>
+                            <li>
+                                <a href="#getExpiringContractsCount" >getExpiringContractsCount</a>
+                            </li>
+                            <li>
+                                <a href="#getFilteredContracts" >getFilteredContracts</a>
+                            </li>
+                            <li>
+                                <a href="#getOfferMeta" >getOfferMeta</a>
+                            </li>
+                            <li>
+                                <a href="#getOfferTtc" >getOfferTtc</a>
+                            </li>
+                            <li>
+                                <a href="#getOfferTypeLabel" >getOfferTypeLabel</a>
+                            </li>
+                            <li>
+                                <a href="#getRevenue" >getRevenue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getRevenueContracts" >getRevenueContracts</a>
+                            </li>
+                            <li>
+                                <a href="#getSelectedInvoicesTotal" >getSelectedInvoicesTotal</a>
+                            </li>
+                            <li>
+                                <a href="#isSubscriptionContract" >isSubscriptionContract</a>
+                            </li>
+                            <li>
+                                <a href="#loadData" >loadData</a>
+                            </li>
+                            <li>
+                                <a href="#loadInvoices" >loadInvoices</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onInvoiceClientChange" >onInvoiceClientChange</a>
+                            </li>
+                            <li>
+                                <a href="#openCreateOffer" >openCreateOffer</a>
+                            </li>
+                            <li>
+                                <a href="#saveOffer" >saveOffer</a>
+                            </li>
+                            <li>
+                                <a href="#setSection" >setSection</a>
+                            </li>
+                            <li>
+                                <a href="#shouldShowRemainingSessions" >shouldShowRemainingSessions</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(authService: <a href="../injectables/Auth.html" target="_self">Auth</a>, offerService: <a href="../injectables/OfferService.html" target="_self">OfferService</a>, clientService: <a href="../injectables/ClientService.html" target="_self">ClientService</a>, contractBillingService: <a href="../injectables/ContractBillingService.html" target="_self">ContractBillingService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:55</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/Auth.html" target="_self" >Auth</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>offerService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/OfferService.html" target="_self" >OfferService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>clientService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ClientService.html" target="_self" >ClientService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>contractBillingService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ContractBillingService.html" target="_self" >ContractBillingService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildOfferPayload"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>buildOfferPayload</b></span>
+                        <a href="#buildOfferPayload"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildOfferPayload()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="416"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:416</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Construit le payload propre pour l&#39;API. @private</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Offer.html" target="_self" >Partial&lt;Offer&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelContract"></a>
+                    <span class="name">
+                        <span ><b>cancelContract</b></span>
+                        <a href="#cancelContract"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancelContract(contractId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="172"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:172</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Annule un contrat existant (changement de statut).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contractId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du contrat.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeOfferModal"></a>
+                    <span class="name">
+                        <span ><b>closeOfferModal</b></span>
+                        <a href="#closeOfferModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>closeOfferModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="295"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:295</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ferme la modale de l&#39;offre.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createContract"></a>
+                    <span class="name">
+                        <span ><b>createContract</b></span>
+                        <a href="#createContract"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createContract()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="150"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:150</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crée manuellement un contrat pour un client (Vente assistée).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createOfferForm"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>createOfferForm</b></span>
+                        <a href="#createOfferForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createOfferForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="402"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:402</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialise un objet d&#39;offre vide. @private</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/Offer.html" target="_self" >Partial&lt;Offer&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteOffer"></a>
+                    <span class="name">
+                        <span ><b>deleteOffer</b></span>
+                        <a href="#deleteOffer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteOffer(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:137</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime une offre du catalogue après appel au service.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant de l&#39;offre.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editOffer"></a>
+                    <span class="name">
+                        <span ><b>editOffer</b></span>
+                        <a href="#editOffer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editOffer(offer: <a href="../interfaces/Offer.html" target="_self">Offer</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="127"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:127</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Prépare la modale pour l&#39;édition d&#39;une offre existante.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>offer</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Offer.html" target="_self" >Offer</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;offre à modifier.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="exportAccounting"></a>
+                    <span class="name">
+                        <span ><b>exportAccounting</b></span>
+                        <a href="#exportAccounting"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>exportAccounting()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="241"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:241</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Exporte la liste des factures affichées au format CSV.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="focusInvoicesForClient"></a>
+                    <span class="name">
+                        <span ><b>focusInvoicesForClient</b></span>
+                        <a href="#focusInvoicesForClient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>focusInvoicesForClient(clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="381"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:381</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Bascule sur l&#39;onglet Facturation et charge les données d&#39;un client spécifique.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="generateInvoice"></a>
+                    <span class="name">
+                        <span ><b>generateInvoice</b></span>
+                        <a href="#generateInvoice"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>generateInvoice(contractId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="192"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:192</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Génère une facture PDF/système pour un contrat donné.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contractId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID du contrat.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID du client (pour recharger la liste des factures).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getAverageBasket"></a>
+                    <span class="name">
+                        <span ><b>getAverageBasket</b></span>
+                        <a href="#getAverageBasket"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getAverageBasket()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="282"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:282</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calcule le panier moyen sur le dernier mois.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getContractCountByStatus"></a>
+                    <span class="name">
+                        <span ><b>getContractCountByStatus</b></span>
+                        <a href="#getContractCountByStatus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getContractCountByStatus(status: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="338"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:338</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retourne le nombre de contrats par statut.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>status</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getExpiringContractsCount"></a>
+                    <span class="name">
+                        <span ><b>getExpiringContractsCount</b></span>
+                        <a href="#getExpiringContractsCount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getExpiringContractsCount()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="343"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:343</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retourne le nombre de contrats arrivant à échéance sous 14 jours.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getFilteredContracts"></a>
+                    <span class="name">
+                        <span ><b>getFilteredContracts</b></span>
+                        <a href="#getFilteredContracts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getFilteredContracts()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="361"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:361</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Applique les filtres de recherche et de statut sur la liste des contrats.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>any[]</code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getOfferMeta"></a>
+                    <span class="name">
+                        <span ><b>getOfferMeta</b></span>
+                        <a href="#getOfferMeta"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getOfferMeta(offer: <a href="../interfaces/Offer.html" target="_self">Offer</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="319"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:319</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retourne une information clé selon le type d&#39;offre (nb séances, durée, statut).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>offer</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Offer.html" target="_self" >Offer</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getOfferTtc"></a>
+                    <span class="name">
+                        <span ><b>getOfferTtc</b></span>
+                        <a href="#getOfferTtc"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getOfferTtc(offer: <a href="../interfaces/Offer.html" target="_self">Partial&lt;Offer&gt;</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="331"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:331</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calcule le prix TTC d&#39;une offre.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>offer</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Offer.html" target="_self" >Partial&lt;Offer&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getOfferTypeLabel"></a>
+                    <span class="name">
+                        <span ><b>getOfferTypeLabel</b></span>
+                        <a href="#getOfferTypeLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getOfferTypeLabel(type: <a href="../interfaces/Offer.html" target="_self">Offer</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="308"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:308</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Traduit les types d&#39;items technique en libellés lisibles.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>type</td>
+                                            <td>
+                                                            <code><a href="../interfaces/Offer.html" target="_self" >Offer</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRevenue"></a>
+                    <span class="name">
+                        <span ><b>getRevenue</b></span>
+                        <a href="#getRevenue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getRevenue(range: "week" | "month" | "year")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="275"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:275</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calcule le revenu total pour une période donnée.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>range</td>
+                                            <td>
+                                                        <code>&quot;week&quot; | &quot;month&quot; | &quot;year&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>&#39;week&#39; (7 jours), &#39;month&#39; (30 jours) ou &#39;year&#39; (365 jours).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRevenueContracts"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getRevenueContracts</b></span>
+                        <a href="#getRevenueContracts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getRevenueContracts(range: "week" | "month" | "year")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="388"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:388</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre les contrats réalisés sur une période temporelle. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>range</td>
+                                            <td>
+                                                        <code>&quot;week&quot; | &quot;month&quot; | &quot;year&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>any[]</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getSelectedInvoicesTotal"></a>
+                    <span class="name">
+                        <span ><b>getSelectedInvoicesTotal</b></span>
+                        <a href="#getSelectedInvoicesTotal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getSelectedInvoicesTotal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="354"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:354</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Somme TTC des factures non annulées pour le client sélectionné.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isSubscriptionContract"></a>
+                    <span class="name">
+                        <span ><b>isSubscriptionContract</b></span>
+                        <a href="#isSubscriptionContract"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isSubscriptionContract(contract: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="326"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:326</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si un contrat est de type abonnement.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contract</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadData"></a>
+                    <span class="name">
+                        <span ><b>loadData</b></span>
+                        <a href="#loadData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="82"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:82</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge l&#39;ensemble des données nécessaires (Offres, Clients, Contrats) via un forkJoin.
+Filtre les données pour ne montrer que celles liées au coach connecté.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadInvoices"></a>
+                    <span class="name">
+                        <span ><b>loadInvoices</b></span>
+                        <a href="#loadInvoices"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadInvoices(clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="206"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:206</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge la liste des factures pour un client spécifique.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du client.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="69"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialisation du composant.
+Récupère le profil pour identifier le coach et charge les données associées.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onInvoiceClientChange"></a>
+                    <span class="name">
+                        <span ><b>onInvoiceClientChange</b></span>
+                        <a href="#onInvoiceClientChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onInvoiceClientChange(clientId: number | string)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="224"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:224</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère le changement de client dans l&#39;onglet de facturation.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                        <code>number | string</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openCreateOffer"></a>
+                    <span class="name">
+                        <span ><b>openCreateOffer</b></span>
+                        <a href="#openCreateOffer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openCreateOffer()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="288"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:288</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ouvre la modale pour créer une nouvelle offre.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveOffer"></a>
+                    <span class="name">
+                        <span ><b>saveOffer</b></span>
+                        <a href="#saveOffer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveOffer()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="107"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:107</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Enregistre une nouvelle offre ou met à jour une offre existante.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setSection"></a>
+                    <span class="name">
+                        <span ><b>setSection</b></span>
+                        <a href="#setSection"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setSection(section: "overview" | "catalogue" | "contracts" | "billing")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="302"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:302</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Définit la section active de la page.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>section</td>
+                                            <td>
+                                                        <code>&quot;overview&quot; | &quot;catalogue&quot; | &quot;contracts&quot; | &quot;billing&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="shouldShowRemainingSessions"></a>
+                    <span class="name">
+                        <span ><b>shouldShowRemainingSessions</b></span>
+                        <a href="#shouldShowRemainingSessions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>shouldShowRemainingSessions(contract: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="376"
+                                    class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:376</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Détermine si on doit afficher le compteur de séances restantes.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contract</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeSection"></a>
+                    <span class="name">
+                        <span ><b>activeSection</b></span>
+                        <a href="#activeSection"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;overview&quot; | &quot;catalogue&quot; | &quot;contracts&quot; | &quot;billing&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;overview&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Section actuellement affichée dans l&#39;interface</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clients"></a>
+                    <span class="name">
+                        <span ><b>clients</b></span>
+                        <a href="#clients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Client.html" target="_self" >Client[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:40</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des clients rattachés au coach</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="coachId"></a>
+                    <span class="name">
+                        <span ><b>coachId</b></span>
+                        <a href="#coachId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant du coach connecté extrait du profil</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contractForm"></a>
+                    <span class="name">
+                        <span ><b>contractForm</b></span>
+                        <a href="#contractForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{ client_id: 0, item_id: 0 }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:55</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données pour la création d&#39;un contrat</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contracts"></a>
+                    <span class="name">
+                        <span ><b>contracts</b></span>
+                        <a href="#contracts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:42</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des contrats (ventes) réalisés</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contractSearchTerm"></a>
+                    <span class="name">
+                        <span ><b>contractSearchTerm</b></span>
+                        <a href="#contractSearchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Terme de recherche pour filtrer les contrats par nom de client ou d&#39;offre</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contractStatusFilter"></a>
+                    <span class="name">
+                        <span ><b>contractStatusFilter</b></span>
+                        <a href="#contractStatusFilter"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;all&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:46</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Filtre de statut pour la liste des contrats</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isOfferModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isOfferModalOpen</b></span>
+                        <a href="#isOfferModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>État d&#39;ouverture de la modale de création/édition d&#39;offre</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="offerForm"></a>
+                    <span class="name">
+                        <span ><b>offerForm</b></span>
+                        <a href="#offerForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Offer.html" target="_self" >Partial&lt;Offer&gt;</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.createOfferForm()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:53</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données pour le formulaire d&#39;offre</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="offers"></a>
+                    <span class="name">
+                        <span ><b>offers</b></span>
+                        <a href="#offers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/Offer.html" target="_self" >Offer[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des offres filtrées appartenant au coach</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedClientId"></a>
+                    <span class="name">
+                        <span ><b>selectedClientId</b></span>
+                        <a href="#selectedClientId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:48</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>ID du client sélectionné pour la consultation des factures</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedClientInvoices"></a>
+                    <span class="name">
+                        <span ><b>selectedClientInvoices</b></span>
+                        <a href="#selectedClientInvoices"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/coach/components/coach-billing/coach-billing.ts:50</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des factures du client sélectionné</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, OnInit } from &#x27;@angular/core&#x27;;
+import { CommonModule, CurrencyPipe, DatePipe } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { catchError, forkJoin, of } from &#x27;rxjs&#x27;;
+import { Auth } from &#x27;../../../../core/services/auth.service&#x27;;
+import { Offer } from &#x27;../../../../core/models/offer.model&#x27;;
+import { Client, ClientService } from &#x27;../../../../core/services/RequetesServices/client.service&#x27;;
+import { ContractBillingService } from &#x27;../../../../core/services/RequetesServices/contract-billing.service&#x27;;
+import { OfferService } from &#x27;../../../../core/services/RequetesServices/offer.service&#x27;;
+
+/**
+ * Composant de gestion de la facturation et du catalogue pour les Coachs.
+ * * @description
+ * Ce composant centralise toute la dimension commerciale de l&#x27;espace Coach :
+ * 1. **Catalogue** : Création, modification et suppression des offres (Packs, Abonnements).
+ * 2. **Contrats** : Suivi des ventes et création manuelle de contrats pour les clients.
+ * 3. **Facturation** : Génération de factures et export comptable au format CSV.
+ * 4. **Statistiques** : Calcul du revenu (semaine, mois, an) et du panier moyen.
+ * * ### Architecture :
+ * Le composant utilise un système d&#x27;onglets (&#x60;activeSection&#x60;) pour naviguer entre la vue d&#x27;ensemble, 
+ * le catalogue, la liste des contrats et la zone de facturation.
+ */
+@Component({
+  selector: &#x27;app-coach-billing&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, CurrencyPipe, DatePipe],
+  templateUrl: &#x27;./coach-billing.html&#x27;,
+  styleUrls: [&#x27;./coach-billing.scss&#x27;],
+})
+export class CoachBilling implements OnInit {
+  /** Identifiant du coach connecté extrait du profil */
+  coachId: number | null &#x3D; null;
+  /** Section actuellement affichée dans l&#x27;interface */
+  activeSection: &#x27;overview&#x27; | &#x27;catalogue&#x27; | &#x27;contracts&#x27; | &#x27;billing&#x27; &#x3D; &#x27;overview&#x27;;
+  /** État d&#x27;ouverture de la modale de création/édition d&#x27;offre */
+  isOfferModalOpen &#x3D; false;
+  /** Liste des offres filtrées appartenant au coach */
+  offers: Offer[] &#x3D; [];
+  /** Liste des clients rattachés au coach */
+  clients: Client[] &#x3D; [];
+  /** Liste des contrats (ventes) réalisés */
+  contracts: any[] &#x3D; [];
+  /** Terme de recherche pour filtrer les contrats par nom de client ou d&#x27;offre */
+  contractSearchTerm &#x3D; &#x27;&#x27;;
+  /** Filtre de statut pour la liste des contrats */
+  contractStatusFilter &#x3D; &#x27;all&#x27;;
+  /** ID du client sélectionné pour la consultation des factures */
+  selectedClientId &#x3D; 0;
+  /** Liste des factures du client sélectionné */
+  selectedClientInvoices: any[] &#x3D; [];
+
+  /** Modèle de données pour le formulaire d&#x27;offre */
+  offerForm: Partial&lt;Offer&gt; &#x3D; this.createOfferForm();
+  /** Modèle de données pour la création d&#x27;un contrat */
+  contractForm &#x3D; { client_id: 0, item_id: 0 };
+
+  constructor(
+    private authService: Auth,
+    private offerService: OfferService,
+    private clientService: ClientService,
+    private contractBillingService: ContractBillingService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  /**
+   * Initialisation du composant.
+   * Récupère le profil pour identifier le coach et charge les données associées.
+   */
+  ngOnInit(): void {
+    this.authService.getProfile().subscribe({
+      next: (profile) &#x3D;&gt; {
+        this.coachId &#x3D; profile.userId;
+        this.loadData();
+      },
+    });
+  }
+
+  /**
+   * Charge l&#x27;ensemble des données nécessaires (Offres, Clients, Contrats) via un forkJoin.
+   * Filtre les données pour ne montrer que celles liées au coach connecté.
+   */
+  loadData(): void {
+    forkJoin({
+      offers: this.offerService.getAllAdmin().pipe(catchError(() &#x3D;&gt; of([]))),
+      clients: this.clientService.getClients().pipe(catchError(() &#x3D;&gt; of([]))),
+      contracts: this.contractBillingService.getContracts().pipe(catchError(() &#x3D;&gt; of([]))),
+    }).subscribe((data: any) &#x3D;&gt; {
+      // Filtrage des offres appartenant au coach ou globales
+      this.offers &#x3D; (data.offers || []).filter((offer: Offer) &#x3D;&gt; !this.coachId || !offer.coach_id || offer.coach_id &#x3D;&#x3D;&#x3D; this.coachId);
+      // Filtrage des clients rattachés
+      this.clients &#x3D; (data.clients || []).filter((client: Client) &#x3D;&gt; !this.coachId || client.coach?.id &#x3D;&#x3D;&#x3D; this.coachId || !client.coach?.id);
+      // Filtrage des contrats liés aux clients du coach
+      this.contracts &#x3D; (data.contracts || []).filter((contract: any) &#x3D;&gt;
+        this.clients.some((client) &#x3D;&gt; client.user_id &#x3D;&#x3D;&#x3D; contract.client_id),
+      );
+      
+      if (this.selectedClientId) {
+        this.onInvoiceClientChange(this.selectedClientId);
+      }
+      this.cdr.detectChanges();
+    });
+  }
+
+  /**
+   * Enregistre une nouvelle offre ou met à jour une offre existante.
+   */
+  saveOffer(): void {
+    const request &#x3D; this.offerForm.id
+      ? this.offerService.update(this.offerForm.id, this.buildOfferPayload())
+      : this.offerService.create(this.buildOfferPayload());
+
+    request.subscribe({
+      next: () &#x3D;&gt; {
+        this.offerForm &#x3D; this.createOfferForm();
+        this.isOfferModalOpen &#x3D; false;
+        this.loadData();
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; undefined,
+    });
+  }
+
+  /**
+   * Prépare la modale pour l&#x27;édition d&#x27;une offre existante.
+   * @param offer L&#x27;offre à modifier.
+   */
+  editOffer(offer: Offer): void {
+    this.offerForm &#x3D; { ...offer };
+    this.isOfferModalOpen &#x3D; true;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Supprime une offre du catalogue après appel au service.
+   * @param id Identifiant de l&#x27;offre.
+   */
+  deleteOffer(id: number): void {
+    this.offerService.delete(id).subscribe({
+      next: () &#x3D;&gt; {
+        this.loadData();
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; undefined,
+    });
+  }
+
+  /**
+   * Crée manuellement un contrat pour un client (Vente assistée).
+   */
+  createContract(): void {
+    if (!this.contractForm.client_id || !this.contractForm.item_id) {
+      return;
+    }
+
+    const clientId &#x3D; this.contractForm.client_id;
+
+    this.contractBillingService.createContract(this.contractForm).subscribe({
+      next: () &#x3D;&gt; {
+        this.loadData();
+        this.contractForm &#x3D; { client_id: 0, item_id: 0 };
+        this.focusInvoicesForClient(clientId);
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; undefined,
+    });
+  }
+
+  /**
+   * Annule un contrat existant (changement de statut).
+   * @param contractId Identifiant du contrat.
+   */
+  cancelContract(contractId: number): void {
+    const confirmed &#x3D; window.confirm(&#x27;Annuler ce contrat ? Cette action mettra son statut en annule.&#x27;);
+    if (!confirmed) {
+      return;
+    }
+
+    this.contractBillingService.cancelContract(contractId).subscribe({
+      next: () &#x3D;&gt; {
+        this.loadData();
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; undefined,
+    });
+  }
+
+  /**
+   * Génère une facture PDF/système pour un contrat donné.
+   * @param contractId ID du contrat.
+   * @param clientId ID du client (pour recharger la liste des factures).
+   */
+  generateInvoice(contractId: number, clientId: number): void {
+    this.contractBillingService.generateInvoice(contractId).subscribe({
+      next: () &#x3D;&gt; {
+        this.loadInvoices(clientId);
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; undefined,
+    });
+  }
+
+  /**
+   * Charge la liste des factures pour un client spécifique.
+   * @param clientId Identifiant du client.
+   */
+  loadInvoices(clientId: number): void {
+    this.selectedClientId &#x3D; clientId;
+    this.cdr.detectChanges();
+    this.contractBillingService.getClientInvoices(clientId).subscribe({
+      next: (invoices) &#x3D;&gt; {
+        this.selectedClientInvoices &#x3D; invoices || [];
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; {
+        this.selectedClientInvoices &#x3D; [];
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  /**
+   * Gère le changement de client dans l&#x27;onglet de facturation.
+   */
+  onInvoiceClientChange(clientId: number | string): void {
+    const normalizedClientId &#x3D; Number(clientId || 0);
+    this.selectedClientId &#x3D; normalizedClientId;
+    this.selectedClientInvoices &#x3D; [];
+    this.cdr.detectChanges();
+
+    if (!normalizedClientId) {
+      return;
+    }
+
+    this.loadInvoices(normalizedClientId);
+  }
+
+  /**
+   * Exporte la liste des factures affichées au format CSV.
+   * @description Génère un fichier &#x27;export-comptable.csv&#x27; téléchargeable.
+   */
+  exportAccounting(): void {
+    if (!this.selectedClientInvoices.length) {
+      return;
+    }
+
+    const rows &#x3D; [&#x27;reference;date;client;montant_ht;montant_tva;montant_ttc;statut&#x27;];
+
+    this.selectedClientInvoices.forEach((invoice) &#x3D;&gt; {
+      rows.push(
+        [
+          invoice.reference,
+          invoice.date_emission,
+          &#x60;${invoice.client?.prenom || &#x27;&#x27;} ${invoice.client?.nom || &#x27;&#x27;}&#x60;.trim(),
+          invoice.montant_ht,
+          invoice.montant_tva,
+          invoice.montant_ttc,
+          invoice.statut,
+        ].join(&#x27;;&#x27;),
+      );
+    });
+
+    const blob &#x3D; new Blob([rows.join(&#x27;\n&#x27;)], { type: &#x27;text/csv;charset&#x3D;utf-8&#x27; });
+    const url &#x3D; URL.createObjectURL(blob);
+    const anchor &#x3D; document.createElement(&#x27;a&#x27;);
+    anchor.href &#x3D; url;
+    anchor.download &#x3D; &#x27;export-comptable.csv&#x27;;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  }
+
+  /**
+   * Calcule le revenu total pour une période donnée.
+   * @param range &#x27;week&#x27; (7 jours), &#x27;month&#x27; (30 jours) ou &#x27;year&#x27; (365 jours).
+   */
+  getRevenue(range: &#x27;week&#x27; | &#x27;month&#x27; | &#x27;year&#x27;): number {
+    return this.getRevenueContracts(range).reduce((sum, contract) &#x3D;&gt; sum + Number(contract.offer?.price || 0), 0);
+  }
+
+  /**
+   * Calcule le panier moyen sur le dernier mois.
+   */
+  getAverageBasket(): number {
+    const monthlyContracts &#x3D; this.getRevenueContracts(&#x27;month&#x27;);
+    return monthlyContracts.length ? this.getRevenue(&#x27;month&#x27;) / monthlyContracts.length : 0;
+  }
+
+  /** Ouvre la modale pour créer une nouvelle offre. */
+  openCreateOffer(): void {
+    this.offerForm &#x3D; this.createOfferForm();
+    this.isOfferModalOpen &#x3D; true;
+    this.cdr.detectChanges();
+  }
+
+  /** Ferme la modale de l&#x27;offre. */
+  closeOfferModal(): void {
+    this.isOfferModalOpen &#x3D; false;
+    this.offerForm &#x3D; this.createOfferForm();
+    this.cdr.detectChanges();
+  }
+
+  /** Définit la section active de la page. */
+  setSection(section: &#x27;overview&#x27; | &#x27;catalogue&#x27; | &#x27;contracts&#x27; | &#x27;billing&#x27;): void {
+    this.activeSection &#x3D; section;
+    this.cdr.detectChanges();
+  }
+
+  /** Traduit les types d&#x27;items technique en libellés lisibles. */
+  getOfferTypeLabel(type: Offer[&#x27;type_item&#x27;]): string {
+    const labels: Record&lt;Offer[&#x27;type_item&#x27;], string&gt; &#x3D; {
+      pack_seance: &#x27;Pack seances&#x27;,
+      abonnement: &#x27;Abonnement&#x27;,
+      programme_digital: &#x27;Programme digital&#x27;,
+      produit_physique: &#x27;Produit physique&#x27;,
+    };
+    return labels[type] || type;
+  }
+
+  /** Retourne une information clé selon le type d&#x27;offre (nb séances, durée, statut). */
+  getOfferMeta(offer: Offer): string {
+    if (offer.type_item &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27;) return &#x60;${offer.session_count || 0} seance(s)&#x60;;
+    if (offer.type_item &#x3D;&#x3D;&#x3D; &#x27;abonnement&#x27;) return &#x60;${offer.duree_jours || 0} jour(s)&#x60;;
+    return offer.is_active ? &#x27;Actif&#x27; : &#x27;Inactif&#x27;;
+  }
+
+  /** Vérifie si un contrat est de type abonnement. */
+  isSubscriptionContract(contract: any): boolean {
+    return contract?.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;abonnement&#x27;;
+  }
+
+  /** Calcule le prix TTC d&#x27;une offre. */
+  getOfferTtc(offer: Partial&lt;Offer&gt;): number {
+    const price &#x3D; Number(offer.price || 0);
+    const tva &#x3D; Number(offer.taux_tva || 0);
+    return price + (price * tva) / 100;
+  }
+
+  /** Retourne le nombre de contrats par statut. */
+  getContractCountByStatus(status: string): number {
+    return this.contracts.filter((contract) &#x3D;&gt; contract.statut &#x3D;&#x3D;&#x3D; status).length;
+  }
+
+  /** Retourne le nombre de contrats arrivant à échéance sous 14 jours. */
+  getExpiringContractsCount(): number {
+    const now &#x3D; Date.now();
+    return this.contracts.filter((contract) &#x3D;&gt; {
+      if (!contract.date_expiration) return false;
+      const end &#x3D; new Date(contract.date_expiration).getTime();
+      const days &#x3D; Math.ceil((end - now) / 86400000);
+      return days &gt;&#x3D; 0 &amp;&amp; days &lt;&#x3D; 14;
+    }).length;
+  }
+
+  /** Somme TTC des factures non annulées pour le client sélectionné. */
+  getSelectedInvoicesTotal(): number {
+    return this.selectedClientInvoices
+      .filter((invoice) &#x3D;&gt; invoice.statut !&#x3D;&#x3D; &#x27;annulee&#x27;)
+      .reduce((sum, invoice) &#x3D;&gt; sum + Number(invoice.montant_ttc || 0), 0);
+  }
+
+  /** Applique les filtres de recherche et de statut sur la liste des contrats. */
+  getFilteredContracts(): any[] {
+    const term &#x3D; this.contractSearchTerm.toLowerCase().trim();
+    return this.contracts.filter((contract) &#x3D;&gt; {
+      const fullName &#x3D; &#x60;${contract.client?.prenom || &#x27;&#x27;} ${contract.client?.nom || &#x27;&#x27;}&#x60;.toLowerCase();
+      const offerName &#x3D; &#x60;${contract.offer?.name || &#x27;&#x27;}&#x60;.toLowerCase();
+      const matchesSearch &#x3D; !term || fullName.includes(term) || offerName.includes(term);
+      const matchesStatus &#x3D;
+        this.contractStatusFilter &#x3D;&#x3D;&#x3D; &#x27;all&#x27; ||
+        (this.contractStatusFilter &#x3D;&#x3D;&#x3D; &#x27;inactive&#x27; &amp;&amp; [&#x27;epuise&#x27;, &#x27;expire&#x27;].includes(contract.statut)) ||
+        contract.statut &#x3D;&#x3D;&#x3D; this.contractStatusFilter;
+      return matchesSearch &amp;&amp; matchesStatus;
+    });
+  }
+
+  /** Détermine si on doit afficher le compteur de séances restantes. */
+  shouldShowRemainingSessions(contract: any): boolean {
+    return contract?.statut &#x3D;&#x3D;&#x3D; &#x27;actif&#x27; &amp;&amp; !this.isSubscriptionContract(contract);
+  }
+
+  /** Bascule sur l&#x27;onglet Facturation et charge les données d&#x27;un client spécifique. */
+  focusInvoicesForClient(clientId: number): void {
+    this.activeSection &#x3D; &#x27;billing&#x27;;
+    this.cdr.detectChanges();
+    this.loadInvoices(clientId);
+  }
+
+  /** Filtre les contrats réalisés sur une période temporelle. @private */
+  private getRevenueContracts(range: &#x27;week&#x27; | &#x27;month&#x27; | &#x27;year&#x27;): any[] {
+    const now &#x3D; new Date();
+    const threshold &#x3D; new Date(now);
+    if (range &#x3D;&#x3D;&#x3D; &#x27;week&#x27;) threshold.setDate(now.getDate() - 7);
+    else if (range &#x3D;&#x3D;&#x3D; &#x27;month&#x27;) threshold.setMonth(now.getMonth() - 1);
+    else threshold.setFullYear(now.getFullYear() - 1);
+
+    return this.contracts.filter((contract) &#x3D;&gt; {
+      const purchaseDate &#x3D; new Date(contract.date_achat).getTime();
+      return purchaseDate &gt;&#x3D; threshold.getTime() &amp;&amp; contract.statut !&#x3D;&#x3D; &#x27;annule&#x27;;
+    });
+  }
+
+  /** Initialise un objet d&#x27;offre vide. @private */
+  private createOfferForm(): Partial&lt;Offer&gt; {
+    return {
+      name: &#x27;&#x27;,
+      description: &#x27;&#x27;,
+      type_item: &#x27;pack_seance&#x27;,
+      price: 0,
+      taux_tva: 20,
+      session_count: 0,
+      duree_jours: 0,
+      is_active: true,
+    };
+  }
+
+  /** Construit le payload propre pour l&#x27;API. @private */
+  private buildOfferPayload(): Partial&lt;Offer&gt; {
+    return {
+      name: this.offerForm.name || &#x27;&#x27;,
+      description: this.offerForm.description || &#x27;&#x27;,
+      type_item: this.offerForm.type_item || &#x27;pack_seance&#x27;,
+      price: Number(this.offerForm.price || 0),
+      taux_tva: Number(this.offerForm.taux_tva || 20),
+      session_count: Number(this.offerForm.session_count || 0),
+      duree_jours: Number(this.offerForm.duree_jours || 0),
+      is_active: this.offerForm.is_active ?? true,
+    };
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;page-shell&quot;&gt;
+  &lt;section class&#x3D;&quot;section-switcher card&quot;&gt;
+    &lt;button type&#x3D;&quot;button&quot; [class.active]&#x3D;&quot;activeSection &#x3D;&#x3D;&#x3D; &#x27;overview&#x27;&quot; (click)&#x3D;&quot;setSection(&#x27;overview&#x27;)&quot;&gt;Vue d&#x27;ensemble&lt;/button&gt;
+    &lt;button type&#x3D;&quot;button&quot; [class.active]&#x3D;&quot;activeSection &#x3D;&#x3D;&#x3D; &#x27;catalogue&#x27;&quot; (click)&#x3D;&quot;setSection(&#x27;catalogue&#x27;)&quot;&gt;Catalogue d&#x27;offres&lt;/button&gt;
+    &lt;button type&#x3D;&quot;button&quot; [class.active]&#x3D;&quot;activeSection &#x3D;&#x3D;&#x3D; &#x27;contracts&#x27;&quot; (click)&#x3D;&quot;setSection(&#x27;contracts&#x27;)&quot;&gt;Contrats&lt;/button&gt;
+    &lt;button type&#x3D;&quot;button&quot; [class.active]&#x3D;&quot;activeSection &#x3D;&#x3D;&#x3D; &#x27;billing&#x27;&quot; (click)&#x3D;&quot;setSection(&#x27;billing&#x27;)&quot;&gt;Facturation&lt;/button&gt;
+  &lt;/section&gt;
+
+  @if (activeSection &#x3D;&#x3D;&#x3D; &#x27;overview&#x27;) {
+    &lt;section class&#x3D;&quot;kpi-grid&quot;&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;CA hebdo&lt;/span&gt;
+        &lt;strong&gt;{{ getRevenue(&#x27;week&#x27;) | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;CA mensuel&lt;/span&gt;
+        &lt;strong&gt;{{ getRevenue(&#x27;month&#x27;) | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;Contrats actifs&lt;/span&gt;
+        &lt;strong&gt;{{ getContractCountByStatus(&#x27;actif&#x27;) }}&lt;/strong&gt;
+      &lt;/article&gt;
+      &lt;article class&#x3D;&quot;kpi-card&quot;&gt;
+        &lt;span&gt;Expirations proches&lt;/span&gt;
+        &lt;strong&gt;{{ getExpiringContractsCount() }}&lt;/strong&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;section class&#x3D;&quot;grid&quot;&gt;
+      &lt;article class&#x3D;&quot;card highlight-card&quot;&gt;
+        &lt;div class&#x3D;&quot;card-head&quot;&gt;
+          &lt;div&gt;
+            &lt;p class&#x3D;&quot;eyebrow&quot;&gt;Creer un contrat client&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;form-grid&quot;&gt;
+          &lt;label&gt;
+            &lt;span&gt;Client&lt;/span&gt;
+            &lt;select [(ngModel)]&#x3D;&quot;contractForm.client_id&quot;&gt;
+              &lt;option [ngValue]&#x3D;&quot;0&quot;&gt;Choisir un client&lt;/option&gt;
+              @for (client of clients; track client.user_id) {
+                &lt;option [ngValue]&#x3D;&quot;client.user_id&quot;&gt;{{ client.user.prenom }} {{ client.user.nom }}&lt;/option&gt;
+              }
+            &lt;/select&gt;
+          &lt;/label&gt;
+          &lt;label&gt;
+            &lt;span&gt;Offre&lt;/span&gt;
+            &lt;select [(ngModel)]&#x3D;&quot;contractForm.item_id&quot;&gt;
+              &lt;option [ngValue]&#x3D;&quot;0&quot;&gt;Choisir une offre&lt;/option&gt;
+              @for (offer of offers; track offer.id) {
+                &lt;option [ngValue]&#x3D;&quot;offer.id&quot;&gt;{{ offer.name }}&lt;/option&gt;
+              }
+            &lt;/select&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;card-actions sale-actions&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;createContract()&quot;&gt;Creer le contrat&lt;/button&gt;
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;setSection(&#x27;contracts&#x27;)&quot;&gt;Voir tous les contrats&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;card&quot;&gt;
+        &lt;div class&#x3D;&quot;card-head&quot;&gt;
+          &lt;div&gt;
+            &lt;p class&#x3D;&quot;eyebrow&quot;&gt;Catalogue&lt;/p&gt;
+            &lt;h2&gt;Offres recentes&lt;/h2&gt;
+          &lt;/div&gt;
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;setSection(&#x27;catalogue&#x27;)&quot;&gt;Ouvrir le catalogue&lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;list&quot;&gt;
+          @for (offer of offers.slice(0, 4); track offer.id) {
+            &lt;div class&#x3D;&quot;row compact-row&quot;&gt;
+              &lt;div&gt;
+                &lt;strong&gt;{{ offer.name }}&lt;/strong&gt;
+                &lt;p&gt;{{ getOfferTypeLabel(offer.type_item) }} • {{ getOfferMeta(offer) }}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;strong&gt;{{ getOfferTtc(offer) | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+            &lt;/div&gt;
+          }
+          @if (!offers.length) {
+            &lt;p class&#x3D;&quot;empty-state&quot;&gt;Aucune offre disponible pour le moment.&lt;/p&gt;
+          }
+        &lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  }
+
+  @if (activeSection &#x3D;&#x3D;&#x3D; &#x27;catalogue&#x27;) {
+    &lt;section class&#x3D;&quot;card&quot;&gt;
+      &lt;div class&#x3D;&quot;card-head&quot;&gt;
+        &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;openCreateOffer()&quot;&gt;Ajouter une offre&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;offer-grid&quot;&gt;
+        @for (offer of offers; track offer.id) {
+          &lt;article class&#x3D;&quot;offer-card&quot;&gt;
+            &lt;div class&#x3D;&quot;offer-top&quot;&gt;
+              &lt;span class&#x3D;&quot;offer-type&quot;&gt;{{ getOfferTypeLabel(offer.type_item) }}&lt;/span&gt;
+              &lt;strong&gt;{{ getOfferTtc(offer) | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+            &lt;/div&gt;
+            &lt;h3&gt;{{ offer.name }}&lt;/h3&gt;
+            &lt;p&gt;{{ offer.description || &#x27;Aucune description renseignee.&#x27; }}&lt;/p&gt;
+            &lt;div class&#x3D;&quot;offer-meta&quot;&gt;
+              &lt;span&gt;{{ getOfferMeta(offer) }}&lt;/span&gt;
+              &lt;span&gt;TVA {{ offer.taux_tva || 0 }}%&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;row-actions&quot;&gt;
+              &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;editOffer(offer)&quot;&gt;Editer&lt;/button&gt;
+              &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;danger&quot; (click)&#x3D;&quot;deleteOffer(offer.id)&quot;&gt;Supprimer&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/article&gt;
+        }
+        @if (!offers.length) {
+          &lt;p class&#x3D;&quot;empty-state&quot;&gt;Aucune offre enregistree.&lt;/p&gt;
+        }
+      &lt;/div&gt;
+    &lt;/section&gt;
+  }
+
+  @if (activeSection &#x3D;&#x3D;&#x3D; &#x27;contracts&#x27;) {
+    &lt;section class&#x3D;&quot;card&quot;&gt;
+      &lt;div class&#x3D;&quot;card-head&quot;&gt;
+        &lt;div class&#x3D;&quot;contract-filters&quot;&gt;
+          &lt;input
+            class&#x3D;&quot;contract-search&quot;
+            [(ngModel)]&#x3D;&quot;contractSearchTerm&quot;
+            placeholder&#x3D;&quot;Rechercher un client ou une offre&quot;
+          /&gt;
+          &lt;select class&#x3D;&quot;contract-status-filter&quot; [(ngModel)]&#x3D;&quot;contractStatusFilter&quot;&gt;
+            &lt;option value&#x3D;&quot;all&quot;&gt;Tous les statuts&lt;/option&gt;
+            &lt;option value&#x3D;&quot;actif&quot;&gt;Actifs&lt;/option&gt;
+            &lt;option value&#x3D;&quot;inactive&quot;&gt;Termines&lt;/option&gt;
+            &lt;option value&#x3D;&quot;annule&quot;&gt;Annules&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;setSection(&#x27;overview&#x27;)&quot;&gt;Nouvelle vente&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;list contract-list-scroll&quot;&gt;
+        @for (contract of getFilteredContracts(); track contract.id) {
+          &lt;div class&#x3D;&quot;row contract-row&quot;&gt;
+            &lt;div class&#x3D;&quot;contract-primary&quot;&gt;
+              &lt;strong&gt;{{ contract.client?.prenom || &#x27;Client&#x27; }} {{ contract.client?.nom || &#x27;&#x27; }}&lt;/strong&gt;
+              &lt;p&gt;{{ contract.offer?.name || &#x27;Offre&#x27; }}&lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;contract-metrics&quot;&gt;
+              &lt;span class&#x3D;&quot;status-pill&quot; [class.expired]&#x3D;&quot;contract.statut !&#x3D;&#x3D; &#x27;actif&#x27;&quot;&gt;{{ contract.statut }}&lt;/span&gt;
+              @if (shouldShowRemainingSessions(contract)) {
+                &lt;span&gt;Reste {{ contract.seances_restantes || 0 }} seance(s)&lt;/span&gt;
+              }
+              @if (contract.date_expiration) {
+                &lt;span&gt;Expire le {{ contract.date_expiration | date:&#x27;dd/MM/yyyy&#x27; }}&lt;/span&gt;
+              }
+            &lt;/div&gt;
+
+            &lt;div class&#x3D;&quot;row-actions&quot;&gt;
+              &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;focusInvoicesForClient(contract.client_id)&quot;&gt;Voir&lt;/button&gt;
+              @if (contract.statut !&#x3D;&#x3D; &#x27;annule&#x27;) {
+                &lt;button
+                  type&#x3D;&quot;button&quot;
+                  class&#x3D;&quot;icon-action danger-icon&quot;
+                  (click)&#x3D;&quot;cancelContract(contract.id)&quot;
+                  aria-label&#x3D;&quot;Annuler le contrat&quot;
+                  title&#x3D;&quot;Annuler le contrat&quot;
+                &gt;
+                  ×
+                &lt;/button&gt;
+              }
+            &lt;/div&gt;
+          &lt;/div&gt;
+        }
+        @if (!getFilteredContracts().length) {
+          &lt;p class&#x3D;&quot;empty-state&quot;&gt;Aucun contrat client pour le moment.&lt;/p&gt;
+        }
+      &lt;/div&gt;
+    &lt;/section&gt;
+  }
+
+  @if (activeSection &#x3D;&#x3D;&#x3D; &#x27;billing&#x27;) {
+    &lt;section class&#x3D;&quot;billing-shell&quot;&gt;
+      &lt;article class&#x3D;&quot;card&quot;&gt;
+        &lt;div class&#x3D;&quot;card-head&quot;&gt;
+          &lt;div&gt;
+            &lt;h2&gt;Historique de facturation&lt;/h2&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;invoice-filter&quot;&gt;
+          &lt;select [ngModel]&#x3D;&quot;selectedClientId&quot; (ngModelChange)&#x3D;&quot;onInvoiceClientChange($event)&quot;&gt;
+            &lt;option [value]&#x3D;&quot;0&quot;&gt;Choisir un client&lt;/option&gt;
+            @for (client of clients; track client.user_id) {
+              &lt;option [value]&#x3D;&quot;client.user_id&quot;&gt;{{ client.user.prenom }} {{ client.user.nom }}&lt;/option&gt;
+            }
+          &lt;/select&gt;
+          &lt;div class&#x3D;&quot;invoice-actions&quot;&gt;
+            &lt;div class&#x3D;&quot;invoice-total-inline&quot;&gt;
+              &lt;span&gt;Total TTC&lt;/span&gt;
+              &lt;strong&gt;{{ getSelectedInvoicesTotal() | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+            &lt;/div&gt;
+            &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;exportAccounting()&quot;&gt;Exporter CSV&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;list invoice-list-scroll&quot;&gt;
+          @for (invoice of selectedClientInvoices; track invoice.id) {
+            &lt;div class&#x3D;&quot;row compact-row&quot;&gt;
+              &lt;div&gt;
+                &lt;strong&gt;{{ invoice.reference }}&lt;/strong&gt;
+                &lt;p&gt;{{ invoice.date_emission | date:&#x27;dd/MM/yyyy&#x27; }} • {{ invoice.statut }}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;strong&gt;{{ invoice.montant_ttc | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+            &lt;/div&gt;
+          }
+          @if (!selectedClientInvoices.length) {
+            &lt;p class&#x3D;&quot;empty-state&quot;&gt;Aucune facture chargee pour le client selectionne.&lt;/p&gt;
+          }
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+    &lt;/section&gt;
+  }
+
+  @if (isOfferModalOpen) {
+    &lt;div class&#x3D;&quot;overlay&quot; (click)&#x3D;&quot;closeOfferModal()&quot;&gt;
+      &lt;form class&#x3D;&quot;modal&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+        &lt;header&gt;
+          &lt;div&gt;
+            &lt;p class&#x3D;&quot;eyebrow&quot;&gt;Catalogue coach&lt;/p&gt;
+            &lt;h2&gt;{{ offerForm.id ? &quot;Modifier l&#x27;offre&quot; : &#x27;Nouvelle offre&#x27; }}&lt;/h2&gt;
+            &lt;p&gt;Configure le contenu commercial puis publie-le dans le catalogue coach.&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;closeOfferModal()&quot;&gt;Fermer&lt;/button&gt;
+        &lt;/header&gt;
+
+        &lt;div class&#x3D;&quot;form-grid&quot;&gt;
+          &lt;label&gt;
+            &lt;span&gt;Nom&lt;/span&gt;
+            &lt;input [(ngModel)]&#x3D;&quot;offerForm.name&quot; name&#x3D;&quot;name&quot; /&gt;
+          &lt;/label&gt;
+          &lt;label&gt;
+            &lt;span&gt;Type&lt;/span&gt;
+            &lt;select [(ngModel)]&#x3D;&quot;offerForm.type_item&quot; name&#x3D;&quot;type_item&quot;&gt;
+              &lt;option value&#x3D;&quot;pack_seance&quot;&gt;Pack seance&lt;/option&gt;
+              &lt;option value&#x3D;&quot;abonnement&quot;&gt;Abonnement&lt;/option&gt;
+              &lt;option value&#x3D;&quot;programme_digital&quot;&gt;Programme digital&lt;/option&gt;
+              &lt;option value&#x3D;&quot;produit_physique&quot;&gt;Produit physique&lt;/option&gt;
+            &lt;/select&gt;
+          &lt;/label&gt;
+          &lt;label class&#x3D;&quot;full&quot;&gt;
+            &lt;span&gt;Description&lt;/span&gt;
+            &lt;textarea [(ngModel)]&#x3D;&quot;offerForm.description&quot; name&#x3D;&quot;description&quot;&gt;&lt;/textarea&gt;
+          &lt;/label&gt;
+          &lt;label&gt;
+            &lt;span&gt;Prix HT&lt;/span&gt;
+            &lt;input [(ngModel)]&#x3D;&quot;offerForm.price&quot; name&#x3D;&quot;price&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; /&gt;
+          &lt;/label&gt;
+          &lt;label&gt;
+            &lt;span&gt;TVA&lt;/span&gt;
+            &lt;input [(ngModel)]&#x3D;&quot;offerForm.taux_tva&quot; name&#x3D;&quot;taux_tva&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; /&gt;
+          &lt;/label&gt;
+          &lt;label&gt;
+            &lt;span&gt;Credits seances&lt;/span&gt;
+            &lt;input [(ngModel)]&#x3D;&quot;offerForm.session_count&quot; name&#x3D;&quot;session_count&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; /&gt;
+          &lt;/label&gt;
+          &lt;label&gt;
+            &lt;span&gt;Duree jours&lt;/span&gt;
+            &lt;input [(ngModel)]&#x3D;&quot;offerForm.duree_jours&quot; name&#x3D;&quot;duree_jours&quot; type&#x3D;&quot;number&quot; min&#x3D;&quot;0&quot; /&gt;
+          &lt;/label&gt;
+          &lt;div class&#x3D;&quot;preview-card full&quot;&gt;
+            &lt;span class&#x3D;&quot;preview-label&quot;&gt;Apercu TTC&lt;/span&gt;
+            &lt;strong&gt;{{ getOfferTtc(offerForm) | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.0-0&#x27; }}&lt;/strong&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;footer&gt;
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;closeOfferModal()&quot;&gt;Annuler&lt;/button&gt;
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;saveOffer()&quot;&gt;Enregistrer l&#x27;offre&lt;/button&gt;
+        &lt;/footer&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  }
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./coach-billing.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.kpi-card,
+.card,
+.modal,
+.section-switcher {
+  padding: 1.2rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1.4rem;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 60px -48px rgba(15, 23, 42, 0.3);
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #0f6cbd;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.kpi-grid,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.billing-grid {
+  grid-template-columns: 1.35fr 0.9fr;
+}
+
+.billing-shell {
+  display: block;
+}
+
+.kpi-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kpi-card span,
+.kpi-card strong {
+  display: block;
+}
+
+.kpi-card span {
+  color: #64748b;
+}
+
+.kpi-card strong {
+  margin-top: 0.45rem;
+  font-size: 1.7rem;
+}
+
+.section-switcher {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.section-switcher button {
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+.section-switcher button.active {
+  color: #fff;
+  background: linear-gradient(135deg, #0f6cbd, #0f766e);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0f6cbd, #0f766e);
+  cursor: pointer;
+}
+
+.ghost {
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+.danger {
+  background: #dc2626;
+}
+
+.icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.danger-icon {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.card-head,
+.card-actions,
+.row,
+.row-actions,
+.invoice-filter {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.card-head {
+  margin-bottom: 1rem;
+}
+
+.card-head h2,
+.card-head p,
+.offer-card h3,
+.offer-card p {
+  margin: 0;
+}
+
+.highlight-card {
+  background:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.12), transparent 34%),
+    rgba(255, 255, 255, 0.98);
+}
+
+.sale-copy {
+  margin-top: 0.45rem;
+  max-width: 34rem;
+}
+
+.sale-actions {
+  margin-top: 1.25rem;
+  justify-content: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-grid label &gt; span,
+.preview-label {
+  color: #334155;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.95rem;
+  background: #fff;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.row {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.row strong,
+.row p {
+  margin: 0;
+}
+
+.row p,
+.card-copy {
+  color: #64748b;
+}
+
+.compact-row {
+  align-items: flex-start;
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.offer-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.2rem;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.98), rgba(255, 255, 255, 0.98));
+
+  p {
+    color: #64748b;
+  }
+}
+
+.offer-top,
+.offer-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.offer-type,
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.offer-type {
+  color: #0f6cbd;
+  background: #dbeafe;
+}
+
+.offer-meta {
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.contract-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.4fr) minmax(220px, 260px) auto;
+  align-items: center;
+}
+
+.contract-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 220px;
+  align-items: flex-start;
+  color: #475569;
+}
+
+.status-pill {
+  width: fit-content;
+  color: #0f766e;
+  background: #ccfbf1;
+  text-transform: capitalize;
+}
+
+.status-pill.expired {
+  color: #9a3412;
+  background: #ffedd5;
+}
+
+.contract-primary {
+  min-width: 0;
+}
+
+.contract-search {
+  flex: 1 1 420px;
+  min-width: 320px;
+  max-width: 560px;
+}
+
+.contract-status-filter {
+  flex: 0 0 240px;
+  max-width: 240px;
+}
+
+.contract-filters {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.contract-list-scroll {
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+}
+
+.contract-list-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.contract-list-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.8);
+}
+
+.contract-list-scroll::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.9);
+  border-radius: 999px;
+}
+
+.invoice-filter {
+  margin-bottom: 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.invoice-filter select {
+  flex: 1 1 320px;
+  max-width: 480px;
+}
+
+.invoice-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.invoice-total-inline {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0 0.25rem;
+  color: #475569;
+}
+
+.invoice-total-inline strong {
+  color: #0f172a;
+  font-size: 1.2rem;
+}
+
+.invoice-list-scroll {
+  max-height: 56vh;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+}
+
+.invoice-list-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.invoice-list-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.8);
+}
+
+.invoice-list-scroll::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.9);
+  border-radius: 999px;
+}
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.reading-item,
+.preview-card {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem;
+  border: 1px solid #dbeafe;
+  border-radius: 1rem;
+  background: #f8fbff;
+}
+
+.reading-item span {
+  color: #64748b;
+}
+
+.reading-item strong,
+.preview-card strong {
+  font-size: 1.3rem;
+}
+
+.total-only {
+  height: 100%;
+  align-content: center;
+  justify-items: start;
+  min-height: 100%;
+}
+
+.card-copy {
+  margin: 1rem 0 0;
+}
+
+.empty-state {
+  margin: 0;
+  color: #64748b;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 1000;
+}
+
+.modal {
+  width: min(860px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal header,
+.modal footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid,
+  .offer-grid,
+  .grid,
+  .billing-grid,
+  .reading-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .page-header,
+  .card-head,
+  .card-actions,
+  .row-actions,
+  .invoice-filter,
+  .modal header,
+  .modal footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contract-row {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="page-shell">  <section class="section-switcher card">    <button type="button" [class.active]="activeSection === \'overview\'" (click)="setSection(\'overview\')">Vue d\'ensemble</button>    <button type="button" [class.active]="activeSection === \'catalogue\'" (click)="setSection(\'catalogue\')">Catalogue d\'offres</button>    <button type="button" [class.active]="activeSection === \'contracts\'" (click)="setSection(\'contracts\')">Contrats</button>    <button type="button" [class.active]="activeSection === \'billing\'" (click)="setSection(\'billing\')">Facturation</button>  </section>  @if (activeSection === \'overview\') {    <section class="kpi-grid">      <article class="kpi-card">        <span>CA hebdo</span>        <strong>{{ getRevenue(\'week\') | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>      </article>      <article class="kpi-card">        <span>CA mensuel</span>        <strong>{{ getRevenue(\'month\') | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>      </article>      <article class="kpi-card">        <span>Contrats actifs</span>        <strong>{{ getContractCountByStatus(\'actif\') }}</strong>      </article>      <article class="kpi-card">        <span>Expirations proches</span>        <strong>{{ getExpiringContractsCount() }}</strong>      </article>    </section>    <section class="grid">      <article class="card highlight-card">        <div class="card-head">          <div>            <p class="eyebrow">Creer un contrat client</p>          </div>        </div>        <div class="form-grid">          <label>            <span>Client</span>            <select [(ngModel)]="contractForm.client_id">              <option [ngValue]="0">Choisir un client</option>              @for (client of clients; track client.user_id) {                <option [ngValue]="client.user_id">{{ client.user.prenom }} {{ client.user.nom }}</option>              }            </select>          </label>          <label>            <span>Offre</span>            <select [(ngModel)]="contractForm.item_id">              <option [ngValue]="0">Choisir une offre</option>              @for (offer of offers; track offer.id) {                <option [ngValue]="offer.id">{{ offer.name }}</option>              }            </select>          </label>        </div>        <div class="card-actions sale-actions">          <button type="button" (click)="createContract()">Creer le contrat</button>          <button type="button" class="ghost" (click)="setSection(\'contracts\')">Voir tous les contrats</button>        </div>      </article>      <article class="card">        <div class="card-head">          <div>            <p class="eyebrow">Catalogue</p>            <h2>Offres recentes</h2>          </div>          <button type="button" class="ghost" (click)="setSection(\'catalogue\')">Ouvrir le catalogue</button>        </div>        <div class="list">          @for (offer of offers.slice(0, 4); track offer.id) {            <div class="row compact-row">              <div>                <strong>{{ offer.name }}</strong>                <p>{{ getOfferTypeLabel(offer.type_item) }} • {{ getOfferMeta(offer) }}</p>              </div>              <strong>{{ getOfferTtc(offer) | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>            </div>          }          @if (!offers.length) {            <p class="empty-state">Aucune offre disponible pour le moment.</p>          }        </div>      </article>    </section>  }  @if (activeSection === \'catalogue\') {    <section class="card">      <div class="card-head">        <button type="button" (click)="openCreateOffer()">Ajouter une offre</button>      </div>      <div class="offer-grid">        @for (offer of offers; track offer.id) {          <article class="offer-card">            <div class="offer-top">              <span class="offer-type">{{ getOfferTypeLabel(offer.type_item) }}</span>              <strong>{{ getOfferTtc(offer) | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>            </div>            <h3>{{ offer.name }}</h3>            <p>{{ offer.description || \'Aucune description renseignee.\' }}</p>            <div class="offer-meta">              <span>{{ getOfferMeta(offer) }}</span>              <span>TVA {{ offer.taux_tva || 0 }}%</span>            </div>            <div class="row-actions">              <button type="button" class="ghost" (click)="editOffer(offer)">Editer</button>              <button type="button" class="danger" (click)="deleteOffer(offer.id)">Supprimer</button>            </div>          </article>        }        @if (!offers.length) {          <p class="empty-state">Aucune offre enregistree.</p>        }      </div>    </section>  }  @if (activeSection === \'contracts\') {    <section class="card">      <div class="card-head">        <div class="contract-filters">          <input            class="contract-search"            [(ngModel)]="contractSearchTerm"            placeholder="Rechercher un client ou une offre"          />          <select class="contract-status-filter" [(ngModel)]="contractStatusFilter">            <option value="all">Tous les statuts</option>            <option value="actif">Actifs</option>            <option value="inactive">Termines</option>            <option value="annule">Annules</option>          </select>        </div>        <button type="button" class="ghost" (click)="setSection(\'overview\')">Nouvelle vente</button>      </div>      <div class="list contract-list-scroll">        @for (contract of getFilteredContracts(); track contract.id) {          <div class="row contract-row">            <div class="contract-primary">              <strong>{{ contract.client?.prenom || \'Client\' }} {{ contract.client?.nom || \'\' }}</strong>              <p>{{ contract.offer?.name || \'Offre\' }}</p>            </div>            <div class="contract-metrics">              <span class="status-pill" [class.expired]="contract.statut !== \'actif\'">{{ contract.statut }}</span>              @if (shouldShowRemainingSessions(contract)) {                <span>Reste {{ contract.seances_restantes || 0 }} seance(s)</span>              }              @if (contract.date_expiration) {                <span>Expire le {{ contract.date_expiration | date:\'dd/MM/yyyy\' }}</span>              }            </div>            <div class="row-actions">              <button type="button" class="ghost" (click)="focusInvoicesForClient(contract.client_id)">Voir</button>              @if (contract.statut !== \'annule\') {                <button                  type="button"                  class="icon-action danger-icon"                  (click)="cancelContract(contract.id)"                  aria-label="Annuler le contrat"                  title="Annuler le contrat"                >                  ×                </button>              }            </div>          </div>        }        @if (!getFilteredContracts().length) {          <p class="empty-state">Aucun contrat client pour le moment.</p>        }      </div>    </section>  }  @if (activeSection === \'billing\') {    <section class="billing-shell">      <article class="card">        <div class="card-head">          <div>            <h2>Historique de facturation</h2>          </div>        </div>        <div class="invoice-filter">          <select [ngModel]="selectedClientId" (ngModelChange)="onInvoiceClientChange($event)">            <option [value]="0">Choisir un client</option>            @for (client of clients; track client.user_id) {              <option [value]="client.user_id">{{ client.user.prenom }} {{ client.user.nom }}</option>            }          </select>          <div class="invoice-actions">            <div class="invoice-total-inline">              <span>Total TTC</span>              <strong>{{ getSelectedInvoicesTotal() | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>            </div>            <button type="button" class="ghost" (click)="exportAccounting()">Exporter CSV</button>          </div>        </div>        <div class="list invoice-list-scroll">          @for (invoice of selectedClientInvoices; track invoice.id) {            <div class="row compact-row">              <div>                <strong>{{ invoice.reference }}</strong>                <p>{{ invoice.date_emission | date:\'dd/MM/yyyy\' }} • {{ invoice.statut }}</p>              </div>              <strong>{{ invoice.montant_ttc | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>            </div>          }          @if (!selectedClientInvoices.length) {            <p class="empty-state">Aucune facture chargee pour le client selectionne.</p>          }        </div>      </article>    </section>  }  @if (isOfferModalOpen) {    <div class="overlay" (click)="closeOfferModal()">      <form class="modal" (click)="$event.stopPropagation()">        <header>          <div>            <p class="eyebrow">Catalogue coach</p>            <h2>{{ offerForm.id ? "Modifier l\'offre" : \'Nouvelle offre\' }}</h2>            <p>Configure le contenu commercial puis publie-le dans le catalogue coach.</p>          </div>          <button type="button" class="ghost" (click)="closeOfferModal()">Fermer</button>        </header>        <div class="form-grid">          <label>            <span>Nom</span>            <input [(ngModel)]="offerForm.name" name="name" />          </label>          <label>            <span>Type</span>            <select [(ngModel)]="offerForm.type_item" name="type_item">              <option value="pack_seance">Pack seance</option>              <option value="abonnement">Abonnement</option>              <option value="programme_digital">Programme digital</option>              <option value="produit_physique">Produit physique</option>            </select>          </label>          <label class="full">            <span>Description</span>            <textarea [(ngModel)]="offerForm.description" name="description"></textarea>          </label>          <label>            <span>Prix HT</span>            <input [(ngModel)]="offerForm.price" name="price" type="number" min="0" />          </label>          <label>            <span>TVA</span>            <input [(ngModel)]="offerForm.taux_tva" name="taux_tva" type="number" min="0" />          </label>          <label>            <span>Credits seances</span>            <input [(ngModel)]="offerForm.session_count" name="session_count" type="number" min="0" />          </label>          <label>            <span>Duree jours</span>            <input [(ngModel)]="offerForm.duree_jours" name="duree_jours" type="number" min="0" />          </label>          <div class="preview-card full">            <span class="preview-label">Apercu TTC</span>            <strong>{{ getOfferTtc(offerForm) | currency:\'EUR\':\'symbol\':\'1.0-0\' }}</strong>          </div>        </div>        <footer>          <button type="button" class="ghost" (click)="closeOfferModal()">Annuler</button>          <button type="button" (click)="saveOffer()">Enregistrer l\'offre</button>        </footer>      </form>    </div>  }</section></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'CoachBilling'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CoachBilling.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

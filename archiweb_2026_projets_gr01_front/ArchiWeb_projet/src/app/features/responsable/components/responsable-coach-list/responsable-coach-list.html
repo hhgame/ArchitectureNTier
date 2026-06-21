@@ -1,0 +1,138 @@
+<div class="master-page-container">
+  <header class="page-header">
+    <div class="header-content">
+      <h1>🛡️ Gestion de l'Effectif</h1>
+      <p class="subtitle">Supervisez vos coachs, modifiez leurs profils et optimisez le staffing.</p>
+    </div>
+    <button class="btn-primary-action" (click)="openCreateModal()">
+      <span class="icon">+</span> Recruter un collaborateur
+    </button>
+  </header>
+
+  <div class="search-toolbar shadow-sm" *ngIf="!loading">
+    <div class="search-input-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" 
+             class="corporate-search-input" 
+             [(ngModel)]="searchQuery" 
+             placeholder="Rechercher un coach par nom, prénom ou email...">
+    </div>
+    <div class="team-count">
+      <strong>{{ filteredTeam.length }}</strong> coach(s) affiché(s)
+    </div>
+  </div>
+
+  <div class="loading-container" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Extraction des effectifs en cours...</p>
+  </div>
+
+  <div class="salle-grid-container" *ngIf="!loading">
+    <div class="salle-card-modern" *ngFor="let coach of filteredTeam">
+      
+      <div class="status-badge active">Actif</div>
+      
+      <div class="card-body">
+        <div class="visual-header">
+          <div class="icon-box-gradient">👤</div>
+          <div class="title-group">
+            <h3>{{ coach.prenom | safeChars }} {{ coach.nom | safeChars | uppercase }}</h3>
+            <span class="city-tag">{{ coach.email }}</span>
+          </div>
+        </div>
+
+        <div class="details-section">
+          <label class="label-small">Structures d'affectation :</label>
+          <div class="chips-container">
+            <span class="chip" *ngFor="let s of coach.salles">📍 {{ s.nom }}</span>
+            <span class="chip missing" *ngIf="!coach.salles?.length">⚠️ Aucune salle</span>
+          </div>
+        </div>
+      </div>
+
+      <footer class="card-footer" style="justify-content: flex-end;">
+        <div class="action-buttons">
+          <button class="btn-manage-ghost" (click)="openEditModal(coach)" title="Modifier le profil et les affectations">
+            ✏️ Modifier
+          </button>
+          <button class="btn-status-off" (click)="deleteCoach(coach.id)" title="Désactiver et retirer ce coach">
+            🗑️ Supprimer
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="isModalOpen">
+  <div class="modal-window-modern animated-modal">
+    <header class="modal-header">
+      <div class="header-title">
+        <span class="icon">{{ editingCoachId ? '✏️' : '✨' }}</span>
+        <h2>{{ editingCoachId ? 'Profil & Affectations' : 'Fiche de Recrutement' }}</h2>
+      </div> 
+      <button class="btn-close-icon" (click)="isModalOpen = false">✕</button>
+    </header>
+
+    <div class="modal-body-scrollable">
+      
+      <div class="form-grid-row">
+        <div class="form-section">
+          <label>Prénom <span class="required">*</span></label>
+          <input type="text" class="input-modern" [(ngModel)]="currentCoach.prenom" placeholder="Jean">
+        </div>
+        <div class="form-section">
+          <label>Nom <span class="required">*</span></label>
+          <input type="text" class="input-modern" [(ngModel)]="currentCoach.nom" placeholder="Dupont">
+        </div>
+      </div>
+
+      <div class="form-section">
+        <label>Email Professionnel <span class="required">*</span></label>
+        <input type="email" class="input-modern" [(ngModel)]="currentCoach.email" placeholder="j.dupont@pulsefit.fr">
+      </div>
+
+      <div class="form-section crypto-section" *ngIf="!editingCoachId">
+        <label>Clé d'authentification système <span class="required">*</span></label>
+        
+        <div class="crypto-terminal" [class.is-decrypting]="isDecrypting" [class.is-decrypted]="showPassword && !isDecrypting">
+          <div class="crypto-display">{{ displayPassword }}</div>
+          <button class="btn-crypto-toggle" (click)="togglePasswordVisibility()" [disabled]="isDecrypting">
+            {{ showPassword ? 'Masquer la clé' : 'Décrypter 🔓' }}
+          </button>
+        </div>
+        <p class="hint crypto-hint">Cette clé est auto-générée et cryptée par le système. Vous ne pouvez pas la modifier. Décryptez-la visuellement pour la transmettre au coach lors de son onboarding.</p>
+      </div>
+
+      <div class="form-section highlight-section" *ngIf="!editingCoachId">
+        <label>Affectation Initiale <span class="required">*</span></label>
+        <select class="select-modern" [(ngModel)]="currentCoach.salle_id">
+          <option [ngValue]="null">-- Choisir une salle --</option>
+          <option *ngFor="let s of mySalles" [ngValue]="s.id">🏢 {{ s.nom }} ({{ s.ville }})</option>
+        </select>
+      </div>
+
+      <div class="form-section highlight-section" *ngIf="editingCoachId">
+        <label>Gérer les affectations</label>
+        <div class="salle-toggle-grid">
+          <div class="salle-toggle-item" 
+               *ngFor="let s of mySalles" 
+               [class.selected]="currentCoach.assignedSallesIds.includes(s.id)"
+               (click)="toggleSalle(s.id)">
+            <div class="checkbox-custom"></div>
+            <span class="salle-name">🏢 {{ s.nom }}</span>
+          </div>
+        </div>
+        <p class="hint">Cliquez sur une structure pour y affecter ou en retirer le coach.</p>
+      </div>
+
+    </div>
+
+    <footer class="modal-footer-modern">
+      <button class="btn-ghost" (click)="isModalOpen = false">Annuler</button>
+      <button class="btn-primary-action" (click)="saveCoach()">
+        {{ editingCoachId ? 'Mettre à jour' : 'Confirmer le recrutement' }}
+      </button>
+    </footer>
+  </div>
+</div>

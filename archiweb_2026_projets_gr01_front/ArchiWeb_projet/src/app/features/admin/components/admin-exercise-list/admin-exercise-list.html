@@ -1,0 +1,152 @@
+<div class="view-container">
+  <header class="main-header">
+    <div class="header-left">
+      <h1>Bibliothèque d'Exercices</h1>
+      <p>Gérez le catalogue des mouvements et leurs médias explicatifs</p>
+    </div>
+    
+    <div class="header-actions">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm" 
+          (input)="onSearch()" 
+          placeholder="Rechercher par nom ou catégorie...">
+      </div>
+      
+      <button class="btn-primary-gradient" (click)="openModal()">
+        <span class="icon">🏋️</span> Nouvel Exercice
+      </button>
+    </div>
+  </header>
+
+  <div class="table-card" *ngIf="!loading">
+    <table class="premium-table">
+      <thead>
+        <tr>
+          <th>Nom de l'exercice</th>
+          <th>Catégorie</th>
+          <th>Description (Aperçu)</th>
+          <th>Média</th>
+          <th class="actions-col text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let ex of filteredExercises" (click)="openDetails(ex)">
+          <td>
+            <div class="main-info">
+              <span class="name">{{ ex.nom }}</span>
+              <span class="sub">ID: {{ ex.id }}</span>
+            </div>
+          </td>
+          <td><span class="badge-category">{{ ex.categorie }}</span></td>
+          <td class="text-truncate">{{ ex.description || 'Aucune description' }}</td>
+          <td (click)="$event.stopPropagation()">
+            <button *ngIf="ex.mediaUrl" class="btn-media" (click)="openMedia($event, ex.mediaUrl)" title="Voir la vidéo">
+              ▶️ Vidéo
+            </button>
+            <span *ngIf="!ex.mediaUrl" class="text-muted">Aucun lien</span>
+          </td>
+          <td class="actions-cell text-right" (click)="$event.stopPropagation()">
+            <div class="btn-group justify-end">
+              <button class="btn-icon-only edit" (click)="openModal(ex)" title="Modifier">✏️</button>
+              <button class="btn-icon-only delete" (click)="deleteExercise($event, ex.id)" title="Supprimer">🗑️</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filteredExercises.length === 0">
+          <td colspan="5" class="empty-state text-center">Aucun exercice trouvé dans la bibliothèque.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal-window shadow-xl">
+    <header class="modal-header premium-detail-header">
+      <div class="header-content">
+        <div class="icon-box-detail">📝</div>
+        <div class="title-wrapper">
+          <h2>{{ currentExercise.id ? 'Modifier l\'exercice' : 'Ajouter un exercice' }}</h2>
+          <span class="badge-id" *ngIf="currentExercise.id">ID #{{ currentExercise.id }}</span>
+        </div>
+      </div>
+      <button class="btn-close-circle" (click)="isModalOpen = false">&times;</button>
+    </header>
+    
+    <div class="modal-body form-grid">
+      <div class="field full-width">
+        <label>Nom de l'exercice *</label>
+        <input type="text" [(ngModel)]="currentExercise.nom" placeholder="Ex: Pompes Diamant" class="premium-input">
+      </div>
+      
+      <div class="field">
+        <label>Catégorie *</label>
+        <select [(ngModel)]="currentExercise.categorie" class="premium-input">
+          <option value="Cardio">Cardio</option>
+          <option value="Muscu">Muscu</option>
+          <option value="Stretching">Stretching</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Coach propriétaire *</label>
+        <select [(ngModel)]="currentExercise.coachOwnerId" class="premium-input">
+          <option [ngValue]="null">-- Sélectionner --</option>
+          <option *ngFor="let c of coaches" [ngValue]="c.id">{{ c.fullName }}</option>
+        </select>
+      </div>
+
+      <div class="field full-width">
+        <label>Lien Vidéo (YouTube, Vimeo...)</label>
+        <input type="url" [(ngModel)]="currentExercise.mediaUrl" placeholder="https://www.youtube.com/watch?v=..." class="premium-input">
+      </div>
+
+      <div class="field full-width">
+        <label>Description détaillée</label>
+        <textarea [(ngModel)]="currentExercise.description" rows="4" placeholder="Explications du mouvement..." class="premium-input"></textarea>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="btn-ghost" (click)="isModalOpen = false">Annuler</button>
+      <button class="btn-primary-gradient" (click)="saveExercise()">Sauvegarder</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isDetailModalOpen">
+  <div class="modal-window shadow-xl">
+    <header class="modal-header premium-detail-header">
+      <div class="header-content">
+        <div class="icon-box-detail">📘</div>
+        <div class="title-wrapper">
+          <h2>Fiche Exercice</h2>
+          <span class="badge-id">{{ selectedExercise?.categorie }}</span>
+        </div>
+      </div>
+      <button class="btn-close-circle" (click)="isDetailModalOpen = false">&times;</button>
+    </header>
+
+    <div class="modal-body">
+      <h3 class="detail-title">{{ selectedExercise?.nom }}</h3>
+      
+      <div class="media-box" *ngIf="selectedExercise?.mediaUrl">
+        <a [href]="selectedExercise.mediaUrl" target="_blank" class="media-link">
+          <span class="icon">🎥</span> Ouvrir le support vidéo
+        </a>
+      </div>
+
+      <div class="description-box">
+        <h4>Consignes d'exécution</h4>
+        <p>{{ selectedExercise?.description || 'Aucune description disponible pour cet exercice.' }}</p>
+      </div>
+    </div>
+    
+    <footer class="modal-footer">
+      <button class="btn-primary-gradient" (click)="isDetailModalOpen = false">Fermer la fiche</button>
+    </footer>
+  </div>
+</div>

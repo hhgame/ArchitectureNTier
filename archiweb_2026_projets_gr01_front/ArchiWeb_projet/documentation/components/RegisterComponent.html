@@ -1,0 +1,918 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  RegisterComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/auth/pages/register/register.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de gestion de l&#39;inscription (Register).</p>
+<ul>
+<li>@description
+Ce composant permet aux nouveaux utilisateurs de créer un compte sur ArchiWeb.
+Par défaut, tout nouvel inscrit via ce formulaire reçoit le <strong>role_id: 4</strong> (Prospect).</li>
+<li><h3>Fonctionnalités clés :</h3>
+</li>
+</ul>
+<ol>
+<li><strong>Collecte de données</strong> : Gère les informations personnelles, le niveau sportif et les objectifs.</li>
+<li><strong>Validation Client</strong> : Vérifie la présence des champs obligatoires, la longueur du mot de passe et la correspondance des saisies.</li>
+<li><strong>Payload spécifique</strong> : Formate les données pour correspondre aux attentes du endpoint <code>/api/clients</code> de NestJS.</li>
+<li><strong>Gestion de succès</strong> : Affiche un message de confirmation avant de rediriger l&#39;utilisateur.</li>
+</ol>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-register</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                <code><a href="https://angular.io/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./register.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./register.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <a href="#form" >form</a>
+                            </li>
+                            <li>
+                                <a href="#isSuccess" >isSuccess</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#goLogin" >goLogin</a>
+                            </li>
+                            <li>
+                                <a href="#submit" >submit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(http: <a href="../interfaces/Client.html" target="_self">HttpClient</a>, router: <a href="https://angular.io/api/router/Router" target="_blank">Router</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/features/auth/pages/register/register.ts:45</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../interfaces/Client.html" target="_self" >HttpClient</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goLogin"></a>
+                    <span class="name">
+                        <span ><b>goLogin</b></span>
+                        <a href="#goLogin"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>goLogin()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="116"
+                                    class="link-to-prism">src/app/features/auth/pages/register/register.ts:116</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Redirige l&#39;utilisateur vers la page de connexion.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submit"></a>
+                    <span class="name">
+                        <span ><b>submit</b></span>
+                        <a href="#submit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>submit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="59"
+                                    class="link-to-prism">src/app/features/auth/pages/register/register.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Soumet les données d&#39;inscription au backend.</p>
+<ul>
+<li>@description</li>
+</ul>
+<ul>
+<li>Effectue une première validation des données en local (password, champs vides).</li>
+<li>Prépare l&#39;objet <code>payload</code> en forçant le rôle à 4 (Prospect).</li>
+<li>Envoie une requête POST vers le endpoint de création de clients.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/features/auth/pages/register/register.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message d&#39;erreur à afficher en cas de validation échouée ou de refus de l&#39;API</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="form"></a>
+                    <span class="name">
+                        <span ><b>form</b></span>
+                        <a href="#form"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    email: &#x27;&#x27;,
+    password: &#x27;&#x27;,
+    confirmPassword: &#x27;&#x27;,
+    prenom: &#x27;&#x27;,
+    nom: &#x27;&#x27;,
+    telephone: &#x27;&#x27;,
+    niveau_sportif: &#x27;debutant&#x27;,
+    objectifs: &#x27;&#x27;,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/features/auth/pages/register/register.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données lié au formulaire d&#39;inscription.
+Inclut les informations d&#39;authentification et les préférences sportives.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isSuccess"></a>
+                    <span class="name">
+                        <span ><b>isSuccess</b></span>
+                        <a href="#isSuccess"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/features/auth/pages/register/register.ts:45</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur de succès après une inscription réussie</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/features/auth/pages/register/register.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>État du chargement de la requête HTTP</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { Router, RouterModule } from &#x27;@angular/router&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+
+/**
+ * Composant de gestion de l&#x27;inscription (Register).
+ * * @description
+ * Ce composant permet aux nouveaux utilisateurs de créer un compte sur ArchiWeb.
+ * Par défaut, tout nouvel inscrit via ce formulaire reçoit le **role_id: 4** (Prospect).
+ * * ### Fonctionnalités clés :
+ * 1. **Collecte de données** : Gère les informations personnelles, le niveau sportif et les objectifs.
+ * 2. **Validation Client** : Vérifie la présence des champs obligatoires, la longueur du mot de passe et la correspondance des saisies.
+ * 3. **Payload spécifique** : Formate les données pour correspondre aux attentes du endpoint &#x60;/api/clients&#x60; de NestJS.
+ * 4. **Gestion de succès** : Affiche un message de confirmation avant de rediriger l&#x27;utilisateur.
+ */
+@Component({
+  selector: &#x27;app-register&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule],
+  templateUrl: &#x27;./register.html&#x27;,
+  styleUrl: &#x27;./register.scss&#x27;,
+})
+export class RegisterComponent {
+  /** * Modèle de données lié au formulaire d&#x27;inscription.
+   * Inclut les informations d&#x27;authentification et les préférences sportives.
+   */
+  form &#x3D; {
+    email: &#x27;&#x27;,
+    password: &#x27;&#x27;,
+    confirmPassword: &#x27;&#x27;,
+    prenom: &#x27;&#x27;,
+    nom: &#x27;&#x27;,
+    telephone: &#x27;&#x27;,
+    niveau_sportif: &#x27;debutant&#x27;,
+    objectifs: &#x27;&#x27;,
+  };
+
+  /** État du chargement de la requête HTTP */
+  loading &#x3D; false;
+  /** Message d&#x27;erreur à afficher en cas de validation échouée ou de refus de l&#x27;API */
+  error &#x3D; &#x27;&#x27;;
+  /** Indicateur de succès après une inscription réussie */
+  isSuccess &#x3D; false;
+
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
+
+  /**
+   * Soumet les données d&#x27;inscription au backend.
+   * * @description
+   * - Effectue une première validation des données en local (password, champs vides).
+   * - Prépare l&#x27;objet &#x60;payload&#x60; en forçant le rôle à 4 (Prospect).
+   * - Envoie une requête POST vers le endpoint de création de clients.
+   */
+  submit() {
+    this.error &#x3D; &#x27;&#x27;;
+
+    // Validation des champs obligatoires
+    if (!this.form.email || !this.form.prenom || !this.form.nom || !this.form.password) {
+      this.error &#x3D; &#x27;Veuillez remplir tous les champs obligatoires.&#x27;;
+      return;
+    }
+
+    // Sécurité minimale du mot de passe
+    if (this.form.password.length &lt; 8) {
+      this.error &#x3D; &#x27;Le mot de passe doit contenir au moins 8 caracteres.&#x27;;
+      return;
+    }
+
+    // Vérification de la double saisie du mot de passe
+    if (this.form.password !&#x3D;&#x3D; this.form.confirmPassword) {
+      this.error &#x3D; &#x27;Les mots de passe ne correspondent pas.&#x27;;
+      return;
+    }
+
+    this.loading &#x3D; true;
+
+    /** * Construction du payload pour l&#x27;API.
+     * Note : role_id 4 correspond au statut &#x27;Prospect&#x27; dans ArchiWeb.
+     */
+    const payload &#x3D; {
+      email: this.form.email,
+      password: this.form.password,
+      prenom: this.form.prenom,
+      nom: this.form.nom,
+      telephone: this.form.telephone,
+      niveau_sportif: this.form.niveau_sportif,
+      objectifs: this.form.objectifs,
+      role_id: 4,
+    };
+
+    this.http.post&lt;any&gt;(&#x27;/api/clients&#x27;, payload).subscribe({
+      next: () &#x3D;&gt; {
+        this.isSuccess &#x3D; true;
+        this.loading &#x3D; false;
+
+        setTimeout(() &#x3D;&gt; {
+          this.goLogin();
+        }, 2000);
+      },
+      error: (e) &#x3D;&gt; {
+        console.error(e);
+        this.error &#x3D; e?.error?.message ?? &quot;Erreur lors de l&#x27;inscription.&quot;;
+        this.loading &#x3D; false;
+      },
+    });
+  }
+
+  /**
+   * Redirige l&#x27;utilisateur vers la page de connexion.
+   */
+  goLogin() {
+    this.router.navigateByUrl(&#x27;/login&#x27;);
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;page&quot;&gt;
+  &lt;div class&#x3D;&quot;card&quot;&gt;
+    &lt;ng-container *ngIf&#x3D;&quot;!isSuccess&quot;&gt;
+      &lt;h1&gt;Devenir Prospect&lt;/h1&gt;
+      &lt;p class&#x3D;&quot;muted&quot;&gt;Cree ton compte et definis ton mot de passe pour acceder aux offres.&lt;/p&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;label&gt;Email *&lt;/label&gt;
+        &lt;input [(ngModel)]&#x3D;&quot;form.email&quot; name&#x3D;&quot;email&quot; type&#x3D;&quot;email&quot; placeholder&#x3D;&quot;votre@email.com&quot; /&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row-grid&quot;&gt;
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;label&gt;Prenom *&lt;/label&gt;
+          &lt;input [(ngModel)]&#x3D;&quot;form.prenom&quot; name&#x3D;&quot;prenom&quot; /&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;label&gt;Nom *&lt;/label&gt;
+          &lt;input [(ngModel)]&#x3D;&quot;form.nom&quot; name&#x3D;&quot;nom&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row-grid&quot;&gt;
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;label&gt;Mot de passe *&lt;/label&gt;
+          &lt;input [(ngModel)]&#x3D;&quot;form.password&quot; name&#x3D;&quot;password&quot; type&#x3D;&quot;password&quot; placeholder&#x3D;&quot;Min. 8 caracteres&quot; /&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;label&gt;Confirmer *&lt;/label&gt;
+          &lt;input [(ngModel)]&#x3D;&quot;form.confirmPassword&quot; name&#x3D;&quot;confirmPassword&quot; type&#x3D;&quot;password&quot; /&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;label&gt;Telephone&lt;/label&gt;
+        &lt;input [(ngModel)]&#x3D;&quot;form.telephone&quot; name&#x3D;&quot;telephone&quot; /&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;label&gt;Niveau sportif&lt;/label&gt;
+        &lt;select [(ngModel)]&#x3D;&quot;form.niveau_sportif&quot; name&#x3D;&quot;niveau&quot;&gt;
+          &lt;option value&#x3D;&quot;debutant&quot;&gt;Debutant&lt;/option&gt;
+          &lt;option value&#x3D;&quot;intermediaire&quot;&gt;Intermediaire&lt;/option&gt;
+          &lt;option value&#x3D;&quot;avance&quot;&gt;Avance&lt;/option&gt;
+          &lt;option value&#x3D;&quot;athlete&quot;&gt;Athlete&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;label&gt;Objectifs&lt;/label&gt;
+        &lt;textarea [(ngModel)]&#x3D;&quot;form.objectifs&quot; name&#x3D;&quot;objectifs&quot; rows&#x3D;&quot;2&quot;&gt;&lt;/textarea&gt;
+      &lt;/div&gt;
+
+      &lt;p class&#x3D;&quot;error&quot; *ngIf&#x3D;&quot;error&quot;&gt;{{ error }}&lt;/p&gt;
+
+      &lt;button class&#x3D;&quot;btn primary&quot; (click)&#x3D;&quot;submit()&quot; [disabled]&#x3D;&quot;loading&quot;&gt;
+        {{ loading ? &#x27;Creation en cours...&#x27; : &#x27;Creer mon profil&#x27; }}
+      &lt;/button&gt;
+
+      &lt;div class&#x3D;&quot;login-link&quot;&gt;
+        &lt;a (click)&#x3D;&quot;goLogin()&quot;&gt;Deja un compte ? Se connecter&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/ng-container&gt;
+
+    &lt;div class&#x3D;&quot;success&quot; *ngIf&#x3D;&quot;isSuccess&quot;&gt;
+      &lt;h2&gt;Inscription reussie !&lt;/h2&gt;
+      &lt;p&gt;Votre profil a ete cree avec succes. Vous pouvez maintenant vous connecter avec l&#x27;email et le mot de passe que vous venez de definir.&lt;/p&gt;
+      &lt;button class&#x3D;&quot;btn ghost&quot; (click)&#x3D;&quot;goLogin()&quot;&gt;Aller a la page de connexion&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="page">  <div class="card">    <ng-container *ngIf="!isSuccess">      <h1>Devenir Prospect</h1>      <p class="muted">Cree ton compte et definis ton mot de passe pour acceder aux offres.</p>      <div class="row">        <label>Email *</label>        <input [(ngModel)]="form.email" name="email" type="email" placeholder="votre@email.com" />      </div>      <div class="row-grid">        <div class="row">          <label>Prenom *</label>          <input [(ngModel)]="form.prenom" name="prenom" />        </div>        <div class="row">          <label>Nom *</label>          <input [(ngModel)]="form.nom" name="nom" />        </div>      </div>      <div class="row-grid">        <div class="row">          <label>Mot de passe *</label>          <input [(ngModel)]="form.password" name="password" type="password" placeholder="Min. 8 caracteres" />        </div>        <div class="row">          <label>Confirmer *</label>          <input [(ngModel)]="form.confirmPassword" name="confirmPassword" type="password" />        </div>      </div>      <div class="row">        <label>Telephone</label>        <input [(ngModel)]="form.telephone" name="telephone" />      </div>      <div class="row">        <label>Niveau sportif</label>        <select [(ngModel)]="form.niveau_sportif" name="niveau">          <option value="debutant">Debutant</option>          <option value="intermediaire">Intermediaire</option>          <option value="avance">Avance</option>          <option value="athlete">Athlete</option>        </select>      </div>      <div class="row">        <label>Objectifs</label>        <textarea [(ngModel)]="form.objectifs" name="objectifs" rows="2"></textarea>      </div>      <p class="error" *ngIf="error">{{ error }}</p>      <button class="btn primary" (click)="submit()" [disabled]="loading">        {{ loading ? \'Creation en cours...\' : \'Creer mon profil\' }}      </button>      <div class="login-link">        <a (click)="goLogin()">Deja un compte ? Se connecter</a>      </div>    </ng-container>    <div class="success" *ngIf="isSuccess">      <h2>Inscription reussie !</h2>      <p>Votre profil a ete cree avec succes. Vous pouvez maintenant vous connecter avec l\'email et le mot de passe que vous venez de definir.</p>      <button class="btn ghost" (click)="goLogin()">Aller a la page de connexion</button>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'RegisterComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'RegisterComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

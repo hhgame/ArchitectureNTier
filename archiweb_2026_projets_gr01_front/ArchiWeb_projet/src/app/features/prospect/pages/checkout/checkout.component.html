@@ -1,0 +1,166 @@
+<section class="mx-auto min-h-[calc(100vh-5rem)] w-full max-w-6xl p-4 sm:p-6 lg:p-8">
+  <button
+    type="button"
+    class="mb-6 flex items-center gap-2 font-medium text-slate-600 transition-all cursor-pointer hover:-translate-x-1 hover:text-blue-600"
+    (click)="goBack()"
+  >
+    <span aria-hidden="true">&larr;</span>
+    Retour
+  </button>
+
+  <div class="grid grid-cols-1 gap-5 lg:grid-cols-[1.05fr_1.4fr]">
+    <aside class="overflow-hidden rounded-3xl border border-[#0f172a]/10 bg-gradient-to-b from-[#0f172a] to-[#1f2937] p-6 text-white shadow-2xl">
+      <div class="inline-flex items-center gap-3">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/20 text-sm font-extrabold tracking-wider">PF</div>
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-white/70">PulseFit</p>
+          <p class="text-sm text-white/90">Checkout securise</p>
+        </div>
+      </div>
+
+      <h1 class="mt-8 text-2xl font-semibold leading-tight">Recapitulatif de la commande</h1>
+
+      <div class="mt-5 rounded-2xl border border-white/20 bg-white/10 p-4">
+        <p class="text-sm text-white/70">Produit</p>
+        <p class="mt-1 text-lg font-semibold">{{ orderLabel }}</p>
+
+        <div class="mt-5 flex items-end justify-between border-t border-white/20 pt-4">
+          <p class="text-sm text-white/80">Total</p>
+          <p class="text-3xl font-semibold">{{ formattedPrice }} EUR</p>
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs text-white/65">
+        Cette interface est une maquette de paiement style Stripe Checkout pour la demo produit.
+      </p>
+    </aside>
+
+    <article class="rounded-3xl border border-[var(--glass-border)] bg-[var(--glass)] p-6 shadow-xl backdrop-blur-xl sm:p-7">
+      <div
+        *ngIf="paymentError"
+        class="mb-5 rounded-2xl border border-rose-400 bg-rose-50 p-4 text-rose-900 animate-in fade-in slide-in-from-bottom-2 duration-300"
+        role="alert"
+        aria-live="assertive"
+      >
+        <div class="inline-flex items-center gap-2">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+            <path d="M12 9v4"></path>
+            <circle cx="12" cy="17" r="1"></circle>
+            <path d="M10.3 3.84L1.82 18a2 2 0 001.72 3h16.92a2 2 0 001.72-3L13.7 3.84a2 2 0 00-3.4 0z"></path>
+          </svg>
+          <p class="text-sm font-semibold">{{ paymentError }}</p>
+        </div>
+      </div>
+
+      <div class="mb-5 grid grid-cols-2 gap-3">
+        <button
+          type="button"
+          class="rounded-xl border border-[var(--glass-border)] bg-black px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+        >
+          Apple Pay
+        </button>
+        <button
+          type="button"
+          class="rounded-xl border border-[var(--glass-border)] bg-white px-4 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-100"
+        >
+          Google Pay
+        </button>
+      </div>
+
+      <div class="mb-5 flex items-center gap-3">
+        <div class="h-px flex-1 bg-[var(--glass-border)]"></div>
+        <span class="text-xs uppercase tracking-[0.16em] text-[var(--muted)]">ou payer par carte</span>
+        <div class="h-px flex-1 bg-[var(--glass-border)]"></div>
+      </div>
+
+      <form #paymentForm="ngForm" class="space-y-4" (ngSubmit)="processPayment(paymentForm)">
+        <label class="block">
+          <span class="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Nom complet</span>
+          <input
+            type="text"
+            [(ngModel)]="cardholderName"
+            name="cardholderName"
+            required
+            class="w-full rounded-xl border border-[var(--glass-border)] bg-white/55 px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20"
+          />
+        </label>
+
+        <label class="block">
+          <span class="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Email</span>
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            required
+            class="w-full rounded-xl border border-[var(--glass-border)] bg-white/55 px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20"
+          />
+        </label>
+
+        <label class="block">
+          <span class="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Numero de carte</span>
+          <input
+            type="text"
+            [(ngModel)]="cardNumber"
+            name="cardNumber"
+            required
+            minlength="16"
+            class="w-full rounded-xl border border-[var(--glass-border)] bg-white/55 px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20"
+          />
+        </label>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="block">
+            <span class="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">Date d expiration</span>
+            <input
+              type="text"
+              [(ngModel)]="expiryDate"
+              name="expiryDate"
+              required
+              class="w-full rounded-xl border border-[var(--glass-border)] bg-white/55 px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20"
+            />
+          </label>
+
+          <label class="block">
+            <span class="mb-2 block text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">CVC</span>
+            <input
+              type="text"
+              [(ngModel)]="cvc"
+              name="cvc"
+              required
+              minlength="3"
+              class="w-full rounded-xl border border-[var(--glass-border)] bg-white/55 px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/20"
+            />
+          </label>
+        </div>
+
+        <button
+          type="submit"
+          class="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-gray-400"
+          [disabled]="paymentForm.invalid || isProcessing"
+        >
+          <span *ngIf="!isProcessing">Confirmer le paiement ({{ formattedPrice }} EUR)</span>
+          <span *ngIf="isProcessing" class="flex items-center justify-center gap-2">
+            <svg
+              class="h-5 w-5 animate-spin text-white"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path
+                class="opacity-75"
+                fill="currentColor"
+                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+              ></path>
+            </svg>
+            {{ paymentStep || 'Traitement en cours...' }}
+          </span>
+        </button>
+
+        <p *ngIf="isProcessing" class="text-center text-xs font-semibold" [class.text-emerald-600]="paymentStepTone === 'success'" [class.text-[var(--muted)]]="paymentStepTone !== 'success'">
+          {{ paymentStep }}
+        </p>
+      </form>
+    </article>
+  </div>
+</section>

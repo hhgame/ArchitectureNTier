@@ -1,0 +1,74 @@
+<div class="view-container">
+  <header class="main-header">
+    <div class="text">
+      <h1>Historique de Facturation</h1>
+      <p>Consultez et téléchargez les factures de vos adhérents</p>
+    </div>
+  </header>
+
+  <div class="search-section">
+    <div class="search-card">
+      <div class="input-group">
+        <label>Rechercher un adhérent</label>
+        <div class="search-row">
+          <input type="text" [(ngModel)]="searchTerm" placeholder="Nom ou prénom du client...">
+          <select [(ngModel)]="selectedClientId" (change)="loadHistory()">
+            <option [value]="null">-- Sélectionner dans la liste --</option>
+            <option *ngFor="let c of filteredClients" [value]="c.user_id">{{ c.user.prenom }} {{ c.user.nom }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="invoices-container" *ngIf="selectedClientId">
+    <div class="section-header">
+      <h3>Documents disponibles pour ce client ({{ clientInvoices.length }})</h3>
+    </div>
+
+    <div class="invoices-grid">
+      <div class="invoice-card" *ngFor="let inv of clientInvoices">
+        <div class="card-left">
+          <div class="icon">📄</div>
+          <div class="meta">
+            <span class="ref">{{ inv.reference }}</span>
+            <span class="date">{{ inv.date_emission | date:'dd MMMM yyyy' }}</span>
+          </div>
+        </div>
+        <div class="card-right">
+          <div class="amount">{{ inv.montant_ttc }}€ TTC</div>
+          <div class="actions">
+            <button class="btn-detail" (click)="viewInvoiceDetails(inv.id)">Détails</button>
+            <button class="btn-pdf" (click)="downloadInvoicePDF(inv)">📥 PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="clientInvoices.length === 0">
+        Aucune facture trouvée pour cet adhérent.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isInvoiceModalOpen">
+  <div class="modal-window">
+    <header class="modal-header">
+      <h2>Détail de la pièce n°{{ selectedInvoice?.reference }}</h2>
+      <button class="btn-close" (click)="isInvoiceModalOpen = false">&times;</button>
+    </header>
+    <div class="modal-body" *ngIf="selectedInvoice">
+      <div class="billing-details">
+        <div class="detail-item"><span>Prestation :</span> <strong>{{ selectedInvoice.contract?.offer?.name }}</strong></div>
+        <div class="detail-item"><span>Statut du paiement :</span> <span class="status-badge">{{ selectedInvoice.statut }}</span></div>
+        <hr>
+        <div class="price-row"><span>Base Hors Taxes :</span> <strong>{{ selectedInvoice.montant_ht }}€</strong></div>
+        <div class="price-row"><span>TVA appliquée :</span> <strong>{{ selectedInvoice.montant_tva }}€</strong></div>
+        <div class="price-row grand-total"><span>Montant Total :</span> <strong>{{ selectedInvoice.montant_ttc }}€ TTC</strong></div>
+      </div>
+    </div>
+    <footer class="modal-footer">
+      <button class="btn-primary" (click)="isInvoiceModalOpen = false">Fermer</button>
+    </footer>
+  </div>
+</div>

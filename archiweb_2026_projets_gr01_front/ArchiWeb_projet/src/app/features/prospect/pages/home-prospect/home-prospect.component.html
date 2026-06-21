@@ -1,0 +1,526 @@
+<section class="relative overflow-hidden pb-14">
+  <div class="pointer-events-none absolute -left-24 top-20 h-80 w-80 rounded-full bg-blue-300/30 blur-3xl"></div>
+  <div class="pointer-events-none absolute -right-24 top-40 h-80 w-80 rounded-full bg-teal-300/25 blur-3xl"></div>
+
+  <header class="sticky top-0 z-30 border-b border-white/30 bg-white/20 shadow-lg backdrop-blur-md">
+    <div class="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-4">
+        <div class="inline-flex items-center gap-3">
+          <div class="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 text-sm font-extrabold text-white shadow-lg">PF</div>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">PulseFit</p>
+            <p class="text-base font-semibold text-[var(--text)]">Espace Prospect</p>
+          </div>
+        </div>
+
+        <nav class="hidden items-center gap-8 font-semibold text-slate-700 md:flex">
+          <a
+            routerLink="/prospect/search"
+            [queryParams]="{ tab: 'coach' }"
+            routerLinkActive="text-blue-600"
+            class="hover:text-blue-600 transition-colors cursor-pointer"
+          >
+            Coachs
+          </a>
+          <a
+            routerLink="/prospect/search"
+            [queryParams]="{ tab: 'gym' }"
+            routerLinkActive="text-blue-600"
+            class="hover:text-blue-600 transition-colors cursor-pointer"
+          >
+            Salles
+          </a>
+          <a
+            routerLink="/prospect/offres"
+            routerLinkActive="text-blue-600"
+            class="hover:text-blue-600 transition-colors cursor-pointer"
+          >
+            Offres
+          </a>
+        </nav>
+
+        <div class="relative">
+          <button
+            type="button"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/35 text-sm font-bold text-[var(--text)] shadow-lg backdrop-blur-md transition-all duration-300 ease-in-out hover:-translate-y-1 hover:bg-white/50"
+            aria-label="Ouvrir le menu profil"
+            [attr.aria-expanded]="isProfileMenuOpen"
+            (click)="toggleProfileMenu()"
+          >
+            {{ userInitial }}
+          </button>
+
+          <div
+            *ngIf="isProfileMenuOpen"
+            class="absolute right-0 z-50 mt-2 w-52 rounded-xl border border-white/40 bg-white/90 p-1 shadow-xl backdrop-blur-xl"
+          >
+            <button
+              type="button"
+              class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-slate-700 transition-all duration-300 ease-in-out hover:bg-red-50 hover:text-red-600"
+              (click)="logout()"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <path d="M16 17l5-5-5-5"></path>
+                <path d="M21 12H9"></path>
+              </svg>
+              Se déconnecter
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mt-3 flex items-center gap-2 overflow-x-auto pb-1 font-semibold text-slate-700 md:hidden">
+        <a
+          routerLink="/prospect/search"
+          [queryParams]="{ tab: 'coach' }"
+          routerLinkActive="text-blue-600"
+          class="whitespace-nowrap rounded-full border border-white/40 bg-white/35 px-3 py-1.5 text-sm hover:text-blue-600 transition-colors cursor-pointer"
+        >
+          Coachs
+        </a>
+        <a
+          routerLink="/prospect/search"
+          [queryParams]="{ tab: 'gym' }"
+          routerLinkActive="text-blue-600"
+          class="whitespace-nowrap rounded-full border border-white/40 bg-white/35 px-3 py-1.5 text-sm hover:text-blue-600 transition-colors cursor-pointer"
+        >
+          Salles
+        </a>
+        <a
+          routerLink="/prospect/offres"
+          routerLinkActive="text-blue-600"
+          class="whitespace-nowrap rounded-full border border-white/40 bg-white/35 px-3 py-1.5 text-sm hover:text-blue-600 transition-colors cursor-pointer"
+        >
+          Offres
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">
+
+    <article class="relative isolate overflow-hidden rounded-[2rem] border border-white/30 shadow-lg">
+      <img
+        src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=1470&auto=format&fit=crop"
+        alt="Athlete en entrainement PulseFit"
+        class="h-[430px] w-full object-cover sm:h-[500px]"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-br from-blue-900/60 to-teal-800/60"></div>
+
+      <div class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-white">
+        <p class="mb-3 text-xs font-semibold uppercase tracking-[0.24em] text-blue-100">Bonjour {{ userFirstName }}</p>
+        <h1 class="max-w-5xl text-4xl font-extrabold leading-tight sm:text-5xl md:text-7xl">
+          Trouvez
+          <span class="bg-gradient-to-r from-blue-300 to-teal-300 bg-clip-text text-transparent"> VOTRE meilleur coach</span>
+          de fitness.
+        </h1>
+        <p class="mt-4 max-w-2xl text-sm text-blue-50/95 sm:text-base">
+          Explorez les meilleurs profils, comparez les offres, et passez a l action avec un accompagnement premium.
+        </p>
+
+        <button
+          type="button"
+          routerLink="/prospect/search"
+          class="mt-8 inline-flex items-center justify-center rounded-full border-2 border-teal-300 bg-white/15 px-8 py-3 text-sm font-semibold text-teal-100 shadow-lg backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-teal-200 hover:bg-teal-300 hover:text-white"
+        >
+          Commencer ma recherche
+        </button>
+      </div>
+    </article>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <article class="rounded-3xl border border-white/30 bg-white/40 p-6 shadow-lg backdrop-blur-xl lg:col-span-6">
+        <h2 class="bg-gradient-to-r from-blue-700 to-teal-600 bg-clip-text text-2xl font-bold text-transparent">
+          Recherche récente
+        </h2>
+        <p class="mt-2 text-sm text-[var(--muted)]">Vos derniers critères utilisés pour trouver un coach.</p>
+
+        <dl class="mt-5 space-y-4">
+          <div>
+            <dt class="text-xs uppercase tracking-widest text-[var(--muted)]">Zone</dt>
+            <dd class="mt-1 text-sm font-medium text-[var(--text)]">{{ searchRecap.lastArea }}</dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-widest text-[var(--muted)]">Spécialités ciblées</dt>
+            <dd class="mt-1 flex flex-wrap gap-2">
+              <span
+                *ngFor="let specialty of searchRecap.favoriteSpecialties"
+                class="rounded-full border border-white/50 bg-white/55 px-3 py-1 text-xs font-medium text-[var(--text)]"
+              >
+                {{ specialty }}
+              </span>
+            </dd>
+          </div>
+          <div>
+            <dt class="text-xs uppercase tracking-widest text-[var(--muted)]">Budget observé</dt>
+            <dd class="mt-1 text-sm font-medium text-[var(--text)]">{{ searchRecap.budgetRange }}</dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="rounded-3xl border border-white/30 bg-white/40 p-6 shadow-lg backdrop-blur-xl lg:col-span-6">
+        <div class="mb-4 flex items-center justify-between">
+          <h2 class="bg-gradient-to-r from-blue-700 to-teal-600 bg-clip-text text-2xl font-bold text-transparent">
+            Favoris et recents
+          </h2>
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] transition-all duration-300 ease-in-out hover:text-rose-600"
+              (click)="clearProspectHistory()"
+              aria-label="Vider l'historique de recherche et de favoris"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                <path d="M3 6h18"></path>
+                <path d="M8 6V4h8v2"></path>
+                <path d="M19 6l-1 14H6L5 6"></path>
+                <path d="M10 11v6"></path>
+                <path d="M14 11v6"></path>
+              </svg>
+              Vider l'historique
+            </button>
+            <button
+              type="button"
+              class="text-sm font-semibold text-[var(--primary)] transition-all duration-300 ease-in-out hover:text-[var(--primary2)]"
+              routerLink="/prospect/search"
+            >
+              Voir tout
+            </button>
+          </div>
+        </div>
+
+        <ul *ngIf="favoriteOrRecentCoaches.length > 0" class="space-y-3">
+          <li
+            *ngFor="let coach of favoriteOrRecentCoaches"
+            class="flex items-center gap-3 rounded-2xl border border-white/40 bg-white/55 p-3 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:shadow-xl"
+          >
+            <img
+              [src]="coach.avatarUrl"
+              [alt]="coach.fullName"
+              class="h-12 w-12 rounded-xl object-cover"
+              loading="lazy"
+            />
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm font-semibold text-[var(--text)]">{{ coach.fullName }}</p>
+              <p class="truncate text-xs text-[var(--muted)]">{{ coach.specialty }}</p>
+            </div>
+            <p class="text-xs text-[var(--muted)]">{{ coach.lastSeen }}</p>
+          </li>
+        </ul>
+
+        <div
+          *ngIf="favoriteOrRecentCoaches.length === 0"
+          class="rounded-2xl border border-white/40 bg-white/55 p-5 text-center"
+        >
+          <p class="text-sm font-semibold text-[var(--text)]">Aucun favori ni historique récent</p>
+          <p class="mt-2 text-xs text-[var(--muted)]">Consultez des profils et ajoutez vos coachs préférés pour les retrouver ici.</p>
+        </div>
+      </article>
+    </div>
+
+    <article id="coach-offers-section" class="mt-10 rounded-3xl border border-white/30 bg-white/35 p-6 shadow-lg backdrop-blur-xl sm:p-8">
+      <div class="mb-6 flex items-center justify-between">
+        <h2 class="bg-gradient-to-r from-blue-700 to-teal-600 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl">
+          Coachs recommandés
+        </h2>
+        <button
+          type="button"
+          class="text-sm font-semibold text-[var(--primary)] transition-all duration-300 ease-in-out hover:text-[var(--primary2)]"
+          routerLink="/prospect/search"
+        >
+          Explorer
+        </button>
+      </div>
+
+      <div *ngIf="isLoadingRecommendedCoaches" class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <article
+          *ngFor="let item of [1, 2, 3]"
+          class="overflow-hidden rounded-3xl border border-white/30 bg-white/50 p-4 shadow-lg animate-pulse"
+        >
+          <div class="h-32 rounded-2xl bg-blue-100/60"></div>
+          <div class="-mt-10 px-3">
+            <div class="mx-auto h-20 w-20 rounded-2xl border-4 border-white/70 bg-white/70"></div>
+            <div class="mt-4 space-y-2">
+              <div class="h-4 w-3/4 rounded bg-blue-100/70"></div>
+              <div class="h-3 w-1/2 rounded bg-slate-100/80"></div>
+            </div>
+            <div class="mt-4 h-9 rounded-xl bg-blue-100/70"></div>
+          </div>
+        </article>
+      </div>
+
+      <div
+        *ngIf="!isLoadingRecommendedCoaches && recommendedCoachesApiError"
+        class="rounded-2xl border border-rose-300 bg-rose-50 p-5 text-center"
+        role="alert"
+        aria-live="assertive"
+      >
+        <p class="text-sm font-semibold text-rose-800">{{ recommendedCoachesApiError }}</p>
+        <button
+          type="button"
+          class="mt-4 rounded-xl bg-rose-700 px-4 py-2 text-sm font-semibold text-white transition-all duration-300 ease-in-out hover:bg-rose-800"
+          (click)="loadRecommendedCoaches()"
+          aria-label="Réessayer le chargement des coachs recommandés"
+        >
+          Réessayer maintenant
+        </button>
+      </div>
+
+      <div
+        *ngIf="!isLoadingRecommendedCoaches && !recommendedCoachesApiError && recommendedCoaches.length === 0"
+        class="rounded-2xl border border-white/40 bg-white/55 p-8 text-center"
+        role="status"
+        aria-live="polite"
+      >
+        <p class="text-base font-semibold text-[var(--text)]">Aucune recommandation disponible pour l'instant</p>
+        <p class="mt-2 text-sm text-[var(--muted)]">Lancez une recherche pour afficher des coachs adaptés à votre profil.</p>
+      </div>
+
+      <div
+        *ngIf="!isLoadingRecommendedCoaches && !recommendedCoachesApiError && recommendedCoaches.length > 0"
+        class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+      >
+        <article
+          *ngFor="let coach of recommendedCoaches; let i = index"
+          class="group overflow-hidden rounded-3xl border border-white/30 bg-white/55 shadow-lg backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-2 hover:border-teal-300/60 hover:shadow-xl"
+        >
+          <div class="relative h-28 overflow-hidden">
+            <img
+              [src]="getCoachBannerImage(i)"
+              alt="Ambiance studio PulseFit"
+              class="h-full w-full object-cover blur-[0.6px]"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-700/55 to-teal-600/55"></div>
+          </div>
+
+          <div class="relative -mt-12 p-5">
+            <img
+              [src]="getCoachPortrait(coach, i)"
+              [alt]="coach.name"
+              class="h-24 w-24 rounded-2xl border-4 border-white/80 object-cover shadow-lg"
+              loading="lazy"
+            />
+
+            <div class="mt-4">
+              <h3 class="text-lg font-bold text-[var(--text)]">{{ coach.name }}</h3>
+              <p class="mt-1 text-sm text-[var(--muted)]">{{ coach.location }}</p>
+
+              <div class="mt-3 flex flex-wrap gap-2">
+                <span
+                  *ngFor="let specialty of getCoachSpecialties(coach)"
+                  class="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800"
+                >
+                  {{ specialty }}
+                </span>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between">
+                <div class="inline-flex items-center gap-0.5 text-amber-400">
+                  <svg
+                    *ngFor="let star of stars"
+                    class="h-4 w-4"
+                    viewBox="0 0 20 20"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.176 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81H7.03a1 1 0 00.951-.69l1.07-3.292z"></path>
+                  </svg>
+                </div>
+                <p class="text-xs font-medium text-[var(--muted)]">{{ coach.rating }} / 5 - {{ getEstimatedReviewCount(coach) }} avis</p>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              <button
+                type="button"
+                class="rounded-xl border border-blue-300 bg-white/60 px-3 py-2 text-sm font-semibold text-blue-700 transition-all duration-300 ease-in-out hover:-translate-y-1 hover:border-blue-400 hover:bg-blue-50"
+                (click)="goToCoachOffers(coach)"
+              >
+                Voir le profil
+              </button>
+              <button
+                type="button"
+                class="rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-lg transition-all duration-300 ease-in-out hover:-translate-y-1 hover:bg-blue-700"
+                (click)="selectCoach(coach)"
+              >
+                Voir ses offres
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </article>
+
+    <article class="mt-10 rounded-3xl border border-white/30 bg-white/35 p-6 shadow-lg backdrop-blur-xl sm:p-8">
+      <div class="mb-6 flex items-center justify-between">
+        <h2 class="bg-gradient-to-r from-blue-700 to-teal-600 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl">
+          Offres du coach
+        </h2>
+        <p class="text-sm font-semibold text-[var(--muted)]" *ngIf="selectedCoach">{{ selectedCoach.name }}</p>
+      </div>
+
+      <div *ngIf="isLoadingOffers" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article
+          *ngFor="let item of [1, 2, 3]"
+          class="overflow-hidden rounded-3xl border border-white/30 bg-white/50 p-4 shadow-lg animate-pulse"
+        >
+          <div class="h-24 rounded-2xl bg-blue-100/60"></div>
+          <div class="mt-4 space-y-2">
+            <div class="h-4 w-3/4 rounded bg-blue-100/70"></div>
+            <div class="h-3 w-full rounded bg-slate-100/80"></div>
+            <div class="h-3 w-1/2 rounded bg-slate-100/80"></div>
+          </div>
+        </article>
+      </div>
+
+      <div
+        *ngIf="!isLoadingOffers && offersApiError"
+        class="rounded-2xl border border-rose-300 bg-rose-50 p-5 text-center"
+        role="alert"
+        aria-live="assertive"
+      >
+        <p class="text-sm font-semibold text-rose-800">{{ offersApiError }}</p>
+      </div>
+
+      <div
+        *ngIf="!isLoadingOffers && !offersApiError && !selectedCoach"
+        class="rounded-2xl border border-white/40 bg-white/55 p-8 text-center"
+      >
+        <p class="text-base font-semibold text-[var(--text)]">Sélectionnez un coach pour afficher ses offres</p>
+      </div>
+
+      <div
+        *ngIf="!isLoadingOffers && !offersApiError && selectedCoach && filteredOffers.length === 0"
+        class="rounded-2xl border border-white/40 bg-white/55 p-8 text-center"
+      >
+        <p class="text-base font-semibold text-[var(--text)]">Aucune offre disponible pour ce coach</p>
+      </div>
+
+      <div
+        *ngIf="!isLoadingOffers && !offersApiError && filteredOffers.length > 0"
+        class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+      >
+        <article
+          *ngFor="let offer of filteredOffers"
+          class="rounded-3xl border border-white/30 bg-white/55 p-5 shadow-lg backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-2 hover:border-teal-300/60 hover:shadow-xl"
+        >
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--muted)]">Offre PulseFit</p>
+          <h3 class="mt-2 text-lg font-bold text-[var(--text)]">{{ offer.name }}</h3>
+          <p class="mt-2 text-sm text-[var(--muted)]">{{ offer.description }}</p>
+          <p class="mt-4 text-lg font-bold text-[var(--primary)]">{{ offer.price }} EUR</p>
+
+          <button
+            type="button"
+            class="mt-5 inline-flex w-full items-center justify-center rounded-xl bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-lg transition-all duration-300 ease-in-out hover:-translate-y-1 hover:bg-blue-700"
+            (click)="subscribeToOffer(offer)"
+          >
+            Souscrire
+          </button>
+        </article>
+      </div>
+    </article>
+
+    <article class="mt-10 rounded-3xl border border-white/30 bg-white/35 p-6 shadow-lg backdrop-blur-xl sm:p-8">
+      <div class="mb-6 flex items-center justify-between">
+        <h2 class="bg-gradient-to-r from-blue-700 to-teal-600 bg-clip-text text-2xl font-bold text-transparent sm:text-3xl">
+          Salles partenaires
+        </h2>
+      </div>
+
+      <div *ngIf="isLoadingGyms" class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article
+          *ngFor="let item of [1, 2, 3]"
+          class="overflow-hidden rounded-3xl border border-white/30 bg-white/50 p-4 shadow-lg animate-pulse"
+        >
+          <div class="h-24 rounded-2xl bg-blue-100/60"></div>
+          <div class="mt-4 space-y-2">
+            <div class="h-4 w-3/4 rounded bg-blue-100/70"></div>
+            <div class="h-3 w-full rounded bg-slate-100/80"></div>
+          </div>
+        </article>
+      </div>
+
+      <div
+        *ngIf="!isLoadingGyms && gymsApiError"
+        class="rounded-2xl border border-rose-300 bg-rose-50 p-5 text-center"
+        role="alert"
+        aria-live="assertive"
+      >
+        <p class="text-sm font-semibold text-rose-800">{{ gymsApiError }}</p>
+      </div>
+
+      <div
+        *ngIf="!isLoadingGyms && !gymsApiError && gyms.length === 0"
+        class="rounded-2xl border border-white/40 bg-white/55 p-8 text-center"
+      >
+        <p class="text-base font-semibold text-[var(--text)]">Aucune salle disponible pour l'instant</p>
+      </div>
+
+      <div
+        *ngIf="!isLoadingGyms && !gymsApiError && gyms.length > 0"
+        class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+      >
+        <article
+          *ngFor="let gym of gyms"
+          class="rounded-3xl border border-white/30 bg-white/55 p-5 shadow-lg backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-2 hover:border-teal-300/60 hover:shadow-xl"
+        >
+          <img
+            [src]="gym.photoUrl"
+            [alt]="gym.name"
+            class="h-28 w-full rounded-2xl object-cover"
+            loading="lazy"
+          />
+          <h3 class="mt-4 text-lg font-bold text-[var(--text)]">{{ gym.name }}</h3>
+          <p class="mt-1 text-sm text-[var(--muted)]">{{ gym.address }}</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <span
+              *ngFor="let equipment of gym.equipments.slice(0, 3)"
+              class="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-semibold text-blue-800"
+            >
+              {{ equipment }}
+            </span>
+          </div>
+        </article>
+      </div>
+    </article>
+
+    <section class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+      <article class="rounded-3xl border border-white/50 bg-white/40 p-6 shadow-lg backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-2 hover:border-teal-300/70 hover:shadow-xl">
+        <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 3v18h18"></path>
+            <path d="M7 14l3-3 3 2 4-5"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-[var(--text)]">Sélection rigoureuse</h3>
+        <p class="mt-2 text-sm text-[var(--muted)]">Des profils vérifiés, notés par la communauté et sélectionnés pour la qualité du suivi.</p>
+      </article>
+
+      <article class="rounded-3xl border border-white/50 bg-white/40 p-6 shadow-lg backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-2 hover:border-teal-300/70 hover:shadow-xl">
+        <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-teal-100 text-teal-700">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+            <path d="M7 11V8a5 5 0 0 1 10 0v3"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-[var(--text)]">Paiement sécurisé</h3>
+        <p class="mt-2 text-sm text-[var(--muted)]">Souscription rapide et sécurisée, avec un parcours clair jusqu'à la validation de votre contrat.</p>
+      </article>
+
+      <article class="rounded-3xl border border-white/50 bg-white/40 p-6 shadow-lg backdrop-blur-xl transition-all duration-300 ease-in-out hover:-translate-y-2 hover:border-teal-300/70 hover:shadow-xl">
+        <div class="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 20V10"></path>
+            <path d="M18 20V4"></path>
+            <path d="M6 20v-6"></path>
+          </svg>
+        </div>
+        <h3 class="text-lg font-semibold text-[var(--text)]">Suivi personnalisé</h3>
+        <p class="mt-2 text-sm text-[var(--muted)]">Objectifs, budget et disponibilités pris en compte pour un accompagnement sur mesure.</p>
+      </article>
+    </section>
+  </div>
+</section>

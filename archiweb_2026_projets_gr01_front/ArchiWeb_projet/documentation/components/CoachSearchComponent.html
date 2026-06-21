@@ -1,0 +1,2604 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CoachSearchComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/prospect/pages/coach-search/coach-search.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de recherche (Search) pour les prospects.</p>
+<ul>
+<li>@description
+Ce composant permet à un prospect de rechercher et de filtrer des coachs sportifs
+ou des salles de sport (gyms). Il inclut des filtres par texte, spécialité et budget,
+et mémorise les recherches récentes de l&#39;utilisateur.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-coach-search</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                                <code><a href="https://angular.io/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./coach-search.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#activeTab" >activeTab</a>
+                            </li>
+                            <li>
+                                <a href="#coaches" >coaches</a>
+                            </li>
+                            <li>
+                                <a href="#coachesApiError" >coachesApiError</a>
+                            </li>
+                            <li>
+                                <a href="#gyms" >gyms</a>
+                            </li>
+                            <li>
+                                <a href="#gymsApiError" >gymsApiError</a>
+                            </li>
+                            <li>
+                                <a href="#isLoadingCoaches" >isLoadingCoaches</a>
+                            </li>
+                            <li>
+                                <a href="#isLoadingGyms" >isLoadingGyms</a>
+                            </li>
+                            <li>
+                                <a href="#searchTerm" >searchTerm</a>
+                            </li>
+                            <li>
+                                <a href="#selectedBudget" >selectedBudget</a>
+                            </li>
+                            <li>
+                                <a href="#selectedSpecialty" >selectedSpecialty</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#specialtyOptions" >specialtyOptions</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#goToCoachOffers" >goToCoachOffers</a>
+                            </li>
+                            <li>
+                                <a href="#goToHome" >goToHome</a>
+                            </li>
+                            <li>
+                                <a href="#isCoachFavorite" >isCoachFavorite</a>
+                            </li>
+                            <li>
+                                <a href="#loadCoaches" >loadCoaches</a>
+                            </li>
+                            <li>
+                                <a href="#loadGyms" >loadGyms</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#matchesBudget" >matchesBudget</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onBudgetSliderChanged" >onBudgetSliderChanged</a>
+                            </li>
+                            <li>
+                                <a href="#onSearchCriteriaChanged" >onSearchCriteriaChanged</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#persistRecentSearchIfSuccessful" >persistRecentSearchIfSuccessful</a>
+                            </li>
+                            <li>
+                                <a href="#resetFilters" >resetFilters</a>
+                            </li>
+                            <li>
+                                <a href="#setActiveTab" >setActiveTab</a>
+                            </li>
+                            <li>
+                                <a href="#toggleFavoriteCoach" >toggleFavoriteCoach</a>
+                            </li>
+                            <li>
+                                <a href="#viewCoachProfile" >viewCoachProfile</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#filteredCoaches" >filteredCoaches</a>
+                                </li>
+                                <li>
+                                    <a href="#filteredGyms" >filteredGyms</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(prospectDataService: <a href="../injectables/ProspectDataService.html" target="_self">ProspectDataService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>, route: <a href="https://angular.io/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, router: <a href="https://angular.io/api/router/Router" target="_blank">Router</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:66</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant CoachSearchComponent.</p>
+<ul>
+<li>@param {ProspectDataService} prospectDataService Service de gestion des données prospect (API + état local).</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>prospectDataService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ProspectDataService.html" target="_self" >ProspectDataService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service de gestion des données prospect (API + état local).</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service forçant la détection des changements d&#39;Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service d&#39;accès aux paramètres de l&#39;URL active.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service de navigation Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goToCoachOffers"></a>
+                    <span class="name">
+                        <span ><b>goToCoachOffers</b></span>
+                        <a href="#goToCoachOffers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>goToCoachOffers(coach: <a href="../interfaces/ProspectCoach.html" target="_self">ProspectCoach</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="203"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:203</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Navigue vers le profil d&#39;un coach (pour voir ses offres) et enregistre la visite dans l&#39;historique local.</p>
+<ul>
+<li>@param {ProspectCoach} coach Le coach sélectionné.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coach</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ProspectCoach.html" target="_self" >ProspectCoach</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le coach sélectionné.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="goToHome"></a>
+                    <span class="name">
+                        <span ><b>goToHome</b></span>
+                        <a href="#goToHome"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>goToHome()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="238"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:238</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Navigue vers le tableau de bord (Home) du prospect.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isCoachFavorite"></a>
+                    <span class="name">
+                        <span ><b>isCoachFavorite</b></span>
+                        <a href="#isCoachFavorite"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isCoachFavorite(coachId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="264"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:264</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si un coach spécifique fait partie des favoris du prospect.</p>
+<ul>
+<li>@param {number} coachId L&#39;identifiant du coach.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coachId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;identifiant du coach.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True si le coach est un favori.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadCoaches"></a>
+                    <span class="name">
+                        <span ><b>loadCoaches</b></span>
+                        <a href="#loadCoaches"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadCoaches()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="102"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:102</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère la liste des coachs via le service de données prospect.
+Gère les états de chargement, de succès et d&#39;erreur, et enregistre la recherche si succès.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadGyms"></a>
+                    <span class="name">
+                        <span ><b>loadGyms</b></span>
+                        <a href="#loadGyms"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadGyms()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="131"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:131</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère la liste des salles de sport (gyms) via le service de données prospect.
+Gère les états de chargement, de succès et d&#39;erreur.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="matchesBudget"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>matchesBudget</b></span>
+                        <a href="#matchesBudget"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>matchesBudget(price: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="304"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:304</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si un prix est inférieur ou égal au budget sélectionné.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>price</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le prix à vérifier.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True si le prix rentre dans le budget.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="88"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:88</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Hook de cycle de vie appelé à l&#39;initialisation du composant.</p>
+<ul>
+<li>@description
+Vérifie les paramètres de l&#39;URL pour déterminer quel onglet ouvrir par défaut.
+Si aucun paramètre n&#39;est spécifié, charge la liste des coachs.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onBudgetSliderChanged"></a>
+                    <span class="name">
+                        <span ><b>onBudgetSliderChanged</b></span>
+                        <a href="#onBudgetSliderChanged"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onBudgetSliderChanged(value: number | string)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="229"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:229</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Événement déclenché lors du déplacement du curseur de budget.</p>
+<ul>
+<li>@param {number | string} value La nouvelle valeur du budget.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                        <code>number | string</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>La nouvelle valeur du budget.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSearchCriteriaChanged"></a>
+                    <span class="name">
+                        <span ><b>onSearchCriteriaChanged</b></span>
+                        <a href="#onSearchCriteriaChanged"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSearchCriteriaChanged()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="221"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:221</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Événement déclenché lors d&#39;un changement de critère de recherche textuel ou par spécialité.
+Enregistre la recherche récente si les résultats sont fructueux.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="persistRecentSearchIfSuccessful"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>persistRecentSearchIfSuccessful</b></span>
+                        <a href="#persistRecentSearchIfSuccessful"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>persistRecentSearchIfSuccessful()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="313"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:313</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Enregistre les critères de recherche actuels dans l&#39;historique du prospect,
+mais uniquement si l&#39;onglet est &#39;coach&#39;, qu&#39;il n&#39;y a pas d&#39;erreur et qu&#39;il y a des résultats.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="resetFilters"></a>
+                    <span class="name">
+                        <span ><b>resetFilters</b></span>
+                        <a href="#resetFilters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>resetFilters()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="211"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:211</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Réinitialise tous les filtres de recherche à leurs valeurs par défaut.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setActiveTab"></a>
+                    <span class="name">
+                        <span ><b>setActiveTab</b></span>
+                        <a href="#setActiveTab"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setActiveTab(tab: <a href="../miscellaneous/typealiases.html#SearchTab" target="_self">SearchTab</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="273"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:273</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Change l&#39;onglet actif (Coachs / Salles), réinitialise les filtres,
+et charge les données correspondantes si elles ne sont pas encore chargées.</p>
+<ul>
+<li>@param {SearchTab} tab Le nom de l&#39;onglet ciblé.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>tab</td>
+                                            <td>
+                                                            <code><a href="../miscellaneous/typealiases.html#SearchTab" target="_self" >SearchTab</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le nom de l&#39;onglet ciblé.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleFavoriteCoach"></a>
+                    <span class="name">
+                        <span ><b>toggleFavoriteCoach</b></span>
+                        <a href="#toggleFavoriteCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleFavoriteCoach(coach: <a href="../interfaces/ProspectCoach.html" target="_self">ProspectCoach</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="255"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:255</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ajoute ou retire un coach de la liste des favoris du prospect.</p>
+<ul>
+<li>@param {ProspectCoach} coach Le coach ciblé.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coach</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ProspectCoach.html" target="_self" >ProspectCoach</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le coach ciblé.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="viewCoachProfile"></a>
+                    <span class="name">
+                        <span ><b>viewCoachProfile</b></span>
+                        <a href="#viewCoachProfile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>viewCoachProfile(coach: <a href="../interfaces/ProspectCoach.html" target="_self">ProspectCoach</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="246"
+                                    class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:246</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Affiche le profil complet d&#39;un coach et l&#39;ajoute aux visites récentes.</p>
+<ul>
+<li>@param {ProspectCoach} coach Le coach à afficher.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coach</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ProspectCoach.html" target="_self" >ProspectCoach</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le coach à afficher.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeTab"></a>
+                    <span class="name">
+                        <span ><b>activeTab</b></span>
+                        <a href="#activeTab"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#SearchTab" target="_self" >SearchTab</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;coach&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Onglet actuellement actif (&#39;coach&#39; ou &#39;gym&#39;)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="coaches"></a>
+                    <span class="name">
+                        <span ><b>coaches</b></span>
+                        <a href="#coaches"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/ProspectCoach.html" target="_self" >ProspectCoach[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:64</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Tableau contenant la liste brute des coachs récupérés depuis l&#39;API</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="coachesApiError"></a>
+                    <span class="name">
+                        <span ><b>coachesApiError</b></span>
+                        <a href="#coachesApiError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:45</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message d&#39;erreur éventuel lors du chargement des coachs</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="gyms"></a>
+                    <span class="name">
+                        <span ><b>gyms</b></span>
+                        <a href="#gyms"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../interfaces/ProspectGym.html" target="_self" >ProspectGym[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:66</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Tableau contenant la liste brute des salles de sport récupérées depuis l&#39;API</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="gymsApiError"></a>
+                    <span class="name">
+                        <span ><b>gymsApiError</b></span>
+                        <a href="#gymsApiError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:50</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message d&#39;erreur éventuel lors du chargement des salles de sport</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoadingCoaches"></a>
+                    <span class="name">
+                        <span ><b>isLoadingCoaches</b></span>
+                        <a href="#isLoadingCoaches"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur de chargement pour la liste des coachs</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isLoadingGyms"></a>
+                    <span class="name">
+                        <span ><b>isLoadingGyms</b></span>
+                        <a href="#isLoadingGyms"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:48</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur de chargement pour la liste des salles de sport</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchTerm"></a>
+                    <span class="name">
+                        <span ><b>searchTerm</b></span>
+                        <a href="#searchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Terme de recherche textuel saisi par l&#39;utilisateur</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedBudget"></a>
+                    <span class="name">
+                        <span ><b>selectedBudget</b></span>
+                        <a href="#selectedBudget"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>150</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:40</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Budget maximum sélectionné via le slider (par défaut 150)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedSpecialty"></a>
+                    <span class="name">
+                        <span ><b>selectedSpecialty</b></span>
+                        <a href="#selectedSpecialty"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;all&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Spécialité sportive sélectionnée dans les filtres (par défaut &#39;all&#39;)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="specialtyOptions"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>specialtyOptions</b></span>
+                        <a href="#specialtyOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    &#x27;all&#x27;,
+    &#x27;Musculation&#x27;,
+    &#x27;Yoga&#x27;,
+    &#x27;CrossFit&#x27;,
+    &#x27;Cardio&#x27;,
+    &#x27;Pilates&#x27;,
+    &#x27;Running&#x27;,
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des spécialités disponibles pour le menu déroulant de filtrage</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="filteredCoaches"></a>
+                        <span class="name"><b>filteredCoaches</b><a href="#filteredCoaches"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>filteredCoaches()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="160" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:160</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Propriété calculée retournant la liste des coachs filtrée selon les critères actuels
+(texte, spécialité, budget).</p>
+<ul>
+<li>@returns {ProspectCoach[]} Liste filtrée des coachs.</li>
+</ul>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="../interfaces/ProspectCoach.html" target="_self" >ProspectCoach[]</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="filteredGyms"></a>
+                        <span class="name"><b>filteredGyms</b><a href="#filteredGyms"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>filteredGyms()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="184" class="link-to-prism">src/app/features/prospect/pages/coach-search/coach-search.component.ts:184</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Propriété calculée retournant la liste des salles de sport filtrée selon les critères actuels
+(texte, équipements, budget).</p>
+<ul>
+<li>@returns {ProspectGym[]} Liste filtrée des salles.</li>
+</ul>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="../interfaces/ProspectGym.html" target="_self" >ProspectGym[]</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CommonModule } from &#x27;@angular/common&#x27;;
+import { ChangeDetectorRef, Component, OnInit } from &#x27;@angular/core&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { ActivatedRoute, Router, RouterModule } from &#x27;@angular/router&#x27;;
+import { finalize } from &#x27;rxjs&#x27;;
+import {
+  ProspectCoach,
+  ProspectDataService,
+  ProspectGym,
+} from &#x27;../../services/prospect-data.service&#x27;;
+
+/**
+ * Type définissant les onglets disponibles pour la recherche.
+ * Peut être la recherche de coachs (&#x27;coach&#x27;) ou de salles (&#x27;gym&#x27;).
+ */
+type SearchTab &#x3D; &#x27;coach&#x27; | &#x27;gym&#x27;;
+
+/**
+ * Composant de recherche (Search) pour les prospects.
+ * * @description
+ * Ce composant permet à un prospect de rechercher et de filtrer des coachs sportifs
+ * ou des salles de sport (gyms). Il inclut des filtres par texte, spécialité et budget,
+ * et mémorise les recherches récentes de l&#x27;utilisateur.
+ */
+@Component({
+  selector: &#x27;app-coach-search&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterModule],
+  templateUrl: &#x27;./coach-search.component.html&#x27;,
+})
+export class CoachSearchComponent implements OnInit {
+  /** Onglet actuellement actif (&#x27;coach&#x27; ou &#x27;gym&#x27;) */
+  activeTab: SearchTab &#x3D; &#x27;coach&#x27;;
+  
+  /** Terme de recherche textuel saisi par l&#x27;utilisateur */
+  searchTerm &#x3D; &#x27;&#x27;;
+  /** Spécialité sportive sélectionnée dans les filtres (par défaut &#x27;all&#x27;) */
+  selectedSpecialty &#x3D; &#x27;all&#x27;;
+  /** Budget maximum sélectionné via le slider (par défaut 150) */
+  selectedBudget &#x3D; 150;
+  
+  /** Indicateur de chargement pour la liste des coachs */
+  isLoadingCoaches &#x3D; false;
+  /** Message d&#x27;erreur éventuel lors du chargement des coachs */
+  coachesApiError: string | null &#x3D; null;
+  
+  /** Indicateur de chargement pour la liste des salles de sport */
+  isLoadingGyms &#x3D; false;
+  /** Message d&#x27;erreur éventuel lors du chargement des salles de sport */
+  gymsApiError: string | null &#x3D; null;
+
+  /** Liste des spécialités disponibles pour le menu déroulant de filtrage */
+  readonly specialtyOptions: string[] &#x3D; [
+    &#x27;all&#x27;,
+    &#x27;Musculation&#x27;,
+    &#x27;Yoga&#x27;,
+    &#x27;CrossFit&#x27;,
+    &#x27;Cardio&#x27;,
+    &#x27;Pilates&#x27;,
+    &#x27;Running&#x27;,
+  ];
+
+  /** Tableau contenant la liste brute des coachs récupérés depuis l&#x27;API */
+  coaches: ProspectCoach[] &#x3D; [];
+  /** Tableau contenant la liste brute des salles de sport récupérées depuis l&#x27;API */
+  gyms: ProspectGym[] &#x3D; [];
+
+  /**
+   * Constructeur du composant CoachSearchComponent.
+   * * @param {ProspectDataService} prospectDataService Service de gestion des données prospect (API + état local).
+   * @param {ChangeDetectorRef} cdr Service forçant la détection des changements d&#x27;Angular.
+   * @param {ActivatedRoute} route Service d&#x27;accès aux paramètres de l&#x27;URL active.
+   * @param {Router} router Service de navigation Angular.
+   */
+  constructor(
+    private readonly prospectDataService: ProspectDataService,
+    private readonly cdr: ChangeDetectorRef,
+    private readonly route: ActivatedRoute,
+    private readonly router: Router,
+  ) {}
+
+  /**
+   * Hook de cycle de vie appelé à l&#x27;initialisation du composant.
+   * * @description
+   * Vérifie les paramètres de l&#x27;URL pour déterminer quel onglet ouvrir par défaut.
+   * Si aucun paramètre n&#x27;est spécifié, charge la liste des coachs.
+   */
+  ngOnInit(): void {
+    const requestedTab &#x3D; this.route.snapshot.queryParamMap.get(&#x27;tab&#x27;);
+    if (requestedTab &#x3D;&#x3D;&#x3D; &#x27;gym&#x27;) {
+      this.setActiveTab(&#x27;gym&#x27;);
+      return;
+    }
+
+    this.loadCoaches();
+  }
+
+  /**
+   * Récupère la liste des coachs via le service de données prospect.
+   * Gère les états de chargement, de succès et d&#x27;erreur, et enregistre la recherche si succès.
+   */
+  loadCoaches(): void {
+    this.isLoadingCoaches &#x3D; true;
+    this.coachesApiError &#x3D; null;
+
+    this.prospectDataService
+      .getCoaches()
+      .pipe(
+        finalize(() &#x3D;&gt; {
+          this.isLoadingCoaches &#x3D; false;
+          this.cdr.markForCheck();
+        }),
+      )
+      .subscribe({
+        next: (coaches) &#x3D;&gt; {
+          this.coaches &#x3D; coaches;
+          this.persistRecentSearchIfSuccessful();
+        },
+        error: () &#x3D;&gt; {
+          this.coaches &#x3D; [];
+          this.coachesApiError &#x3D;
+            &#x27;Le service de recherche est temporairement indisponible. Merci de reessayer dans un instant.&#x27;;
+        },
+      });
+  }
+
+  /**
+   * Récupère la liste des salles de sport (gyms) via le service de données prospect.
+   * Gère les états de chargement, de succès et d&#x27;erreur.
+   */
+  loadGyms(): void {
+    this.isLoadingGyms &#x3D; true;
+    this.gymsApiError &#x3D; null;
+
+    this.prospectDataService
+      .getGyms()
+      .pipe(
+        finalize(() &#x3D;&gt; {
+          this.isLoadingGyms &#x3D; false;
+          this.cdr.markForCheck();
+        }),
+      )
+      .subscribe({
+        next: (gyms) &#x3D;&gt; {
+          this.gyms &#x3D; gyms;
+        },
+        error: () &#x3D;&gt; {
+          this.gyms &#x3D; [];
+          this.gymsApiError &#x3D;
+            &#x27;Le service de recherche des salles est temporairement indisponible. Merci de reessayer dans un instant.&#x27;;
+        },
+      });
+  }
+
+  /**
+   * Propriété calculée retournant la liste des coachs filtrée selon les critères actuels 
+   * (texte, spécialité, budget).
+   * * @returns {ProspectCoach[]} Liste filtrée des coachs.
+   */
+  get filteredCoaches(): ProspectCoach[] {
+    const term &#x3D; this.searchTerm.trim().toLowerCase();
+
+    return this.coaches.filter((coach) &#x3D;&gt; {
+      const matchText &#x3D;
+        !term ||
+        coach.name.toLowerCase().includes(term) ||
+        coach.location.toLowerCase().includes(term);
+
+      const matchSpecialty &#x3D;
+        this.selectedSpecialty &#x3D;&#x3D;&#x3D; &#x27;all&#x27; ||
+        coach.specialty &#x3D;&#x3D;&#x3D; this.selectedSpecialty;
+
+      const matchBudget &#x3D; this.matchesBudget(coach.price);
+
+      return matchText &amp;&amp; matchSpecialty &amp;&amp; matchBudget;
+    });
+  }
+
+  /**
+   * Propriété calculée retournant la liste des salles de sport filtrée selon les critères actuels
+   * (texte, équipements, budget).
+   * * @returns {ProspectGym[]} Liste filtrée des salles.
+   */
+  get filteredGyms(): ProspectGym[] {
+    const term &#x3D; this.searchTerm.trim().toLowerCase();
+
+    return this.gyms.filter((gym) &#x3D;&gt; {
+      const matchText &#x3D;
+        !term ||
+        gym.name.toLowerCase().includes(term) ||
+        gym.address.toLowerCase().includes(term) ||
+        gym.equipments.some((item) &#x3D;&gt; item.toLowerCase().includes(term));
+
+      const matchBudget &#x3D; this.matchesBudget(gym.price);
+      return matchText &amp;&amp; matchBudget;
+    });
+  }
+
+  /**
+   * Navigue vers le profil d&#x27;un coach (pour voir ses offres) et enregistre la visite dans l&#x27;historique local.
+   * * @param {ProspectCoach} coach Le coach sélectionné.
+   */
+  goToCoachOffers(coach: ProspectCoach): void {
+    this.prospectDataService.addRecentCoachVisit(coach);
+    this.router.navigate([&#x27;/prospect/coach&#x27;, coach.name]);
+  }
+
+  /**
+   * Réinitialise tous les filtres de recherche à leurs valeurs par défaut.
+   */
+  resetFilters(): void {
+    this.searchTerm &#x3D; &#x27;&#x27;;
+    this.selectedSpecialty &#x3D; &#x27;all&#x27;;
+    this.selectedBudget &#x3D; 150;
+  }
+
+  /**
+   * Événement déclenché lors d&#x27;un changement de critère de recherche textuel ou par spécialité.
+   * Enregistre la recherche récente si les résultats sont fructueux.
+   */
+  onSearchCriteriaChanged(): void {
+    this.persistRecentSearchIfSuccessful();
+  }
+
+  /**
+   * Événement déclenché lors du déplacement du curseur de budget.
+   * * @param {number | string} value La nouvelle valeur du budget.
+   */
+  onBudgetSliderChanged(value: number | string): void {
+    const numericValue &#x3D; Number(value);
+    this.selectedBudget &#x3D; Number.isNaN(numericValue) ? 150 : numericValue;
+    this.persistRecentSearchIfSuccessful();
+  }
+
+  /**
+   * Navigue vers le tableau de bord (Home) du prospect.
+   */
+  goToHome(): void {
+    this.router.navigate([&#x27;/prospect/home&#x27;]);
+  }
+
+  /**
+   * Affiche le profil complet d&#x27;un coach et l&#x27;ajoute aux visites récentes.
+   * * @param {ProspectCoach} coach Le coach à afficher.
+   */
+  viewCoachProfile(coach: ProspectCoach): void {
+    this.prospectDataService.addRecentCoachVisit(coach);
+    this.router.navigate([&#x27;/prospect/coach&#x27;, coach.name]);
+  }
+
+  /**
+   * Ajoute ou retire un coach de la liste des favoris du prospect.
+   * * @param {ProspectCoach} coach Le coach ciblé.
+   */
+  toggleFavoriteCoach(coach: ProspectCoach): void {
+    this.prospectDataService.toggleFavoriteCoach(coach);
+  }
+
+  /**
+   * Vérifie si un coach spécifique fait partie des favoris du prospect.
+   * * @param {number} coachId L&#x27;identifiant du coach.
+   * @returns {boolean} True si le coach est un favori.
+   */
+  isCoachFavorite(coachId: number): boolean {
+    return this.prospectDataService.isFavoriteCoach(coachId);
+  }
+
+  /**
+   * Change l&#x27;onglet actif (Coachs / Salles), réinitialise les filtres,
+   * et charge les données correspondantes si elles ne sont pas encore chargées.
+   * * @param {SearchTab} tab Le nom de l&#x27;onglet ciblé.
+   */
+  setActiveTab(tab: SearchTab): void {
+    this.activeTab &#x3D; tab;
+    this.resetFilters();
+
+    if (
+      tab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27; &amp;&amp;
+      !this.isLoadingCoaches &amp;&amp;
+      this.coaches.length &#x3D;&#x3D;&#x3D; 0 &amp;&amp;
+      !this.coachesApiError
+    ) {
+      this.loadCoaches();
+    }
+
+    if (
+      tab &#x3D;&#x3D;&#x3D; &#x27;gym&#x27; &amp;&amp;
+      !this.isLoadingGyms &amp;&amp;
+      this.gyms.length &#x3D;&#x3D;&#x3D; 0 &amp;&amp;
+      !this.gymsApiError
+    ) {
+      this.loadGyms();
+    }
+
+    this.persistRecentSearchIfSuccessful();
+  }
+
+  /**
+   * Vérifie si un prix est inférieur ou égal au budget sélectionné.
+   * * @private
+   * @param {number} price Le prix à vérifier.
+   * @returns {boolean} True si le prix rentre dans le budget.
+   */
+  private matchesBudget(price: number): boolean {
+    return price &lt;&#x3D; this.selectedBudget;
+  }
+
+  /**
+   * Enregistre les critères de recherche actuels dans l&#x27;historique du prospect,
+   * mais uniquement si l&#x27;onglet est &#x27;coach&#x27;, qu&#x27;il n&#x27;y a pas d&#x27;erreur et qu&#x27;il y a des résultats.
+   * * @private
+   */
+  private persistRecentSearchIfSuccessful(): void {
+    if (
+      this.activeTab !&#x3D;&#x3D; &#x27;coach&#x27; ||
+      this.isLoadingCoaches ||
+      !!this.coachesApiError ||
+      this.filteredCoaches.length &#x3D;&#x3D;&#x3D; 0
+    ) {
+      return;
+    }
+
+    const selectedSpecialties &#x3D;
+      this.selectedSpecialty &#x3D;&#x3D;&#x3D; &#x27;all&#x27;
+        ? [&#x27;Toutes les specialites&#x27;]
+        : [this.selectedSpecialty];
+
+    const selectedBudgetLabel &#x3D;
+      this.selectedBudget &gt;&#x3D; 150
+        ? &#x27;Tous budgets&#x27;
+        : &#x60;Jusqu a ${this.selectedBudget} EUR&#x60;;
+    const lastArea &#x3D; this.searchTerm.trim() || &#x27;Toutes zones&#x27;;
+
+    this.prospectDataService.saveRecentSearch({
+      lastArea,
+      favoriteSpecialties: selectedSpecialties,
+      budgetRange: selectedBudgetLabel,
+    });
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8&quot;&gt;
+  &lt;header class&#x3D;&quot;mb-6 sm:mb-8&quot;&gt;
+    &lt;div class&#x3D;&quot;mb-3 flex items-center justify-between gap-3&quot;&gt;
+      &lt;button
+        type&#x3D;&quot;button&quot;
+        class&#x3D;&quot;inline-flex items-center gap-2 rounded-xl border border-[var(--glass-border)] bg-white/25 px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/40&quot;
+        (click)&#x3D;&quot;goToHome()&quot;
+        aria-label&#x3D;&quot;Retour a l accueil&quot;
+      &gt;
+        &lt;span aria-hidden&#x3D;&quot;true&quot;&gt;&amp;larr;&lt;/span&gt;
+        Retour à l&#x27;accueil
+      &lt;/button&gt;
+      &lt;p class&#x3D;&quot;text-xs font-medium uppercase tracking-[0.2em] text-[var(--muted)]&quot;&gt;Recherche &amp; Decouverte&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;h1 class&#x3D;&quot;mt-2 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl&quot;&gt;
+      Trouver le coach idéal
+    &lt;/h1&gt;
+    &lt;p class&#x3D;&quot;mt-2 max-w-2xl text-sm text-[var(--muted)] sm:text-base&quot;&gt;
+      Filtrez par ville, specialite et budget pour decouvrir les coachs adaptes a vos objectifs.
+    &lt;/p&gt;
+
+    &lt;div class&#x3D;&quot;mt-5 inline-flex rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-1 backdrop-blur-xl&quot;&gt;
+      &lt;button
+        type&#x3D;&quot;button&quot;
+        class&#x3D;&quot;rounded-xl px-4 py-2 text-sm font-semibold transition&quot;
+        [class.bg-[var(--primary)]]&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27;&quot;
+        [class.text-white]&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27;&quot;
+        [class.text-[var(--muted)]]&#x3D;&quot;activeTab !&#x3D;&#x3D; &#x27;coach&#x27;&quot;
+        (click)&#x3D;&quot;setActiveTab(&#x27;coach&#x27;)&quot;
+      &gt;
+        Rechercher un Coach
+      &lt;/button&gt;
+      &lt;button
+        type&#x3D;&quot;button&quot;
+        class&#x3D;&quot;rounded-xl px-4 py-2 text-sm font-semibold transition&quot;
+        [class.bg-[var(--primary)]]&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;gym&#x27;&quot;
+        [class.text-white]&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;gym&#x27;&quot;
+        [class.text-[var(--muted)]]&#x3D;&quot;activeTab !&#x3D;&#x3D; &#x27;gym&#x27;&quot;
+        (click)&#x3D;&quot;setActiveTab(&#x27;gym&#x27;)&quot;
+      &gt;
+        Rechercher une salle
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div
+    class&#x3D;&quot;mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-4 shadow-xl backdrop-blur-xl md:grid-cols-3&quot;
+  &gt;
+    &lt;label class&#x3D;&quot;block&quot;&gt;
+      &lt;span class&#x3D;&quot;mb-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]&quot;&gt;
+        &lt;svg class&#x3D;&quot;h-3.5 w-3.5&quot; viewBox&#x3D;&quot;0 0 24 24&quot; fill&#x3D;&quot;none&quot; stroke&#x3D;&quot;currentColor&quot; stroke-width&#x3D;&quot;2&quot; aria-hidden&#x3D;&quot;true&quot; focusable&#x3D;&quot;false&quot;&gt;
+          &lt;path d&#x3D;&quot;M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11z&quot;&gt;&lt;/path&gt;
+          &lt;circle cx&#x3D;&quot;12&quot; cy&#x3D;&quot;10&quot; r&#x3D;&quot;2.5&quot;&gt;&lt;/circle&gt;
+        &lt;/svg&gt;
+        Ville ou nom
+      &lt;/span&gt;
+      &lt;input
+        type&#x3D;&quot;text&quot;
+        [(ngModel)]&#x3D;&quot;searchTerm&quot;
+        (ngModelChange)&#x3D;&quot;onSearchCriteriaChanged()&quot;
+        [placeholder]&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27; ? &#x27;Ex: Lille, Lina...&#x27; : &#x27;Ex: Lille, Pulse Factory...&#x27;&quot;
+        class&#x3D;&quot;w-full rounded-xl border border-[var(--glass-border)] bg-white/40 px-4 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/30&quot;
+      /&gt;
+    &lt;/label&gt;
+
+    &lt;label class&#x3D;&quot;block&quot; *ngIf&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27;&quot;&gt;
+      &lt;span class&#x3D;&quot;mb-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]&quot;&gt;
+        &lt;svg class&#x3D;&quot;h-3.5 w-3.5&quot; viewBox&#x3D;&quot;0 0 24 24&quot; fill&#x3D;&quot;none&quot; stroke&#x3D;&quot;currentColor&quot; stroke-width&#x3D;&quot;2&quot; aria-hidden&#x3D;&quot;true&quot; focusable&#x3D;&quot;false&quot;&gt;
+          &lt;path d&#x3D;&quot;M12 2l3 6 6 .9-4.3 4.2 1 6-5.7-3-5.7 3 1-6L3 8.9 9 8z&quot;&gt;&lt;/path&gt;
+        &lt;/svg&gt;
+        Spécialité
+      &lt;/span&gt;
+      &lt;select
+        [(ngModel)]&#x3D;&quot;selectedSpecialty&quot;
+        (ngModelChange)&#x3D;&quot;onSearchCriteriaChanged()&quot;
+        class&#x3D;&quot;w-full rounded-xl border border-[var(--glass-border)] bg-white/40 px-4 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/30&quot;
+      &gt;
+        &lt;option *ngFor&#x3D;&quot;let option of specialtyOptions&quot; [value]&#x3D;&quot;option&quot;&gt;
+          {{ option &#x3D;&#x3D;&#x3D; &#x27;all&#x27; ? &#x27;Toutes les specialites&#x27; : option }}
+        &lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/label&gt;
+
+    &lt;label class&#x3D;&quot;block&quot;&gt;
+      &lt;span class&#x3D;&quot;mb-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]&quot;&gt;
+        &lt;svg class&#x3D;&quot;h-3.5 w-3.5&quot; viewBox&#x3D;&quot;0 0 24 24&quot; fill&#x3D;&quot;none&quot; stroke&#x3D;&quot;currentColor&quot; stroke-width&#x3D;&quot;2&quot; aria-hidden&#x3D;&quot;true&quot; focusable&#x3D;&quot;false&quot;&gt;
+          &lt;rect x&#x3D;&quot;3&quot; y&#x3D;&quot;6&quot; width&#x3D;&quot;18&quot; height&#x3D;&quot;12&quot; rx&#x3D;&quot;2&quot;&gt;&lt;/rect&gt;
+          &lt;path d&#x3D;&quot;M3 10h18&quot;&gt;&lt;/path&gt;
+          &lt;circle cx&#x3D;&quot;16&quot; cy&#x3D;&quot;14&quot; r&#x3D;&quot;1.5&quot;&gt;&lt;/circle&gt;
+        &lt;/svg&gt;
+        Budget
+      &lt;/span&gt;
+      &lt;div class&#x3D;&quot;rounded-xl border border-[var(--glass-border)] bg-white/35 px-3 py-3&quot;&gt;
+        &lt;div class&#x3D;&quot;mb-2 text-sm font-semibold text-[var(--text)]&quot;&gt;Budget max : {{ selectedBudget }} EUR&lt;/div&gt;
+        &lt;input
+          type&#x3D;&quot;range&quot;
+          min&#x3D;&quot;10&quot;
+          max&#x3D;&quot;150&quot;
+          step&#x3D;&quot;5&quot;
+          [ngModel]&#x3D;&quot;selectedBudget&quot;
+          (ngModelChange)&#x3D;&quot;onBudgetSliderChanged($event)&quot;
+          class&#x3D;&quot;h-2 w-full cursor-pointer appearance-none rounded-lg bg-blue-200 accent-blue-600&quot;
+          aria-label&#x3D;&quot;Choisir le budget maximum&quot;
+        /&gt;
+        &lt;div class&#x3D;&quot;mt-2 flex justify-between text-[11px] font-medium text-[var(--muted)]&quot;&gt;
+          &lt;span&gt;10 EUR&lt;/span&gt;
+          &lt;span&gt;150 EUR&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;mb-4 flex items-center justify-between&quot;&gt;
+    &lt;p class&#x3D;&quot;text-sm text-[var(--muted)]&quot;&gt;
+      &lt;span *ngIf&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27;&quot;&gt;
+        &lt;ng-container *ngIf&#x3D;&quot;isLoadingCoaches&quot;&gt;Chargement des coachs...&lt;/ng-container&gt;
+        &lt;ng-container *ngIf&#x3D;&quot;!isLoadingCoaches&quot;&gt;{{ filteredCoaches.length }} coach{{ filteredCoaches.length &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27; }} trouve{{ filteredCoaches.length &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27; }}&lt;/ng-container&gt;
+      &lt;/span&gt;
+      &lt;span *ngIf&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;gym&#x27;&quot;&gt;
+        &lt;ng-container *ngIf&#x3D;&quot;isLoadingGyms&quot;&gt;Chargement des salles...&lt;/ng-container&gt;
+        &lt;ng-container *ngIf&#x3D;&quot;!isLoadingGyms&quot;&gt;{{ filteredGyms.length }} salle{{ filteredGyms.length &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27; }} trouve{{ filteredGyms.length &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27; }}&lt;/ng-container&gt;
+      &lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div
+    *ngIf&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27; &amp;&amp; coachesApiError&quot;
+    class&#x3D;&quot;mb-6 rounded-2xl border border-rose-400 bg-rose-50 p-6 text-center animate-in fade-in slide-in-from-bottom-2 duration-300&quot;
+    role&#x3D;&quot;alert&quot;
+    aria-live&#x3D;&quot;assertive&quot;
+  &gt;
+    &lt;div class&#x3D;&quot;inline-flex items-center gap-2 text-rose-800&quot;&gt;
+      &lt;svg class&#x3D;&quot;h-5 w-5&quot; viewBox&#x3D;&quot;0 0 24 24&quot; fill&#x3D;&quot;none&quot; stroke&#x3D;&quot;currentColor&quot; stroke-width&#x3D;&quot;2&quot; aria-hidden&#x3D;&quot;true&quot; focusable&#x3D;&quot;false&quot;&gt;
+        &lt;circle cx&#x3D;&quot;12&quot; cy&#x3D;&quot;12&quot; r&#x3D;&quot;10&quot;&gt;&lt;/circle&gt;
+        &lt;path d&#x3D;&quot;M12 8v5&quot;&gt;&lt;/path&gt;
+        &lt;circle cx&#x3D;&quot;12&quot; cy&#x3D;&quot;16&quot; r&#x3D;&quot;1&quot;&gt;&lt;/circle&gt;
+      &lt;/svg&gt;
+      &lt;p class&#x3D;&quot;text-sm font-semibold&quot;&gt;{{ coachesApiError }}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button
+      type&#x3D;&quot;button&quot;
+      class&#x3D;&quot;mt-4 rounded-xl bg-rose-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-800&quot;
+      (click)&#x3D;&quot;loadCoaches()&quot;
+      aria-label&#x3D;&quot;Reessayer la recherche de coachs&quot;
+    &gt;
+      Reessayer maintenant
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div *ngIf&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27; &amp;&amp; isLoadingCoaches&quot; class&#x3D;&quot;grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 animate-in fade-in duration-300&quot;&gt;
+    &lt;article
+      *ngFor&#x3D;&quot;let item of [1, 2, 3]&quot;
+      class&#x3D;&quot;overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-4 shadow-xl backdrop-blur-xl animate-pulse&quot;
+    &gt;
+      &lt;div class&#x3D;&quot;h-48 w-full rounded-xl bg-white/45&quot;&gt;&lt;/div&gt;
+      &lt;div class&#x3D;&quot;mt-4 space-y-2&quot;&gt;
+        &lt;div class&#x3D;&quot;h-4 w-2/3 rounded bg-white/45&quot;&gt;&lt;/div&gt;
+        &lt;div class&#x3D;&quot;h-3 w-1/2 rounded bg-white/35&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;mt-4 grid grid-cols-2 gap-2&quot;&gt;
+        &lt;div class&#x3D;&quot;h-9 rounded-xl bg-white/40&quot;&gt;&lt;/div&gt;
+        &lt;div class&#x3D;&quot;h-9 rounded-xl bg-white/40&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+
+  &lt;div *ngIf&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27; &amp;&amp; !isLoadingCoaches &amp;&amp; !coachesApiError &amp;&amp; filteredCoaches.length &gt; 0&quot; class&#x3D;&quot;grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 animate-in fade-in slide-in-from-bottom-2 duration-300&quot;&gt;
+    &lt;article
+      *ngFor&#x3D;&quot;let coach of filteredCoaches&quot;
+      class&#x3D;&quot;overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] shadow-xl backdrop-blur-xl&quot;
+    &gt;
+      &lt;img [src]&#x3D;&quot;coach.photoUrl&quot; [alt]&#x3D;&quot;coach.name&quot; class&#x3D;&quot;h-48 w-full object-cover&quot; loading&#x3D;&quot;lazy&quot; /&gt;
+
+      &lt;div class&#x3D;&quot;p-4&quot;&gt;
+        &lt;div class&#x3D;&quot;flex items-start justify-between gap-2&quot;&gt;
+          &lt;div&gt;
+            &lt;h2 class&#x3D;&quot;text-lg font-semibold text-[var(--text)]&quot;&gt;{{ coach.name }}&lt;/h2&gt;
+            &lt;p class&#x3D;&quot;text-sm text-[var(--muted)]&quot;&gt;{{ coach.specialty }} - {{ coach.location }}&lt;/p&gt;
+          &lt;/div&gt;
+          &lt;span class&#x3D;&quot;rounded-full border border-[var(--glass-border)] bg-white/30 px-2.5 py-1 text-xs font-semibold text-[var(--text)]&quot;&gt;
+            {{ coach.rating }} / 5
+          &lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;p class&#x3D;&quot;mt-4 text-sm font-semibold text-[var(--primary)]&quot;&gt;A partir de {{ coach.price }} EUR / seance&lt;/p&gt;
+
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          class&#x3D;&quot;mt-3 w-full rounded-xl border px-3 py-2 text-sm font-medium transition&quot;
+          [class.border-amber-400]&#x3D;&quot;isCoachFavorite(coach.id)&quot;
+          [class.bg-amber-50]&#x3D;&quot;isCoachFavorite(coach.id)&quot;
+          [class.text-amber-700]&#x3D;&quot;isCoachFavorite(coach.id)&quot;
+          [class.border-[var(--glass-border)]]&#x3D;&quot;!isCoachFavorite(coach.id)&quot;
+          [class.bg-white/20]&#x3D;&quot;!isCoachFavorite(coach.id)&quot;
+          [class.text-[var(--text)]]&#x3D;&quot;!isCoachFavorite(coach.id)&quot;
+          (click)&#x3D;&quot;toggleFavoriteCoach(coach)&quot;
+        &gt;
+          {{ isCoachFavorite(coach.id) ? &#x27;Retirer des favoris&#x27; : &#x27;Ajouter aux favoris&#x27; }}
+        &lt;/button&gt;
+
+        &lt;div class&#x3D;&quot;mt-4 grid grid-cols-2 gap-2&quot;&gt;
+          &lt;button
+            type&#x3D;&quot;button&quot;
+            class&#x3D;&quot;rounded-xl border border-[var(--glass-border)] bg-white/20 px-3 py-2 text-sm font-medium text-[var(--text)] transition hover:bg-white/35&quot;
+            (click)&#x3D;&quot;viewCoachProfile(coach)&quot;
+          &gt;
+            Voir le profil
+          &lt;/button&gt;
+          &lt;button
+            type&#x3D;&quot;button&quot;
+            class&#x3D;&quot;rounded-xl bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95&quot;
+            (click)&#x3D;&quot;goToCoachOffers(coach)&quot;
+          &gt;
+            Voir les offres
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+
+  &lt;div
+    *ngIf&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;gym&#x27; &amp;&amp; gymsApiError&quot;
+    class&#x3D;&quot;mb-6 rounded-2xl border border-rose-400 bg-rose-50 p-6 text-center animate-in fade-in slide-in-from-bottom-2 duration-300&quot;
+    role&#x3D;&quot;alert&quot;
+    aria-live&#x3D;&quot;assertive&quot;
+  &gt;
+    &lt;div class&#x3D;&quot;inline-flex items-center gap-2 text-rose-800&quot;&gt;
+      &lt;svg class&#x3D;&quot;h-5 w-5&quot; viewBox&#x3D;&quot;0 0 24 24&quot; fill&#x3D;&quot;none&quot; stroke&#x3D;&quot;currentColor&quot; stroke-width&#x3D;&quot;2&quot; aria-hidden&#x3D;&quot;true&quot; focusable&#x3D;&quot;false&quot;&gt;
+        &lt;circle cx&#x3D;&quot;12&quot; cy&#x3D;&quot;12&quot; r&#x3D;&quot;10&quot;&gt;&lt;/circle&gt;
+        &lt;path d&#x3D;&quot;M12 8v5&quot;&gt;&lt;/path&gt;
+        &lt;circle cx&#x3D;&quot;12&quot; cy&#x3D;&quot;16&quot; r&#x3D;&quot;1&quot;&gt;&lt;/circle&gt;
+      &lt;/svg&gt;
+      &lt;p class&#x3D;&quot;text-sm font-semibold&quot;&gt;{{ gymsApiError }}&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button
+      type&#x3D;&quot;button&quot;
+      class&#x3D;&quot;mt-4 rounded-xl bg-rose-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-800&quot;
+      (click)&#x3D;&quot;loadGyms()&quot;
+      aria-label&#x3D;&quot;Reessayer la recherche de salles&quot;
+    &gt;
+      Reessayer maintenant
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div *ngIf&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;gym&#x27; &amp;&amp; isLoadingGyms&quot; class&#x3D;&quot;grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 animate-in fade-in duration-300&quot;&gt;
+    &lt;article
+      *ngFor&#x3D;&quot;let item of [1, 2, 3]&quot;
+      class&#x3D;&quot;overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-4 shadow-xl backdrop-blur-xl animate-pulse&quot;
+    &gt;
+      &lt;div class&#x3D;&quot;h-48 w-full rounded-xl bg-white/45&quot;&gt;&lt;/div&gt;
+      &lt;div class&#x3D;&quot;mt-4 space-y-2&quot;&gt;
+        &lt;div class&#x3D;&quot;h-4 w-2/3 rounded bg-white/45&quot;&gt;&lt;/div&gt;
+        &lt;div class&#x3D;&quot;h-3 w-1/2 rounded bg-white/35&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;mt-4 grid grid-cols-2 gap-2&quot;&gt;
+        &lt;div class&#x3D;&quot;h-9 rounded-xl bg-white/40&quot;&gt;&lt;/div&gt;
+        &lt;div class&#x3D;&quot;h-9 rounded-xl bg-white/40&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+
+  &lt;div *ngIf&#x3D;&quot;activeTab &#x3D;&#x3D;&#x3D; &#x27;gym&#x27; &amp;&amp; !isLoadingGyms &amp;&amp; !gymsApiError &amp;&amp; filteredGyms.length &gt; 0&quot; class&#x3D;&quot;grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 animate-in fade-in slide-in-from-bottom-2 duration-300&quot;&gt;
+    &lt;article
+      *ngFor&#x3D;&quot;let gym of filteredGyms&quot;
+      class&#x3D;&quot;overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] shadow-xl backdrop-blur-xl&quot;
+    &gt;
+      &lt;img [src]&#x3D;&quot;gym.photoUrl&quot; [alt]&#x3D;&quot;gym.name&quot; class&#x3D;&quot;h-48 w-full object-cover&quot; loading&#x3D;&quot;lazy&quot; /&gt;
+
+      &lt;div class&#x3D;&quot;p-4&quot;&gt;
+        &lt;h2 class&#x3D;&quot;text-lg font-semibold text-[var(--text)]&quot;&gt;{{ gym.name }}&lt;/h2&gt;
+        &lt;p class&#x3D;&quot;mt-1 text-sm text-[var(--muted)]&quot;&gt;{{ gym.address }}&lt;/p&gt;
+
+        &lt;div class&#x3D;&quot;mt-3 flex flex-wrap gap-2&quot;&gt;
+          &lt;span
+            *ngFor&#x3D;&quot;let equipment of gym.equipments&quot;
+            class&#x3D;&quot;rounded-full border border-[var(--glass-border)] bg-white/20 px-2.5 py-1 text-xs text-[var(--text)]&quot;
+          &gt;
+            {{ equipment }}
+          &lt;/span&gt;
+        &lt;/div&gt;
+
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          class&#x3D;&quot;mt-4 w-full rounded-xl border border-[var(--glass-border)] bg-white/20 px-3 py-2 text-sm font-medium text-[var(--text)] transition hover:bg-white/35&quot;
+          [routerLink]&#x3D;&quot;[&#x27;/prospect/gym&#x27;, gym.id]&quot;
+          [state]&#x3D;&quot;{ gym: gym }&quot;
+        &gt;
+          Voir la salle
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+
+  &lt;div
+    *ngIf&#x3D;&quot;(activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27; &amp;&amp; !isLoadingCoaches &amp;&amp; !coachesApiError &amp;&amp; filteredCoaches.length &#x3D;&#x3D;&#x3D; 0) || (activeTab &#x3D;&#x3D;&#x3D; &#x27;gym&#x27; &amp;&amp; !isLoadingGyms &amp;&amp; !gymsApiError &amp;&amp; filteredGyms.length &#x3D;&#x3D;&#x3D; 0)&quot;
+    class&#x3D;&quot;mx-auto mt-6 max-w-3xl rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-12 text-center shadow-xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 duration-300&quot;
+    role&#x3D;&quot;status&quot;
+    aria-live&#x3D;&quot;polite&quot;
+  &gt;
+    &lt;svg
+      class&#x3D;&quot;mx-auto h-16 w-16 text-[var(--primary)]&quot;
+      viewBox&#x3D;&quot;0 0 24 24&quot;
+      fill&#x3D;&quot;none&quot;
+      stroke&#x3D;&quot;currentColor&quot;
+      stroke-width&#x3D;&quot;1.8&quot;
+      aria-hidden&#x3D;&quot;true&quot;
+    &gt;
+      &lt;circle cx&#x3D;&quot;11&quot; cy&#x3D;&quot;11&quot; r&#x3D;&quot;7&quot;&gt;&lt;/circle&gt;
+      &lt;path d&#x3D;&quot;M21 21l-4.35-4.35&quot;&gt;&lt;/path&gt;
+      &lt;path d&#x3D;&quot;M8.5 10.2h5&quot;&gt;&lt;/path&gt;
+    &lt;/svg&gt;
+
+    &lt;h3 class&#x3D;&quot;mt-5 text-xl font-semibold text-[var(--text)]&quot;&gt;
+      {{ activeTab &#x3D;&#x3D;&#x3D; &#x27;coach&#x27; ? &#x27;Aucun coach ne correspond a ces criteres pour le moment&#x27; : &#x27;Aucune salle ne correspond a vos criteres&#x27; }}
+    &lt;/h3&gt;
+    &lt;p class&#x3D;&quot;mx-auto mt-2 max-w-xl text-sm text-[var(--muted)] sm:text-base&quot;&gt;
+      Ajustez vos filtres ou elargissez votre zone de recherche pour obtenir davantage de resultats.
+    &lt;/p&gt;
+
+    &lt;button
+      type&#x3D;&quot;button&quot;
+      class&#x3D;&quot;mt-6 rounded-xl border border-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--primary)] transition hover:bg-[var(--primary)]/10&quot;
+      (click)&#x3D;&quot;resetFilters()&quot;
+      aria-label&#x3D;&quot;Reinitialiser les filtres de recherche&quot;
+    &gt;
+      Reinitialiser les filtres
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">  <header class="mb-6 sm:mb-8">    <div class="mb-3 flex items-center justify-between gap-3">      <button        type="button"        class="inline-flex items-center gap-2 rounded-xl border border-[var(--glass-border)] bg-white/25 px-3 py-1.5 text-xs font-semibold text-[var(--text)] shadow-sm backdrop-blur-md transition hover:-translate-y-0.5 hover:bg-white/40"        (click)="goToHome()"        aria-label="Retour a l accueil"      >        <span aria-hidden="true">&larr;</span>        Retour à l\'accueil      </button>      <p class="text-xs font-medium uppercase tracking-[0.2em] text-[var(--muted)]">Recherche & Decouverte</p>    </div>    <h1 class="mt-2 text-2xl font-semibold tracking-tight text-[var(--text)] sm:text-3xl">      Trouver le coach idéal    </h1>    <p class="mt-2 max-w-2xl text-sm text-[var(--muted)] sm:text-base">      Filtrez par ville, specialite et budget pour decouvrir les coachs adaptes a vos objectifs.    </p>    <div class="mt-5 inline-flex rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-1 backdrop-blur-xl">      <button        type="button"        class="rounded-xl px-4 py-2 text-sm font-semibold transition"        [class.bg-[var(--primary)]]="activeTab === \'coach\'"        [class.text-white]="activeTab === \'coach\'"        [class.text-[var(--muted)]]="activeTab !== \'coach\'"        (click)="setActiveTab(\'coach\')"      >        Rechercher un Coach      </button>      <button        type="button"        class="rounded-xl px-4 py-2 text-sm font-semibold transition"        [class.bg-[var(--primary)]]="activeTab === \'gym\'"        [class.text-white]="activeTab === \'gym\'"        [class.text-[var(--muted)]]="activeTab !== \'gym\'"        (click)="setActiveTab(\'gym\')"      >        Rechercher une salle      </button>    </div>  </header>  <div    class="mb-6 grid grid-cols-1 gap-3 rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-4 shadow-xl backdrop-blur-xl md:grid-cols-3"  >    <label class="block">      <span class="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">          <path d="M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11z"></path>          <circle cx="12" cy="10" r="2.5"></circle>        </svg>        Ville ou nom      </span>      <input        type="text"        [(ngModel)]="searchTerm"        (ngModelChange)="onSearchCriteriaChanged()"        [placeholder]="activeTab === \'coach\' ? \'Ex: Lille, Lina...\' : \'Ex: Lille, Pulse Factory...\'"        class="w-full rounded-xl border border-[var(--glass-border)] bg-white/40 px-4 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/30"      />    </label>    <label class="block" *ngIf="activeTab === \'coach\'">      <span class="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">          <path d="M12 2l3 6 6 .9-4.3 4.2 1 6-5.7-3-5.7 3 1-6L3 8.9 9 8z"></path>        </svg>        Spécialité      </span>      <select        [(ngModel)]="selectedSpecialty"        (ngModelChange)="onSearchCriteriaChanged()"        class="w-full rounded-xl border border-[var(--glass-border)] bg-white/40 px-4 py-2.5 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/30"      >        <option *ngFor="let option of specialtyOptions" [value]="option">          {{ option === \'all\' ? \'Toutes les specialites\' : option }}        </option>      </select>    </label>    <label class="block">      <span class="mb-2 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">          <rect x="3" y="6" width="18" height="12" rx="2"></rect>          <path d="M3 10h18"></path>          <circle cx="16" cy="14" r="1.5"></circle>        </svg>        Budget      </span>      <div class="rounded-xl border border-[var(--glass-border)] bg-white/35 px-3 py-3">        <div class="mb-2 text-sm font-semibold text-[var(--text)]">Budget max : {{ selectedBudget }} EUR</div>        <input          type="range"          min="10"          max="150"          step="5"          [ngModel]="selectedBudget"          (ngModelChange)="onBudgetSliderChanged($event)"          class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-blue-200 accent-blue-600"          aria-label="Choisir le budget maximum"        />        <div class="mt-2 flex justify-between text-[11px] font-medium text-[var(--muted)]">          <span>10 EUR</span>          <span>150 EUR</span>        </div>      </div>    </label>  </div>  <div class="mb-4 flex items-center justify-between">    <p class="text-sm text-[var(--muted)]">      <span *ngIf="activeTab === \'coach\'">        <ng-container *ngIf="isLoadingCoaches">Chargement des coachs...</ng-container>        <ng-container *ngIf="!isLoadingCoaches">{{ filteredCoaches.length }} coach{{ filteredCoaches.length > 1 ? \'s\' : \'\' }} trouve{{ filteredCoaches.length > 1 ? \'s\' : \'\' }}</ng-container>      </span>      <span *ngIf="activeTab === \'gym\'">        <ng-container *ngIf="isLoadingGyms">Chargement des salles...</ng-container>        <ng-container *ngIf="!isLoadingGyms">{{ filteredGyms.length }} salle{{ filteredGyms.length > 1 ? \'s\' : \'\' }} trouve{{ filteredGyms.length > 1 ? \'s\' : \'\' }}</ng-container>      </span>    </p>  </div>  <div    *ngIf="activeTab === \'coach\' && coachesApiError"    class="mb-6 rounded-2xl border border-rose-400 bg-rose-50 p-6 text-center animate-in fade-in slide-in-from-bottom-2 duration-300"    role="alert"    aria-live="assertive"  >    <div class="inline-flex items-center gap-2 text-rose-800">      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">        <circle cx="12" cy="12" r="10"></circle>        <path d="M12 8v5"></path>        <circle cx="12" cy="16" r="1"></circle>      </svg>      <p class="text-sm font-semibold">{{ coachesApiError }}</p>    </div>    <button      type="button"      class="mt-4 rounded-xl bg-rose-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-800"      (click)="loadCoaches()"      aria-label="Reessayer la recherche de coachs"    >      Reessayer maintenant    </button>  </div>  <div *ngIf="activeTab === \'coach\' && isLoadingCoaches" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 animate-in fade-in duration-300">    <article      *ngFor="let item of [1, 2, 3]"      class="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-4 shadow-xl backdrop-blur-xl animate-pulse"    >      <div class="h-48 w-full rounded-xl bg-white/45"></div>      <div class="mt-4 space-y-2">        <div class="h-4 w-2/3 rounded bg-white/45"></div>        <div class="h-3 w-1/2 rounded bg-white/35"></div>      </div>      <div class="mt-4 grid grid-cols-2 gap-2">        <div class="h-9 rounded-xl bg-white/40"></div>        <div class="h-9 rounded-xl bg-white/40"></div>      </div>    </article>  </div>  <div *ngIf="activeTab === \'coach\' && !isLoadingCoaches && !coachesApiError && filteredCoaches.length > 0" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 animate-in fade-in slide-in-from-bottom-2 duration-300">    <article      *ngFor="let coach of filteredCoaches"      class="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] shadow-xl backdrop-blur-xl"    >      <img [src]="coach.photoUrl" [alt]="coach.name" class="h-48 w-full object-cover" loading="lazy" />      <div class="p-4">        <div class="flex items-start justify-between gap-2">          <div>            <h2 class="text-lg font-semibold text-[var(--text)]">{{ coach.name }}</h2>            <p class="text-sm text-[var(--muted)]">{{ coach.specialty }} - {{ coach.location }}</p>          </div>          <span class="rounded-full border border-[var(--glass-border)] bg-white/30 px-2.5 py-1 text-xs font-semibold text-[var(--text)]">            {{ coach.rating }} / 5          </span>        </div>        <p class="mt-4 text-sm font-semibold text-[var(--primary)]">A partir de {{ coach.price }} EUR / seance</p>        <button          type="button"          class="mt-3 w-full rounded-xl border px-3 py-2 text-sm font-medium transition"          [class.border-amber-400]="isCoachFavorite(coach.id)"          [class.bg-amber-50]="isCoachFavorite(coach.id)"          [class.text-amber-700]="isCoachFavorite(coach.id)"          [class.border-[var(--glass-border)]]="!isCoachFavorite(coach.id)"          [class.bg-white/20]="!isCoachFavorite(coach.id)"          [class.text-[var(--text)]]="!isCoachFavorite(coach.id)"          (click)="toggleFavoriteCoach(coach)"        >          {{ isCoachFavorite(coach.id) ? \'Retirer des favoris\' : \'Ajouter aux favoris\' }}        </button>        <div class="mt-4 grid grid-cols-2 gap-2">          <button            type="button"            class="rounded-xl border border-[var(--glass-border)] bg-white/20 px-3 py-2 text-sm font-medium text-[var(--text)] transition hover:bg-white/35"            (click)="viewCoachProfile(coach)"          >            Voir le profil          </button>          <button            type="button"            class="rounded-xl bg-[var(--primary)] px-3 py-2 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95"            (click)="goToCoachOffers(coach)"          >            Voir les offres          </button>        </div>      </div>    </article>  </div>  <div    *ngIf="activeTab === \'gym\' && gymsApiError"    class="mb-6 rounded-2xl border border-rose-400 bg-rose-50 p-6 text-center animate-in fade-in slide-in-from-bottom-2 duration-300"    role="alert"    aria-live="assertive"  >    <div class="inline-flex items-center gap-2 text-rose-800">      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">        <circle cx="12" cy="12" r="10"></circle>        <path d="M12 8v5"></path>        <circle cx="12" cy="16" r="1"></circle>      </svg>      <p class="text-sm font-semibold">{{ gymsApiError }}</p>    </div>    <button      type="button"      class="mt-4 rounded-xl bg-rose-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-800"      (click)="loadGyms()"      aria-label="Reessayer la recherche de salles"    >      Reessayer maintenant    </button>  </div>  <div *ngIf="activeTab === \'gym\' && isLoadingGyms" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 animate-in fade-in duration-300">    <article      *ngFor="let item of [1, 2, 3]"      class="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-4 shadow-xl backdrop-blur-xl animate-pulse"    >      <div class="h-48 w-full rounded-xl bg-white/45"></div>      <div class="mt-4 space-y-2">        <div class="h-4 w-2/3 rounded bg-white/45"></div>        <div class="h-3 w-1/2 rounded bg-white/35"></div>      </div>      <div class="mt-4 grid grid-cols-2 gap-2">        <div class="h-9 rounded-xl bg-white/40"></div>        <div class="h-9 rounded-xl bg-white/40"></div>      </div>    </article>  </div>  <div *ngIf="activeTab === \'gym\' && !isLoadingGyms && !gymsApiError && filteredGyms.length > 0" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 animate-in fade-in slide-in-from-bottom-2 duration-300">    <article      *ngFor="let gym of filteredGyms"      class="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] shadow-xl backdrop-blur-xl"    >      <img [src]="gym.photoUrl" [alt]="gym.name" class="h-48 w-full object-cover" loading="lazy" />      <div class="p-4">        <h2 class="text-lg font-semibold text-[var(--text)]">{{ gym.name }}</h2>        <p class="mt-1 text-sm text-[var(--muted)]">{{ gym.address }}</p>        <div class="mt-3 flex flex-wrap gap-2">          <span            *ngFor="let equipment of gym.equipments"            class="rounded-full border border-[var(--glass-border)] bg-white/20 px-2.5 py-1 text-xs text-[var(--text)]"          >            {{ equipment }}          </span>        </div>        <button          type="button"          class="mt-4 w-full rounded-xl border border-[var(--glass-border)] bg-white/20 px-3 py-2 text-sm font-medium text-[var(--text)] transition hover:bg-white/35"          [routerLink]="[\'/prospect/gym\', gym.id]"          [state]="{ gym: gym }"        >          Voir la salle        </button>      </div>    </article>  </div>  <div    *ngIf="(activeTab === \'coach\' && !isLoadingCoaches && !coachesApiError && filteredCoaches.length === 0) || (activeTab === \'gym\' && !isLoadingGyms && !gymsApiError && filteredGyms.length === 0)"    class="mx-auto mt-6 max-w-3xl rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-12 text-center shadow-xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-2 duration-300"    role="status"    aria-live="polite"  >    <svg      class="mx-auto h-16 w-16 text-[var(--primary)]"      viewBox="0 0 24 24"      fill="none"      stroke="currentColor"      stroke-width="1.8"      aria-hidden="true"    >      <circle cx="11" cy="11" r="7"></circle>      <path d="M21 21l-4.35-4.35"></path>      <path d="M8.5 10.2h5"></path>    </svg>    <h3 class="mt-5 text-xl font-semibold text-[var(--text)]">      {{ activeTab === \'coach\' ? \'Aucun coach ne correspond a ces criteres pour le moment\' : \'Aucune salle ne correspond a vos criteres\' }}    </h3>    <p class="mx-auto mt-2 max-w-xl text-sm text-[var(--muted)] sm:text-base">      Ajustez vos filtres ou elargissez votre zone de recherche pour obtenir davantage de resultats.    </p>    <button      type="button"      class="mt-6 rounded-xl border border-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-[var(--primary)] transition hover:bg-[var(--primary)]/10"      (click)="resetFilters()"      aria-label="Reinitialiser les filtres de recherche"    >      Reinitialiser les filtres    </button>  </div></section></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'CoachSearchComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CoachSearchComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

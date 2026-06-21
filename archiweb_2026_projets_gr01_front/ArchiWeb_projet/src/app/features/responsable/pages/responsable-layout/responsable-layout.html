@@ -1,0 +1,31 @@
+<div class="executive-layout">
+  <header class="top-nav">
+    <div class="nav-brand">
+      <div class="logo-box">🏢</div>
+      <span class="brand-text">PulseFit <strong>Direction</strong></span>
+    </div>
+    
+    <nav class="nav-links">
+      <a routerLink="/responsable/dashboard" routerLinkActive="active">📊 Vue d'ensemble</a>
+      <a routerLink="/responsable/coaches" routerLinkActive="active">🛡️ Équipe & Coachs</a>
+      <a routerLink="/responsable/salles" routerLinkActive="active">📍 Mes Salles</a>
+      <a routerLink="/responsable/clients" routerLinkActive="active">👥 Clients</a>
+      <a routerLink="/responsable/seances" routerLinkActive="active">🏋️‍♀️ Séances</a>
+    </nav>
+
+    <div class="nav-profile">
+      <div class="avatar">R</div>
+      <div class="info">
+        <span class="role">Responsable</span>
+      </div>
+      
+      <button class="btn-logout" (click)="logout()" title="Se déconnecter">
+        ⏻
+      </button>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

@@ -1,0 +1,146 @@
+@import '../../style.scss';
+
+.admin-page-card {
+  padding: 32px; border-radius: 16px; background: white; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+}
+
+.header-actions {
+  display: flex; align-items: center; gap: 15px;
+
+  input {
+    width: 280px; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none;
+
+    &:focus {
+      border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+  }
+}
+
+.btn-danger {
+  padding: 8px 14px; border: none; border-radius: 6px; font-size: 13px; font-weight: 600; color: white; background-color: #ef4444; cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background-color: #dc2828;
+  }
+}
+
+.btn-edit,
+.btn-save,
+.btn-cancel {
+  width: 32px; height: 32px; border: none; border-radius: 6px; margin-right: 5px; background: #f1f5f9; cursor: pointer;
+
+  &:hover {
+    background: #e2e8f0;
+  }
+}
+
+button:disabled {
+  opacity: 0.5; transform: none !important; cursor: not-allowed;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%; text-align: left; border-collapse: collapse;
+
+  th {
+    padding: 14px 16px; border-bottom: 2px solid #e2e8f0; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #64748b; background-color: #f8fafc;
+  }
+
+  td {
+    padding: 16px; border-bottom: 1px solid #f1f5f9; font-size: 14px; color: #334155; vertical-align: middle;
+  }
+
+  .fw-bold {
+    font-weight: 600; color: #0f172a;
+  }
+
+  .text-muted {
+    font-family: monospace; color: #94a3b8;
+  }
+
+  .inline-input,
+  .inline-select {
+    width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; outline: none;
+
+    &:focus {
+      border-color: #3b82f6;
+    }
+  }
+}
+
+.user-cell {
+  display: flex; align-items: center; gap: 12px;
+
+  .avatar {
+    display: flex; justify-content: center; align-items: center; width: 38px; height: 38px; border-radius: 12px; font-size: 14px; font-weight: bold; color: white; background: #4f46e5;
+  }
+
+  .user-data {
+    display: flex; flex-direction: column;
+
+    .name {
+      font-weight: 600; color: #1e293b;
+    }
+
+    .email {
+      font-size: 12px; color: #64748b;
+    }
+  }
+}
+
+.role-badge {
+  padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700;
+
+  &.role-1 {
+    color: #ef4444; background: #fee2e2;
+  }
+
+  // ADMIN
+
+  &.role-2 {
+    color: #4338ca; background: #e0e7ff;
+  }
+
+  // COACH
+
+  &.role-3 {
+    color: #166534; background: #dcfce7;
+  }
+
+  // CLIENT
+
+  &.role-4 {
+    color: #475569; background: #f1f5f9;
+  }
+
+  // PROSPECT
+
+  &.role-5 {
+    color: #d97706; background: #fef3c7;
+  }
+
+  // RESPONSABLE
+}
+
+.location-chip {
+  padding: 4px 10px; border-radius: 6px; font-size: 13px; color: #475569; background: #f1f5f9;
+
+  small {
+    margin-left: 4px; opacity: 0.7;
+  }
+}
+
+.inline-edit-group {
+  display: flex; flex-direction: column; gap: 5px;
+
+  input {
+    padding: 6px; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 12px;
+  }
+}
+
+.form-section-title {
+  padding-bottom: 5px; border-bottom: 1px solid #e2e8f0; margin: 15px 0 10px; font-weight: bold; color: #475569;
+}

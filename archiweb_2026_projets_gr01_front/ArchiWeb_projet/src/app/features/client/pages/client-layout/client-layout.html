@@ -1,0 +1,29 @@
+<div class="client-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">PF</div>
+      <div>
+        <div class="title">PulseFit Client</div>
+        <div class="subtitle">Portail adhérent sécurisé</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a
+        *ngFor="let item of menu"
+        class="nav-item"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+      >
+        <span class="nav-icon">{{ item.icon }}</span>
+        <span>{{ item.label }}</span>
+      </a>
+    </nav>
+
+    <button class="logout" type="button" (click)="logout()">Se déconnecter</button>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

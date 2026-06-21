@@ -1,0 +1,721 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  CoachEventFollowUp</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/features/coach/services/coach-local-state.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Interface représentant le suivi global d&#39;une séance (événement) par le coach.</p>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#attendanceNotes" 
+>
+                                            attendanceNotes
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#attendanceStatus" 
+>
+                                            attendanceStatus
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#eventId" 
+>
+                                            eventId
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#feedback" 
+>
+                                            feedback
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="attendanceNotes"></a>
+                                        <span class="name "><b>attendanceNotes</b>
+                                            <a href="#attendanceNotes">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>attendanceNotes:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Notes générales sur le déroulement de la séance</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="attendanceStatus"></a>
+                                        <span class="name "><b>attendanceStatus</b>
+                                            <a href="#attendanceStatus">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>attendanceStatus:     <code>&quot;planifie&quot; | &quot;realise&quot; | &quot;absent&quot;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>&quot;planifie&quot; | &quot;realise&quot; | &quot;absent&quot;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Statut global de la séance</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="eventId"></a>
+                                        <span class="name "><b>eventId</b>
+                                            <a href="#eventId">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>eventId:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Identifiant unique de l&#39;événement (séance)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="feedback"></a>
+                                        <span class="name "><b>feedback</b>
+                                            <a href="#feedback">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>feedback:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Retours ou axes d&#39;amélioration globaux</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+
+/**
+ * Interface définissant l&#x27;état d&#x27;archivage local d&#x27;un client par le coach.
+ */
+export interface ArchivedClientState {
+  /** Identifiant unique du client archivé */
+  clientId: number;
+  /** Date et heure de l&#x27;archivage au format ISO */
+  archivedAt: string;
+}
+
+/**
+ * Interface représentant le suivi global d&#x27;une séance (événement) par le coach.
+ */
+export interface CoachEventFollowUp {
+  /** Identifiant unique de l&#x27;événement (séance) */
+  eventId: number;
+  /** Notes générales sur le déroulement de la séance */
+  attendanceNotes: string;
+  /** Retours ou axes d&#x27;amélioration globaux */
+  feedback: string;
+  /** Statut global de la séance */
+  attendanceStatus: &#x27;planifie&#x27; | &#x27;realise&#x27; | &#x27;absent&#x27;;
+}
+
+/**
+ * Interface représentant le suivi individuel d&#x27;un client pour une réservation spécifique.
+ */
+export interface CoachBookingFollowUp {
+  /** Identifiant unique de la réservation */
+  bookingId: number;
+  /** Identifiant de l&#x27;événement lié */
+  eventId: number;
+  /** Identifiant du client concerné */
+  clientId: number;
+  /** Statut de présence du client à cette séance */
+  attendanceStatus: &#x27;confirme&#x27; | &#x27;liste_attente&#x27; | &#x27;realise&#x27; | &#x27;absent&#x27; | &#x27;annule&#x27;;
+  /** Note spécifique laissée par le coach pour ce client */
+  coachNote: string;
+  /** Feedback individuel destiné au client */
+  feedback: string;
+  /** Date de la dernière mise à jour au format ISO */
+  updatedAt: string;
+}
+
+/**
+ * Interface définissant une notification ou un rappel dans l&#x27;agenda du coach.
+ */
+export interface CoachAgendaNotice {
+  /** Identifiant unique de la notification */
+  id: string;
+  /** Identifiant de l&#x27;événement concerné (optionnel/0 si général) */
+  eventId: number;
+  /** Type de notification */
+  type: &#x27;annulation&#x27; | &#x27;report&#x27; | &#x27;info&#x27;;
+  /** Titre de la notification */
+  title: string;
+  /** Contenu détaillé du message */
+  message: string;
+  /** Liste des destinataires ou tags associés */
+  recipients: string[];
+  /** Date de création de la notification au format ISO */
+  createdAt: string;
+}
+
+/**
+ * Interface définissant un partenariat local entre le coach et un autre prestataire/coach.
+ */
+export interface CoachPartnership {
+  /** Identifiant unique du partenariat */
+  id: string;
+  /** Identifiant du coach partenaire */
+  coachId: number;
+  /** Nom affiché du coach partenaire */
+  coachName: string;
+  /** Modèle économique du partenariat */
+  type: &#x27;sous_traitance&#x27; | &#x27;partage_revenus&#x27; | &#x27;agenda_partage&#x27;;
+  /** Pourcentage de partage des revenus (0 à 100) */
+  revenueShare: number;
+  /** Indique si les agendas sont mutualisés */
+  sharedAgenda: boolean;
+  /** Notes internes sur ce partenariat */
+  notes: string;
+  /** Date de création de l&#x27;entrée au format ISO */
+  createdAt: string;
+}
+
+/**
+ * Service gérant le stockage local (optimiste / hors-ligne) des données spécifiques au Coach.
+ * * @description
+ * Ce service utilise &#x60;localStorage&#x60; pour sauvegarder les actions du coach (archivage, 
+ * suivi des présences, partenariats) sans dépendre immédiatement d&#x27;un appel réseau.
+ */
+@Injectable({ providedIn: &#x27;root&#x27; })
+export class CoachLocalStateService {
+  /** Clé de stockage pour les clients archivés */
+  private readonly archivedKey &#x3D; &#x27;coach_archived_clients&#x27;;
+  /** Clé de stockage pour les suivis de séances (events) */
+  private readonly followUpKey &#x3D; &#x27;coach_event_followups&#x27;;
+  /** Clé de stockage pour les suivis individuels (bookings) */
+  private readonly bookingFollowUpKey &#x3D; &#x27;coach_booking_followups&#x27;;
+  /** Clé de stockage pour les notifications d&#x27;agenda */
+  private readonly agendaNoticeKey &#x3D; &#x27;coach_agenda_notices&#x27;;
+  /** Clé de stockage pour les partenariats coachs */
+  private readonly partnershipKey &#x3D; &#x27;coach_partnerships&#x27;;
+
+  /**
+   * Récupère la liste des identifiants des clients masqués/archivés par le coach.
+   * * @returns {number[]} Un tableau contenant les IDs des clients archivés.
+   */
+  getArchivedClientIds(): number[] {
+    return this.read&lt;ArchivedClientState[]&gt;(this.archivedKey, []).map((entry) &#x3D;&gt; entry.clientId);
+  }
+
+  /**
+   * Bascule l&#x27;état d&#x27;archivage d&#x27;un client (l&#x27;archive s&#x27;il ne l&#x27;est pas, le désarchive sinon).
+   * * @param {number} clientId L&#x27;identifiant du client à basculer.
+   */
+  toggleClientArchive(clientId: number): void {
+    const current &#x3D; this.read&lt;ArchivedClientState[]&gt;(this.archivedKey, []);
+    const exists &#x3D; current.some((entry) &#x3D;&gt; entry.clientId &#x3D;&#x3D;&#x3D; clientId);
+
+    const next &#x3D; exists
+      ? current.filter((entry) &#x3D;&gt; entry.clientId !&#x3D;&#x3D; clientId)
+      : [...current, { clientId, archivedAt: new Date().toISOString() }];
+
+    this.write(this.archivedKey, next);
+  }
+
+  /**
+   * Récupère les données de suivi d&#x27;une séance spécifique. 
+   * Si aucun suivi n&#x27;existe, retourne un objet par défaut.
+   * * @param {number} eventId L&#x27;identifiant de la séance.
+   * @returns {CoachEventFollowUp} Les données de suivi de l&#x27;événement.
+   */
+  getEventFollowUp(eventId: number): CoachEventFollowUp {
+    return (
+      this.read&lt;CoachEventFollowUp[]&gt;(this.followUpKey, []).find((entry) &#x3D;&gt; entry.eventId &#x3D;&#x3D;&#x3D; eventId) ?? {
+        eventId,
+        attendanceNotes: &#x27;&#x27;,
+        feedback: &#x27;&#x27;,
+        attendanceStatus: &#x27;planifie&#x27;,
+      }
+    );
+  }
+
+  /**
+   * Sauvegarde ou met à jour le suivi global d&#x27;une séance.
+   * * @param {CoachEventFollowUp} followUp L&#x27;objet de suivi à sauvegarder.
+   */
+  saveEventFollowUp(followUp: CoachEventFollowUp): void {
+    const entries &#x3D; this.read&lt;CoachEventFollowUp[]&gt;(this.followUpKey, []);
+    const remaining &#x3D; entries.filter((entry) &#x3D;&gt; entry.eventId !&#x3D;&#x3D; followUp.eventId);
+    this.write(this.followUpKey, [...remaining, followUp]);
+  }
+
+  /**
+   * Récupère le suivi individuel d&#x27;un client pour une réservation donnée.
+   * * @param {number} bookingId L&#x27;identifiant de la réservation.
+   * @returns {CoachBookingFollowUp | null} Les données de suivi ou null si non trouvées.
+   */
+  getBookingFollowUp(bookingId: number): CoachBookingFollowUp | null {
+    return this.read&lt;CoachBookingFollowUp[]&gt;(this.bookingFollowUpKey, []).find((entry) &#x3D;&gt; entry.bookingId &#x3D;&#x3D;&#x3D; bookingId) ?? null;
+  }
+
+  /**
+   * Sauvegarde le suivi de la présence et les notes d&#x27;un client spécifique pour une séance.
+   * * @param {Omit&lt;CoachBookingFollowUp, &#x27;updatedAt&#x27;&gt;} followUp Les données de la réservation (sans la date de mise à jour).
+   */
+  saveBookingFollowUp(followUp: Omit&lt;CoachBookingFollowUp, &#x27;updatedAt&#x27;&gt;): void {
+    const entries &#x3D; this.read&lt;CoachBookingFollowUp[]&gt;(this.bookingFollowUpKey, []);
+    const payload: CoachBookingFollowUp &#x3D; {
+      ...followUp,
+      updatedAt: new Date().toISOString(),
+    };
+    const remaining &#x3D; entries.filter((entry) &#x3D;&gt; entry.bookingId !&#x3D;&#x3D; followUp.bookingId);
+    this.write(this.bookingFollowUpKey, [...remaining, payload]);
+  }
+
+  /**
+   * Récupère la liste des notifications de l&#x27;agenda, triées de la plus récente à la plus ancienne.
+   * * @returns {CoachAgendaNotice[]} La liste des notifications.
+   */
+  getAgendaNotices(): CoachAgendaNotice[] {
+    return this.read&lt;CoachAgendaNotice[]&gt;(this.agendaNoticeKey, []).sort((a, b) &#x3D;&gt; b.createdAt.localeCompare(a.createdAt));
+  }
+
+  /**
+   * Ajoute une nouvelle notification à l&#x27;agenda local (limité aux 30 dernières).
+   * * @param {Omit&lt;CoachAgendaNotice, &#x27;id&#x27; | &#x27;createdAt&#x27;&gt; &amp; { id?: string }} notice L&#x27;objet de notification à créer.
+   */
+  saveAgendaNotice(notice: Omit&lt;CoachAgendaNotice, &#x27;id&#x27; | &#x27;createdAt&#x27;&gt; &amp; { id?: string }): void {
+    const entries &#x3D; this.read&lt;CoachAgendaNotice[]&gt;(this.agendaNoticeKey, []);
+    const payload: CoachAgendaNotice &#x3D; {
+      ...notice,
+      id: notice.id ?? &#x60;notice-${Date.now()}&#x60;,
+      createdAt: new Date().toISOString(),
+    };
+    const remaining &#x3D; entries.filter((entry) &#x3D;&gt; entry.id !&#x3D;&#x3D; payload.id);
+    this.write(this.agendaNoticeKey, [payload, ...remaining].slice(0, 30));
+  }
+
+  /**
+   * Récupère la liste des partenariats créés par le coach en local.
+   * * @returns {CoachPartnership[]} La liste des partenariats.
+   */
+  getPartnerships(): CoachPartnership[] {
+    return this.read&lt;CoachPartnership[]&gt;(this.partnershipKey, []);
+  }
+
+  /**
+   * Sauvegarde ou met à jour un partenariat local.
+   * * @param {Omit&lt;CoachPartnership, &#x27;id&#x27; | &#x27;createdAt&#x27;&gt; &amp; { id?: string }} partnership Les données du partenariat.
+   */
+  savePartnership(partnership: Omit&lt;CoachPartnership, &#x27;id&#x27; | &#x27;createdAt&#x27;&gt; &amp; { id?: string }): void {
+    const entries &#x3D; this.read&lt;CoachPartnership[]&gt;(this.partnershipKey, []);
+    const id &#x3D; partnership.id ?? &#x60;partner-${Date.now()}&#x60;;
+    const payload: CoachPartnership &#x3D; {
+      ...partnership,
+      id,
+      createdAt: new Date().toISOString(),
+    };
+    const remaining &#x3D; entries.filter((entry) &#x3D;&gt; entry.id !&#x3D;&#x3D; id);
+    this.write(this.partnershipKey, [...remaining, payload]);
+  }
+
+  /**
+   * Supprime un partenariat de la mémoire locale en utilisant son identifiant.
+   * * @param {string} id L&#x27;identifiant du partenariat à supprimer.
+   */
+  deletePartnership(id: string): void {
+    const entries &#x3D; this.read&lt;CoachPartnership[]&gt;(this.partnershipKey, []);
+    this.write(
+      this.partnershipKey,
+      entries.filter((entry) &#x3D;&gt; entry.id !&#x3D;&#x3D; id),
+    );
+  }
+
+  /**
+   * Méthode générique privée pour lire et parser des données depuis le localStorage.
+   * * @private
+   * @param {string} key La clé de stockage.
+   * @param {T} fallback La valeur par défaut à retourner en cas d&#x27;absence ou d&#x27;erreur.
+   * @returns {T} Les données parsées ou la valeur de fallback.
+   */
+  private read&lt;T&gt;(key: string, fallback: T): T {
+    if (typeof localStorage &#x3D;&#x3D;&#x3D; &#x27;undefined&#x27;) {
+      return fallback;
+    }
+
+    const raw &#x3D; localStorage.getItem(key);
+    if (!raw) {
+      return fallback;
+    }
+
+    try {
+      return JSON.parse(raw) as T;
+    } catch {
+      return fallback;
+    }
+  }
+
+  /**
+   * Méthode générique privée pour écrire des données sérialisées dans le localStorage.
+   * * @private
+   * @param {string} key La clé de stockage.
+   * @param {unknown} value Les données à sérialiser.
+   */
+  private write(key: string, value: unknown): void {
+    if (typeof localStorage &#x3D;&#x3D;&#x3D; &#x27;undefined&#x27;) {
+      return;
+    }
+
+    localStorage.setItem(key, JSON.stringify(value));
+  }
+}</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'CoachEventFollowUp.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

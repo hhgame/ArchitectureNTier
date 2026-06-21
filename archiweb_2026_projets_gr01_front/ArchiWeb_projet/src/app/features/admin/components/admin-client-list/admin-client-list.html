@@ -1,0 +1,167 @@
+<div class="view-container">
+  <header class="main-header">
+    <div class="text">
+      <h1>CRM & Dossiers Clients</h1>
+      <p>Gérez les profils sportifs et les accès de vos membres</p>
+    </div>
+    <button class="btn-primary" (click)="openModal()">
+      <span class="plus-icon">+</span> Nouveau Client
+    </button>
+  </header>
+
+  <div class="table-card" *ngIf="!loading">
+    <table class="premium-table">
+      <thead>
+        <tr>
+          <th>Client</th>
+          <th>Contact</th>
+          <th>Affectation</th>
+          <th>Niveau</th>
+          <th>Objectifs</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let client of clients" (click)="openModal(client)">
+          <td>
+            <div class="client-identity">
+              <div class="avatar">{{ client.user.prenom.charAt(0) }}{{ client.user.nom.charAt(0) }}</div>
+              <div>
+                <span class="name">{{ client.user.prenom }} {{ client.user.nom }}</span>
+                <span class="id">Compte #{{ client.user_id }}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="contact-info">📧 {{ client.user.email }}</span>
+            <span class="contact-info">📞 {{ client.telephone || 'N/A' }}</span>
+          </td>
+          
+          <td>
+            <div class="salle-tag" *ngIf="client.salle">🏢 {{ client.salle.nom | safeChars }}</div>
+            <div class="coach-tag" *ngIf="client.coach">👤 {{ client.coach.prenom | safeChars }} {{ client.coach.nom | safeChars }}</div>
+            <div class="unassigned-tag" *ngIf="!client.salle && !client.coach">⚠️ Non assigné</div>
+          </td>
+
+          <td>
+            <span [class]="'badge-niveau ' + getNiveauBadge(client.niveau_sportif)">
+              {{ client.niveau_sportif | uppercase }}
+            </span>
+          </td>
+          <td class="text-muted truncate-text">{{ client.objectifs || 'Non défini' }}</td>
+          <td class="actions-cell">
+            <button class="btn-circle edit">👁️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal-window large-modal">
+    <header class="modal-header">
+      <div class="header-content">
+        <div class="icon-box">{{ currentClient.id ? '📁' : '✨' }}</div>
+        <div>
+          <h2>{{ currentClient.id ? 'Fiche Client' : 'Nouvelle Inscription' }}</h2>
+          <p class="subtitle">Configuration du profil et de la santé</p>
+        </div>
+      </div>
+      <button class="btn-close" (click)="isModalOpen = false">&times;</button>
+    </header>
+
+    <div class="modal-body complex-body">
+      
+      <div class="settings-column">
+        <label class="section-title">1. Informations de base</label>
+        
+        <div class="form-grid" *ngIf="!currentClient.id">
+          <div class="field">
+            <label>Prénom</label>
+            <input type="text" [(ngModel)]="currentClient.prenom">
+          </div>
+          <div class="field">
+            <label>Nom</label>
+            <input type="text" [(ngModel)]="currentClient.nom">
+          </div>
+        </div>
+        
+        <div class="field" *ngIf="!currentClient.id">
+          <label>Email (Sert d'identifiant)</label>
+          <input type="email" [(ngModel)]="currentClient.email">
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Téléphone</label>
+            <input type="text" [(ngModel)]="currentClient.telephone">
+          </div>
+          <div class="field">
+            <label>Niveau Sportif</label>
+            <select [(ngModel)]="currentClient.niveau_sportif">
+              <option value="debutant">Débutant</option>
+              <option value="intermediaire">Intermédiaire</option>
+              <option value="avance">Avancé</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="section-title" style="margin-top: 20px;">Affectation (Optionnel)</label>
+        <div class="form-grid">
+          <div class="field">
+            <label>Structure d'inscription</label>
+            <select [(ngModel)]="currentClient.salle_id">
+              <option [ngValue]="null">-- Aucune salle --</option>
+              <option *ngFor="let s of salles" [ngValue]="s.id">{{ s.nom | safeChars }} ({{ s.ville | safeChars }})</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Coach assigné</label>
+            <select [(ngModel)]="currentClient.coach_id">
+              <option [ngValue]="null">-- Aucun coach --</option>
+              <option *ngFor="let c of coaches" [ngValue]="c.id">{{ c.prenom | safeChars }} {{ c.nom | safeChars }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="password-success-box" *ngIf="temporaryPassword">
+          <div class="box-header">
+            <strong>✅ Compte activé avec succès !</strong>
+            <button class="btn-pdf" (click)="generateWelcomePDF()">📥 Télécharger la fiche PDF</button>
+          </div>
+          <p>Le mot de passe temporaire à remettre au client est :</p>
+          <div class="temp-pwd">{{ temporaryPassword }}</div>
+        </div>
+      </div>
+
+      <div class="participants-column">
+        <label class="section-title">2. Profil Sportif & RGPD</label>
+        
+        <div class="field">
+          <label>🎯 Objectifs</label>
+          <textarea [(ngModel)]="currentClient.objectifs" rows="3"></textarea>
+        </div>
+
+        <div class="field warning-field">
+          <label>⚠️ Santé / Pathologies</label>
+          <textarea [(ngModel)]="currentClient.pathologies" rows="3"></textarea>
+        </div>
+
+        <div class="toggle-container" (click)="currentClient.rgpd_consent = !currentClient.rgpd_consent; updateRgpd()">
+          <div class="toggle-track" [class.active]="currentClient.rgpd_consent">
+            <div class="toggle-handle"></div>
+          </div>
+          <span>Consentement traitement des données</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="btn-link" (click)="isModalOpen = false">Annuler</button>
+      <button class="btn-primary" (click)="saveClient()">
+        <span class="save-icon">💾</span> {{ currentClient.id ? 'Mettre à jour' : 'Inscrire le client' }}
+      </button>
+    </footer>
+  </div>
+</div>

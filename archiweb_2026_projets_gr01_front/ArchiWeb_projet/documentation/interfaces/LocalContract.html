@@ -1,0 +1,1386 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  LocalContract</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/core/services/local-client-access.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Interface représentant un contrat (abonnement ou pack) stocké localement.</p>
+<ul>
+<li>@description
+Utilisée pour gérer l&#39;état optimiste ou hors-ligne des achats du client
+avant leur synchronisation définitive avec le serveur.</li>
+</ul>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#client_id" 
+>
+                                            client_id
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#date_achat" 
+>
+                                            date_achat
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#date_expiration" 
+>
+                                            date_expiration
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#end_date" 
+>
+                                            end_date
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#expires_at" 
+>
+                                            expires_at
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#id" 
+>
+                                            id
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#item_id" 
+>
+                                            item_id
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#offer" 
+>
+                                            offer
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#remaining_sessions" 
+>
+                                            remaining_sessions
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#seances_restantes" 
+>
+                                            seances_restantes
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#seances_totales" 
+>
+                                            seances_totales
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#sessions_remaining" 
+>
+                                            sessions_remaining
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#source" 
+>
+                                            source
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#statut" 
+>
+                                            statut
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#total_sessions" 
+>
+                                            total_sessions
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="client_id"></a>
+                                        <span class="name "><b>client_id</b>
+                                            <a href="#client_id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>client_id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Identifiant du client propriétaire du contrat</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="date_achat"></a>
+                                        <span class="name "><b>date_achat</b>
+                                            <a href="#date_achat">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>date_achat:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Date d&#39;achat au format ISO</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="date_expiration"></a>
+                                        <span class="name "><b>date_expiration</b>
+                                            <a href="#date_expiration">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>date_expiration:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Date d&#39;expiration au format ISO ou null si illimité</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="end_date"></a>
+                                        <span class="name "><b>end_date</b>
+                                            <a href="#end_date">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>end_date:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Alias pour la date de fin (compatibilité d&#39;interfaces)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="expires_at"></a>
+                                        <span class="name "><b>expires_at</b>
+                                            <a href="#expires_at">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>expires_at:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Alias pour la date d&#39;expiration (compatibilité d&#39;interfaces)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="id"></a>
+                                        <span class="name "><b>id</b>
+                                            <a href="#id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Identifiant unique généré localement</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="item_id"></a>
+                                        <span class="name "><b>item_id</b>
+                                            <a href="#item_id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>item_id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Identifiant de l&#39;offre (item) achetée</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="offer"></a>
+                                        <span class="name "><b>offer</b>
+                                            <a href="#offer">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>offer:     <code>literal type</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>literal type</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Détails de l&#39;offre rattachée au contrat</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="remaining_sessions"></a>
+                                        <span class="name "><b>remaining_sessions</b>
+                                            <a href="#remaining_sessions">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>remaining_sessions:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Alias pour les sessions restantes (compatibilité d&#39;interfaces)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="seances_restantes"></a>
+                                        <span class="name "><b>seances_restantes</b>
+                                            <a href="#seances_restantes">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>seances_restantes:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Nombre de séances restantes à consommer</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="seances_totales"></a>
+                                        <span class="name "><b>seances_totales</b>
+                                            <a href="#seances_totales">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>seances_totales:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Nombre total de séances prévues dans le pack</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="sessions_remaining"></a>
+                                        <span class="name "><b>sessions_remaining</b>
+                                            <a href="#sessions_remaining">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>sessions_remaining:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Alias pour les sessions restantes (compatibilité d&#39;interfaces)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="source"></a>
+                                        <span class="name "><b>source</b>
+                                            <a href="#source">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>source:     <code>unknown</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>unknown</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Source de création du contrat (toujours &#39;local_checkout&#39; ici)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="statut"></a>
+                                        <span class="name "><b>statut</b>
+                                            <a href="#statut">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>statut:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Statut actuel du contrat (ex: &#39;actif&#39;, &#39;epuise&#39;)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="total_sessions"></a>
+                                        <span class="name "><b>total_sessions</b>
+                                            <a href="#total_sessions">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>total_sessions:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Alias pour le nombre total de sessions (compatibilité d&#39;interfaces)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+
+/**
+ * Interface représentant un contrat (abonnement ou pack) stocké localement.
+ * * @description
+ * Utilisée pour gérer l&#x27;état optimiste ou hors-ligne des achats du client 
+ * avant leur synchronisation définitive avec le serveur.
+ */
+interface LocalContract {
+  /** Identifiant unique généré localement */
+  id: string;
+  /** Identifiant du client propriétaire du contrat */
+  client_id: number;
+  /** Identifiant de l&#x27;offre (item) achetée */
+  item_id: number;
+  /** Statut actuel du contrat (ex: &#x27;actif&#x27;, &#x27;epuise&#x27;) */
+  statut: string;
+  /** Date d&#x27;achat au format ISO */
+  date_achat: string;
+  /** Date d&#x27;expiration au format ISO ou null si illimité */
+  date_expiration: string | null;
+  /** Nombre total de séances prévues dans le pack */
+  seances_totales: number;
+  /** Nombre de séances restantes à consommer */
+  seances_restantes: number;
+  /** Alias pour le nombre total de sessions (compatibilité d&#x27;interfaces) */
+  total_sessions: number;
+  /** Alias pour les sessions restantes (compatibilité d&#x27;interfaces) */
+  remaining_sessions: number;
+  /** Alias pour les sessions restantes (compatibilité d&#x27;interfaces) */
+  sessions_remaining: number;
+  /** Alias pour la date de fin (compatibilité d&#x27;interfaces) */
+  end_date: string | null;
+  /** Alias pour la date d&#x27;expiration (compatibilité d&#x27;interfaces) */
+  expires_at: string | null;
+  /** Source de création du contrat (toujours &#x27;local_checkout&#x27; ici) */
+  source: &#x27;local_checkout&#x27;;
+  /** Détails de l&#x27;offre rattachée au contrat */
+  offer: {
+    id: number | null;
+    name: string;
+    type_item: string | null;
+    session_count: number;
+    duree_jours: number;
+    description?: string | null;
+  };
+}
+
+/**
+ * Interface représentant une réservation de séance stockée localement.
+ */
+interface LocalBooking {
+  /** Identifiant unique généré localement pour la réservation */
+  id: string;
+  /** Identifiant du client qui a réservé */
+  client_id: number;
+  /** Identifiant de la séance (événement) réservée */
+  event_id: number;
+  /** Identifiant du contrat utilisé pour cette réservation (si applicable) */
+  contract_id: string | null;
+  /** Statut de la réservation */
+  statut: &#x27;confirme&#x27;;
+  /** Date de création de la réservation au format ISO */
+  created_at: string;
+}
+
+/**
+ * Service gérant l&#x27;état local (optimiste / offline) des accès clients.
+ * * @description
+ * Ce service permet de stocker dans le &#x60;localStorage&#x60; les achats récents et 
+ * les réservations effectuées par le client. Cela permet de mettre à jour 
+ * l&#x27;interface instantanément sans attendre la validation du serveur, ou de 
+ * gérer des actions en mode dégradé (hors-ligne).
+ */
+@Injectable({ providedIn: &#x27;root&#x27; })
+export class LocalClientAccessService {
+  /** Clé de stockage pour les contrats locaux */
+  private readonly contractsKey &#x3D; &#x27;pulsefit_local_contracts_v1&#x27;;
+  /** Clé de stockage pour les réservations locales */
+  private readonly bookingsKey &#x3D; &#x27;pulsefit_local_bookings_v1&#x27;;
+
+  /**
+   * Fusionne les contrats provenant de l&#x27;API avec les contrats stockés localement.
+   * * @param {any[]} apiContracts Liste des contrats renvoyés par le backend.
+   * @param {number | null} clientId L&#x27;identifiant du client connecté.
+   * @returns {any[]} La liste fusionnée des contrats.
+   */
+  mergeContracts(apiContracts: any[], clientId: number | null) {
+    const safeApiContracts &#x3D; Array.isArray(apiContracts) ? apiContracts : [];
+
+    if (!clientId) {
+      return safeApiContracts;
+    }
+
+    return [...safeApiContracts, ...this.getLocalContracts(clientId)];
+  }
+
+  /**
+   * Simule l&#x27;achat d&#x27;une offre en générant un contrat local.
+   * * @param {number} clientId L&#x27;identifiant du client acheteur.
+   * @param {any} product Les données de l&#x27;offre achetée (pack ou abonnement).
+   * @returns {LocalContract} Le contrat local créé.
+   */
+  addPurchasedOffer(clientId: number, product: any) {
+    const allContracts &#x3D; this.readContracts();
+    const now &#x3D; new Date();
+    const type &#x3D; product?.type ?? product?.type_item ?? null;
+    const sessionCount &#x3D; Math.max(
+      Number(product?.sessionCount ?? product?.session_count ?? 0) || 0,
+      0,
+    );
+    const durationDays &#x3D; Math.max(
+      Number(product?.durationDays ?? product?.duree_jours ?? 0) || 0,
+      0,
+    );
+
+    const expiration &#x3D;
+      type &#x3D;&#x3D;&#x3D; &#x27;abonnement&#x27; &amp;&amp; durationDays &gt; 0
+        ? new Date(now.getTime() + durationDays * 24 * 60 * 60 * 1000)
+        : null;
+
+    const contract: LocalContract &#x3D; {
+      id: &#x60;local-contract-${Date.now()}&#x60;,
+      client_id: clientId,
+      item_id: Number(product?.id ?? 0),
+      statut: &#x27;actif&#x27;,
+      date_achat: now.toISOString(),
+      date_expiration: expiration ? expiration.toISOString() : null,
+      seances_totales: type &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27; ? sessionCount : 0,
+      seances_restantes: type &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27; ? sessionCount : 0,
+      total_sessions: type &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27; ? sessionCount : 0,
+      remaining_sessions: type &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27; ? sessionCount : 0,
+      sessions_remaining: type &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27; ? sessionCount : 0,
+      end_date: expiration ? expiration.toISOString() : null,
+      expires_at: expiration ? expiration.toISOString() : null,
+      source: &#x27;local_checkout&#x27;,
+      offer: {
+        id: Number(product?.id ?? 0) || null,
+        name: String(product?.name ?? &#x27;Offre locale&#x27;),
+        type_item: type,
+        session_count: sessionCount,
+        duree_jours: durationDays,
+        description: product?.subtitle ?? product?.description ?? null,
+      },
+    };
+
+    allContracts.push(contract);
+    this.writeContracts(allContracts);
+    return contract;
+  }
+
+  /**
+   * Vérifie si le client a déjà réservé cette séance via le stockage local.
+   * * @param {number} eventId L&#x27;identifiant de la séance.
+   * @param {number | null} clientId L&#x27;identifiant du client.
+   * @returns {boolean} True si une réservation locale existe.
+   */
+  hasLocalBooking(eventId: number, clientId: number | null) {
+    if (!clientId) {
+      return false;
+    }
+
+    return this.getLocalBookings(clientId).some(
+      (booking) &#x3D;&gt; booking.event_id &#x3D;&#x3D;&#x3D; Number(eventId),
+    );
+  }
+
+  /**
+   * Ajoute une réservation en local et décrémente le contrat approprié si nécessaire.
+   * * @param {number} clientId L&#x27;identifiant du client.
+   * @param {any} event Les données de l&#x27;événement à réserver.
+   * @returns Un objet indiquant le succès ou la raison de l&#x27;échec.
+   */
+  addLocalBooking(clientId: number, event: any) {
+    const eventId &#x3D; Number(event?.id ?? 0);
+    if (!eventId) {
+      return {
+        success: false,
+        message: &quot;Impossible d&#x27;identifier ce creneau localement.&quot;,
+      };
+    }
+
+    if (this.hasLocalBooking(eventId, clientId)) {
+      return {
+        success: false,
+        message: &#x27;Ce creneau est deja enregistre dans votre espace client.&#x27;,
+      };
+    }
+
+    const maxParticipants &#x3D; Number(event?.max_participants ?? 1) || 1;
+    const participants &#x3D; Number(event?.participants ?? 0) || 0;
+
+    if (Boolean(event?.isFull) || participants &gt;&#x3D; maxParticipants) {
+      return {
+        success: false,
+        message:
+          &quot;Ce creneau n&#x27;est plus disponible. Les seances completes ne proposent pas de liste d&#x27;attente.&quot;,
+      };
+    }
+
+    const contract &#x3D; this.resolveConsumableContract(clientId);
+    if (!contract) {
+      return {
+        success: false,
+        message:
+          &quot;Aucun pack ou abonnement local actif n&#x27;est disponible pour cette reservation.&quot;,
+      };
+    }
+
+    if (contract.offer.type_item &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27;) {
+      this.updateLocalContract(contract.id, (entry) &#x3D;&gt; {
+        const remaining &#x3D; Math.max(Number(entry.seances_restantes ?? 0) - 1, 0);
+        entry.seances_restantes &#x3D; remaining;
+        entry.remaining_sessions &#x3D; remaining;
+        entry.sessions_remaining &#x3D; remaining;
+        if (remaining &lt;&#x3D; 0) {
+          entry.statut &#x3D; &#x27;epuise&#x27;;
+        }
+      });
+    }
+
+    const allBookings &#x3D; this.readBookings();
+    allBookings.push({
+      id: &#x60;local-booking-${Date.now()}&#x60;,
+      client_id: clientId,
+      event_id: eventId,
+      contract_id: contract.id,
+      statut: &#x27;confirme&#x27;,
+      created_at: new Date().toISOString(),
+    });
+    this.writeBookings(allBookings);
+
+    return { success: true, message: &#x27;Reservation enregistree localement.&#x27; };
+  }
+
+  /**
+   * Annule une réservation locale et recrédite la séance sur le contrat (si pack).
+   * * @param {number} clientId L&#x27;identifiant du client.
+   * @param {number} eventId L&#x27;identifiant de la séance à annuler.
+   * @returns {boolean} True si l&#x27;annulation a réussi, false sinon.
+   */
+  cancelLocalBooking(clientId: number, eventId: number) {
+    const allBookings &#x3D; this.readBookings();
+    const booking &#x3D; allBookings.find(
+      (entry) &#x3D;&gt;
+        entry.client_id &#x3D;&#x3D;&#x3D; clientId &amp;&amp; entry.event_id &#x3D;&#x3D;&#x3D; Number(eventId),
+    );
+
+    if (!booking) {
+      return false;
+    }
+
+    if (booking.contract_id) {
+      this.updateLocalContract(booking.contract_id, (entry) &#x3D;&gt; {
+        if (entry.offer.type_item !&#x3D;&#x3D; &#x27;pack_seance&#x27;) {
+          return;
+        }
+
+        const remaining &#x3D; Number(entry.seances_restantes ?? 0) + 1;
+        entry.seances_restantes &#x3D; remaining;
+        entry.remaining_sessions &#x3D; remaining;
+        entry.sessions_remaining &#x3D; remaining;
+        if (entry.statut &#x3D;&#x3D;&#x3D; &#x27;epuise&#x27;) {
+          entry.statut &#x3D; &#x27;actif&#x27;;
+        }
+      });
+    }
+
+    this.writeBookings(
+      allBookings.filter((entry) &#x3D;&gt; entry.id !&#x3D;&#x3D; booking.id),
+    );
+    return true;
+  }
+
+  /**
+   * Hydrate (modifie) la liste des événements provenant de l&#x27;API avec les états de réservation locaux.
+   * * @param {any[]} events Liste des événements API.
+   * @param {number | null} clientId L&#x27;identifiant du client connecté.
+   * @returns {any[]} La liste des événements modifiée pour refléter les réservations locales.
+   */
+  applyLocalBookings(events: any[], clientId: number | null) {
+    const safeEvents &#x3D; Array.isArray(events) ? events : [];
+
+    if (!clientId) {
+      return safeEvents;
+    }
+
+    const bookings &#x3D; this.getLocalBookings(clientId);
+    if (!bookings.length) {
+      return safeEvents;
+    }
+
+    return safeEvents.map((event) &#x3D;&gt; {
+      const localBooking &#x3D; bookings.find(
+        (booking) &#x3D;&gt; booking.event_id &#x3D;&#x3D;&#x3D; Number(event?.id),
+      );
+
+      if (!localBooking) {
+        return event;
+      }
+
+      const participants &#x3D; Number(event?.participants ?? 0) || 0;
+      const shouldIncrement &#x3D; ![&#x27;confirme&#x27;, &#x27;realise&#x27;].includes(
+        event?.booking_status ?? &#x27;&#x27;,
+      );
+
+      return {
+        ...event,
+        booking_id: localBooking.id,
+        booking_status: &#x27;confirme&#x27;,
+        isBooked: true,
+        local_only: true,
+        participants:
+          event?.type_event &#x3D;&#x3D;&#x3D; &#x27;seance_collective&#x27; &amp;&amp; shouldIncrement
+            ? participants + 1
+            : participants,
+      };
+    });
+  }
+
+  /**
+   * Recherche un contrat local valide pour permettre une réservation.
+   * Privilégie un abonnement actif avant de chercher un pack de séances avec du crédit.
+   * * @private
+   * @param {number} clientId L&#x27;identifiant du client.
+   * @returns {LocalContract | undefined} Le contrat trouvé ou undefined.
+   */
+  private resolveConsumableContract(clientId: number) {
+    const contracts &#x3D; this.getLocalContracts(clientId);
+    const now &#x3D; new Date();
+
+    const subscription &#x3D; contracts.find((contract) &#x3D;&gt; {
+      if (contract.statut !&#x3D;&#x3D; &#x27;actif&#x27;) {
+        return false;
+      }
+
+      if (contract.offer.type_item !&#x3D;&#x3D; &#x27;abonnement&#x27;) {
+        return false;
+      }
+
+      return !contract.date_expiration || new Date(contract.date_expiration) &gt; now;
+    });
+
+    if (subscription) {
+      return subscription;
+    }
+
+    return contracts.find(
+      (contract) &#x3D;&gt;
+        contract.statut &#x3D;&#x3D;&#x3D; &#x27;actif&#x27; &amp;&amp;
+        contract.offer.type_item &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27; &amp;&amp;
+        Number(contract.seances_restantes ?? 0) &gt; 0,
+    );
+  }
+
+  /**
+   * Récupère tous les contrats locaux d&#x27;un client spécifique.
+   * * @private
+   */
+  private getLocalContracts(clientId: number) {
+    return this.readContracts().filter(
+      (contract) &#x3D;&gt; contract.client_id &#x3D;&#x3D;&#x3D; clientId,
+    );
+  }
+
+  /**
+   * Récupère toutes les réservations locales d&#x27;un client spécifique.
+   * * @private
+   */
+  private getLocalBookings(clientId: number) {
+    return this.readBookings().filter((booking) &#x3D;&gt; booking.client_id &#x3D;&#x3D;&#x3D; clientId);
+  }
+
+  /**
+   * Modifie un contrat local spécifique en exécutant une fonction de rappel.
+   * * @private
+   * @param {string} contractId L&#x27;ID du contrat à mettre à jour.
+   * @param {(contract: LocalContract) &#x3D;&gt; void} updater Fonction appliquant les modifications.
+   */
+  private updateLocalContract(
+    contractId: string,
+    updater: (contract: LocalContract) &#x3D;&gt; void,
+  ) {
+    const contracts &#x3D; this.readContracts();
+    const contract &#x3D; contracts.find((entry) &#x3D;&gt; entry.id &#x3D;&#x3D;&#x3D; contractId);
+
+    if (!contract) {
+      return;
+    }
+
+    updater(contract);
+    this.writeContracts(contracts);
+  }
+
+  /**
+   * Lit la liste complète des contrats depuis le localStorage.
+   * * @private
+   */
+  private readContracts(): LocalContract[] {
+    return this.readArray&lt;LocalContract&gt;(this.contractsKey);
+  }
+
+  /**
+   * Écrit la liste complète des contrats dans le localStorage.
+   * * @private
+   */
+  private writeContracts(contracts: LocalContract[]) {
+    localStorage.setItem(this.contractsKey, JSON.stringify(contracts));
+  }
+
+  /**
+   * Lit la liste complète des réservations depuis le localStorage.
+   * * @private
+   */
+  private readBookings(): LocalBooking[] {
+    return this.readArray&lt;LocalBooking&gt;(this.bookingsKey);
+  }
+
+  /**
+   * Écrit la liste complète des réservations dans le localStorage.
+   * * @private
+   */
+  private writeBookings(bookings: LocalBooking[]) {
+    localStorage.setItem(this.bookingsKey, JSON.stringify(bookings));
+  }
+
+  /**
+   * Fonction utilitaire générique pour lire un tableau JSON depuis le localStorage en toute sécurité.
+   * * @private
+   * @param {string} key La clé de stockage.
+   * @returns {T[]} Le tableau parsé ou un tableau vide.
+   */
+  private readArray&lt;T&gt;(key: string): T[] {
+    try {
+      const raw &#x3D; localStorage.getItem(key);
+      const parsed &#x3D; raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+}</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'LocalContract.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,2651 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  PlanningEvent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/features/client/pages/client-planning/client-planning.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Interface représentant une séance (événement) dans le planning client.</p>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#booking_status" 
+>
+                                            booking_status
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#coach_id" 
+>
+                                            coach_id
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#coach_name" 
+>
+                                            coach_name
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#description" 
+>
+                                            description
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#end_date" 
+>
+                                            end_date
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#end_time" 
+>
+                                            end_time
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#id" 
+>
+                                            id
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#isBooked" 
+>
+                                            isBooked
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#isFull" 
+>
+                                            isFull
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#lieu" 
+>
+                                            lieu
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#local_only" 
+>
+                                            local_only
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#max_participants" 
+>
+                                            max_participants
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#participants" 
+>
+                                            participants
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#room_name" 
+>
+                                            room_name
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#start_date" 
+>
+                                            start_date
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#start_time" 
+>
+                                            start_time
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#title" 
+>
+                                            title
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#titre" 
+>
+                                            titre
+                                        </a>
+                                </li>
+                                <li>
+                                            <span class="modifier">Optional</span>
+                                        <a href="#type_event" 
+>
+                                            type_event
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="booking_status"></a>
+                                        <span class="name "><b>booking_status</b>
+                                            <a href="#booking_status">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>booking_status:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Statut de la réservation pour l&#39;utilisateur courant (ex: &#39;confirme&#39;)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="coach_id"></a>
+                                        <span class="name "><b>coach_id</b>
+                                            <a href="#coach_id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>coach_id:     <code>number | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>number | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Identifiant unique du coach animant la séance</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="coach_name"></a>
+                                        <span class="name "><b>coach_name</b>
+                                            <a href="#coach_name">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>coach_name:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Nom du coach animant la séance</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="description"></a>
+                                        <span class="name "><b>description</b>
+                                            <a href="#description">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>description:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Description détaillée de l&#39;événement</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="end_date"></a>
+                                        <span class="name "><b>end_date</b>
+                                            <a href="#end_date">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>end_date:     <code>string | Date | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | Date | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Date de fin de l&#39;événement</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="end_time"></a>
+                                        <span class="name "><b>end_time</b>
+                                            <a href="#end_time">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>end_time:     <code>string | Date | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | Date | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Heure de fin de l&#39;événement (fallback)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="id"></a>
+                                        <span class="name "><b>id</b>
+                                            <a href="#id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Identifiant unique de la séance</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="isBooked"></a>
+                                        <span class="name "><b>isBooked</b>
+                                            <a href="#isBooked">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>isBooked:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Indique si l&#39;événement est réservé par l&#39;utilisateur courant</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="isFull"></a>
+                                        <span class="name "><b>isFull</b>
+                                            <a href="#isFull">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>isFull:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Indique si la séance est complète</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="lieu"></a>
+                                        <span class="name "><b>lieu</b>
+                                            <a href="#lieu">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>lieu:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Lieu de l&#39;événement (fallback)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="local_only"></a>
+                                        <span class="name "><b>local_only</b>
+                                            <a href="#local_only">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>local_only:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Indique si la réservation est stockée uniquement en local (optimiste)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="max_participants"></a>
+                                        <span class="name "><b>max_participants</b>
+                                            <a href="#max_participants">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>max_participants:     <code>number | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>number | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Nombre maximum de participants autorisés</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="participants"></a>
+                                        <span class="name "><b>participants</b>
+                                            <a href="#participants">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>participants:     <code>number | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>number | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Nombre actuel de participants inscrits</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="room_name"></a>
+                                        <span class="name "><b>room_name</b>
+                                            <a href="#room_name">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>room_name:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Nom de la salle où se déroule l&#39;événement</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="start_date"></a>
+                                        <span class="name "><b>start_date</b>
+                                            <a href="#start_date">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>start_date:     <code>string | Date | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | Date | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Date de début de l&#39;événement</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="start_time"></a>
+                                        <span class="name "><b>start_time</b>
+                                            <a href="#start_time">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>start_time:     <code>string | Date | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | Date | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Heure de début de l&#39;événement (fallback)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="title"></a>
+                                        <span class="name "><b>title</b>
+                                            <a href="#title">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>title:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Titre d&#39;affichage de la séance</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="titre"></a>
+                                        <span class="name "><b>titre</b>
+                                            <a href="#titre">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>titre:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Titre alternatif (fallback) de la séance</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="type_event"></a>
+                                        <span class="name "><b>type_event</b>
+                                            <a href="#type_event">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>type_event:     <code>string | null</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>string | null</code>
+
+                                        </td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Optional</i>
+                                        </td>
+                                    </tr>
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Type d&#39;événement (ex: seance_collective)</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { catchError, forkJoin, of, timeout } from &#x27;rxjs&#x27;;
+import { BookingRequestsService } from &#x27;../../../../core/services/RequetesServices/booking-requests.service&#x27;;
+import { ContractBillingService } from &#x27;../../../../core/services/RequetesServices/contract-billing.service&#x27;;
+import { EventService } from &#x27;../../../../core/services/RequetesServices/event.service&#x27;;
+import { LocalClientAccessService } from &#x27;../../../../core/services/local-client-access.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../../core/pipe/safe-chars.pipe&#x27;;
+
+/**
+ * Type définissant les catégories de séances filtrables dans le planning.
+ */
+type PlanningEventType &#x3D; &#x27;all&#x27; | &#x27;seance_individuelle&#x27; | &#x27;seance_collective&#x27;;
+
+/**
+ * Interface représentant une séance (événement) dans le planning client.
+ */
+interface PlanningEvent {
+  /** Identifiant unique de la séance */
+  id: number;
+  /** Titre d&#x27;affichage de la séance */
+  title: string;
+  /** Titre alternatif (fallback) de la séance */
+  titre?: string;
+  /** Description détaillée de l&#x27;événement */
+  description?: string | null;
+  /** Date de début de l&#x27;événement */
+  start_date?: string | Date | null;
+  /** Heure de début de l&#x27;événement (fallback) */
+  start_time?: string | Date | null;
+  /** Date de fin de l&#x27;événement */
+  end_date?: string | Date | null;
+  /** Heure de fin de l&#x27;événement (fallback) */
+  end_time?: string | Date | null;
+  /** Type d&#x27;événement (ex: seance_collective) */
+  type_event?: string | null;
+  /** Nom de la salle où se déroule l&#x27;événement */
+  room_name?: string | null;
+  /** Lieu de l&#x27;événement (fallback) */
+  lieu?: string | null;
+  /** Identifiant unique du coach animant la séance */
+  coach_id?: number | null;
+  /** Nom du coach animant la séance */
+  coach_name?: string | null;
+  /** Nombre maximum de participants autorisés */
+  max_participants?: number | null;
+  /** Nombre actuel de participants inscrits */
+  participants?: number | null;
+  /** Statut de la réservation pour l&#x27;utilisateur courant (ex: &#x27;confirme&#x27;) */
+  booking_status?: string | null;
+  /** Indique si l&#x27;événement est réservé par l&#x27;utilisateur courant */
+  isBooked?: boolean;
+  /** Indique si la séance est complète */
+  isFull?: boolean;
+  /** Indique si la réservation est stockée uniquement en local (optimiste) */
+  local_only?: boolean;
+}
+
+/**
+ * Interface pour la gestion des filtres par date.
+ */
+interface PlanningDayFilter {
+  /** Clé de filtrage (ex: &#x27;2026-03-28&#x27;) */
+  key: string;
+  /** Libellé complet affiché (ex: &#x27;samedi 28 mars&#x27;) */
+  label: string;
+  /** Libellé court affiché (ex: &#x27;sam. 28 mars&#x27;) */
+  shortLabel: string;
+  /** Nombre d&#x27;événements prévus à cette date */
+  count: number;
+}
+
+/**
+ * Interface pour la gestion des filtres par coach.
+ */
+interface PlanningCoachFilter {
+  /** Identifiant du coach ou &#x27;all&#x27; */
+  id: string;
+  /** Nom du coach affiché dans le menu déroulant */
+  label: string;
+}
+
+/**
+ * Structure de groupement des événements par jour pour l&#x27;affichage.
+ */
+interface PlanningGroup {
+  /** Clé unique de la journée (ex: &#x27;2026-03-28&#x27;) */
+  key: string;
+  /** Libellé affiché pour l&#x27;en-tête du groupe (ex: &#x27;samedi 28 mars&#x27;) */
+  label: string;
+  /** Liste des événements associés à cette journée */
+  events: PlanningEvent[];
+}
+
+/**
+ * Interface représentant une ligne de disponibilité pour un coach (Matin, Après-midi, Soir).
+ */
+interface CoachAvailabilityRow {
+  /** Période de la journée */
+  key: &#x27;morning&#x27; | &#x27;afternoon&#x27; | &#x27;evening&#x27;;
+  /** Libellé affiché pour la période */
+  label: string;
+  /** Liste des créneaux (événements) pour cette période */
+  slots: PlanningEvent[];
+}
+
+/**
+ * Interface représentant la carte de disponibilité détaillée d&#x27;un coach.
+ */
+interface CoachAvailabilityCard {
+  /** Identifiant du coach */
+  coachId: string;
+  /** Nom complet du coach */
+  coachName: string;
+  /** Lieu principal d&#x27;intervention du coach */
+  location: string;
+  /** Résumé du prochain créneau disponible */
+  summary: string;
+  /** Nombre total de créneaux disponibles */
+  totalSlots: number;
+  /** Nombre de créneaux correspondants à des séances collectives */
+  collectiveCount: number;
+  /** Données de disponibilité regroupées par période de la journée */
+  rows: CoachAvailabilityRow[];
+}
+
+/**
+ * Composant de gestion du Planning Client.
+ * * @description
+ * Permet aux clients de visualiser les séances, de filtrer les résultats par coach, date ou type,
+ * et de gérer leurs réservations (inscription et annulation).
+ * Il vérifie également les droits de réservation basés sur les contrats actifs (Abonnements/Packs).
+ */
+@Component({
+  selector: &#x27;app-client-planning&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, SafeCharsPipe],
+  templateUrl: &#x27;./client-planning.html&#x27;,
+  styleUrl: &#x27;./client-planning.scss&#x27;,
+})
+export class ClientPlanningComponent {
+  /** État de chargement des données API */
+  loading &#x3D; true;
+  /** Message d&#x27;information ou d&#x27;erreur destiné à l&#x27;utilisateur */
+  notice &#x3D; &#x27;&#x27;;
+  /** Indicateur d&#x27;erreur technique lors de la récupération des données */
+  loadError &#x3D; false;
+  /** Liste brute de tous les événements récupérés du backend */
+  events: PlanningEvent[] &#x3D; [];
+  /** Liste des contrats (abonnements/packs) du client */
+  contracts: any[] &#x3D; [];
+  /** Identifiant de l&#x27;utilisateur extrait du token JWT */
+  clientId: number | null &#x3D; null;
+  
+  /** Filtre par type de séance sélectionné */
+  selectedType: PlanningEventType &#x3D; &#x27;all&#x27;;
+  /** ID du coach sélectionné pour le filtrage */
+  selectedCoachId &#x3D; &#x27;all&#x27;;
+  /** Clé de date sélectionnée pour le filtrage */
+  selectedDayKey &#x3D; &#x27;all&#x27;;
+  /** Option pour masquer les sessions complètes */
+  hideFullSessions &#x3D; false;
+  
+  /** Séances futures chronologiques */
+  upcomingEvents: PlanningEvent[] &#x3D; [];
+  /** Historique des séances passées réalisées */
+  historyEvents: PlanningEvent[] &#x3D; [];
+  /** Liste des réservations actives du client */
+  upcomingBookings: PlanningEvent[] &#x3D; [];
+  /** Séances affichées après application des filtres */
+  visibleUpcomingEvents: PlanningEvent[] &#x3D; [];
+  /** Séances filtrées groupées par date pour l&#x27;affichage */
+  groupedUpcomingEvents: PlanningGroup[] &#x3D; [];
+  /** Disponibilites presentes sous forme de cartes par coach */
+  coachAvailabilityCards: CoachAvailabilityCard[] &#x3D; [];
+  
+  /** Creneau selectionne pour chaque bloc coach */
+  selectedSlotIdsByCoach: Record&lt;string, number&gt; &#x3D; {};
+  /** Liste dynamique des filtres de jours disponibles */
+  dayFilters: PlanningDayFilter[] &#x3D; [];
+  /** Liste dynamique des coachs disponibles pour le filtrage */
+  coachFilters: PlanningCoachFilter[] &#x3D; [{ id: &#x27;all&#x27;, label: &#x27;Tous les coachs&#x27; }];
+  
+  /** Statistiques calculées pour les badges du dashboard */
+  planningStats &#x3D; {
+    visibleSlots: 0,
+    upcomingBookings: 0,
+    collectiveSessions: 0,
+  };
+  
+  /** Détermine si l&#x27;utilisateur possède un contrat lui permettant de réserver */
+  hasActiveBookingRights &#x3D; false;
+
+  /**
+   * Constructeur du composant ClientPlanningComponent.
+   * * @param {EventService} eventService Service permettant de récupérer le planning global.
+   * @param {BookingRequestsService} bookingService Service pour réserver ou annuler une séance.
+   * @param {ContractBillingService} billingService Service pour vérifier les contrats actifs du client.
+   * @param {LocalClientAccessService} localClientAccessService Service gérant l&#x27;état local (optimiste) des droits de réservation.
+   * @param {Router} router Service de navigation Angular.
+   * @param {ChangeDetectorRef} cdr Service forçant la détection des changements d&#x27;Angular.
+   */
+  constructor(
+    private eventService: EventService,
+    private bookingService: BookingRequestsService,
+    private billingService: ContractBillingService,
+    private localClientAccessService: LocalClientAccessService,
+    private router: Router,
+    private readonly cdr: ChangeDetectorRef,
+  ) {}
+
+  /**
+   * Initialisation du composant : récupération de l&#x27;ID utilisateur et chargement des données.
+   */
+  ngOnInit() {
+    this.clientId &#x3D; this.getCurrentUserId();
+    this.reloadEvents();
+  }
+
+  /**
+   * Charge simultanément les événements et les contrats via forkJoin.
+   * * @description
+   * Gère les timeouts et les erreurs réseau liées au backend pour éviter de bloquer l&#x27;interface.
+   * Applique également la fusion avec l&#x27;état local via &#x60;localClientAccessService&#x60;.
+   */
+  reloadEvents() {
+    this.loading &#x3D; true;
+    this.loadError &#x3D; false;
+    let requestFailed &#x3D; false;
+
+    const contracts$ &#x3D; this.clientId
+      ? this.billingService
+          .getClientContracts(this.clientId)
+          .pipe(
+            timeout(10000),
+            catchError(() &#x3D;&gt; {
+              requestFailed &#x3D; true;
+              return of([]);
+            }),
+          )
+      : of([]);
+
+    forkJoin({
+      events: this.eventService.getEvents().pipe(
+        timeout(10000),
+        catchError(() &#x3D;&gt; {
+          requestFailed &#x3D; true;
+          return of([]);
+        }),
+      ),
+      contracts: contracts$,
+    }).subscribe(({ events, contracts }) &#x3D;&gt; {
+      this.contracts &#x3D; this.localClientAccessService.mergeContracts(
+        Array.isArray(contracts) ? contracts : [],
+        this.clientId,
+      );
+      this.events &#x3D; this.localClientAccessService
+        .applyLocalBookings(Array.isArray(events) ? events : [], this.clientId)
+        .map((event) &#x3D;&gt; this.normalizeEvent(event));
+      this.loading &#x3D; false;
+      this.loadError &#x3D; requestFailed;
+
+      if (requestFailed) {
+        this.notice &#x3D;
+          &quot;Le backend ne répond pas correctement pour le planning. Verifiez que l&#x27;API tourne bien sur le port 3000.&quot;;
+      }
+
+      this.refreshPlanningView();
+      this.cdr.markForCheck();
+    });
+  }
+
+  /**
+   * Gère l&#x27;action de réservation ou d&#x27;annulation d&#x27;une séance.
+   * * @description
+   * Vérifie les droits contractuels avant de soumettre la requête.
+   * Gère également les cas de liste d&#x27;attente pleine et le repli sur un système local si le serveur est indisponible.
+   * * @param {PlanningEvent} event L&#x27;événement concerné par l&#x27;action.
+   */
+  toggleBooking(event: PlanningEvent) {
+    const alreadyBooked &#x3D; this.hasManagedBooking(event);
+    const usesLocalBooking &#x3D; this.shouldUseLocalBookingFlow();
+
+    if (!alreadyBooked &amp;&amp; this.isSlotUnavailable(event)) {
+      this.notice &#x3D;
+        &quot;Ce créneau n&#x27;est plus disponible. Les séances complètes ne proposent pas de liste d&#x27;attente.&quot;;
+      this.cdr.markForCheck();
+      return;
+    }
+
+    if (alreadyBooked &amp;&amp; event.local_only &amp;&amp; this.clientId) {
+      const cancelled &#x3D; this.localClientAccessService.cancelLocalBooking(
+        this.clientId,
+        Number(event.id),
+      );
+      this.notice &#x3D; cancelled
+        ? &#x27;Votre réservation locale a été annulée.&#x27;
+        : &quot;Impossible d&#x27;annuler ce créneau local pour le moment.&quot;;
+      this.reloadEvents();
+      this.cdr.markForCheck();
+      return;
+    }
+
+    if (!alreadyBooked &amp;&amp; !this.hasActiveBookingRights) {
+      this.notice &#x3D;
+        &quot;Une offre active est nécessaire pour réserver cette séance. Consultez la boutique.&quot;;
+      this.router.navigate([&#x27;/client/boutique&#x27;]);
+      this.cdr.markForCheck();
+      return;
+    }
+
+    if (!alreadyBooked &amp;&amp; usesLocalBooking &amp;&amp; this.clientId) {
+      this.reserveLocally(event);
+      return;
+    }
+
+    const request &#x3D; alreadyBooked
+      ? this.bookingService.cancelBooking(Number(event.id))
+      : this.bookingService.bookSession(Number(event.id));
+
+    request.subscribe({
+      next: (response) &#x3D;&gt; {
+        if (alreadyBooked) {
+          this.notice &#x3D; &#x27;Votre réservation a été annulée.&#x27;;
+          this.reloadEvents();
+          this.cdr.markForCheck();
+          return;
+        }
+
+        if (response?.status &#x3D;&#x3D;&#x3D; &#x27;WAITLISTED&#x27;) {
+          this.bookingService.cancelBooking(Number(event.id)).subscribe({
+            next: () &#x3D;&gt; {
+              this.notice &#x3D;
+                &quot;Le créneau vient d&#x27;être pris. Aucune liste d&#x27;attente n&#x27;est proposée.&quot;;
+              this.reloadEvents();
+              this.cdr.markForCheck();
+            },
+            error: () &#x3D;&gt; {
+              this.notice &#x3D;
+                &quot;Le créneau vient d&#x27;être pris. Rechargez la page pour voir les disponibilités mises à jour.&quot;;
+              this.reloadEvents();
+              this.cdr.markForCheck();
+            },
+          });
+          return;
+        }
+
+        this.notice &#x3D; &#x27;Réservation confirmée.&#x27;;
+        this.reloadEvents();
+        this.cdr.markForCheck();
+      },
+      error: (error) &#x3D;&gt; {
+        if (!alreadyBooked &amp;&amp; usesLocalBooking &amp;&amp; this.clientId) {
+          this.reserveLocally(event);
+          return;
+        }
+
+        this.notice &#x3D;
+          this.extractErrorMessage(error) ??
+          &quot;Impossible de mettre à jour votre réservation pour le moment.&quot;;
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  /**
+   * Retourne le libellé du bouton d&#x27;action selon l&#x27;état de réservation actuel.
+   * * @param {PlanningEvent} event L&#x27;événement à évaluer.
+   * @returns {string} Le texte approprié pour le bouton (ex: &#x27;Annuler&#x27;, &#x27;Complet&#x27;, &#x27;Réserver&#x27;).
+   */
+  getActionLabel(event: PlanningEvent) {
+    if (this.hasManagedBooking(event)) {
+      return &#x27;Annuler ma reservation&#x27;;
+    }
+
+    if (this.isSlotUnavailable(event)) {
+      return &#x27;Complet&#x27;;
+    }
+
+    if (!this.hasActiveBookingRights) {
+      return &#x27;Voir les offres&#x27;;
+    }
+
+    return &#x27;Reserver&#x27;;
+  }
+
+  /**
+   * Traduit le type de séance technique en libellé lisible pour l&#x27;affichage.
+   * * @param {PlanningEvent} event L&#x27;événement concerné.
+   * @returns {string} &#x27;Collectif&#x27; ou &#x27;Individuel&#x27;.
+   */
+  getTypeLabel(event: PlanningEvent) {
+    return event.type_event &#x3D;&#x3D;&#x3D; &#x27;seance_collective&#x27;
+      ? &#x27;Collectif&#x27;
+      : &#x27;Individuel&#x27;;
+  }
+
+  /**
+   * Récupère les initiales du coach pour générer un avatar textuel.
+   * * @param {string} coachName Le nom complet du coach.
+   * @returns {string} Les deux premières initiales en majuscules.
+   */
+  getCoachInitials(coachName: string) {
+    const parts &#x3D; String(coachName || &#x27;&#x27;)
+      .split(&#x27; &#x27;)
+      .filter(Boolean)
+      .slice(0, 2);
+    return parts.map((part) &#x3D;&gt; part[0]).join(&#x27;&#x27;).toUpperCase() || &#x27;PF&#x27;;
+  }
+
+  /**
+   * Récupère le libellé du jour formaté (ex: &#x27;lun 28&#x27;) pour l&#x27;affichage d&#x27;un créneau.
+   * * @param {PlanningEvent} event L&#x27;événement ciblé.
+   * @returns {string} Le jour formaté.
+   */
+  getAvailabilityDayLabel(event: PlanningEvent) {
+    return new Intl.DateTimeFormat(&#x27;fr-FR&#x27;, {
+      weekday: &#x27;short&#x27;,
+      day: &#x27;2-digit&#x27;,
+    })
+      .format(this.getEventStart(event))
+      .replace(&#x27;.&#x27;, &#x27;&#x27;)
+      .replace(/\s+/g, &#x27; &#x27;);
+  }
+
+  /**
+   * Récupère l&#x27;heure formatée pour l&#x27;affichage d&#x27;un créneau.
+   * * @param {PlanningEvent} event L&#x27;événement ciblé.
+   * @returns {string} L&#x27;heure au format HH:mm.
+   */
+  getAvailabilityTimeLabel(event: PlanningEvent) {
+    return this.formatTime(this.getEventStart(event));
+  }
+
+  /**
+   * Vérifie si le créneau est actuellement réservé par le client.
+   * * @param {PlanningEvent} event L&#x27;événement ciblé.
+   * @returns {boolean} True si le client y participe.
+   */
+  isReservedSlot(event: PlanningEvent) {
+    return this.hasManagedBooking(event);
+  }
+
+  /**
+   * Vérifie si le créneau est complet (et que le client n&#x27;y est pas inscrit).
+   * * @param {PlanningEvent} event L&#x27;événement ciblé.
+   * @returns {boolean} True si le créneau est plein.
+   */
+  isUnavailableSlot(event: PlanningEvent) {
+    return this.isSlotUnavailable(event) &amp;&amp; !this.hasManagedBooking(event);
+  }
+
+  /**
+   * Sélectionne ou désélectionne un créneau spécifique dans la vue par Coach.
+   * * @param {CoachAvailabilityCard} coach La carte du coach concerné.
+   * @param {PlanningEvent} event L&#x27;événement cliqué.
+   */
+  selectCoachSlot(coach: CoachAvailabilityCard, event: PlanningEvent) {
+    if (this.isUnavailableSlot(event)) {
+      return;
+    }
+
+    const currentSelection &#x3D; this.selectedSlotIdsByCoach[coach.coachId];
+
+    if (currentSelection &#x3D;&#x3D;&#x3D; Number(event.id)) {
+      delete this.selectedSlotIdsByCoach[coach.coachId];
+    } else {
+      this.selectedSlotIdsByCoach[coach.coachId] &#x3D; Number(event.id);
+    }
+
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Vérifie si le créneau donné est celui actuellement sélectionné pour un coach.
+   * * @param {CoachAvailabilityCard} coach La carte du coach.
+   * @param {PlanningEvent} event Le créneau à tester.
+   * @returns {boolean} True s&#x27;il est sélectionné.
+   */
+  isSelectedCoachSlot(coach: CoachAvailabilityCard, event: PlanningEvent) {
+    return this.selectedSlotIdsByCoach[coach.coachId] &#x3D;&#x3D;&#x3D; Number(event.id);
+  }
+
+  /**
+   * Récupère l&#x27;objet PlanningEvent correspondant au créneau sélectionné pour un coach spécifique.
+   * * @param {CoachAvailabilityCard} coach La carte du coach.
+   * @returns {PlanningEvent | null} L&#x27;événement sélectionné, ou null.
+   */
+  getSelectedCoachEvent(coach: CoachAvailabilityCard) {
+    const selectedId &#x3D; this.selectedSlotIdsByCoach[coach.coachId];
+
+    if (!selectedId) {
+      return null;
+    }
+
+    for (const row of coach.rows) {
+      const match &#x3D; row.slots.find((slot) &#x3D;&gt; Number(slot.id) &#x3D;&#x3D;&#x3D; selectedId);
+      if (match) {
+        return match;
+      }
+    }
+
+    return null;
+  }
+
+  /**
+   * Récupère un résumé textuel du créneau sélectionné (Jour + Heure).
+   * * @param {CoachAvailabilityCard} coach La carte du coach.
+   * @returns {string} Le résumé textuel de la sélection.
+   */
+  getCoachSelectionSummary(coach: CoachAvailabilityCard) {
+    const selectedEvent &#x3D; this.getSelectedCoachEvent(coach);
+
+    if (!selectedEvent) {
+      return &#x27;Selectionnez un creneau ci-dessous&#x27;;
+    }
+
+    return &#x60;${this.getAvailabilityDayLabel(selectedEvent)} - ${this.getAvailabilityTimeLabel(
+      selectedEvent,
+    )}&#x60;;
+  }
+
+  /**
+   * Récupère des métadonnées contextuelles pour la vue coach (Type + Places restantes).
+   * * @param {CoachAvailabilityCard} coach La carte du coach.
+   * @returns {string} Les métadonnées textuelles de la sélection.
+   */
+  getCoachSelectionMeta(coach: CoachAvailabilityCard) {
+    const selectedEvent &#x3D; this.getSelectedCoachEvent(coach);
+
+    if (!selectedEvent) {
+      return &#x27;Le bouton à droite réservera le créneau choisi.&#x27;;
+    }
+
+    return &#x60;${this.getTypeLabel(selectedEvent)} · ${this.getAvailabilityLabel(
+      selectedEvent,
+    )}&#x60;;
+  }
+
+  /**
+   * Récupère le sous-titre détaillé pour l&#x27;affichage de la carte coach sélectionnée.
+   * * @param {CoachAvailabilityCard} coach La carte du coach.
+   * @returns {string} Les détails formatés.
+   */
+  getCoachSelectionDetails(coach: CoachAvailabilityCard) {
+    const selectedEvent &#x3D; this.getSelectedCoachEvent(coach);
+
+    if (!selectedEvent) {
+      return &#x27;Le bouton à droite réservera le créneau choisi.&#x27;;
+    }
+
+    return &#x60;${this.getTypeLabel(selectedEvent)} - ${this.getAvailabilityLabel(
+      selectedEvent,
+    )}&#x60;;
+  }
+
+  /**
+   * Récupère le libellé du bouton d&#x27;action principal de la carte coach.
+   * * @param {CoachAvailabilityCard} coach La carte du coach.
+   * @returns {string} Le libellé (&#x27;Réserver&#x27;, &#x27;Annuler&#x27;, etc.).
+   */
+  getCoachActionLabel(coach: CoachAvailabilityCard) {
+    const selectedEvent &#x3D; this.getSelectedCoachEvent(coach);
+
+    if (!selectedEvent) {
+      return &#x27;Réserver&#x27;;
+    }
+
+    return this.getActionLabel(selectedEvent);
+  }
+
+  /**
+   * Détermine si le bouton d&#x27;action de la carte coach doit être désactivé.
+   * * @param {CoachAvailabilityCard} coach La carte du coach.
+   * @returns {boolean} True si le bouton doit être disabled.
+   */
+  isCoachActionDisabled(coach: CoachAvailabilityCard) {
+    const selectedEvent &#x3D; this.getSelectedCoachEvent(coach);
+
+    if (!selectedEvent) {
+      return true;
+    }
+
+    return this.isBookingDisabled(selectedEvent);
+  }
+
+  /**
+   * Soumet la demande de réservation/annulation pour le créneau sélectionné d&#x27;un coach.
+   * * @param {CoachAvailabilityCard} coach La carte du coach concerné.
+   */
+  submitCoachSelection(coach: CoachAvailabilityCard) {
+    const selectedEvent &#x3D; this.getSelectedCoachEvent(coach);
+
+    if (!selectedEvent) {
+      this.notice &#x3D; &#x27;Sélectionnez d\&#x27;abord un créneau avant de réserver.&#x27;;
+      this.cdr.markForCheck();
+      return;
+    }
+
+    this.toggleBooking(selectedEvent);
+  }
+
+  /**
+   * Calcule et retourne le texte de disponibilité (places restantes ou état complet).
+   * * @param {PlanningEvent} event L&#x27;événement évalué.
+   * @returns {string} Une chaîne textuelle décrivant la capacité de la séance.
+   */
+  getAvailabilityLabel(event: PlanningEvent) {
+    // CORRECTION : On s&#x27;assure d&#x27;avoir au moins 1 place par défaut
+    const max &#x3D; event.max_participants ? Number(event.max_participants) : 1;
+    const participants &#x3D; event.participants ? Number(event.participants) : 0;
+    const remaining &#x3D; Math.max(max - participants, 0);
+
+    if (max &lt;&#x3D; 1) {
+      return this.isSlotUnavailable(event) &amp;&amp; !this.hasManagedBooking(event)
+        ? &#x27;Créneau déjà réservé&#x27;
+        : &#x27;Créneau libre&#x27;;
+    }
+
+    if (remaining &#x3D;&#x3D;&#x3D; 0) {
+      return &#x27;Complet&#x27;;
+    }
+
+    return &#x60;${remaining} place${remaining &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27;} restante${
+      remaining &gt; 1 ? &#x27;s&#x27; : &#x27;&#x27;
+    }&#x60;;
+  }
+
+  /**
+   * Libellé du statut actuel du client sur une séance.
+   * * @param {PlanningEvent} event L&#x27;événement évalué.
+   * @returns {string} Un état lisible (ex: &#x27;Disponible&#x27;, &#x27;Complet&#x27;, &#x27;Réservation confirmée&#x27;).
+   */
+  getStatusLabel(event: PlanningEvent) {
+    if (event.booking_status &#x3D;&#x3D;&#x3D; &#x27;confirme&#x27;) {
+      return &#x27;Réservation confirmée&#x27;;
+    }
+
+    if (this.isSlotUnavailable(event)) {
+      return &#x27;Complet&#x27;;
+    }
+
+    return &#x27;Disponible&#x27;;
+  }
+
+  /**
+   * Classe CSS correspondante au statut de l&#x27;événement.
+   * * @param {PlanningEvent} event L&#x27;événement.
+   * @returns {string} Nom de classe CSS.
+   */
+  getStatusClass(event: PlanningEvent) {
+    if (event.booking_status &#x3D;&#x3D;&#x3D; &#x27;confirme&#x27;) {
+      return &#x27;confirmed&#x27;;
+    }
+
+    if (this.isSlotUnavailable(event)) {
+      return &#x27;full&#x27;;
+    }
+
+    return &#x27;available&#x27;;
+  }
+
+  /**
+   * Classe CSS correspondante au type de séance.
+   * * @param {PlanningEvent} event L&#x27;événement.
+   * @returns {string} Nom de classe CSS.
+   */
+  getTypeClass(event: PlanningEvent) {
+    return event.type_event &#x3D;&#x3D;&#x3D; &#x27;seance_collective&#x27;
+      ? &#x27;collective&#x27;
+      : &#x27;individual&#x27;;
+  }
+
+  /**
+   * Formate la plage horaire de la séance.
+   * * @param {PlanningEvent} event L&#x27;événement.
+   * @returns {string} Plage au format &quot;HH:mm - HH:mm&quot;.
+   */
+  formatTimeRange(event: PlanningEvent) {
+    const start &#x3D; this.getEventStart(event);
+    const end &#x3D; this.getEventEnd(event);
+    return &#x60;${this.formatTime(start)} - ${this.formatTime(end)}&#x60;;
+  }
+
+  /**
+   * Formate la date et l&#x27;heure pour les messages de confirmation.
+   * * @param {PlanningEvent} event L&#x27;événement.
+   * @returns {string} Chaîne descriptive complète (ex: &quot;lundi 10 mai à 14:00&quot;).
+   */
+  formatSessionMoment(event: PlanningEvent) {
+    return &#x60;${this.formatFullDate(this.getEventStart(event))} a ${this.formatTime(
+      this.getEventStart(event),
+    )}&#x60;;
+  }
+
+  // --- Méthodes de mise à jour des filtres ---
+
+  /**
+   * Met à jour le filtre du type d&#x27;événement.
+   * * @param {PlanningEventType} type Le nouveau type sélectionné.
+   */
+  setTypeFilter(type: PlanningEventType) {
+    this.selectedType &#x3D; type;
+    this.refreshPlanningView();
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Met à jour le filtre du jour.
+   * * @param {string} dayKey La clé du jour sélectionné (ex: &#x27;2026-05-10&#x27;).
+   */
+  setDayFilter(dayKey: string) {
+    this.selectedDayKey &#x3D; dayKey;
+    this.refreshPlanningView();
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Met à jour le filtre du coach.
+   * * @param {string} coachId L&#x27;ID du coach sélectionné ou &#x27;all&#x27;.
+   */
+  setCoachFilter(coachId: string) {
+    this.selectedCoachId &#x3D; coachId;
+    this.refreshPlanningView();
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Bascule l&#x27;affichage des sessions complètes.
+   * * @param {boolean} value True pour cacher les sessions pleines, False pour les afficher.
+   */
+  setHideFullSessions(value: boolean) {
+    this.hideFullSessions &#x3D; value;
+    this.refreshPlanningView();
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Réinitialise l&#x27;ensemble des filtres de la vue.
+   */
+  resetFilters() {
+    this.selectedType &#x3D; &#x27;all&#x27;;
+    this.selectedCoachId &#x3D; &#x27;all&#x27;;
+    this.selectedDayKey &#x3D; &#x27;all&#x27;;
+    this.hideFullSessions &#x3D; false;
+    this.refreshPlanningView();
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Extrait les messages d&#x27;erreur du backend (gère les formats string et array).
+   * * @private
+   * @param {any} error Objet d&#x27;erreur complet de l&#x27;API Http.
+   * @returns {string | null} Message d&#x27;erreur formaté ou null.
+   */
+  private extractErrorMessage(error: any) {
+    const message &#x3D; error?.error?.message;
+
+    if (Array.isArray(message)) {
+      return message.join(&#x27;, &#x27;);
+    }
+
+    return typeof message &#x3D;&#x3D;&#x3D; &#x27;string&#x27; ? message : null;
+  }
+
+  /**
+   * Désactive le bouton d&#x27;action lorsqu&#x27;un créneau n&#x27;est plus réservable.
+   * * @param {PlanningEvent} event L&#x27;événement testé.
+   * @returns {boolean} True si le bouton doit être désactivé.
+   */
+  isBookingDisabled(event: PlanningEvent) {
+    return !this.hasManagedBooking(event) &amp;&amp; this.isSlotUnavailable(event);
+  }
+
+  /**
+   * Vérifie si l&#x27;événement n&#x27;a plus de place réservable (complet).
+   * * @private
+   * @param {PlanningEvent} event L&#x27;événement testé.
+   * @returns {boolean} True s&#x27;il est impossible de s&#x27;y inscrire.
+   */
+  private isSlotUnavailable(event: PlanningEvent) {
+    const max &#x3D; event?.max_participants ? Number(event.max_participants) : 1;
+    const current &#x3D; event?.participants ? Number(event.participants) : 0;
+    
+    return Boolean(event?.isFull || current &gt;&#x3D; max);
+  }
+
+  /**
+   * Vérifie si l&#x27;utilisateur a une interaction active avec cet événement (confirmé ou réalisé).
+   * * @private
+   * @param {PlanningEvent} event L&#x27;événement testé.
+   * @returns {boolean} True si géré par l&#x27;utilisateur.
+   */
+  private hasManagedBooking(event: PlanningEvent) {
+    return [&#x27;confirme&#x27;, &#x27;realise&#x27;].includes(
+      event?.booking_status ?? &#x27;&#x27;,
+    );
+  }
+
+  /**
+   * Vérifie si le client est réellement inscrit à la séance.
+   * * @private
+   * @param {PlanningEvent} event L&#x27;événement testé.
+   * @returns {boolean} True si le statut est confirmé ou réalisé.
+   */
+  private hasConfirmedBooking(event: PlanningEvent) {
+    return [&#x27;confirme&#x27;, &#x27;realise&#x27;].includes(event?.booking_status ?? &#x27;&#x27;);
+  }
+
+  /**
+   * Logique de filtrage globale appliquée à chaque événement (combinaison de tous les filtres actifs).
+   * * @private
+   * @param {PlanningEvent} event L&#x27;événement testé.
+   * @returns {boolean} True si l&#x27;événement satisfait tous les critères actuels.
+   */
+  private matchesFilters(event: PlanningEvent) {
+    if (!this.matchesBaseFilters(event)) {
+      return false;
+    }
+
+    if (
+      this.hideFullSessions &amp;&amp;
+      this.isSlotUnavailable(event) &amp;&amp;
+      !this.hasManagedBooking(event)
+    ) {
+      return false;
+    }
+
+    if (
+      this.selectedDayKey !&#x3D;&#x3D; &#x27;all&#x27; &amp;&amp;
+      this.toDayKey(this.getEventStart(event)) !&#x3D;&#x3D; this.selectedDayKey
+    ) {
+      return false;
+    }
+
+    return true;
+  }
+
+  /**
+   * Filtres de base (Type d&#x27;événement et ID du Coach).
+   * * @private
+   * @param {PlanningEvent} event L&#x27;événement testé.
+   * @returns {boolean} True si l&#x27;événement passe ces filtres primaires.
+   */
+  private matchesBaseFilters(event: PlanningEvent) {
+    if (
+      this.selectedType !&#x3D;&#x3D; &#x27;all&#x27; &amp;&amp;
+      event.type_event !&#x3D;&#x3D; this.selectedType
+    ) {
+      return false;
+    }
+
+    if (
+      this.selectedCoachId !&#x3D;&#x3D; &#x27;all&#x27; &amp;&amp;
+      String(event.coach_id ?? &#x27;&#x27;) !&#x3D;&#x3D; this.selectedCoachId
+    ) {
+      return false;
+    }
+
+    return true;
+  }
+
+  /**
+   * Recalcule toutes les listes dérivées et statistiques après un changement de données ou de filtres.
+   * * @description
+   * Recrée les listes d&#x27;événements affichés, reconstruit les données groupées par coach ou par jour
+   * et recalcule les droits du client à effectuer de nouvelles réservations.
+   * * @private
+   */
+  private refreshPlanningView() {
+    this.upcomingEvents &#x3D; [...this.events]
+      .filter((event) &#x3D;&gt; this.getEventStart(event).getTime() &gt;&#x3D; Date.now())
+      .sort(
+        (left, right) &#x3D;&gt;
+          this.getEventStart(left).getTime() - this.getEventStart(right).getTime(),
+      );
+
+    this.historyEvents &#x3D; [...this.events]
+      .filter((event) &#x3D;&gt; this.getEventStart(event).getTime() &lt; Date.now())
+      .filter((event) &#x3D;&gt; this.hasConfirmedBooking(event))
+      .sort(
+        (left, right) &#x3D;&gt;
+          this.getEventStart(right).getTime() - this.getEventStart(left).getTime(),
+      );
+
+    this.coachFilters &#x3D; this.buildCoachFilters(this.upcomingEvents);
+
+    if (
+      this.selectedCoachId !&#x3D;&#x3D; &#x27;all&#x27; &amp;&amp;
+      !this.coachFilters.some((coach) &#x3D;&gt; coach.id &#x3D;&#x3D;&#x3D; this.selectedCoachId)
+    ) {
+      this.selectedCoachId &#x3D; &#x27;all&#x27;;
+    }
+
+    this.dayFilters &#x3D; this.buildDayFilters(this.upcomingEvents);
+
+    if (
+      this.selectedDayKey !&#x3D;&#x3D; &#x27;all&#x27; &amp;&amp;
+      !this.dayFilters.some((day) &#x3D;&gt; day.key &#x3D;&#x3D;&#x3D; this.selectedDayKey)
+    ) {
+      this.selectedDayKey &#x3D; &#x27;all&#x27;;
+    }
+
+    this.upcomingBookings &#x3D; this.upcomingEvents.filter((event) &#x3D;&gt;
+      this.hasConfirmedBooking(event),
+    );
+    this.visibleUpcomingEvents &#x3D; this.upcomingEvents.filter((event) &#x3D;&gt;
+      this.matchesFilters(event),
+    );
+    this.groupedUpcomingEvents &#x3D; this.buildGroupedUpcomingEvents(
+      this.visibleUpcomingEvents,
+    );
+    this.coachAvailabilityCards &#x3D; this.buildCoachAvailabilityCards(
+      this.visibleUpcomingEvents,
+    );
+    this.syncSelectedCoachSlots();
+    this.hasActiveBookingRights &#x3D; this.computeHasActiveBookingRights();
+    this.planningStats &#x3D; {
+      visibleSlots: this.visibleUpcomingEvents.length,
+      upcomingBookings: this.upcomingBookings.length,
+      collectiveSessions: this.upcomingEvents.filter(
+        (event) &#x3D;&gt; event.type_event &#x3D;&#x3D;&#x3D; &#x27;seance_collective&#x27;,
+      ).length,
+    };
+  }
+
+  /**
+   * Normalise un événement brut de l&#x27;API en implémentant l&#x27;interface PlanningEvent de façon propre.
+   * * @private
+   * @param {any} event Objet événement brut.
+   * @returns {PlanningEvent} Objet événement structuré.
+   */
+  private normalizeEvent(event: any): PlanningEvent {
+    const directCoach &#x3D; event?.coach
+      ? &#x60;${event.coach.prenom ?? &#x27;&#x27;} ${event.coach.nom ?? &#x27;&#x27;}&#x60;.trim()
+      : &#x27;&#x27;;
+    const nestedCoach &#x3D; event?.coach?.user
+      ? &#x60;${event.coach.user.prenom ?? &#x27;&#x27;} ${event.coach.user.nom ?? &#x27;&#x27;}&#x60;.trim()
+      : &#x27;&#x27;;
+    const coachName &#x3D; this.repairEncoding(
+      event?.coach_name || directCoach || nestedCoach || &#x27;&#x27;,
+    );
+
+    return {
+      ...event,
+      title: this.repairEncoding(event?.title ?? event?.titre ?? &#x27;Seance&#x27;),
+      titre: this.repairEncoding(event?.titre ?? event?.title ?? &#x27;Seance&#x27;),
+      description: this.repairEncoding(event?.description ?? &#x27;&#x27;),
+      room_name: this.repairEncoding(
+        event?.room_name ?? event?.lieu ?? &#x27;A confirmer&#x27;,
+      ),
+      lieu: this.repairEncoding(event?.lieu ?? event?.room_name ?? &#x27;&#x27;),
+      coach_name: coachName || &#x27;Coach non renseigne&#x27;,
+    };
+  }
+
+  /**
+   * Génère la liste des coachs pour le menu de filtrage, basée uniquement sur les séances futures.
+   * * @private
+   * @param {PlanningEvent[]} events Liste des événements.
+   * @returns {PlanningCoachFilter[]} Tableau des filtres.
+   */
+  private buildCoachFilters(events: PlanningEvent[]): PlanningCoachFilter[] {
+    const coaches &#x3D; new Map&lt;string, string&gt;();
+
+    events.forEach((event) &#x3D;&gt; {
+      if (
+        this.selectedType !&#x3D;&#x3D; &#x27;all&#x27; &amp;&amp;
+        event.type_event !&#x3D;&#x3D; this.selectedType
+      ) {
+        return;
+      }
+
+      if (!event.coach_id || !event.coach_name) {
+        return;
+      }
+
+      coaches.set(String(event.coach_id), this.repairEncoding(event.coach_name));
+    });
+
+    const items &#x3D; Array.from(coaches.entries())
+      .sort((left, right) &#x3D;&gt; left[1].localeCompare(right[1], &#x27;fr&#x27;))
+      .map(([id, label]) &#x3D;&gt; ({ id, label }));
+
+    return [{ id: &#x27;all&#x27;, label: &#x27;Tous les coachs&#x27; }, ...items];
+  }
+
+  /**
+   * Génère la liste des jours pour le menu de filtrage chronologique.
+   * * @private
+   * @param {PlanningEvent[]} events Liste des événements.
+   * @returns {PlanningDayFilter[]} Tableau des filtres.
+   */
+  private buildDayFilters(events: PlanningEvent[]): PlanningDayFilter[] {
+    const counts &#x3D; new Map&lt;string, number&gt;();
+
+    events.forEach((event) &#x3D;&gt; {
+      if (!this.matchesBaseFilters(event)) {
+        return;
+      }
+
+      const key &#x3D; this.toDayKey(this.getEventStart(event));
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    });
+
+    const filters &#x3D; Array.from(counts.entries())
+      .sort(([left], [right]) &#x3D;&gt; left.localeCompare(right))
+      .map(([key, count]) &#x3D;&gt; {
+        const date &#x3D; new Date(&#x60;${key}T00:00:00&#x60;);
+        return {
+          key,
+          label: this.formatFullDate(date),
+          shortLabel: this.formatShortDate(date),
+          count,
+        };
+      });
+
+    return [
+      {
+        key: &#x27;all&#x27;,
+        label: &#x27;Toutes les dates&#x27;,
+        shortLabel: &#x27;Tout&#x27;,
+        count: filters.reduce((total, filter) &#x3D;&gt; total + filter.count, 0),
+      },
+      ...filters,
+    ];
+  }
+
+  /**
+   * Groupe les événements par jour consécutif pour l&#x27;affichage de la vue chronologique.
+   * * @private
+   * @param {PlanningEvent[]} events Liste des événements.
+   * @returns {PlanningGroup[]} Groupes d&#x27;événements formatés.
+   */
+  private buildGroupedUpcomingEvents(events: PlanningEvent[]): PlanningGroup[] {
+    const groups &#x3D; new Map&lt;string, PlanningGroup&gt;();
+
+    events.forEach((event) &#x3D;&gt; {
+      const date &#x3D; this.getEventStart(event);
+      const key &#x3D; this.toDayKey(date);
+
+      if (!groups.has(key)) {
+        groups.set(key, {
+          key,
+          label: this.formatFullDate(date),
+          events: [],
+        });
+      }
+
+      groups.get(key)?.events.push(event);
+    });
+
+    return Array.from(groups.values());
+  }
+
+  /**
+   * Transforme la liste des événements en cartes de coach (CoachAvailabilityCard) pour la vue dédiée.
+   * * @private
+   * @param {PlanningEvent[]} events Liste des événements disponibles.
+   * @returns {CoachAvailabilityCard[]} Les cartes formatées pour chaque coach.
+   */
+  private buildCoachAvailabilityCards(events: PlanningEvent[]): CoachAvailabilityCard[] {
+    const groups &#x3D; new Map&lt;string, PlanningEvent[]&gt;();
+
+    events.forEach((event) &#x3D;&gt; {
+      const coachKey &#x3D; String(
+        event.coach_id ?? event.coach_name ?? &#x60;coach-${event.id}&#x60;,
+      );
+
+      if (!groups.has(coachKey)) {
+        groups.set(coachKey, []);
+      }
+
+      groups.get(coachKey)?.push(event);
+    });
+
+    return Array.from(groups.entries())
+      .map(([coachId, coachEvents]) &#x3D;&gt; {
+        const sortedEvents &#x3D; [...coachEvents].sort(
+          (left, right) &#x3D;&gt;
+            this.getEventStart(left).getTime() - this.getEventStart(right).getTime(),
+        );
+        const firstEvent &#x3D; sortedEvents[0];
+        const firstReservable &#x3D;
+          sortedEvents.find(
+            (event) &#x3D;&gt; !this.isSlotUnavailable(event) || this.hasManagedBooking(event),
+          ) ?? firstEvent;
+        const collectiveCount &#x3D; sortedEvents.filter(
+          (event) &#x3D;&gt; event.type_event &#x3D;&#x3D;&#x3D; &#x27;seance_collective&#x27;,
+        ).length;
+
+        return {
+          coachId,
+          coachName: this.repairEncoding(
+            firstEvent?.coach_name ?? &#x27;Coach non renseigné&#x27;,
+          ),
+          location: this.repairEncoding(
+            firstEvent?.room_name ?? firstEvent?.lieu ?? &#x27;Lieu à confirmer&#x27;,
+          ),
+          summary: firstReservable
+            ? &#x60;Prochain créneau ${this.formatFullDate(this.getEventStart(firstReservable))} a ${this.formatTime(
+                this.getEventStart(firstReservable),
+              )}&#x60;
+            : &#x27;Aucun créneau disponible pour le moment&#x27;,
+          totalSlots: sortedEvents.length,
+          collectiveCount,
+          rows: this.buildCoachAvailabilityRows(sortedEvents),
+        };
+      })
+      .sort((left, right) &#x3D;&gt;
+        left.coachName.localeCompare(right.coachName, &#x27;fr&#x27;),
+      );
+  }
+
+  /**
+   * Extrait et catégorise les créneaux d&#x27;un coach par période de la journée.
+   * * @private
+   * @param {PlanningEvent[]} events Créneaux du coach.
+   * @returns {CoachAvailabilityRow[]} Les lignes de créneaux (Matin, Après-midi, Soir).
+   */
+  private buildCoachAvailabilityRows(events: PlanningEvent[]): CoachAvailabilityRow[] {
+    const rows: CoachAvailabilityRow[] &#x3D; [
+      { key: &#x27;morning&#x27;, label: &#x27;Matin&#x27;, slots: [] },
+      { key: &#x27;afternoon&#x27;, label: &#x27;Apres-midi&#x27;, slots: [] },
+      { key: &#x27;evening&#x27;, label: &#x27;Soir&#x27;, slots: [] },
+    ];
+
+    return rows.map((row) &#x3D;&gt; ({
+      ...row,
+      slots: events
+        .filter((event) &#x3D;&gt; this.getDayPeriod(event) &#x3D;&#x3D;&#x3D; row.key)
+        .slice(0, 4),
+    }));
+  }
+
+  /**
+   * Synchronise l&#x27;état de sélection des créneaux dans les cartes coach.
+   * * @description
+   * Lors du changement de filtre, si le créneau sélectionné n&#x27;est plus visible, on supprime la sélection.
+   * * @private
+   */
+  private syncSelectedCoachSlots() {
+    const nextSelection: Record&lt;string, number&gt; &#x3D; {};
+
+    this.coachAvailabilityCards.forEach((coach) &#x3D;&gt; {
+      const selectedId &#x3D; this.selectedSlotIdsByCoach[coach.coachId];
+
+      if (!selectedId) {
+        return;
+      }
+
+      const stillVisible &#x3D; coach.rows.some((row) &#x3D;&gt;
+        row.slots.some((slot) &#x3D;&gt; Number(slot.id) &#x3D;&#x3D;&#x3D; Number(selectedId)),
+      );
+
+      if (stillVisible) {
+        nextSelection[coach.coachId] &#x3D; Number(selectedId);
+      }
+    });
+
+    this.selectedSlotIdsByCoach &#x3D; nextSelection;
+  }
+
+  /**
+   * Détermine la période de la journée pour l&#x27;affichage (Matin, Après-midi, Soir).
+   * * @private
+   * @param {PlanningEvent} event L&#x27;événement évalué.
+   * @returns {&#x27;morning&#x27; | &#x27;afternoon&#x27; | &#x27;evening&#x27;} La clé de la période.
+   */
+  private getDayPeriod(event: PlanningEvent): &#x27;morning&#x27; | &#x27;afternoon&#x27; | &#x27;evening&#x27; {
+    const hour &#x3D; this.getEventStart(event).getHours();
+
+    if (hour &lt; 12) {
+      return &#x27;morning&#x27;;
+    }
+
+    if (hour &lt; 18) {
+      return &#x27;afternoon&#x27;;
+    }
+
+    return &#x27;evening&#x27;;
+  }
+
+  /**
+   * Logique de vérification des droits contractuels (Abonnement valide ou pack non épuisé).
+   * * @private
+   * @returns {boolean} True si le client peut effectuer une réservation.
+   */
+  private computeHasActiveBookingRights() {
+    const now &#x3D; new Date();
+
+    const activeSubscription &#x3D; this.contracts.find((contract) &#x3D;&gt; {
+      const expiresAt &#x3D; contract?.date_expiration
+        ? new Date(contract.date_expiration)
+        : null;
+      return (
+        contract?.statut &#x3D;&#x3D;&#x3D; &#x27;actif&#x27; &amp;&amp;
+        contract?.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;abonnement&#x27; &amp;&amp;
+        (!expiresAt || expiresAt &gt; now)
+      );
+    });
+
+    if (activeSubscription) {
+      return true;
+    }
+
+    return this.contracts.some(
+      (contract) &#x3D;&gt;
+        contract?.statut &#x3D;&#x3D;&#x3D; &#x27;actif&#x27; &amp;&amp;
+        contract?.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27; &amp;&amp;
+        Number(contract?.seances_restantes ?? 0) &gt; 0,
+    );
+  }
+
+  /**
+   * Enregistre localement une réservation (mode optimiste/déconnecté).
+   * * @private
+   * @param {PlanningEvent} event L&#x27;événement à réserver localement.
+   */
+  private reserveLocally(event: PlanningEvent) {
+    if (!this.clientId) {
+      return;
+    }
+
+    const result &#x3D; this.localClientAccessService.addLocalBooking(
+      this.clientId,
+      event,
+    );
+    this.notice &#x3D; result.success
+      ? &#x27;Réservation confirmée. Votre crédit client a été mis à jour localement.&#x27;
+      : result.message;
+    this.reloadEvents();
+    this.cdr.markForCheck();
+  }
+
+  /**
+   * Vérifie si le flux de réservation local (offline/optimiste) doit être utilisé.
+   * * @private
+   * @returns {boolean} True si l&#x27;application doit basculer en mode réservation locale.
+   */
+  private shouldUseLocalBookingFlow() {
+    return !this.hasServerBookingRights() &amp;&amp; this.hasLocalCheckoutCredits();
+  }
+
+  /**
+   * Vérifie si le client a des crédits issus du panier local (achats non synchronisés).
+   * * @private
+   * @returns {boolean} True s&#x27;il reste des crédits localement.
+   */
+  private hasLocalCheckoutCredits() {
+    const now &#x3D; new Date();
+
+    return this.contracts.some((contract) &#x3D;&gt; {
+      if (contract?.source !&#x3D;&#x3D; &#x27;local_checkout&#x27; || contract?.statut !&#x3D;&#x3D; &#x27;actif&#x27;) {
+        return false;
+      }
+
+      if (contract?.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;abonnement&#x27;) {
+        const expiresAt &#x3D; contract?.date_expiration
+          ? new Date(contract.date_expiration)
+          : null;
+        return !expiresAt || expiresAt &gt; now;
+      }
+
+      return Number(contract?.seances_restantes ?? 0) &gt; 0;
+    });
+  }
+
+  /**
+   * Vérifie si le client a des crédits validés par le serveur central (API backend).
+   * * @private
+   * @returns {boolean} True s&#x27;il y a des droits actifs enregistrés sur serveur.
+   */
+  private hasServerBookingRights() {
+    const now &#x3D; new Date();
+
+    return this.contracts.some((contract) &#x3D;&gt; {
+      if (contract?.source &#x3D;&#x3D;&#x3D; &#x27;local_checkout&#x27; || contract?.statut !&#x3D;&#x3D; &#x27;actif&#x27;) {
+        return false;
+      }
+
+      if (contract?.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;abonnement&#x27;) {
+        const expiresAt &#x3D; contract?.date_expiration
+          ? new Date(contract.date_expiration)
+          : null;
+        return !expiresAt || expiresAt &gt; now;
+      }
+
+      if (contract?.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27;) {
+        return Number(contract?.seances_restantes ?? 0) &gt; 0;
+      }
+
+      return false;
+    });
+  }
+
+  // --- Helpers utilitaires pour les dates et l&#x27;utilisateur ---
+
+  /**
+   * Extrait la date de début d&#x27;un événement en garantissant un objet Date.
+   * * @private
+   * @param {PlanningEvent} event L&#x27;événement évalué.
+   * @returns {Date} Objet Date de début.
+   */
+  private getEventStart(event: PlanningEvent) {
+    return new Date(event?.start_date ?? event?.start_time ?? 0);
+  }
+
+  /**
+   * Extrait la date de fin d&#x27;un événement en garantissant un objet Date.
+   * * @private
+   * @param {PlanningEvent} event L&#x27;événement évalué.
+   * @returns {Date} Objet Date de fin.
+   */
+  private getEventEnd(event: PlanningEvent) {
+    return new Date(event?.end_date ?? event?.end_time ?? event?.start_time ?? 0);
+  }
+
+  /**
+   * Transforme un objet Date en clé de groupement chronologique &#x27;YYYY-MM-DD&#x27;.
+   * * @private
+   * @param {Date} date L&#x27;objet date.
+   * @returns {string} La clé chaîne de caractères.
+   */
+  private toDayKey(date: Date) {
+    const year &#x3D; date.getFullYear();
+    const month &#x3D; String(date.getMonth() + 1).padStart(2, &#x27;0&#x27;);
+    const day &#x3D; String(date.getDate()).padStart(2, &#x27;0&#x27;);
+    return &#x60;${year}-${month}-${day}&#x60;;
+  }
+
+  /**
+   * Formate une date en chaîne longue complète (ex: samedi 28 mars).
+   * * @private
+   * @param {Date} date L&#x27;objet date.
+   * @returns {string} Date formatée long en français.
+   */
+  private formatFullDate(date: Date) {
+    return new Intl.DateTimeFormat(&#x27;fr-FR&#x27;, {
+      weekday: &#x27;long&#x27;,
+      day: &#x27;numeric&#x27;,
+      month: &#x27;long&#x27;,
+    }).format(date);
+  }
+
+  /**
+   * Formate une date en chaîne courte (ex: sam. 28 mars).
+   * * @private
+   * @param {Date} date L&#x27;objet date.
+   * @returns {string} Date formatée court en français.
+   */
+  private formatShortDate(date: Date) {
+    return new Intl.DateTimeFormat(&#x27;fr-FR&#x27;, {
+      weekday: &#x27;short&#x27;,
+      day: &#x27;numeric&#x27;,
+      month: &#x27;short&#x27;,
+    }).format(date);
+  }
+
+  /**
+   * Formate l&#x27;heure d&#x27;une date (ex: 14:30).
+   * * @private
+   * @param {Date} date L&#x27;objet date.
+   * @returns {string} Heure formatée en français.
+   */
+  private formatTime(date: Date) {
+    return new Intl.DateTimeFormat(&#x27;fr-FR&#x27;, {
+      hour: &#x27;2-digit&#x27;,
+      minute: &#x27;2-digit&#x27;,
+    }).format(date);
+  }
+
+  /**
+   * Extrait l&#x27;identifiant du client courant à partir du jeton d&#x27;authentification (JWT).
+   * * @private
+   * @returns {number | null} L&#x27;identifiant (numéro) ou null.
+   */
+  private getCurrentUserId() {
+    const token &#x3D; localStorage.getItem(&#x27;access_token&#x27;) || localStorage.getItem(&#x27;token&#x27;);
+
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payload &#x3D; JSON.parse(atob(token.split(&#x27;.&#x27;)[1]));
+      return Number(payload.userId ?? payload.user_id ?? payload.sub ?? payload.id);
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Tente de réparer les problèmes de double encodage UTF-8/URI fréquents avec les API backends.
+   * * @private
+   * @param {unknown} value Chaîne potentiellement mal encodée.
+   * @returns {string} Chaîne correctement décodée.
+   */
+  private repairEncoding(value: unknown) {
+    const raw &#x3D; String(value ?? &#x27;&#x27;).trim();
+    if (!raw) {
+      return &#x27;&#x27;;
+    }
+
+    try {
+      const bytes &#x3D; Uint8Array.from(
+        Array.from(raw).map((char) &#x3D;&gt; char.charCodeAt(0) &amp; 0xff),
+      );
+      const decoded &#x3D; new TextDecoder(&#x27;utf-8&#x27;).decode(bytes);
+      if (!decoded.includes(&#x27;\uFFFD&#x27;) &amp;&amp; decoded !&#x3D;&#x3D; raw) {
+        return decoded;
+      }
+    } catch {
+      // Fallback handled below.
+    }
+
+    try {
+      const decoded &#x3D; decodeURIComponent(escape(raw));
+      if (!decoded.includes(&#x27;\uFFFD&#x27;) &amp;&amp; decoded !&#x3D;&#x3D; raw) {
+        return decoded;
+      }
+    } catch {
+      // Keep raw below.
+    }
+
+    return raw;
+  }
+}</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'PlanningEvent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,149 @@
+<div class="view-container">
+  <header class="main-header">
+    <div class="header-left">
+      <h1>Contrats & Souscriptions</h1>
+      <p>Suivi des engagements et facturation officielle</p>
+    </div>
+    
+    <div class="header-actions">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm" 
+          (input)="onSearch()" 
+          placeholder="Rechercher un adhérent ou une offre...">
+      </div>
+      
+      <button class="btn-primary-gradient" (click)="isCreateModalOpen = true">
+        <span class="icon">✨</span> Nouvelle Vente
+      </button>
+    </div>
+  </header>
+
+  <div class="table-card" *ngIf="!loading">
+    <table class="premium-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Client</th>
+          <th>Offre / Produit</th>
+          <th>Date d'achat</th>
+          <th>Statut</th>
+          <th class="actions-col">Comptabilité</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let contract of filteredContracts" (click)="openDetails(contract)" [class.already-billed]="contract.isInvoiced">
+          <td class="text-muted">#{{ contract.id }}</td>
+          <td>
+            <div class="client-info">
+              <span class="name">{{ contract.clientName }}</span>
+              <span class="sub">ID: {{ contract.client_id }}</span>
+            </div>
+          </td>
+          <td><span class="offer-pill">{{ contract.offerName }}</span></td>
+          <td class="text-date">{{ contract.date_achat | date:'dd MMM yyyy' }}</td>
+          <td>
+            <span [class]="'badge-status ' + contract.statut">{{ contract.statut | uppercase }}</span>
+          </td>
+          <td class="actions-cell" (click)="$event.stopPropagation()">
+            <div class="btn-group">
+              
+              <button class="btn-icon-only view" (click)="openDetails(contract)" title="Consulter le dossier">👁️</button>
+              
+              <span *ngIf="contract.statusLoading" class="text-muted loading-text">Vérification...</span>
+
+              <button 
+                *ngIf="!contract.statusLoading && !contract.isInvoiced" 
+                class="btn-billing-glow" 
+                (click)="triggerBilling($event, contract)">
+                <span class="btn-icon">🧾</span> Facturer
+              </button>
+              
+              <div *ngIf="!contract.statusLoading && contract.isInvoiced" class="facture-badge-done">
+                <span class="check">✔</span> Archivé
+              </div>
+
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isCreateModalOpen">
+  <div class="modal-window shadow-xl">
+    <header class="modal-header">
+      <div class="header-content">
+        <div class="icon-box">💰</div>
+        <h2>Nouvelle Souscription</h2>
+      </div>
+      <button class="btn-close-circle" (click)="isCreateModalOpen = false">&times;</button>
+    </header>
+    <div class="modal-body">
+      <div class="field">
+        <label>Sélectionner le Client bénéficiaire</label>
+        <select [(ngModel)]="newContractPayload.client_id" class="premium-select">
+          <option [ngValue]="null">-- Choisir un adhérent --</option>
+          <option *ngFor="let c of clients" [ngValue]="c.id">{{ c.fullName }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Offre / Produit PulseFit</label>
+        <select [(ngModel)]="newContractPayload.item_id" class="premium-select">
+          <option [ngValue]="null">-- Choisir une offre --</option>
+          <option *ngFor="let o of offers" [ngValue]="o.id">{{ o.label }}</option>
+        </select>
+      </div>
+    </div>
+    <footer class="modal-footer">
+      <button class="btn-ghost" (click)="isCreateModalOpen = false">Annuler</button>
+      <button class="btn-primary-gradient" (click)="createContract()">Enregistrer la vente</button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isDetailModalOpen">
+  <div class="modal-window shadow-xl">
+    
+    <header class="modal-header premium-detail-header">
+      <div class="header-content">
+        <div class="icon-box-detail">📁</div>
+        <div class="title-wrapper">
+          <h2>Dossier d'Abonnement</h2>
+          <span class="badge-id">Contrat n°{{ selectedContract?.id }}</span>
+        </div>
+      </div>
+      <button class="btn-close-circle" (click)="isDetailModalOpen = false">&times;</button>
+    </header>
+
+    <div class="modal-body" *ngIf="selectedContract">
+      <div class="detail-grid">
+        <div class="info-item">
+          <label>Adhérent</label>
+          <p>{{ selectedContract.clientName }}</p>
+          <small class="text-muted">{{ selectedContract.client?.email }}</small>
+        </div>
+        <div class="info-item">
+          <label>Prestation</label>
+          <p>{{ selectedContract.offerName }}</p>
+        </div>
+        <hr class="full-width">
+        <div class="info-item">
+          <label>Séances Consommées</label>
+          <p class="highlight">{{ selectedContract.seances_restantes }} / {{ selectedContract.seances_totales }} restantes</p>
+        </div>
+        <div class="info-item">
+          <label>Date Expiration</label>
+          <p>{{ selectedContract.date_expiration ? (selectedContract.date_expiration | date:'dd/MM/yyyy') : 'Contrat permanent' }}</p>
+        </div>
+      </div>
+    </div>
+    
+    <footer class="modal-footer">
+      <button class="btn-primary-gradient" (click)="isDetailModalOpen = false">Fermer le dossier</button>
+    </footer>
+  </div>
+</div>

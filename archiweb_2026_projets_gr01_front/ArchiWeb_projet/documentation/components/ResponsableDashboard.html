@@ -1,0 +1,1541 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ResponsableDashboard</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant du tableau de bord décisionnel (Dashboard) pour le Responsable de salle.</p>
+<ul>
+<li>@description
+Ce composant implémente une stratégie de <strong>&quot;Pré-chargement en cache&quot;</strong> (Prefetching &amp; Caching).
+Au démarrage, il récupère l&#39;intégralité des coachs puis exécute simultanément les requêtes
+de statistiques pour chaque coach via un <code>forkJoin</code>.</li>
+<li>Les bénéfices de cette architecture sont :</li>
+</ul>
+<ol>
+<li>Une navigation instantanée entre les coachs sans nouvel appel réseau.</li>
+<li>La suppression totale des &quot;Race Conditions&quot;.</li>
+<li>Une expérience utilisateur fluide grâce à des transitions esthétiques contrôlées.</li>
+</ol>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-responsable-dashboard</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                            <code>SafeCharsPipe</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./responsable-dashboard.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./responsable-dashboard.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#coaches" >coaches</a>
+                            </li>
+                            <li>
+                                <a href="#isGlobalLoading" >isGlobalLoading</a>
+                            </li>
+                            <li>
+                                <a href="#isSwitching" >isSwitching</a>
+                            </li>
+                            <li>
+                                <a href="#searchQuery" >searchQuery</a>
+                            </li>
+                            <li>
+                                <a href="#selectedCoachId" >selectedCoachId</a>
+                            </li>
+                            <li>
+                                <a href="#stats" >stats</a>
+                            </li>
+                            <li>
+                                <a href="#statsCache" >statsCache</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#displayStatsFromCache" >displayStatsFromCache</a>
+                            </li>
+                            <li>
+                                <a href="#loadAllData" >loadAllData</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onCoachSelection" >onCoachSelection</a>
+                            </li>
+                            <li>
+                                <a href="#selectCoachFromTable" >selectCoachFromTable</a>
+                            </li>
+                            <li>
+                                <a href="#triggerRefresh" >triggerRefresh</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#filteredCoaches" >filteredCoaches</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(userService: <a href="../injectables/UserService.html" target="_self">UserService</a>, statsService: <a href="../injectables/TrackingStatsService.html" target="_self">TrackingStatsService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>, zone: <a href="https://angular.io/api/core/NgZone" target="_blank">NgZone</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:84</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant ResponsableDashboard.</p>
+<ul>
+<li>@param {UserService} userService Service pour la gestion des utilisateurs.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>userService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour la gestion des utilisateurs.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>statsService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TrackingStatsService.html" target="_self" >TrackingStatsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour la récupération des indicateurs de performance.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour forcer la mise à jour de la vue Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>zone</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/NgZone" target="_blank" >NgZone</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour garantir l&#39;exécution des mises à jour d&#39;état dans la zone Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayStatsFromCache"></a>
+                    <span class="name">
+                        <span ><b>displayStatsFromCache</b></span>
+                        <a href="#displayStatsFromCache"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>displayStatsFromCache()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="180"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:180</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Lit et injecte les données du cache local dans l&#39;objet <code>stats</code> lié à la vue.
+Ne génère aucun appel réseau.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadAllData"></a>
+                    <span class="name">
+                        <span ><b>loadAllData</b></span>
+                        <a href="#loadAllData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadAllData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:117</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fonction principale de &quot;Prefetching&quot; (Pré-chargement).</p>
+<ul>
+<li>@description
+Exécute les étapes suivantes :</li>
+</ul>
+<ol>
+<li>Récupère tous les utilisateurs filtrés par le rôle &quot;Coach&quot; (role_id === 2).</li>
+<li>Crée dynamiquement une file d&#39;attente de requêtes HTTP pour chaque coach.</li>
+<li>Utilise <code>forkJoin</code> pour traiter ces requêtes en parallèle.</li>
+<li>Stocke les résultats formatés dans <code>statsCache</code> pour une consultation ultérieure hors-ligne.</li>
+</ol>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="103"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:103</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialisation du composant : déclenchement du chargement global.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onCoachSelection"></a>
+                    <span class="name">
+                        <span ><b>onCoachSelection</b></span>
+                        <a href="#onCoachSelection"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onCoachSelection(newCoachId: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="209"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:209</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère le changement de sélection de coach via le menu déroulant.</p>
+<ul>
+<li>@param {any} newCoachId Identifiant du nouveau coach sélectionné.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>newCoachId</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du nouveau coach sélectionné.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectCoachFromTable"></a>
+                    <span class="name">
+                        <span ><b>selectCoachFromTable</b></span>
+                        <a href="#selectCoachFromTable"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>selectCoachFromTable(coachId: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="219"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:219</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sélectionne un coach directement depuis le tableau de l&#39;effectif.
+Met à jour le dashboard et remonte la page fluidement vers les indicateurs.</p>
+<ul>
+<li>@param {any} coachId Identifiant du coach choisi dans le tableau.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coachId</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du coach choisi dans le tableau.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="triggerRefresh"></a>
+                    <span class="name">
+                        <span ><b>triggerRefresh</b></span>
+                        <a href="#triggerRefresh"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>triggerRefresh()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="190"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:190</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère la transition esthétique lors du changement de données.
+Simule un court délai de traitement (400ms) pour une meilleure perception utilisateur (UX).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="coaches"></a>
+                    <span class="name">
+                        <span ><b>coaches</b></span>
+                        <a href="#coaches"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste complète de tous les coachs récupérés depuis l&#39;API.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isGlobalLoading"></a>
+                    <span class="name">
+                        <span ><b>isGlobalLoading</b></span>
+                        <a href="#isGlobalLoading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:55</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état pour le chargement massif initial des données.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isSwitching"></a>
+                    <span class="name">
+                        <span ><b>isSwitching</b></span>
+                        <a href="#isSwitching"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="60" class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:60</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état pour l&#39;animation de transition lors du changement de coach.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchQuery"></a>
+                    <span class="name">
+                        <span ><b>searchQuery</b></span>
+                        <a href="#searchQuery"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chaîne de caractères utilisée pour filtrer la liste des coachs dans le tableau de l&#39;effectif.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedCoachId"></a>
+                    <span class="name">
+                        <span ><b>selectedCoachId</b></span>
+                        <a href="#selectedCoachId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:39</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant (ID) du coach actuellement sélectionné et affiché à l&#39;écran.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="stats"></a>
+                    <span class="name">
+                        <span ><b>stats</b></span>
+                        <a href="#stats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    total_turnover: 0,
+    active_clients: 0,
+    occupancy_rate: 0,
+    total_sessions: 0
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:65</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Objet de données statistiques actuellement lié aux cartes KPI de la vue HTML.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="statsCache"></a>
+                    <span class="name">
+                        <span ><b>statsCache</b></span>
+                        <a href="#statsCache"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>literal type</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:50</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Dictionnaire (clé/valeur) stockant les statistiques pré-chargées.
+La clé correspond à l&#39;ID du coach, la valeur contient ses indicateurs clés (KPI).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="filteredCoaches"></a>
+                        <span class="name"><b>filteredCoaches</b><a href="#filteredCoaches"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>filteredCoaches()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="76" class="link-to-prism">src/app/features/responsable/components/responsable-dashboard/responsable-dashboard.ts:76</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Getter dynamique filtrant la liste des coachs du tableau inférieur.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>    <code>any[]</code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef, NgZone } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { forkJoin, of } from &#x27;rxjs&#x27;;
+import { catchError, map } from &#x27;rxjs/operators&#x27;;
+
+import { UserService } from &#x27;../../../../core/services/RequetesServices/user.service&#x27;;
+import { TrackingStatsService } from &#x27;../../../../core/services/RequetesServices/tracking-stats.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../../core/pipe/safe-chars.pipe&#x27;;
+
+/**
+ * Composant du tableau de bord décisionnel (Dashboard) pour le Responsable de salle.
+ * * @description
+ * Ce composant implémente une stratégie de **&quot;Pré-chargement en cache&quot;** (Prefetching &amp; Caching).
+ * Au démarrage, il récupère l&#x27;intégralité des coachs puis exécute simultanément les requêtes
+ * de statistiques pour chaque coach via un &#x60;forkJoin&#x60;. 
+ * * Les bénéfices de cette architecture sont :
+ * 1. Une navigation instantanée entre les coachs sans nouvel appel réseau.
+ * 2. La suppression totale des &quot;Race Conditions&quot;.
+ * 3. Une expérience utilisateur fluide grâce à des transitions esthétiques contrôlées.
+ */
+@Component({
+  selector: &#x27;app-responsable-dashboard&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, SafeCharsPipe],
+  templateUrl: &#x27;./responsable-dashboard.html&#x27;,
+  styleUrl: &#x27;./responsable-dashboard.scss&#x27;
+})
+export class ResponsableDashboard implements OnInit {
+  
+  /** * Liste complète de tous les coachs récupérés depuis l&#x27;API.
+   * @type {any[]} 
+   */
+  coaches: any[] &#x3D; [];
+
+  /** * Identifiant (ID) du coach actuellement sélectionné et affiché à l&#x27;écran.
+   * @type {number | null} 
+   */
+  selectedCoachId: number | null &#x3D; null;
+
+  /** * Chaîne de caractères utilisée pour filtrer la liste des coachs dans le tableau de l&#x27;effectif.
+   * @type {string} 
+   */
+  searchQuery: string &#x3D; &#x27;&#x27;;
+
+  /** * Dictionnaire (clé/valeur) stockant les statistiques pré-chargées.
+   * La clé correspond à l&#x27;ID du coach, la valeur contient ses indicateurs clés (KPI).
+   * @type {{ [coachId: number]: any }} 
+   */
+  statsCache: { [coachId: number]: any } &#x3D; {};
+
+  /** * Indicateur d&#x27;état pour le chargement massif initial des données.
+   * @type {boolean} 
+   */
+  isGlobalLoading: boolean &#x3D; true; 
+
+  /** * Indicateur d&#x27;état pour l&#x27;animation de transition lors du changement de coach.
+   * @type {boolean} 
+   */
+  isSwitching: boolean &#x3D; false; 
+
+  /** * Objet de données statistiques actuellement lié aux cartes KPI de la vue HTML.
+   * @type {{ total_turnover: number, active_clients: number, occupancy_rate: number, total_sessions: number }} 
+   */
+  stats &#x3D; {
+    total_turnover: 0,
+    active_clients: 0,
+    occupancy_rate: 0,
+    total_sessions: 0
+  };
+
+  /**
+   * Getter dynamique filtrant la liste des coachs du tableau inférieur.
+   * @returns {any[]} La liste des coachs filtrée selon le nom, le prénom ou l&#x27;email.
+   */
+  get filteredCoaches(): any[] {
+    if (!this.searchQuery) return this.coaches;
+    const term &#x3D; this.searchQuery.toLowerCase().trim();
+    return this.coaches.filter(c &#x3D;&gt; 
+      (c.prenom &amp;&amp; c.prenom.toLowerCase().includes(term)) ||
+      (c.nom &amp;&amp; c.nom.toLowerCase().includes(term)) ||
+      (c.email &amp;&amp; c.email.toLowerCase().includes(term))
+    );
+  }
+
+  /**
+   * Constructeur du composant ResponsableDashboard.
+   * * @param {UserService} userService Service pour la gestion des utilisateurs.
+   * @param {TrackingStatsService} statsService Service pour la récupération des indicateurs de performance.
+   * @param {ChangeDetectorRef} cdr Service pour forcer la mise à jour de la vue Angular.
+   * @param {NgZone} zone Service pour garantir l&#x27;exécution des mises à jour d&#x27;état dans la zone Angular.
+   */
+  constructor(
+    private userService: UserService,
+    private statsService: TrackingStatsService,
+    private cdr: ChangeDetectorRef,
+    private zone: NgZone 
+  ) {}
+
+  /**
+   * Initialisation du composant : déclenchement du chargement global.
+   */
+  ngOnInit(): void {
+    this.loadAllData();
+  }
+
+  /**
+   * Fonction principale de &quot;Prefetching&quot; (Pré-chargement).
+   * * @description
+   * Exécute les étapes suivantes :
+   * 1. Récupère tous les utilisateurs filtrés par le rôle &quot;Coach&quot; (role_id &#x3D;&#x3D;&#x3D; 2).
+   * 2. Crée dynamiquement une file d&#x27;attente de requêtes HTTP pour chaque coach.
+   * 3. Utilise &#x60;forkJoin&#x60; pour traiter ces requêtes en parallèle.
+   * 4. Stocke les résultats formatés dans &#x60;statsCache&#x60; pour une consultation ultérieure hors-ligne.
+   * @returns {void}
+   */
+  loadAllData(): void {
+    this.isGlobalLoading &#x3D; true;
+
+    this.userService.getAllUsers().subscribe({
+      next: (users) &#x3D;&gt; {
+        const loadedCoaches &#x3D; users
+          .filter(u &#x3D;&gt; u.role_id &#x3D;&#x3D;&#x3D; 2)
+          .sort((a, b) &#x3D;&gt; (a.nom || &#x27;&#x27;).localeCompare(b.nom || &#x27;&#x27;));
+
+        if (loadedCoaches.length &#x3D;&#x3D;&#x3D; 0) {
+          this.zone.run(() &#x3D;&gt; {
+            this.coaches &#x3D; [];
+            this.isGlobalLoading &#x3D; false;
+            this.cdr.detectChanges();
+          });
+          return;
+        }
+
+        // Préparation de la file de requêtes statistiques
+        const statsRequests &#x3D; loadedCoaches.map(coach &#x3D;&gt; 
+          this.statsService.getStatsForSpecificCoach(coach.id).pipe(
+            catchError(() &#x3D;&gt; of({ total_turnover: 0, active_clients: 0, occupancy_rate: 0, total_sessions: 0 })),
+            map(data &#x3D;&gt; ({ coachId: coach.id, data }))
+          )
+        );
+
+        // Exécution parallèle massive
+        forkJoin(statsRequests).subscribe(results &#x3D;&gt; {
+          this.zone.run(() &#x3D;&gt; {
+            results.forEach(res &#x3D;&gt; {
+              this.statsCache[res.coachId] &#x3D; {
+                total_turnover: Number(res.data.total_turnover) || 0,
+                active_clients: Number(res.data.active_clients) || 0,
+                occupancy_rate: Number(res.data.occupancy_rate) || 0,
+                total_sessions: Number(res.data.total_sessions) || 0
+              };
+            });
+
+            // Mise à jour atomique de l&#x27;état
+            this.coaches &#x3D; loadedCoaches; 
+            this.selectedCoachId &#x3D; this.coaches[0].id;
+            this.displayStatsFromCache();
+            
+            this.isGlobalLoading &#x3D; false;
+            this.cdr.detectChanges();
+          });
+        });
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&quot;Erreur critique lors du chargement des coachs&quot;, err);
+        this.zone.run(() &#x3D;&gt; {
+          this.isGlobalLoading &#x3D; false;
+          this.cdr.detectChanges();
+        });
+      }
+    });
+  }
+
+  /**
+   * Lit et injecte les données du cache local dans l&#x27;objet &#x60;stats&#x60; lié à la vue.
+   * Ne génère aucun appel réseau.
+   * @private
+   */
+  displayStatsFromCache(): void {
+    if (this.selectedCoachId &amp;&amp; this.statsCache[this.selectedCoachId]) {
+      this.stats &#x3D; { ...this.statsCache[this.selectedCoachId] };
+    }
+  }
+
+  /**
+   * Gère la transition esthétique lors du changement de données.
+   * Simule un court délai de traitement (400ms) pour une meilleure perception utilisateur (UX).
+   */
+  triggerRefresh(): void {
+    this.isSwitching &#x3D; true;
+    
+    // Remise à zéro visuelle pour l&#x27;effet de transition
+    this.stats &#x3D; { total_turnover: 0, active_clients: 0, occupancy_rate: 0, total_sessions: 0 };
+    
+    setTimeout(() &#x3D;&gt; {
+      this.zone.run(() &#x3D;&gt; {
+        this.displayStatsFromCache();
+        this.isSwitching &#x3D; false;
+        this.cdr.detectChanges();
+      });
+    }, 400);
+  }
+
+  /**
+   * Gère le changement de sélection de coach via le menu déroulant.
+   * * @param {any} newCoachId Identifiant du nouveau coach sélectionné.
+   */
+  onCoachSelection(newCoachId: any): void {
+    this.selectedCoachId &#x3D; Number(newCoachId);
+    this.triggerRefresh();
+  }
+
+  /**
+   * Sélectionne un coach directement depuis le tableau de l&#x27;effectif.
+   * Met à jour le dashboard et remonte la page fluidement vers les indicateurs.
+   * * @param {any} coachId Identifiant du coach choisi dans le tableau.
+   */
+  selectCoachFromTable(coachId: any): void {
+    this.selectedCoachId &#x3D; Number(coachId);
+    this.triggerRefresh();
+    window.scrollTo({ top: 0, behavior: &#x27;smooth&#x27; });
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;global-overlay&quot; *ngIf&#x3D;&quot;isGlobalLoading&quot; style&#x3D;&quot;z-index: 10000; background: white;&quot;&gt;
+  &lt;div class&#x3D;&quot;spinner-premium&quot;&gt;&lt;/div&gt;
+  &lt;p&gt;Analyse de la base de données en cours...&lt;/p&gt;
+  &lt;span style&#x3D;&quot;color: #64748b; font-size: 0.9rem;&quot;&gt;Mise en cache des statistiques...&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;powerbi-container&quot; [class.app-blocked]&#x3D;&quot;isSwitching&quot; *ngIf&#x3D;&quot;!isGlobalLoading&quot;&gt;
+  
+  &lt;div class&#x3D;&quot;global-overlay&quot; *ngIf&#x3D;&quot;isSwitching&quot;&gt;
+    &lt;div class&#x3D;&quot;spinner-premium&quot;&gt;&lt;/div&gt;
+    &lt;p&gt;Extraction des données...&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;filter-ribbon shadow-sm&quot;&gt;
+    &lt;div class&#x3D;&quot;filter-group&quot;&gt;
+      &lt;label&gt;Analyse des performances pour le coach :&lt;/label&gt;
+      &lt;select class&#x3D;&quot;pbi-select&quot; [ngModel]&#x3D;&quot;selectedCoachId&quot; (ngModelChange)&#x3D;&quot;onCoachSelection($event)&quot;&gt;
+        &lt;option *ngFor&#x3D;&quot;let c of coaches&quot; [ngValue]&#x3D;&quot;c.id&quot;&gt;{{ c.prenom | safeChars }} {{ c.nom | safeChars }}&lt;/option&gt;
+      &lt;/select&gt;
+    &lt;/div&gt;
+    &lt;button class&#x3D;&quot;btn-refresh&quot; (click)&#x3D;&quot;loadAllData()&quot;&gt;Actualiser la base 🔄&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;kpi-grid&quot; [class.faded]&#x3D;&quot;isSwitching&quot;&gt;
+    
+    &lt;div class&#x3D;&quot;kpi-card highlight-blue&quot;&gt;
+      &lt;div class&#x3D;&quot;kpi-header&quot;&gt;
+        &lt;span class&#x3D;&quot;title&quot;&gt;Chiffre d&#x27;Affaires Généré (HT)&lt;/span&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;💶&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;kpi-value&quot;&gt;{{ stats.total_turnover | currency:&#x27;EUR&#x27;:&#x27;symbol&#x27;:&#x27;1.2-2&#x27; }}&lt;/div&gt;
+      &lt;div class&#x3D;&quot;kpi-trend neutral&quot;&gt;Cumul global facturé&lt;/div&gt; 
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;kpi-card highlight-purple&quot;&gt;
+      &lt;div class&#x3D;&quot;kpi-header&quot;&gt;
+        &lt;span class&#x3D;&quot;title&quot;&gt;Volume Clients Actifs&lt;/span&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;👥&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;kpi-value&quot;&gt;{{ stats.active_clients }}&lt;/div&gt;
+      &lt;div class&#x3D;&quot;kpi-trend neutral&quot;&gt;Contrats en cours de validité&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;kpi-card highlight-green&quot;&gt;
+      &lt;div class&#x3D;&quot;kpi-header&quot;&gt;
+        &lt;span class&#x3D;&quot;title&quot;&gt;Taux de Remplissage&lt;/span&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;📈&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;kpi-value&quot;&gt;{{ stats.occupancy_rate }}%&lt;/div&gt;
+      &lt;div class&#x3D;&quot;pbi-progress-bg mt-2&quot;&gt;
+        &lt;div class&#x3D;&quot;pbi-progress-fill&quot; [style.width.%]&#x3D;&quot;stats.occupancy_rate&quot; [ngClass]&#x3D;&quot;{&#x27;bg-warning&#x27;: stats.occupancy_rate &lt; 70, &#x27;bg-success&#x27;: stats.occupancy_rate &gt;&#x3D; 70}&quot;&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;kpi-card highlight-orange&quot;&gt;
+      &lt;div class&#x3D;&quot;kpi-header&quot;&gt;
+        &lt;span class&#x3D;&quot;title&quot;&gt;Séances Dispensées&lt;/span&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;📅&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;kpi-value&quot;&gt;{{ stats.total_sessions }}&lt;/div&gt;
+      &lt;div class&#x3D;&quot;kpi-trend neutral&quot;&gt;Séances planifiées et réalisées&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;table-container shadow-sm mt-4&quot;&gt;
+    &lt;div class&#x3D;&quot;table-header&quot;&gt;
+      &lt;h3&gt;Effectif des Coachs&lt;/h3&gt;
+      &lt;span class&#x3D;&quot;badge-count&quot;&gt;{{ filteredCoaches.length }} membres actifs&lt;/span&gt;
+    &lt;/div&gt;
+    
+    &lt;div class&#x3D;&quot;search-toolbar&quot;&gt;
+      &lt;div class&#x3D;&quot;search-input-wrapper&quot;&gt;
+        &lt;span class&#x3D;&quot;search-icon&quot;&gt;🔍&lt;/span&gt;
+        &lt;input type&#x3D;&quot;text&quot; 
+               class&#x3D;&quot;corporate-search-input&quot; 
+               placeholder&#x3D;&quot;Rechercher un coach par nom, prénom ou email...&quot; 
+               [(ngModel)]&#x3D;&quot;searchQuery&quot;&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;div class&#x3D;&quot;table-responsive&quot;&gt;
+      &lt;table class&#x3D;&quot;corporate-table&quot;&gt;
+        &lt;thead&gt;
+          &lt;tr&gt;
+            &lt;th&gt;ID Base&lt;/th&gt;
+            &lt;th&gt;Identité du Coach&lt;/th&gt;
+            &lt;th&gt;Email de Contact&lt;/th&gt;
+            &lt;th&gt;Statut SQL&lt;/th&gt;
+            &lt;th&gt;Action&lt;/th&gt;
+          &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;tr *ngFor&#x3D;&quot;let coach of filteredCoaches&quot; [class.row-selected]&#x3D;&quot;coach.id &#x3D;&#x3D;&#x3D; selectedCoachId&quot;&gt;
+            &lt;td class&#x3D;&quot;text-muted&quot;&gt;#{{ coach.id }}&lt;/td&gt;
+            &lt;td class&#x3D;&quot;fw-bold&quot;&gt;{{ coach.prenom | safeChars }} {{ coach.nom | safeChars }}&lt;/td&gt;
+            &lt;td&gt;{{ coach.email }}&lt;/td&gt;
+            &lt;td&gt;&lt;span class&#x3D;&quot;status-badge active&quot;&gt;Actif (Rôle 2)&lt;/span&gt;&lt;/td&gt;
+            &lt;td&gt;
+              &lt;button class&#x3D;&quot;btn-action&quot; (click)&#x3D;&quot;selectCoachFromTable(coach.id)&quot; [disabled]&#x3D;&quot;coach.id &#x3D;&#x3D;&#x3D; selectedCoachId&quot;&gt;
+                {{ coach.id &#x3D;&#x3D;&#x3D; selectedCoachId ? &#x27;Actuellement affiché&#x27; : &#x27;📊 Analyser les KPIs&#x27; }}
+              &lt;/button&gt;
+            &lt;/td&gt;
+          &lt;/tr&gt;
+          
+          &lt;tr *ngIf&#x3D;&quot;filteredCoaches.length &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+            &lt;td colspan&#x3D;&quot;5&quot; class&#x3D;&quot;empty-state&quot;&gt;
+              Aucun coach trouvé pour &quot;{{ searchQuery }}&quot;.
+            &lt;/td&gt;
+          &lt;/tr&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="global-overlay" *ngIf="isGlobalLoading" style="z-index: 10000; background: white;">  <div class="spinner-premium"></div>  <p>Analyse de la base de données en cours...</p>  <span style="color: #64748b; font-size: 0.9rem;">Mise en cache des statistiques...</span></div><div class="powerbi-container" [class.app-blocked]="isSwitching" *ngIf="!isGlobalLoading">    <div class="global-overlay" *ngIf="isSwitching">    <div class="spinner-premium"></div>    <p>Extraction des données...</p>  </div>  <div class="filter-ribbon shadow-sm">    <div class="filter-group">      <label>Analyse des performances pour le coach :</label>      <select class="pbi-select" [ngModel]="selectedCoachId" (ngModelChange)="onCoachSelection($event)">        <option *ngFor="let c of coaches" [ngValue]="c.id">{{ c.prenom | safeChars }} {{ c.nom | safeChars }}</option>      </select>    </div>    <button class="btn-refresh" (click)="loadAllData()">Actualiser la base 🔄</button>  </div>  <div class="kpi-grid" [class.faded]="isSwitching">        <div class="kpi-card highlight-blue">      <div class="kpi-header">        <span class="title">Chiffre d\'Affaires Généré (HT)</span>        <span class="icon">💶</span>      </div>      <div class="kpi-value">{{ stats.total_turnover | currency:\'EUR\':\'symbol\':\'1.2-2\' }}</div>      <div class="kpi-trend neutral">Cumul global facturé</div>     </div>    <div class="kpi-card highlight-purple">      <div class="kpi-header">        <span class="title">Volume Clients Actifs</span>        <span class="icon">👥</span>      </div>      <div class="kpi-value">{{ stats.active_clients }}</div>      <div class="kpi-trend neutral">Contrats en cours de validité</div>    </div>    <div class="kpi-card highlight-green">      <div class="kpi-header">        <span class="title">Taux de Remplissage</span>        <span class="icon">📈</span>      </div>      <div class="kpi-value">{{ stats.occupancy_rate }}%</div>      <div class="pbi-progress-bg mt-2">        <div class="pbi-progress-fill" [style.width.%]="stats.occupancy_rate" [ngClass]="{\'bg-warning\': stats.occupancy_rate < 70, \'bg-success\': stats.occupancy_rate >= 70}"></div>      </div>    </div>    <div class="kpi-card highlight-orange">      <div class="kpi-header">        <span class="title">Séances Dispensées</span>        <span class="icon">📅</span>      </div>      <div class="kpi-value">{{ stats.total_sessions }}</div>      <div class="kpi-trend neutral">Séances planifiées et réalisées</div>    </div>  </div>  <div class="table-container shadow-sm mt-4">    <div class="table-header">      <h3>Effectif des Coachs</h3>      <span class="badge-count">{{ filteredCoaches.length }} membres actifs</span>    </div>        <div class="search-toolbar">      <div class="search-input-wrapper">        <span class="search-icon">🔍</span>        <input type="text"                class="corporate-search-input"                placeholder="Rechercher un coach par nom, prénom ou email..."                [(ngModel)]="searchQuery">      </div>    </div>        <div class="table-responsive">      <table class="corporate-table">        <thead>          <tr>            <th>ID Base</th>            <th>Identité du Coach</th>            <th>Email de Contact</th>            <th>Statut SQL</th>            <th>Action</th>          </tr>        </thead>        <tbody>          <tr *ngFor="let coach of filteredCoaches" [class.row-selected]="coach.id === selectedCoachId">            <td class="text-muted">#{{ coach.id }}</td>            <td class="fw-bold">{{ coach.prenom | safeChars }} {{ coach.nom | safeChars }}</td>            <td>{{ coach.email }}</td>            <td><span class="status-badge active">Actif (Rôle 2)</span></td>            <td>              <button class="btn-action" (click)="selectCoachFromTable(coach.id)" [disabled]="coach.id === selectedCoachId">                {{ coach.id === selectedCoachId ? \'Actuellement affiché\' : \'📊 Analyser les KPIs\' }}              </button>            </td>          </tr>                    <tr *ngIf="filteredCoaches.length === 0">            <td colspan="5" class="empty-state">              Aucun coach trouvé pour "{{ searchQuery }}".            </td>          </tr>        </tbody>      </table>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ResponsableDashboard'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ResponsableDashboard.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

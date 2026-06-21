@@ -1,0 +1,2065 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ResponsableCoachList</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de gestion de l&#39;équipe pour le Responsable de salle.</p>
+<ul>
+<li>@description
+Permet au responsable de superviser son effectif de coachs.
+Fonctionnalités incluses :</li>
+</ul>
+<ul>
+<li>Visualisation de l&#39;équipe et filtrage dynamique.</li>
+<li>Recrutement de nouveaux coachs avec génération sécurisée de mot de passe.</li>
+<li>Gestion des affectations multi-salles (Affiliation).</li>
+<li>Suppression en cascade des collaborateurs (Licenciement).</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-responsable-coach-list</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                            <code>SafeCharsPipe</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./responsable-coach-list.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./responsable-coach-list.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#currentCoach" >currentCoach</a>
+                            </li>
+                            <li>
+                                <a href="#displayPassword" >displayPassword</a>
+                            </li>
+                            <li>
+                                <a href="#editingCoachId" >editingCoachId</a>
+                            </li>
+                            <li>
+                                <a href="#isDecrypting" >isDecrypting</a>
+                            </li>
+                            <li>
+                                <a href="#isModalOpen" >isModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#mySalles" >mySalles</a>
+                            </li>
+                            <li>
+                                <a href="#originalSallesIds" >originalSallesIds</a>
+                            </li>
+                            <li>
+                                <a href="#searchQuery" >searchQuery</a>
+                            </li>
+                            <li>
+                                <a href="#showPassword" >showPassword</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#systemGeneratedPassword" >systemGeneratedPassword</a>
+                            </li>
+                            <li>
+                                <a href="#team" >team</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#deleteCoach" >deleteCoach</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#generateRandomPassword" >generateRandomPassword</a>
+                            </li>
+                            <li>
+                                <a href="#loadInitialData" >loadInitialData</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#openCreateModal" >openCreateModal</a>
+                            </li>
+                            <li>
+                                <a href="#openEditModal" >openEditModal</a>
+                            </li>
+                            <li>
+                                <a href="#saveCoach" >saveCoach</a>
+                            </li>
+                            <li>
+                                <a href="#togglePasswordVisibility" >togglePasswordVisibility</a>
+                            </li>
+                            <li>
+                                <a href="#toggleSalle" >toggleSalle</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#filteredTeam" >filteredTeam</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(salleService: <a href="../injectables/SalleService.html" target="_self">SalleService</a>, userService: <a href="../injectables/UserService.html" target="_self">UserService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="94" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:94</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant ResponsableCoachList.</p>
+<ul>
+<li>@param {SalleService} salleService Service pour la gestion des structures et affiliations.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>salleService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SalleService.html" target="_self" >SalleService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour la gestion des structures et affiliations.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour la gestion des comptes utilisateurs.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour forcer la détection des changements (animations).</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteCoach"></a>
+                    <span class="name">
+                        <span ><b>deleteCoach</b></span>
+                        <a href="#deleteCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteCoach(coachId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="334"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:334</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Procède au retrait définitif d&#39;un collaborateur (Hard Delete).
+Affiche un avertissement concernant les suppressions en cascade (offres, séances, contrats).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coachId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant de l&#39;utilisateur à supprimer.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="generateRandomPassword"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>generateRandomPassword</b></span>
+                        <a href="#generateRandomPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>generateRandomPassword(length: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="157"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:157</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>🔒 Générateur de mot de passe sécurisé.
+Garantit la présence d&#39;au moins une majuscule, une minuscule, un chiffre et un caractère spécial.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>length</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>12</code>
+                                            </td>
+
+                                            <td>
+                                                    <p>Longueur souhaitée du mot de passe (défaut 12).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le mot de passe généré.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadInitialData"></a>
+                    <span class="name">
+                        <span ><b>loadInitialData</b></span>
+                        <a href="#loadInitialData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadInitialData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge les données initiales de l&#39;équipe et des structures via les services métier.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="111"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:111</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialisation du composant : chargement de l&#39;équipe et des salles.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openCreateModal"></a>
+                    <span class="name">
+                        <span ><b>openCreateModal</b></span>
+                        <a href="#openCreateModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openCreateModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="182"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:182</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Prépare et ouvre la modale en mode &quot;Recrutement&quot; (Création).
+Génère un nouveau mot de passe système.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openEditModal"></a>
+                    <span class="name">
+                        <span ><b>openEditModal</b></span>
+                        <a href="#openEditModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openEditModal(coach: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="201"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:201</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Prépare et ouvre la modale en mode &quot;Modification&quot;.
+Clone les affectations actuelles pour permettre une annulation ou une mise à jour différentielle.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coach</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Les données du coach à modifier.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveCoach"></a>
+                    <span class="name">
+                        <span ><b>saveCoach</b></span>
+                        <a href="#saveCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveCoach()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="270"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:270</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Soumet les données au serveur.
+En mode édition : met à jour le profil et synchronise les affiliations (Ajout/Retrait).
+En mode création : crée le compte avec le mot de passe généré et définit la salle principale.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="togglePasswordVisibility"></a>
+                    <span class="name">
+                        <span ><b>togglePasswordVisibility</b></span>
+                        <a href="#togglePasswordVisibility"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>togglePasswordVisibility()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="218"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:218</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère l&#39;animation de décryptage visuel du mot de passe.
+Utilise un intervalle pour afficher des caractères aléatoires avant de révéler le mot de passe réel.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleSalle"></a>
+                    <span class="name">
+                        <span ><b>toggleSalle</b></span>
+                        <a href="#toggleSalle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleSalle(salleId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="256"
+                                    class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:256</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ajoute ou retire une salle de la liste des affectations temporaires du coach.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>salleId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;identifiant de la structure.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentCoach"></a>
+                    <span class="name">
+                        <span ><b>currentCoach</b></span>
+                        <a href="#currentCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    prenom: &#x27;&#x27;,
+    nom: &#x27;&#x27;,
+    email: &#x27;&#x27;,
+    salle_id: null,
+    assignedSallesIds: []
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:66</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données lié au formulaire pour le coach sélectionné ou en création.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayPassword"></a>
+                    <span class="name">
+                        <span ><b>displayPassword</b></span>
+                        <a href="#displayPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;••••••••••••&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="84" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:84</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Chaîne de caractères affichée dans l&#39;interface (masquée par défaut).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editingCoachId"></a>
+                    <span class="name">
+                        <span ><b>editingCoachId</b></span>
+                        <a href="#editingCoachId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="56" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:56</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant du coach en cours de modification. Vaut <code>null</code> en mode création.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isDecrypting"></a>
+                    <span class="name">
+                        <span ><b>isDecrypting</b></span>
+                        <a href="#isDecrypting"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="94" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:94</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Verrou d&#39;animation pendant la séquence de décryptage &quot;Matrix&quot;.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isModalOpen</b></span>
+                        <a href="#isModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:46</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle l&#39;affichage de la modale de création/édition.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état de chargement global du composant.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mySalles"></a>
+                    <span class="name">
+                        <span ><b>mySalles</b></span>
+                        <a href="#mySalles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:36</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des salles sous la responsabilité de l&#39;utilisateur connecté.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="originalSallesIds"></a>
+                    <span class="name">
+                        <span ><b>originalSallesIds</b></span>
+                        <a href="#originalSallesIds"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="61" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:61</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Copie des identifiants des salles affectées au coach avant modification (pour calcul différentiel).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchQuery"></a>
+                    <span class="name">
+                        <span ><b>searchQuery</b></span>
+                        <a href="#searchQuery"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:51</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Terme de recherche saisi par l&#39;utilisateur pour filtrer l&#39;équipe.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showPassword"></a>
+                    <span class="name">
+                        <span ><b>showPassword</b></span>
+                        <a href="#showPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="89" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:89</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>État de visibilité du mot de passe en clair.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="systemGeneratedPassword"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>systemGeneratedPassword</b></span>
+                        <a href="#systemGeneratedPassword"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="79" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:79</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Mot de passe réel généré aléatoirement par le système pour les nouveaux comptes.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="team"></a>
+                    <span class="name">
+                        <span ><b>team</b></span>
+                        <a href="#team"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:31</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste complète des coachs de l&#39;équipe récupérée depuis le serveur.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="filteredTeam"></a>
+                        <span class="name"><b>filteredTeam</b><a href="#filteredTeam"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>filteredTeam()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="142" class="link-to-prism">src/app/features/responsable/components/responsable-coach-list/responsable-coach-list.ts:142</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Getter dynamique filtrant l&#39;équipe en fonction de la saisie utilisateur.
+Recherche par nom, prénom ou email.</p>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>    <code>any[]</code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { forkJoin } from &#x27;rxjs&#x27;;
+import { SalleService } from &#x27;../../../../core/services/RequetesServices/salle.service&#x27;;
+import { UserService } from &#x27;../../../../core/services/RequetesServices/user.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../../core/pipe/safe-chars.pipe&#x27;;
+
+/**
+ * Composant de gestion de l&#x27;équipe pour le Responsable de salle.
+ * * @description
+ * Permet au responsable de superviser son effectif de coachs. 
+ * Fonctionnalités incluses :
+ * - Visualisation de l&#x27;équipe et filtrage dynamique.
+ * - Recrutement de nouveaux coachs avec génération sécurisée de mot de passe.
+ * - Gestion des affectations multi-salles (Affiliation).
+ * - Suppression en cascade des collaborateurs (Licenciement).
+ */
+@Component({
+  selector: &#x27;app-responsable-coach-list&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, SafeCharsPipe],
+  templateUrl: &#x27;./responsable-coach-list.html&#x27;,
+  styleUrl: &#x27;./responsable-coach-list.scss&#x27;
+})
+export class ResponsableCoachList implements OnInit {
+  
+  /** * Liste complète des coachs de l&#x27;équipe récupérée depuis le serveur.
+   * @type {any[]} 
+   */
+  team: any[] &#x3D; [];
+
+  /** * Liste des salles sous la responsabilité de l&#x27;utilisateur connecté.
+   * @type {any[]} 
+   */
+  mySalles: any[] &#x3D; [];
+
+  /** * Indicateur d&#x27;état de chargement global du composant.
+   * @type {boolean} 
+   */
+  loading: boolean &#x3D; true;
+
+  /** * Contrôle l&#x27;affichage de la modale de création/édition.
+   * @type {boolean} 
+   */
+  isModalOpen: boolean &#x3D; false;
+
+  /** * Terme de recherche saisi par l&#x27;utilisateur pour filtrer l&#x27;équipe.
+   * @type {string} 
+   */
+  searchQuery: string &#x3D; &#x27;&#x27;;
+
+  /** * Identifiant du coach en cours de modification. Vaut &#x60;null&#x60; en mode création.
+   * @type {number | null} 
+   */
+  editingCoachId: number | null &#x3D; null;
+
+  /** * Copie des identifiants des salles affectées au coach avant modification (pour calcul différentiel).
+   * @type {number[]} 
+   */
+  originalSallesIds: number[] &#x3D; []; 
+
+  /** * Modèle de données lié au formulaire pour le coach sélectionné ou en création.
+   * @type {any} 
+   */
+  currentCoach: any &#x3D; {
+    prenom: &#x27;&#x27;,
+    nom: &#x27;&#x27;,
+    email: &#x27;&#x27;,
+    salle_id: null,
+    assignedSallesIds: []
+  };
+
+  /** --- VARIABLES DE SÉCURITÉ ET CRYPTOGRAPHIE VISUELLE --- */
+  
+  /** * Mot de passe réel généré aléatoirement par le système pour les nouveaux comptes.
+   * @private
+   */
+  private systemGeneratedPassword &#x3D; &#x27;&#x27;;
+  
+  /** * Chaîne de caractères affichée dans l&#x27;interface (masquée par défaut).
+   * @type {string} 
+   */
+  displayPassword: string &#x3D; &#x27;••••••••••••&#x27;;
+
+  /** * État de visibilité du mot de passe en clair.
+   * @type {boolean} 
+   */
+  showPassword: boolean &#x3D; false;
+
+  /** * Verrou d&#x27;animation pendant la séquence de décryptage &quot;Matrix&quot;.
+   * @type {boolean} 
+   */
+  isDecrypting: boolean &#x3D; false;
+
+  /**
+   * Constructeur du composant ResponsableCoachList.
+   * * @param {SalleService} salleService Service pour la gestion des structures et affiliations.
+   * @param {UserService} userService Service pour la gestion des comptes utilisateurs.
+   * @param {ChangeDetectorRef} cdr Service pour forcer la détection des changements (animations).
+   */
+  constructor(
+    private salleService: SalleService,
+    private userService: UserService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  /**
+   * Initialisation du composant : chargement de l&#x27;équipe et des salles.
+   */
+  ngOnInit(): void {
+    this.loadInitialData();
+  }
+
+  /**
+   * Charge les données initiales de l&#x27;équipe et des structures via les services métier.
+   */
+  loadInitialData(): void {
+    this.loading &#x3D; true;
+    this.salleService.getMyTeam().subscribe({
+      next: (coaches) &#x3D;&gt; {
+        this.team &#x3D; coaches;
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&quot;Erreur d&#x27;extraction de l&#x27;équipe&quot;, err);
+        this.loading &#x3D; false;
+      }
+    });
+
+    this.salleService.getSalles().subscribe(salles &#x3D;&gt; {
+      this.mySalles &#x3D; salles;
+    });
+  }
+
+  /**
+   * Getter dynamique filtrant l&#x27;équipe en fonction de la saisie utilisateur.
+   * Recherche par nom, prénom ou email.
+   * @returns {any[]} Liste filtrée des coachs.
+   */
+  get filteredTeam(): any[] {
+    return this.team.filter(c &#x3D;&gt; 
+      c.prenom.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+      c.nom.toLowerCase().includes(this.searchQuery.toLowerCase()) ||
+      c.email.toLowerCase().includes(this.searchQuery.toLowerCase())
+    );
+  }
+
+  /**
+   * 🔒 Générateur de mot de passe sécurisé.
+   * Garantit la présence d&#x27;au moins une majuscule, une minuscule, un chiffre et un caractère spécial.
+   * * @private
+   * @param {number} length Longueur souhaitée du mot de passe (défaut 12).
+   * @returns {string} Le mot de passe généré.
+   */
+  private generateRandomPassword(length: number &#x3D; 12): string {
+    const uppers &#x3D; &#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZ&#x27;;
+    const lowers &#x3D; &#x27;abcdefghijklmnopqrstuvwxyz&#x27;;
+    const numbers &#x3D; &#x27;0123456789&#x27;;
+    const specials &#x3D; &#x27;!@#$%&amp;*?&#x27;;
+    
+    const allChars &#x3D; uppers + lowers + numbers + specials;
+    let password &#x3D; &#x27;&#x27;;
+    
+    password +&#x3D; uppers[Math.floor(Math.random() * uppers.length)];
+    password +&#x3D; lowers[Math.floor(Math.random() * lowers.length)];
+    password +&#x3D; numbers[Math.floor(Math.random() * numbers.length)];
+    password +&#x3D; specials[Math.floor(Math.random() * specials.length)];
+    
+    for (let i &#x3D; password.length; i &lt; length; i++) {
+      password +&#x3D; allChars[Math.floor(Math.random() * allChars.length)];
+    }
+    
+    return password.split(&#x27;&#x27;).sort(() &#x3D;&gt; 0.5 - Math.random()).join(&#x27;&#x27;);
+  }
+
+  /**
+   * Prépare et ouvre la modale en mode &quot;Recrutement&quot; (Création).
+   * Génère un nouveau mot de passe système.
+   */
+  openCreateModal(): void {
+    this.editingCoachId &#x3D; null;
+    this.systemGeneratedPassword &#x3D; this.generateRandomPassword(14);
+    this.showPassword &#x3D; false;
+    this.isDecrypting &#x3D; false;
+    this.displayPassword &#x3D; &#x27;••••••••••••••&#x27;;
+
+    this.currentCoach &#x3D; { 
+      prenom: &#x27;&#x27;, nom: &#x27;&#x27;, email: &#x27;&#x27;, 
+      salle_id: null, assignedSallesIds: [] 
+    };
+    this.isModalOpen &#x3D; true;
+  }
+
+  /**
+   * Prépare et ouvre la modale en mode &quot;Modification&quot;.
+   * Clone les affectations actuelles pour permettre une annulation ou une mise à jour différentielle.
+   * @param {any} coach Les données du coach à modifier.
+   */
+  openEditModal(coach: any): void {
+    this.editingCoachId &#x3D; coach.id;
+    this.originalSallesIds &#x3D; coach.salles ? coach.salles.map((s: any) &#x3D;&gt; s.id) : [];
+    
+    this.currentCoach &#x3D; { 
+      prenom: coach.prenom, 
+      nom: coach.nom, 
+      email: coach.email,
+      assignedSallesIds: [...this.originalSallesIds]
+    };
+    this.isModalOpen &#x3D; true;
+  }
+
+  /**
+   * Gère l&#x27;animation de décryptage visuel du mot de passe.
+   * Utilise un intervalle pour afficher des caractères aléatoires avant de révéler le mot de passe réel.
+   */
+  togglePasswordVisibility(): void {
+    if (this.isDecrypting) return;
+
+    if (this.showPassword) {
+      this.showPassword &#x3D; false;
+      this.displayPassword &#x3D; &#x27;••••••••••••••&#x27;;
+    } else {
+      this.showPassword &#x3D; true;
+      this.isDecrypting &#x3D; true;
+      
+      const characters &#x3D; &#x27;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%&amp;*?&#x27;;
+      let iterations &#x3D; 0;
+      const maxIterations &#x3D; 20;
+      const targetPassword &#x3D; this.systemGeneratedPassword;
+
+      const interval &#x3D; setInterval(() &#x3D;&gt; {
+        this.displayPassword &#x3D; targetPassword.split(&#x27;&#x27;).map((char, index) &#x3D;&gt; {
+          if (index &lt; iterations / 1.5) return targetPassword[index];
+          return characters[Math.floor(Math.random() * characters.length)];
+        }).join(&#x27;&#x27;);
+
+        iterations++;
+        this.cdr.detectChanges();
+
+        if (iterations &gt;&#x3D; maxIterations) {
+          clearInterval(interval);
+          this.displayPassword &#x3D; targetPassword;
+          this.isDecrypting &#x3D; false;
+          this.cdr.detectChanges();
+        }
+      }, 40);
+    }
+  }
+
+  /**
+   * Ajoute ou retire une salle de la liste des affectations temporaires du coach.
+   * @param {number} salleId L&#x27;identifiant de la structure.
+   */
+  toggleSalle(salleId: number): void {
+    const index &#x3D; this.currentCoach.assignedSallesIds.indexOf(salleId);
+    if (index &gt; -1) {
+      this.currentCoach.assignedSallesIds.splice(index, 1);
+    } else {
+      this.currentCoach.assignedSallesIds.push(salleId);
+    }
+  }
+
+  /**
+   * Soumet les données au serveur.
+   * En mode édition : met à jour le profil et synchronise les affiliations (Ajout/Retrait).
+   * En mode création : crée le compte avec le mot de passe généré et définit la salle principale.
+   */
+  saveCoach(): void {
+    if (!this.currentCoach.prenom || !this.currentCoach.nom || !this.currentCoach.email) {
+      alert(&quot;Veuillez remplir les informations obligatoires (Nom, Prénom, Email).&quot;);
+      return;
+    }
+
+    if (this.editingCoachId) {
+      const payload &#x3D; { prenom: this.currentCoach.prenom, nom: this.currentCoach.nom, email: this.currentCoach.email };
+
+      this.userService.updateUser(this.editingCoachId, payload).subscribe({
+        next: () &#x3D;&gt; {
+          const toAdd &#x3D; this.currentCoach.assignedSallesIds.filter((id: number) &#x3D;&gt; !this.originalSallesIds.includes(id));
+          const toRemove &#x3D; this.originalSallesIds.filter((id: number) &#x3D;&gt; !this.currentCoach.assignedSallesIds.includes(id));
+
+          const affiliationReqs: any[] &#x3D; [];
+          toAdd.forEach((sId: number) &#x3D;&gt; affiliationReqs.push(this.salleService.addCoachToSalle(sId, this.editingCoachId!)));
+          toRemove.forEach((sId: number) &#x3D;&gt; affiliationReqs.push(this.salleService.removeCoachFromSalle(sId, this.editingCoachId!)));
+
+          if (affiliationReqs.length &gt; 0) {
+            forkJoin(affiliationReqs).subscribe({
+              next: () &#x3D;&gt; {
+                alert(&quot;Profil et affectations mis à jour ! ✨&quot;);
+                this.isModalOpen &#x3D; false;
+                this.loadInitialData();
+              }
+            });
+          } else {
+            alert(&quot;Profil mis à jour ! ✨&quot;);
+            this.isModalOpen &#x3D; false;
+            this.loadInitialData();
+          }
+        },
+        error: (err) &#x3D;&gt; alert(&quot;Erreur lors de la modification : &quot; + (err.error?.message || &quot;Erreur réseau&quot;))
+      });
+
+    } else {
+      if (!this.currentCoach.salle_id) {
+        alert(&quot;Une affectation initiale à une salle est obligatoire.&quot;);
+        return;
+      }
+
+      const { salle_id, assignedSallesIds, ...userData } &#x3D; this.currentCoach;
+      const userPayload &#x3D; { ...userData, password: this.systemGeneratedPassword, role_id: 2 };
+
+      this.userService.createUser(userPayload).subscribe({
+        next: (user) &#x3D;&gt; {
+          this.salleService.addCoachToSalle(salle_id, user.id).subscribe({
+            next: () &#x3D;&gt; {
+              alert(&quot;Collaborateur recruté et affecté avec succès ! ✨&quot;);
+              this.isModalOpen &#x3D; false;
+              this.loadInitialData();
+            }
+          });
+        },
+        error: (err) &#x3D;&gt; alert(&quot;Erreur lors de la création : &quot; + (err.error?.message || &quot;Données invalides&quot;))
+      });
+    }
+  }
+
+  /**
+   * Procède au retrait définitif d&#x27;un collaborateur (Hard Delete).
+   * Affiche un avertissement concernant les suppressions en cascade (offres, séances, contrats).
+   * @param {number} coachId Identifiant de l&#x27;utilisateur à supprimer.
+   */
+  deleteCoach(coachId: number): void {
+    if (confirm(&quot;⚠️ AVERTISSEMENT ⚠️\n\nVoulez-vous vraiment supprimer définitivement ce coach ?\nCette action entraînera la suppression en cascade de toutes ses offres, ses contrats clients liés, et ses séances.\n\nCette action est IRRÉVERSIBLE.&quot;)) {
+      
+      this.userService.deleteUser(coachId).subscribe({
+        next: () &#x3D;&gt; {
+          alert(&quot;Le coach a été retiré des effectifs avec succès.&quot;);
+          this.loadInitialData(); 
+        },
+        error: (err) &#x3D;&gt; {
+          console.error(&quot;Erreur de suppression :&quot;, err);
+          alert(&quot;Une erreur est survenue lors de la suppression. Veuillez réessayer.&quot;);
+        }
+      });
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;master-page-container&quot;&gt;
+  &lt;header class&#x3D;&quot;page-header&quot;&gt;
+    &lt;div class&#x3D;&quot;header-content&quot;&gt;
+      &lt;h1&gt;🛡️ Gestion de l&#x27;Effectif&lt;/h1&gt;
+      &lt;p class&#x3D;&quot;subtitle&quot;&gt;Supervisez vos coachs, modifiez leurs profils et optimisez le staffing.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class&#x3D;&quot;btn-primary-action&quot; (click)&#x3D;&quot;openCreateModal()&quot;&gt;
+      &lt;span class&#x3D;&quot;icon&quot;&gt;+&lt;/span&gt; Recruter un collaborateur
+    &lt;/button&gt;
+  &lt;/header&gt;
+
+  &lt;div class&#x3D;&quot;search-toolbar shadow-sm&quot; *ngIf&#x3D;&quot;!loading&quot;&gt;
+    &lt;div class&#x3D;&quot;search-input-wrapper&quot;&gt;
+      &lt;span class&#x3D;&quot;search-icon&quot;&gt;🔍&lt;/span&gt;
+      &lt;input type&#x3D;&quot;text&quot; 
+             class&#x3D;&quot;corporate-search-input&quot; 
+             [(ngModel)]&#x3D;&quot;searchQuery&quot; 
+             placeholder&#x3D;&quot;Rechercher un coach par nom, prénom ou email...&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;team-count&quot;&gt;
+      &lt;strong&gt;{{ filteredTeam.length }}&lt;/strong&gt; coach(s) affiché(s)
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;loading-container&quot; *ngIf&#x3D;&quot;loading&quot;&gt;
+    &lt;div class&#x3D;&quot;spinner&quot;&gt;&lt;/div&gt;
+    &lt;p&gt;Extraction des effectifs en cours...&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;salle-grid-container&quot; *ngIf&#x3D;&quot;!loading&quot;&gt;
+    &lt;div class&#x3D;&quot;salle-card-modern&quot; *ngFor&#x3D;&quot;let coach of filteredTeam&quot;&gt;
+      
+      &lt;div class&#x3D;&quot;status-badge active&quot;&gt;Actif&lt;/div&gt;
+      
+      &lt;div class&#x3D;&quot;card-body&quot;&gt;
+        &lt;div class&#x3D;&quot;visual-header&quot;&gt;
+          &lt;div class&#x3D;&quot;icon-box-gradient&quot;&gt;👤&lt;/div&gt;
+          &lt;div class&#x3D;&quot;title-group&quot;&gt;
+            &lt;h3&gt;{{ coach.prenom | safeChars }} {{ coach.nom | safeChars | uppercase }}&lt;/h3&gt;
+            &lt;span class&#x3D;&quot;city-tag&quot;&gt;{{ coach.email }}&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;details-section&quot;&gt;
+          &lt;label class&#x3D;&quot;label-small&quot;&gt;Structures d&#x27;affectation :&lt;/label&gt;
+          &lt;div class&#x3D;&quot;chips-container&quot;&gt;
+            &lt;span class&#x3D;&quot;chip&quot; *ngFor&#x3D;&quot;let s of coach.salles&quot;&gt;📍 {{ s.nom }}&lt;/span&gt;
+            &lt;span class&#x3D;&quot;chip missing&quot; *ngIf&#x3D;&quot;!coach.salles?.length&quot;&gt;⚠️ Aucune salle&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;footer class&#x3D;&quot;card-footer&quot; style&#x3D;&quot;justify-content: flex-end;&quot;&gt;
+        &lt;div class&#x3D;&quot;action-buttons&quot;&gt;
+          &lt;button class&#x3D;&quot;btn-manage-ghost&quot; (click)&#x3D;&quot;openEditModal(coach)&quot; title&#x3D;&quot;Modifier le profil et les affectations&quot;&gt;
+            ✏️ Modifier
+          &lt;/button&gt;
+          &lt;button class&#x3D;&quot;btn-status-off&quot; (click)&#x3D;&quot;deleteCoach(coach.id)&quot; title&#x3D;&quot;Désactiver et retirer ce coach&quot;&gt;
+            🗑️ Supprimer
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/footer&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-backdrop&quot; *ngIf&#x3D;&quot;isModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window-modern animated-modal&quot;&gt;
+    &lt;header class&#x3D;&quot;modal-header&quot;&gt;
+      &lt;div class&#x3D;&quot;header-title&quot;&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;{{ editingCoachId ? &#x27;✏️&#x27; : &#x27;✨&#x27; }}&lt;/span&gt;
+        &lt;h2&gt;{{ editingCoachId ? &#x27;Profil &amp; Affectations&#x27; : &#x27;Fiche de Recrutement&#x27; }}&lt;/h2&gt;
+      &lt;/div&gt; 
+      &lt;button class&#x3D;&quot;btn-close-icon&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;✕&lt;/button&gt;
+    &lt;/header&gt;
+
+    &lt;div class&#x3D;&quot;modal-body-scrollable&quot;&gt;
+      
+      &lt;div class&#x3D;&quot;form-grid-row&quot;&gt;
+        &lt;div class&#x3D;&quot;form-section&quot;&gt;
+          &lt;label&gt;Prénom &lt;span class&#x3D;&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;input-modern&quot; [(ngModel)]&#x3D;&quot;currentCoach.prenom&quot; placeholder&#x3D;&quot;Jean&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;form-section&quot;&gt;
+          &lt;label&gt;Nom &lt;span class&#x3D;&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;input-modern&quot; [(ngModel)]&#x3D;&quot;currentCoach.nom&quot; placeholder&#x3D;&quot;Dupont&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-section&quot;&gt;
+        &lt;label&gt;Email Professionnel &lt;span class&#x3D;&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input type&#x3D;&quot;email&quot; class&#x3D;&quot;input-modern&quot; [(ngModel)]&#x3D;&quot;currentCoach.email&quot; placeholder&#x3D;&quot;j.dupont@pulsefit.fr&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-section crypto-section&quot; *ngIf&#x3D;&quot;!editingCoachId&quot;&gt;
+        &lt;label&gt;Clé d&#x27;authentification système &lt;span class&#x3D;&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+        
+        &lt;div class&#x3D;&quot;crypto-terminal&quot; [class.is-decrypting]&#x3D;&quot;isDecrypting&quot; [class.is-decrypted]&#x3D;&quot;showPassword &amp;&amp; !isDecrypting&quot;&gt;
+          &lt;div class&#x3D;&quot;crypto-display&quot;&gt;{{ displayPassword }}&lt;/div&gt;
+          &lt;button class&#x3D;&quot;btn-crypto-toggle&quot; (click)&#x3D;&quot;togglePasswordVisibility()&quot; [disabled]&#x3D;&quot;isDecrypting&quot;&gt;
+            {{ showPassword ? &#x27;Masquer la clé&#x27; : &#x27;Décrypter 🔓&#x27; }}
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p class&#x3D;&quot;hint crypto-hint&quot;&gt;Cette clé est auto-générée et cryptée par le système. Vous ne pouvez pas la modifier. Décryptez-la visuellement pour la transmettre au coach lors de son onboarding.&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-section highlight-section&quot; *ngIf&#x3D;&quot;!editingCoachId&quot;&gt;
+        &lt;label&gt;Affectation Initiale &lt;span class&#x3D;&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;select class&#x3D;&quot;select-modern&quot; [(ngModel)]&#x3D;&quot;currentCoach.salle_id&quot;&gt;
+          &lt;option [ngValue]&#x3D;&quot;null&quot;&gt;-- Choisir une salle --&lt;/option&gt;
+          &lt;option *ngFor&#x3D;&quot;let s of mySalles&quot; [ngValue]&#x3D;&quot;s.id&quot;&gt;🏢 {{ s.nom }} ({{ s.ville }})&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-section highlight-section&quot; *ngIf&#x3D;&quot;editingCoachId&quot;&gt;
+        &lt;label&gt;Gérer les affectations&lt;/label&gt;
+        &lt;div class&#x3D;&quot;salle-toggle-grid&quot;&gt;
+          &lt;div class&#x3D;&quot;salle-toggle-item&quot; 
+               *ngFor&#x3D;&quot;let s of mySalles&quot; 
+               [class.selected]&#x3D;&quot;currentCoach.assignedSallesIds.includes(s.id)&quot;
+               (click)&#x3D;&quot;toggleSalle(s.id)&quot;&gt;
+            &lt;div class&#x3D;&quot;checkbox-custom&quot;&gt;&lt;/div&gt;
+            &lt;span class&#x3D;&quot;salle-name&quot;&gt;🏢 {{ s.nom }}&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;p class&#x3D;&quot;hint&quot;&gt;Cliquez sur une structure pour y affecter ou en retirer le coach.&lt;/p&gt;
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+    &lt;footer class&#x3D;&quot;modal-footer-modern&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-ghost&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;Annuler&lt;/button&gt;
+      &lt;button class&#x3D;&quot;btn-primary-action&quot; (click)&#x3D;&quot;saveCoach()&quot;&gt;
+        {{ editingCoachId ? &#x27;Mettre à jour&#x27; : &#x27;Confirmer le recrutement&#x27; }}
+      &lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="master-page-container">  <header class="page-header">    <div class="header-content">      <h1>🛡️ Gestion de l\'Effectif</h1>      <p class="subtitle">Supervisez vos coachs, modifiez leurs profils et optimisez le staffing.</p>    </div>    <button class="btn-primary-action" (click)="openCreateModal()">      <span class="icon">+</span> Recruter un collaborateur    </button>  </header>  <div class="search-toolbar shadow-sm" *ngIf="!loading">    <div class="search-input-wrapper">      <span class="search-icon">🔍</span>      <input type="text"              class="corporate-search-input"              [(ngModel)]="searchQuery"              placeholder="Rechercher un coach par nom, prénom ou email...">    </div>    <div class="team-count">      <strong>{{ filteredTeam.length }}</strong> coach(s) affiché(s)    </div>  </div>  <div class="loading-container" *ngIf="loading">    <div class="spinner"></div>    <p>Extraction des effectifs en cours...</p>  </div>  <div class="salle-grid-container" *ngIf="!loading">    <div class="salle-card-modern" *ngFor="let coach of filteredTeam">            <div class="status-badge active">Actif</div>            <div class="card-body">        <div class="visual-header">          <div class="icon-box-gradient">👤</div>          <div class="title-group">            <h3>{{ coach.prenom | safeChars }} {{ coach.nom | safeChars | uppercase }}</h3>            <span class="city-tag">{{ coach.email }}</span>          </div>        </div>        <div class="details-section">          <label class="label-small">Structures d\'affectation :</label>          <div class="chips-container">            <span class="chip" *ngFor="let s of coach.salles">📍 {{ s.nom }}</span>            <span class="chip missing" *ngIf="!coach.salles?.length">⚠️ Aucune salle</span>          </div>        </div>      </div>      <footer class="card-footer" style="justify-content: flex-end;">        <div class="action-buttons">          <button class="btn-manage-ghost" (click)="openEditModal(coach)" title="Modifier le profil et les affectations">            ✏️ Modifier          </button>          <button class="btn-status-off" (click)="deleteCoach(coach.id)" title="Désactiver et retirer ce coach">            🗑️ Supprimer          </button>        </div>      </footer>    </div>  </div></div><div class="modal-backdrop" *ngIf="isModalOpen">  <div class="modal-window-modern animated-modal">    <header class="modal-header">      <div class="header-title">        <span class="icon">{{ editingCoachId ? \'✏️\' : \'✨\' }}</span>        <h2>{{ editingCoachId ? \'Profil & Affectations\' : \'Fiche de Recrutement\' }}</h2>      </div>       <button class="btn-close-icon" (click)="isModalOpen = false">✕</button>    </header>    <div class="modal-body-scrollable">            <div class="form-grid-row">        <div class="form-section">          <label>Prénom <span class="required">*</span></label>          <input type="text" class="input-modern" [(ngModel)]="currentCoach.prenom" placeholder="Jean">        </div>        <div class="form-section">          <label>Nom <span class="required">*</span></label>          <input type="text" class="input-modern" [(ngModel)]="currentCoach.nom" placeholder="Dupont">        </div>      </div>      <div class="form-section">        <label>Email Professionnel <span class="required">*</span></label>        <input type="email" class="input-modern" [(ngModel)]="currentCoach.email" placeholder="j.dupont@pulsefit.fr">      </div>      <div class="form-section crypto-section" *ngIf="!editingCoachId">        <label>Clé d\'authentification système <span class="required">*</span></label>                <div class="crypto-terminal" [class.is-decrypting]="isDecrypting" [class.is-decrypted]="showPassword && !isDecrypting">          <div class="crypto-display">{{ displayPassword }}</div>          <button class="btn-crypto-toggle" (click)="togglePasswordVisibility()" [disabled]="isDecrypting">            {{ showPassword ? \'Masquer la clé\' : \'Décrypter 🔓\' }}          </button>        </div>        <p class="hint crypto-hint">Cette clé est auto-générée et cryptée par le système. Vous ne pouvez pas la modifier. Décryptez-la visuellement pour la transmettre au coach lors de son onboarding.</p>      </div>      <div class="form-section highlight-section" *ngIf="!editingCoachId">        <label>Affectation Initiale <span class="required">*</span></label>        <select class="select-modern" [(ngModel)]="currentCoach.salle_id">          <option [ngValue]="null">-- Choisir une salle --</option>          <option *ngFor="let s of mySalles" [ngValue]="s.id">🏢 {{ s.nom }} ({{ s.ville }})</option>        </select>      </div>      <div class="form-section highlight-section" *ngIf="editingCoachId">        <label>Gérer les affectations</label>        <div class="salle-toggle-grid">          <div class="salle-toggle-item"                *ngFor="let s of mySalles"                [class.selected]="currentCoach.assignedSallesIds.includes(s.id)"               (click)="toggleSalle(s.id)">            <div class="checkbox-custom"></div>            <span class="salle-name">🏢 {{ s.nom }}</span>          </div>        </div>        <p class="hint">Cliquez sur une structure pour y affecter ou en retirer le coach.</p>      </div>    </div>    <footer class="modal-footer-modern">      <button class="btn-ghost" (click)="isModalOpen = false">Annuler</button>      <button class="btn-primary-action" (click)="saveCoach()">        {{ editingCoachId ? \'Mettre à jour\' : \'Confirmer le recrutement\' }}      </button>    </footer>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ResponsableCoachList'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ResponsableCoachList.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

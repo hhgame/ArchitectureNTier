@@ -1,0 +1,27 @@
+<div class="admin-wrapper">
+  <aside class="admin-sidebar">
+    <div class="brand">PulseFit <span>ADMIN</span></div>
+    
+    <nav>
+      <a routerLink="/admin/dashboard" routerLinkActive="active">📊 Vue Globale</a>
+      <a routerLink="/admin/users" routerLinkActive="active">👥 Utilisateurs</a>
+      <a routerLink="/admin/clients" routerLinkActive="active">👨🏻‍💼 Clients</a>
+      <a routerLink="/admin/tags" routerLinkActive="active">🏷️ Tags</a>
+      <a routerLink="/admin/offers" routerLinkActive="active">🛍️ Catalogue Offres</a>
+      <a routerLink="/admin/events" routerLinkActive="active">🗓️ Planning Master</a>
+      <a routerLink="/admin/salles" routerLinkActive="active">🏢 Salles</a>
+      <a routerLink="/admin/contracts" routerLinkActive="active">📝 Contracts</a>
+      <a routerLink="/admin/billing" routerLinkActive="active">🧾 Facturation</a>
+      <a routerLink="/admin/exercises" routerLinkActive="active">💪 Exercices</a>
+      <a routerLink="/admin/programmes" routerLinkActive="active">🏋️‍♂️ Programmes</a>
+    </nav>
+
+    <button class="logout-btn" (click)="logout()">
+      Déconnexion
+    </button>
+  </aside>
+
+  <main class="admin-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

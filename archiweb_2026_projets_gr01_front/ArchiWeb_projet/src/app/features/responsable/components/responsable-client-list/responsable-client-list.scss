@@ -1,0 +1,153 @@
+@import '../../style.scss';
+
+/* Identité et Badges */
+
+.client-identity {
+  display: flex; align-items: center; gap: 15px;
+}
+
+.avatar {
+  display: flex; justify-content: center; align-items: center; width: 42px; height: 42px; border-radius: 50%; font-size: 0.95rem; font-weight: 800; color: $primary-color; background: #e0e7ff;
+}
+
+.name {
+  display: block; font-size: 1rem; font-weight: 700; color: $text-dark;
+}
+
+.id {
+  font-size: 0.75rem; font-weight: 600; color: #94a3b8;
+}
+
+.contact-info {
+  display: block; font-size: 0.85rem; font-weight: 500; color: #475569;
+}
+
+.salle-tag,
+.coach-tag,
+.unassigned-tag {
+  display: inline-block; width: max-content; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+}
+
+.salle-tag {
+  border: 1px solid #c7d2fe; color: #3730a3; background: #e0e7ff;
+}
+
+.coach-tag {
+  border: 1px solid #bbf7d0; color: #166534; background: #dcfce7;
+}
+
+.unassigned-tag {
+  border: 1px solid #fecaca; color: #991b1b; background: #fee2e2;
+}
+
+/* Modale Spécifique */
+
+.sub-heading {
+  margin: 0 0 15px 0; font-size: 1rem; font-weight: 700; color: $text-dark;
+}
+
+.info-banner {
+  padding: 15px; border: 1px solid #bfdbfe; border-radius: 12px; margin-bottom: 25px; background: #eff6ff;
+
+  p {
+    margin: 0; font-size: 0.85rem; font-weight: 600; color: #1e3a8a;
+  }
+}
+
+/* Finances & Accordéon */
+
+.finance-card {
+  padding: 15px; border: 1px solid $border-color; border-radius: 12px; margin-bottom: 15px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+
+  .card-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+
+    .status-badge {
+      padding: 4px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; color: $text-muted; background: #f1f5f9;
+
+      &.active {
+        color: #166534; background: #dcfce7;
+      }
+    }
+
+    .date {
+      font-size: 0.8rem; color: #94a3b8;
+    }
+  }
+
+  .contract-ref {
+    margin: 0 0 15px 0; font-weight: 700; color: $text-dark;
+  }
+
+  .billing-action {
+    display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px dashed $border-color;
+
+    .warning-text {
+      font-size: 0.8rem; font-weight: 700; color: #ea580c;
+    }
+
+    .success-text {
+      font-size: 0.8rem; font-weight: 700; color: #16a34a;
+    }
+
+    .btn-generate-invoice {
+      padding: 6px 12px; border: 1px solid #fde68a; border-radius: 8px; font-size: 0.8rem; font-weight: 700; color: #b45309; background: #fef3c7; cursor: pointer;
+
+      &:hover {
+        background: #fde68a;
+      }
+    }
+  }
+}
+
+.btn-link-small {
+  padding: 0; border: none; font-size: 0.8rem; font-weight: 700; text-decoration: underline; color: $primary-color; background: none; transition: 0.2s; cursor: pointer;
+
+  &:hover {
+    color: $primary-hover;
+  }
+}
+
+.contract-details {
+  padding: 15px; border: 1px solid $border-color; border-radius: 8px; margin-top: 15px; font-size: 0.85rem; background: $bg-color; animation: slideUp 0.2s ease-out;
+
+  .detail-row {
+    display: flex; justify-content: space-between; margin-bottom: 8px; color: $text-dark;
+
+    span {
+      color: $text-muted;
+    }
+  }
+
+  .detail-divider {
+    border: none; border-top: 1px dashed #cbd5e1; margin: 12px 0;
+  }
+
+  .text-success {
+    font-weight: 800; color: #16a34a;
+  }
+
+  .text-warning {
+    font-weight: 800; color: #ea580c;
+  }
+}
+
+.invoice-item {
+  display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border: 1px solid $border-color; border-radius: 10px; margin-bottom: 10px; background: white;
+
+  .inv-ref {
+    font-size: 0.9rem; font-weight: 600; color: $text-dark;
+  }
+
+  .inv-amount {
+    font-weight: 800; color: $primary-color;
+  }
+}
+
+.empty-state {
+  padding: 10px; font-size: 0.85rem; font-style: italic; text-align: center; color: #94a3b8;
+}
+
+.loading-spinner-small {
+  padding: 20px; font-size: 0.85rem; font-weight: 600; text-align: center; color: $primary-color;
+}

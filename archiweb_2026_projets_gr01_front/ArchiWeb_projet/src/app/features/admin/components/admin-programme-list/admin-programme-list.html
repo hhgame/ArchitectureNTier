@@ -1,0 +1,135 @@
+<div class="view-container">
+  <header class="main-header">
+    <div class="header-left">
+      <h1>Catalogue des Programmes</h1>
+      <p>Gérez les parcours d'entraînement et leur composition</p>
+    </div>
+    
+    <div class="header-actions">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm" 
+          (input)="onSearch()" 
+          placeholder="Rechercher un titre...">
+      </div>
+      
+      <button class="btn-primary-gradient" (click)="openModal()">
+        <span class="icon">🚀</span> Nouveau Programme
+      </button>
+    </div>
+  </header>
+
+  <div class="table-card" *ngIf="!loading">
+    <table class="premium-table">
+      <thead>
+        <tr>
+          <th>Titre du programme</th>
+          <th>Description</th>
+          <th>Visibilité</th>
+          <th>Composition</th>
+          <th class="actions-col text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of filteredProgrammes">
+          <td>
+            <div class="main-info">
+              <span class="name">{{ p.titre | safeChars }}</span>
+              <span class="sub">ID: {{ p.id }}</span>
+            </div>
+          </td>
+          <td class="text-truncate">{{ p.description || 'Aucune description' }}</td>
+          <td>
+            <span class="badge-category" [ngClass]="{'public': p.is_public}">
+              {{ p.is_public ? 'Public' : 'Privé' }}
+            </span>
+          </td>
+          <td>
+            <span class="text-muted">{{ p.programme_exercices?.length || 0 }} exercice(s)</span>
+          </td>
+          <td class="actions-cell text-right" (click)="$event.stopPropagation()">
+            <div class="btn-group justify-end">
+              <button class="btn-icon-only edit" (click)="openModal(p)" title="Modifier">✏️</button>
+              <button class="btn-icon-only delete" (click)="deleteProgramme($event, p.id)" title="Supprimer">🗑️</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filteredProgrammes.length === 0">
+          <td colspan="5" class="empty-state text-center">Aucun programme trouvé dans la bibliothèque.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal-window shadow-xl wide-modal">
+    <header class="modal-header premium-detail-header">
+      <div class="header-content">
+        <div class="icon-box-detail">📝</div>
+        <div class="title-wrapper">
+          <h2>{{ currentProgramme.id ? 'Modifier le programme' : 'Ajouter un programme' }}</h2>
+          <span class="badge-id" *ngIf="currentProgramme.id">ID #{{ currentProgramme.id }}</span>
+        </div>
+      </div>
+      <button class="btn-close-circle" (click)="isModalOpen = false">&times;</button>
+    </header>
+    
+    <div class="modal-body scrollable-content">
+      <div class="form-grid">
+        <div class="field full-width">
+          <label>Titre du programme *</label>
+          <input type="text" [(ngModel)]="currentProgramme.titre" placeholder="Ex: Full Body Débutant" class="premium-input">
+        </div>
+        
+        <div class="field full-width">
+          <label>Visibilité</label>
+          <select [(ngModel)]="currentProgramme.is_public" class="premium-input">
+            <option [ngValue]="true">Public (Visible par tous les membres)</option>
+            <option [ngValue]="false">Privé (Usage interne coach)</option>
+          </select>
+        </div>
+
+        <div class="field full-width">
+          <label>Description détaillée</label>
+          <textarea [(ngModel)]="currentProgramme.description" rows="3" placeholder="Explications et consignes générales..." class="premium-input"></textarea>
+        </div>
+      </div>
+
+      <div class="builder-header">
+        <h3>Composition du parcours</h3>
+        <button class="btn-add-line" (click)="addExerciseToDraft()">+ Ajouter un exercice</button>
+      </div>
+
+      <div class="exercise-builder-container">
+        <div class="builder-row header">
+          <span>Exercice</span>
+          <span>Séries</span>
+          <span>Reps</span>
+          <span>Ordre</span>
+          <span></span>
+        </div>
+        <div class="builder-row" *ngFor="let item of currentProgramme.exercices; let i = index">
+          <select [(ngModel)]="item.exercice_id" class="premium-input">
+            <option [ngValue]="null">-- Sélectionner --</option>
+            <option *ngFor="let ex of allExercises" [ngValue]="ex.id">{{ ex.nom }}</option>
+          </select>
+          <input type="number" [(ngModel)]="item.series" placeholder="Séries" class="premium-input">
+          <input type="text" [(ngModel)]="item.reps" placeholder="Reps" class="premium-input">
+          <input type="number" [(ngModel)]="item.ordre" placeholder="Ordre" class="premium-input">
+          <button class="btn-remove-line" (click)="removeExerciseFromDraft(i)" title="Retirer">✕</button>
+        </div>
+        <div *ngIf="currentProgramme.exercices.length === 0" class="empty-builder-msg">
+          Aucun exercice. Cliquez sur "+ Ajouter un exercice" pour commencer.
+        </div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="btn-ghost" (click)="isModalOpen = false">Annuler</button>
+      <button class="btn-primary-gradient" (click)="saveProgramme()">Sauvegarder</button>
+    </footer>
+  </div>
+</div>

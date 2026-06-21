@@ -1,0 +1,109 @@
+<div class="page">
+  <!-- TOP -->
+  <header class="top glass">
+    <div class="topLeft">
+      <h1>Profil</h1>
+      <div class="muted">Informations du compte et bio</div>
+    </div>
+
+    <div class="topRight">
+      <a class="btn ghost" routerLink="/accueil">← Retour</a>
+    </div>
+  </header>
+
+  <!-- LOADING -->
+  <section class="card glass" *ngIf="loading">
+    Chargement du profil...
+  </section>
+
+  <!-- ERROR -->
+  <section class="card glass" *ngIf="!loading && error">
+    <div class="errorTitle">Erreur</div>
+    <div class="errorText">{{ error }}</div>
+  </section>
+
+  <!-- CONTENT -->
+  <section class="grid" *ngIf="!loading && !error && me">
+    <!-- LEFT: identity + bio-like blocks -->
+    <article class="card glass">
+      <div class="head">
+        <div class="avatar">{{ initials }}</div>
+
+        <div class="who">
+          <div class="name">{{ fullName }}</div>
+          <div class="meta muted">
+            {{ me?.user?.email }} ·
+            <span *ngIf="me?.user?.role_id === 3">Client</span>
+            <span *ngIf="me?.user?.role_id !== 3">Utilisateur</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bio">
+        <div class="label">Objectifs</div>
+        <p class="text">{{ me?.objectifs || 'Non renseigné' }}</p>
+      </div>
+
+      <div class="bio">
+        <div class="label">Pathologies</div>
+        <p class="text">{{ me?.pathologies || 'Aucune' }}</p>
+      </div>
+
+      <div class="bio">
+        <div class="label">Notes privées coach</div>
+        <p class="text">{{ me?.notes_privees_coach || 'Aucune note' }}</p>
+      </div>
+    </article>
+
+    <!-- RIGHT: informations -->
+    <aside class="card glass">
+      <div class="sectionTitle">Informations</div>
+
+      <div class="row">
+        <div class="k">E-mail</div>
+        <div class="v">{{ me?.user?.email || '-' }}</div>
+      </div>
+
+      <div class="row">
+        <div class="k">Téléphone</div>
+        <div class="v">{{ me?.telephone || '-' }}</div>
+      </div>
+
+      <div class="row">
+        <div class="k">Localisation</div>
+        <div class="v">{{ me?.adresse || '-' }}</div>
+      </div>
+
+      <div class="row">
+        <div class="k">Niveau sportif</div>
+        <div class="v">{{ me?.niveau_sportif || '-' }}</div>
+      </div>
+
+      <div class="row">
+        <div class="k">Date de naissance</div>
+        <div class="v">
+          <span *ngIf="me?.date_naissance; else noBirth">{{ me.date_naissance }}</span>
+          <ng-template #noBirth>-</ng-template>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="k">RGPD</div>
+        <div class="v">
+          <span *ngIf="me?.rgpd_consent; else noRgpd">Consentement OK</span>
+          <ng-template #noRgpd>Non</ng-template>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="k">Dernière maj</div>
+        <div class="v">{{ me?.updated_at || '-' }}</div>
+      </div>
+
+      <div class="row">
+        <div class="k">Créé le</div>
+        <div class="v">{{ me?.created_at || '-' }}</div>
+      </div>
+    </aside>
+  </section>
+</div>

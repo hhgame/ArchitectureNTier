@@ -1,0 +1,2800 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ClientTrainingComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/client/pages/client-training/client-training.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant listant les entraînements (séances) du client.</p>
+<ul>
+<li>@description
+Ce composant affiche l&#39;historique complet ainsi que les séances à venir pour lesquelles
+le client est inscrit. Il permet également d&#39;annuler une inscription à une séance future.</li>
+</ul>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-client-training</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                            <code>SafeCharsPipe</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./client-training.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./client-training.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#bookedSessions" >bookedSessions</a>
+                            </li>
+                            <li>
+                                <a href="#historySessions" >historySessions</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#notice" >notice</a>
+                            </li>
+                            <li>
+                                <a href="#planningStats" >planningStats</a>
+                            </li>
+                            <li>
+                                <a href="#upcomingSessions" >upcomingSessions</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#canCancel" >canCancel</a>
+                            </li>
+                            <li>
+                                <a href="#cancelBooking" >cancelBooking</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#extractErrorMessage" >extractErrorMessage</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatFullDate" >formatFullDate</a>
+                            </li>
+                            <li>
+                                <a href="#formatSessionMoment" >formatSessionMoment</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#formatTime" >formatTime</a>
+                            </li>
+                            <li>
+                                <a href="#formatTimeRange" >formatTimeRange</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getCurrentUserId" >getCurrentUserId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getEventEnd" >getEventEnd</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getEventStart" >getEventStart</a>
+                            </li>
+                            <li>
+                                <a href="#getStatusClass" >getStatusClass</a>
+                            </li>
+                            <li>
+                                <a href="#getStatusLabel" >getStatusLabel</a>
+                            </li>
+                            <li>
+                                <a href="#getTypeLabel" >getTypeLabel</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#hasTrackedBooking" >hasTrackedBooking</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#isUpcomingEvent" >isUpcomingEvent</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#normalizeEvent" >normalizeEvent</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#refreshPlanningView" >refreshPlanningView</a>
+                            </li>
+                            <li>
+                                <a href="#reloadContent" >reloadContent</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#repairEncoding" >repairEncoding</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(eventService: <a href="../injectables/EventService.html" target="_self">EventService</a>, bookingService: <a href="../injectables/BookingRequestsService.html" target="_self">BookingRequestsService</a>, localClientAccessService: <a href="../injectables/LocalClientAccessService.html" target="_self">LocalClientAccessService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:77</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant ClientTrainingComponent.</p>
+<ul>
+<li>@param {EventService} eventService Service pour récupérer les événements (séances).</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>eventService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/EventService.html" target="_self" >EventService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour récupérer les événements (séances).</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>bookingService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/BookingRequestsService.html" target="_self" >BookingRequestsService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour gérer les annulations de réservation.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>localClientAccessService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/LocalClientAccessService.html" target="_self" >LocalClientAccessService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant l&#39;état local (réservations optimistes).</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour forcer la détection des changements d&#39;Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="canCancel"></a>
+                    <span class="name">
+                        <span ><b>canCancel</b></span>
+                        <a href="#canCancel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>canCancel(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="196"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:196</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si une séance peut être annulée (doit être future et confirmée).</p>
+<ul>
+<li>@param {ClientBookedEvent} event L&#39;événement à évaluer.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement à évaluer.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True si l&#39;annulation est autorisée.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelBooking"></a>
+                    <span class="name">
+                        <span ><b>cancelBooking</b></span>
+                        <a href="#cancelBooking"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancelBooking(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="156"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:156</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Annule l&#39;inscription du client à une séance spécifique.</p>
+<ul>
+<li>@param {ClientBookedEvent} event L&#39;événement à annuler.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement à annuler.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="extractErrorMessage"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>extractErrorMessage</b></span>
+                        <a href="#extractErrorMessage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>extractErrorMessage(error: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="312"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:312</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extrait de façon sécurisée le message d&#39;erreur d&#39;un retour API.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>error</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Objet d&#39;erreur Http.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le message d&#39;erreur ou null.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatFullDate"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatFullDate</b></span>
+                        <a href="#formatFullDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatFullDate(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="420"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:420</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formate une date en chaîne longue avec le jour de la semaine (fr-FR).</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet Date.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Chaîne formatée.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatSessionMoment"></a>
+                    <span class="name">
+                        <span ><b>formatSessionMoment</b></span>
+                        <a href="#formatSessionMoment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>formatSessionMoment(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="236"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:236</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formate la date et l&#39;heure complète pour l&#39;affichage du moment de la séance.</p>
+<ul>
+<li>@param {ClientBookedEvent} event L&#39;événement ciblé.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement ciblé.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Chaîne formatée (ex: &quot;lundi 12 mai 2026 à 14:00&quot;).</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatTime"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>formatTime</b></span>
+                        <a href="#formatTime"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>formatTime(date: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank">Date</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="435"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:435</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formate l&#39;heure d&#39;une date (HH:mm) en fr-FR.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>date</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet Date.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Chaîne d&#39;heure formatée.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="formatTimeRange"></a>
+                    <span class="name">
+                        <span ><b>formatTimeRange</b></span>
+                        <a href="#formatTimeRange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>formatTimeRange(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="246"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:246</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Formate l&#39;intervalle horaire de la séance.</p>
+<ul>
+<li>@param {ClientBookedEvent} event L&#39;événement ciblé.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement ciblé.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Chaîne formatée (ex: &quot;14:00 - 15:00&quot;).</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCurrentUserId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getCurrentUserId</b></span>
+                        <a href="#getCurrentUserId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getCurrentUserId()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="378"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:378</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Décode le jeton JWT local pour récupérer l&#39;ID de l&#39;utilisateur connecté.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le numéro ID ou null si absent/invalide.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getEventEnd"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getEventEnd</b></span>
+                        <a href="#getEventEnd"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getEventEnd(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="410"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:410</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère la date de fin de la séance sous forme d&#39;objet Date sécurisé.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement cible.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Objet Date de fin.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getEventStart"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getEventStart</b></span>
+                        <a href="#getEventStart"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getEventStart(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="400"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:400</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère la date de début de la séance sous forme d&#39;objet Date sécurisé.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement cible.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Objet Date de début.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getStatusClass"></a>
+                    <span class="name">
+                        <span ><b>getStatusClass</b></span>
+                        <a href="#getStatusClass"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getStatusClass(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="216"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:216</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retourne la classe CSS correspondante au statut de la réservation.</p>
+<ul>
+<li>@param {ClientBookedEvent} event L&#39;événement évalué.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement évalué.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>&quot;is-confirmed&quot; | &quot;is-done&quot; | &quot;is-open&quot;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La classe CSS.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getStatusLabel"></a>
+                    <span class="name">
+                        <span ><b>getStatusLabel</b></span>
+                        <a href="#getStatusLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getStatusLabel(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="205"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:205</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retourne un libellé lisible pour le statut de la réservation.</p>
+<ul>
+<li>@param {ClientBookedEvent} event L&#39;événement évalué.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement évalué.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>&quot;Inscription confirmée&quot; | &quot;Séance réalisée&quot; | &quot;Réservation enregistrée&quot;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le texte du statut.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getTypeLabel"></a>
+                    <span class="name">
+                        <span ><b>getTypeLabel</b></span>
+                        <a href="#getTypeLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getTypeLabel(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="227"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:227</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retourne un libellé lisible pour le type de séance.</p>
+<ul>
+<li>@param {ClientBookedEvent} event L&#39;événement évalué.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement évalué.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>&quot;Collectif&quot; | &quot;Individuel&quot;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>&#39;Collectif&#39; ou &#39;Individuel&#39;.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hasTrackedBooking"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>hasTrackedBooking</b></span>
+                        <a href="#hasTrackedBooking"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>hasTrackedBooking(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="327"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:327</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si le statut de la réservation indique une présence effective du client.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement à évaluer.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True si le statut est confirmé ou réalisé.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isUpcomingEvent"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>isUpcomingEvent</b></span>
+                        <a href="#isUpcomingEvent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>isUpcomingEvent(event: <a href="../interfaces/ClientBookedEvent.html" target="_self">ClientBookedEvent</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="337"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:337</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si la séance est dans le futur par rapport à l&#39;instant actuel.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement à évaluer.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>True si la séance n&#39;est pas encore passée.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="97"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Hook de cycle de vie appelé à l&#39;initialisation du composant.
+Déclenche le chargement des entraînements.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="normalizeEvent"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>normalizeEvent</b></span>
+                        <a href="#normalizeEvent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>normalizeEvent(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="280"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:280</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Normalise un objet événement issu de l&#39;API pour qu&#39;il respecte l&#39;interface <code>ClientBookedEvent</code>.
+Applique également les réparations d&#39;encodage sur les champs textes.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Données brutes de l&#39;événement.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../interfaces/ClientBookedEvent.html" target="_self" >ClientBookedEvent</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>L&#39;événement normalisé.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refreshPlanningView"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>refreshPlanningView</b></span>
+                        <a href="#refreshPlanningView"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>refreshPlanningView()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="257"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:257</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sépare la liste principale des séances en &quot;à venir&quot; et &quot;historique&quot;,
+puis recalcule les statistiques du tableau de bord.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="reloadContent"></a>
+                    <span class="name">
+                        <span ><b>reloadContent</b></span>
+                        <a href="#reloadContent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>reloadContent()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="105"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:105</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge la liste complète des événements, les filtre pour ne garder que ceux du client,
+et met à jour les vues (à venir et historique).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="repairEncoding"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>repairEncoding</b></span>
+                        <a href="#repairEncoding"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>repairEncoding(value: unknown)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="347"
+                                    class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:347</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Répare les chaînes de caractères potentiellement altérées par un double encodage (UTF-8 / URI).</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                        <code>unknown</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Chaîne à réparer.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Chaîne corrigée.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bookedSessions"></a>
+                    <span class="name">
+                        <span ><b>bookedSessions</b></span>
+                        <a href="#bookedSessions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ClientBookedEvent[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:66</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste complète des séances auxquelles le client est inscrit</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="historySessions"></a>
+                    <span class="name">
+                        <span ><b>historySessions</b></span>
+                        <a href="#historySessions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ClientBookedEvent[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:70</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des séances passées (historique)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:62</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état de chargement des données</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notice"></a>
+                    <span class="name">
+                        <span ><b>notice</b></span>
+                        <a href="#notice"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:64</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message de notification ou d&#39;erreur pour l&#39;utilisateur</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="planningStats"></a>
+                    <span class="name">
+                        <span ><b>planningStats</b></span>
+                        <a href="#planningStats"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    upcoming: 0,
+    confirmed: 0,
+    collective: 0,
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:73</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Statistiques globales des réservations du client</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upcomingSessions"></a>
+                    <span class="name">
+                        <span ><b>upcomingSessions</b></span>
+                        <a href="#upcomingSessions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ClientBookedEvent[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/features/client/pages/client-training/client-training.ts:68</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des séances futures (à venir)</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { catchError, of, timeout } from &#x27;rxjs&#x27;;
+import { BookingRequestsService } from &#x27;../../../../core/services/RequetesServices/booking-requests.service&#x27;;
+import { EventService } from &#x27;../../../../core/services/RequetesServices/event.service&#x27;;
+import { LocalClientAccessService } from &#x27;../../../../core/services/local-client-access.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../../core/pipe/safe-chars.pipe&#x27;;
+
+/**
+ * Interface représentant une séance à laquelle le client est inscrit.
+ */
+interface ClientBookedEvent {
+  /** Identifiant unique de la séance */
+  id: number;
+  /** Titre principal de la séance */
+  title: string;
+  /** Titre alternatif de la séance */
+  titre?: string;
+  /** Description de l&#x27;événement */
+  description?: string | null;
+  /** Date de début de l&#x27;événement */
+  start_date?: string | Date | null;
+  /** Heure de début (fallback) */
+  start_time?: string | Date | null;
+  /** Date de fin de l&#x27;événement */
+  end_date?: string | Date | null;
+  /** Heure de fin (fallback) */
+  end_time?: string | Date | null;
+  /** Type d&#x27;événement (ex: &#x27;seance_collective&#x27; ou &#x27;seance_individuelle&#x27;) */
+  type_event?: string | null;
+  /** Nom de la salle */
+  room_name?: string | null;
+  /** Lieu de la séance (fallback) */
+  lieu?: string | null;
+  /** Nom complet du coach animant la séance */
+  coach_name?: string | null;
+  /** Nombre actuel de participants inscrits */
+  participants?: number | null;
+  /** Capacité maximale de la séance */
+  max_participants?: number | null;
+  /** Statut de réservation du client (ex: &#x27;confirme&#x27;, &#x27;realise&#x27;) */
+  booking_status?: string | null;
+  /** Indique si la réservation est stockée uniquement en local (non synchronisée) */
+  local_only?: boolean;
+}
+
+/**
+ * Composant listant les entraînements (séances) du client.
+ * * @description
+ * Ce composant affiche l&#x27;historique complet ainsi que les séances à venir pour lesquelles 
+ * le client est inscrit. Il permet également d&#x27;annuler une inscription à une séance future.
+ */
+@Component({
+  selector: &#x27;app-client-training&#x27;,
+  standalone: true,
+  imports: [CommonModule, SafeCharsPipe],
+  templateUrl: &#x27;./client-training.html&#x27;,
+  styleUrl: &#x27;./client-training.scss&#x27;,
+})
+export class ClientTrainingComponent {
+  /** Indicateur d&#x27;état de chargement des données */
+  loading &#x3D; true;
+  /** Message de notification ou d&#x27;erreur pour l&#x27;utilisateur */
+  notice &#x3D; &#x27;&#x27;;
+  /** Liste complète des séances auxquelles le client est inscrit */
+  bookedSessions: ClientBookedEvent[] &#x3D; [];
+  /** Liste des séances futures (à venir) */
+  upcomingSessions: ClientBookedEvent[] &#x3D; [];
+  /** Liste des séances passées (historique) */
+  historySessions: ClientBookedEvent[] &#x3D; [];
+
+  /** Statistiques globales des réservations du client */
+  planningStats &#x3D; {
+    upcoming: 0,
+    confirmed: 0,
+    collective: 0,
+  };
+
+  /**
+   * Constructeur du composant ClientTrainingComponent.
+   * * @param {EventService} eventService Service pour récupérer les événements (séances).
+   * @param {BookingRequestsService} bookingService Service pour gérer les annulations de réservation.
+   * @param {LocalClientAccessService} localClientAccessService Service gérant l&#x27;état local (réservations optimistes).
+   * @param {ChangeDetectorRef} cdr Service pour forcer la détection des changements d&#x27;Angular.
+   */
+  constructor(
+    private readonly eventService: EventService,
+    private readonly bookingService: BookingRequestsService,
+    private readonly localClientAccessService: LocalClientAccessService,
+    private readonly cdr: ChangeDetectorRef,
+  ) {}
+
+  /**
+   * Hook de cycle de vie appelé à l&#x27;initialisation du composant.
+   * Déclenche le chargement des entraînements.
+   */
+  ngOnInit() {
+    this.reloadContent();
+  }
+
+  /**
+   * Charge la liste complète des événements, les filtre pour ne garder que ceux du client,
+   * et met à jour les vues (à venir et historique).
+   */
+  reloadContent() {
+    this.loading &#x3D; true;
+    let requestFailed &#x3D; false;
+    const clientId &#x3D; this.getCurrentUserId();
+
+    this.eventService
+      .getEvents()
+      .pipe(
+        timeout(10000),
+        catchError(() &#x3D;&gt; {
+          requestFailed &#x3D; true;
+          return of([]);
+        }),
+      )
+      .subscribe((events) &#x3D;&gt; {
+        const hydratedEvents &#x3D; this.localClientAccessService.applyLocalBookings(
+          Array.isArray(events) ? events : [],
+          clientId,
+        );
+
+        this.bookedSessions &#x3D; Array.isArray(hydratedEvents)
+          ? hydratedEvents
+              .map((event) &#x3D;&gt; this.normalizeEvent(event))
+              .filter((event) &#x3D;&gt; this.hasTrackedBooking(event))
+              .sort(
+                (left, right) &#x3D;&gt;
+                  this.getEventStart(left).getTime() -
+                  this.getEventStart(right).getTime(),
+              )
+          : [];
+
+        this.refreshPlanningView();
+        this.loading &#x3D; false;
+
+        if (requestFailed) {
+          this.notice &#x3D;
+            &quot;Le backend ne répond pas correctement pour le planning. Vérifiez que l&#x27;API tourne bien sur le port 3000.&quot;;
+        } else if (!this.bookedSessions.length) {
+          this.notice &#x3D; &quot;Vous n&#x27;êtes inscrit à aucune séance pour le moment.&quot;;
+        } else {
+          this.notice &#x3D; &#x27;&#x27;;
+        }
+
+        this.cdr.markForCheck();
+      });
+  }
+
+  /**
+   * Annule l&#x27;inscription du client à une séance spécifique.
+   * * @param {ClientBookedEvent} event L&#x27;événement à annuler.
+   */
+  cancelBooking(event: ClientBookedEvent) {
+    if (!this.canCancel(event)) {
+      return;
+    }
+
+    const clientId &#x3D; this.getCurrentUserId();
+    if (event.local_only &amp;&amp; clientId) {
+      const cancelled &#x3D; this.localClientAccessService.cancelLocalBooking(
+        clientId,
+        Number(event.id),
+      );
+
+      this.notice &#x3D; cancelled
+        ? &#x27;Votre inscription locale a bien été annulée.&#x27;
+        : &quot;Impossible d&#x27;annuler cette inscription locale pour le moment.&quot;;
+      this.cdr.markForCheck();
+      this.reloadContent();
+      return;
+    }
+
+    this.bookingService.cancelBooking(Number(event.id)).subscribe({
+      next: () &#x3D;&gt; {
+        this.notice &#x3D; &#x27;Votre inscription a bien été annulée.&#x27;;
+        this.cdr.markForCheck();
+        this.reloadContent();
+      },
+      error: (error) &#x3D;&gt; {
+        this.notice &#x3D;
+          this.extractErrorMessage(error) ??
+          &quot;Impossible de mettre à jour votre inscription pour le moment.&quot;;
+        this.cdr.markForCheck();
+      },
+    });
+  }
+
+  /**
+   * Vérifie si une séance peut être annulée (doit être future et confirmée).
+   * * @param {ClientBookedEvent} event L&#x27;événement à évaluer.
+   * @returns {boolean} True si l&#x27;annulation est autorisée.
+   */
+  canCancel(event: ClientBookedEvent) {
+    return this.isUpcomingEvent(event) &amp;&amp; event?.booking_status &#x3D;&#x3D;&#x3D; &#x27;confirme&#x27;;
+  }
+
+  /**
+   * Retourne un libellé lisible pour le statut de la réservation.
+   * * @param {ClientBookedEvent} event L&#x27;événement évalué.
+   * @returns {string} Le texte du statut.
+   */
+  getStatusLabel(event: ClientBookedEvent) {
+    if (event?.booking_status &#x3D;&#x3D;&#x3D; &#x27;confirme&#x27;) return &#x27;Inscription confirmée&#x27;;
+    if (event?.booking_status &#x3D;&#x3D;&#x3D; &#x27;realise&#x27;) return &#x27;Séance réalisée&#x27;;
+    return &#x27;Réservation enregistrée&#x27;;
+  }
+
+  /**
+   * Retourne la classe CSS correspondante au statut de la réservation.
+   * * @param {ClientBookedEvent} event L&#x27;événement évalué.
+   * @returns {string} La classe CSS.
+   */
+  getStatusClass(event: ClientBookedEvent) {
+    if (event?.booking_status &#x3D;&#x3D;&#x3D; &#x27;confirme&#x27;) return &#x27;is-confirmed&#x27;;
+    if (event?.booking_status &#x3D;&#x3D;&#x3D; &#x27;realise&#x27;) return &#x27;is-done&#x27;;
+    return &#x27;is-open&#x27;;
+  }
+
+  /**
+   * Retourne un libellé lisible pour le type de séance.
+   * * @param {ClientBookedEvent} event L&#x27;événement évalué.
+   * @returns {string} &#x27;Collectif&#x27; ou &#x27;Individuel&#x27;.
+   */
+  getTypeLabel(event: ClientBookedEvent) {
+    return event?.type_event &#x3D;&#x3D;&#x3D; &#x27;seance_collective&#x27; ? &#x27;Collectif&#x27; : &#x27;Individuel&#x27;;
+  }
+
+  /**
+   * Formate la date et l&#x27;heure complète pour l&#x27;affichage du moment de la séance.
+   * * @param {ClientBookedEvent} event L&#x27;événement ciblé.
+   * @returns {string} Chaîne formatée (ex: &quot;lundi 12 mai 2026 à 14:00&quot;).
+   */
+  formatSessionMoment(event: ClientBookedEvent) {
+    const start &#x3D; this.getEventStart(event);
+    return &#x60;${this.formatFullDate(start)} a ${this.formatTime(start)}&#x60;;
+  }
+
+  /**
+   * Formate l&#x27;intervalle horaire de la séance.
+   * * @param {ClientBookedEvent} event L&#x27;événement ciblé.
+   * @returns {string} Chaîne formatée (ex: &quot;14:00 - 15:00&quot;).
+   */
+  formatTimeRange(event: ClientBookedEvent) {
+    const start &#x3D; this.getEventStart(event);
+    const end &#x3D; this.getEventEnd(event);
+    return &#x60;${this.formatTime(start)} - ${this.formatTime(end)}&#x60;;
+  }
+
+  /**
+   * Sépare la liste principale des séances en &quot;à venir&quot; et &quot;historique&quot;,
+   * puis recalcule les statistiques du tableau de bord.
+   * * @private
+   */
+  private refreshPlanningView() {
+    this.upcomingSessions &#x3D; this.bookedSessions
+      .filter((event) &#x3D;&gt; this.isUpcomingEvent(event))
+      .sort((a, b) &#x3D;&gt; this.getEventStart(a).getTime() - this.getEventStart(b).getTime());
+
+    this.historySessions &#x3D; this.bookedSessions
+      .filter((event) &#x3D;&gt; !this.isUpcomingEvent(event))
+      .sort((a, b) &#x3D;&gt; this.getEventStart(b).getTime() - this.getEventStart(a).getTime());
+
+    this.planningStats &#x3D; {
+      upcoming: this.upcomingSessions.length,
+      confirmed: this.upcomingSessions.filter((e) &#x3D;&gt; e.booking_status &#x3D;&#x3D;&#x3D; &#x27;confirme&#x27;).length,
+      collective: this.upcomingSessions.filter((e) &#x3D;&gt; e.type_event &#x3D;&#x3D;&#x3D; &#x27;seance_collective&#x27;).length,
+    };
+  }
+
+  /**
+   * Normalise un objet événement issu de l&#x27;API pour qu&#x27;il respecte l&#x27;interface &#x60;ClientBookedEvent&#x60;.
+   * Applique également les réparations d&#x27;encodage sur les champs textes.
+   * * @private
+   * @param {any} event Données brutes de l&#x27;événement.
+   * @returns {ClientBookedEvent} L&#x27;événement normalisé.
+   */
+  private normalizeEvent(event: any): ClientBookedEvent {
+    const directCoach &#x3D; event?.coach
+      ? &#x60;${event.coach.prenom ?? &#x27;&#x27;} ${event.coach.nom ?? &#x27;&#x27;}&#x60;.trim()
+      : &#x27;&#x27;;
+    const nestedCoach &#x3D; event?.coach?.user
+      ? &#x60;${event.coach.user.prenom ?? &#x27;&#x27;} ${event.coach.user.nom ?? &#x27;&#x27;}&#x60;.trim()
+      : &#x27;&#x27;;
+    const coachName &#x3D; this.repairEncoding(
+      event?.coach_name || directCoach || nestedCoach || &#x27;&#x27;,
+    );
+
+    return {
+      ...event,
+      title: this.repairEncoding(event?.title ?? event?.titre ?? &#x27;Seance&#x27;),
+      titre: this.repairEncoding(event?.titre ?? event?.title ?? &#x27;Seance&#x27;),
+      description: this.repairEncoding(event?.description ?? &#x27;&#x27;),
+      start_date: event?.start_date ?? event?.start_time ?? event?.start,
+      end_date: event?.end_date ?? event?.end_time ?? event?.end,
+      room_name: this.repairEncoding(
+        event?.room_name ?? event?.lieu ?? &#x27;Lieu non renseigné&#x27;,
+      ),
+      lieu: this.repairEncoding(event?.lieu ?? event?.room_name ?? &#x27;&#x27;),
+      coach_name: coachName || &#x27;Coach non renseigné&#x27;,
+    };
+  }
+
+  /**
+   * Extrait de façon sécurisée le message d&#x27;erreur d&#x27;un retour API.
+   * * @private
+   * @param {any} error Objet d&#x27;erreur Http.
+   * @returns {string | null} Le message d&#x27;erreur ou null.
+   */
+  private extractErrorMessage(error: any) {
+    const message &#x3D; error?.error?.message;
+    return Array.isArray(message)
+      ? message.join(&#x27;, &#x27;)
+      : typeof message &#x3D;&#x3D;&#x3D; &#x27;string&#x27;
+        ? message
+        : null;
+  }
+
+  /**
+   * Vérifie si le statut de la réservation indique une présence effective du client.
+   * * @private
+   * @param {ClientBookedEvent} event L&#x27;événement à évaluer.
+   * @returns {boolean} True si le statut est confirmé ou réalisé.
+   */
+  private hasTrackedBooking(event: ClientBookedEvent) {
+    return [&#x27;confirme&#x27;, &#x27;realise&#x27;].includes(event?.booking_status ?? &#x27;&#x27;);
+  }
+
+  /**
+   * Vérifie si la séance est dans le futur par rapport à l&#x27;instant actuel.
+   * * @private
+   * @param {ClientBookedEvent} event L&#x27;événement à évaluer.
+   * @returns {boolean} True si la séance n&#x27;est pas encore passée.
+   */
+  private isUpcomingEvent(event: ClientBookedEvent) {
+    return this.getEventStart(event).getTime() &gt;&#x3D; Date.now();
+  }
+
+  /**
+   * Répare les chaînes de caractères potentiellement altérées par un double encodage (UTF-8 / URI).
+   * * @private
+   * @param {unknown} value Chaîne à réparer.
+   * @returns {string} Chaîne corrigée.
+   */
+  private repairEncoding(value: unknown) {
+    const raw &#x3D; String(value ?? &#x27;&#x27;).trim();
+    if (!raw) {
+      return &#x27;&#x27;;
+    }
+
+    try {
+      const bytes &#x3D; Uint8Array.from(
+        Array.from(raw).map((char) &#x3D;&gt; char.charCodeAt(0) &amp; 0xff),
+      );
+      const decoded &#x3D; new TextDecoder(&#x27;utf-8&#x27;).decode(bytes);
+      if (!decoded.includes(&#x27;\uFFFD&#x27;) &amp;&amp; decoded !&#x3D;&#x3D; raw) {
+        return decoded;
+      }
+    } catch {}
+
+    try {
+      const decoded &#x3D; decodeURIComponent(escape(raw));
+      if (!decoded.includes(&#x27;\uFFFD&#x27;) &amp;&amp; decoded !&#x3D;&#x3D; raw) {
+        return decoded;
+      }
+    } catch {}
+
+    return raw;
+  }
+
+  /**
+   * Décode le jeton JWT local pour récupérer l&#x27;ID de l&#x27;utilisateur connecté.
+   * * @private
+   * @returns {number | null} Le numéro ID ou null si absent/invalide.
+   */
+  private getCurrentUserId() {
+    const token &#x3D;
+      localStorage.getItem(&#x27;access_token&#x27;) || localStorage.getItem(&#x27;token&#x27;);
+
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payload &#x3D; JSON.parse(atob(token.split(&#x27;.&#x27;)[1]));
+      return Number(payload.userId ?? payload.user_id ?? payload.sub ?? payload.id);
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Récupère la date de début de la séance sous forme d&#x27;objet Date sécurisé.
+   * * @private
+   * @param {ClientBookedEvent} event L&#x27;événement cible.
+   * @returns {Date} Objet Date de début.
+   */
+  private getEventStart(event: ClientBookedEvent) {
+    return new Date(event?.start_date ?? event?.start_time ?? 0);
+  }
+
+  /**
+   * Récupère la date de fin de la séance sous forme d&#x27;objet Date sécurisé.
+   * * @private
+   * @param {ClientBookedEvent} event L&#x27;événement cible.
+   * @returns {Date} Objet Date de fin.
+   */
+  private getEventEnd(event: ClientBookedEvent) {
+    return new Date(event?.end_date ?? event?.end_time ?? event?.start_time ?? 0);
+  }
+
+  /**
+   * Formate une date en chaîne longue avec le jour de la semaine (fr-FR).
+   * * @private
+   * @param {Date} date L&#x27;objet Date.
+   * @returns {string} Chaîne formatée.
+   */
+  private formatFullDate(date: Date) {
+    return new Intl.DateTimeFormat(&#x27;fr-FR&#x27;, {
+      weekday: &#x27;long&#x27;,
+      day: &#x27;numeric&#x27;,
+      month: &#x27;long&#x27;,
+      year: &#x27;numeric&#x27;,
+    }).format(date);
+  }
+
+  /**
+   * Formate l&#x27;heure d&#x27;une date (HH:mm) en fr-FR.
+   * * @private
+   * @param {Date} date L&#x27;objet Date.
+   * @returns {string} Chaîne d&#x27;heure formatée.
+   */
+  private formatTime(date: Date) {
+    return new Intl.DateTimeFormat(&#x27;fr-FR&#x27;, {
+      hour: &#x27;2-digit&#x27;,
+      minute: &#x27;2-digit&#x27;,
+    }).format(date);
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;page&quot;&gt;
+  &lt;header class&#x3D;&quot;hero&quot;&gt;
+    &lt;div&gt;
+      &lt;p class&#x3D;&quot;eyebrow&quot;&gt;Planning personnel&lt;/p&gt;
+      &lt;h1&gt;Mes séances réservées&lt;/h1&gt;
+      &lt;p&gt;
+        Retrouvez ici les séances auxquelles vous êtes déjà inscrit, avec leur statut,
+        l&#x27;horaire, le coach et votre historique.
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;p class&#x3D;&quot;notice&quot; *ngIf&#x3D;&quot;notice&quot;&gt;{{ notice | safeChars }}&lt;/p&gt;
+  &lt;section class&#x3D;&quot;card&quot; *ngIf&#x3D;&quot;loading&quot;&gt;Chargement de vos séances réservées...&lt;/section&gt;
+
+  &lt;ng-container *ngIf&#x3D;&quot;!loading&quot;&gt;
+    &lt;section class&#x3D;&quot;stats-grid&quot;&gt;
+      &lt;article class&#x3D;&quot;stat-card&quot;&gt;
+        &lt;span class&#x3D;&quot;stat-label&quot;&gt;A venir&lt;/span&gt;
+        &lt;strong&gt;{{ planningStats.upcoming }}&lt;/strong&gt;
+        &lt;p&gt;Séances encore programmées&lt;/p&gt;
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;stat-card&quot;&gt;
+        &lt;span class&#x3D;&quot;stat-label&quot;&gt;Confirmées&lt;/span&gt;
+        &lt;strong&gt;{{ planningStats.confirmed }}&lt;/strong&gt;
+        &lt;p&gt;Reservations deja validees&lt;/p&gt;
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;stat-card&quot;&gt;
+        &lt;span class&#x3D;&quot;stat-label&quot;&gt;Collectives&lt;/span&gt;
+        &lt;strong&gt;{{ planningStats.collective }}&lt;/strong&gt;
+        &lt;p&gt;Séances de groupe à venir&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;section class&#x3D;&quot;card&quot;&gt;
+      &lt;div class&#x3D;&quot;section-head&quot;&gt;
+        &lt;div&gt;
+          &lt;p class&#x3D;&quot;eyebrow&quot;&gt;A venir&lt;/p&gt;
+          &lt;h2&gt;Séances où je suis inscrit&lt;/h2&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;session-list&quot;&gt;
+        &lt;p class&#x3D;&quot;empty&quot; *ngIf&#x3D;&quot;!upcomingSessions.length&quot;&gt;
+          Aucune séance à venir dans votre planning.
+        &lt;/p&gt;
+
+        &lt;article class&#x3D;&quot;session-card&quot; *ngFor&#x3D;&quot;let event of upcomingSessions&quot;&gt;
+          &lt;div class&#x3D;&quot;session-top&quot;&gt;
+            &lt;div&gt;
+              &lt;strong&gt;{{ event.title | safeChars }}&lt;/strong&gt;
+              &lt;p&gt;{{ (event.description || &#x27;Séance planifiée avec votre coach.&#x27;) | safeChars }}&lt;/p&gt;
+            &lt;/div&gt;
+            &lt;span class&#x3D;&quot;status-pill&quot; [ngClass]&#x3D;&quot;getStatusClass(event)&quot;&gt;
+              {{ getStatusLabel(event) }}
+            &lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;session-meta&quot;&gt;
+            &lt;span&gt;{{ formatSessionMoment(event) }}&lt;/span&gt;
+            &lt;span&gt;{{ formatTimeRange(event) }}&lt;/span&gt;
+            &lt;span&gt;{{ getTypeLabel(event) }}&lt;/span&gt;
+            &lt;span&gt;Coach: {{ event.coach_name | safeChars }}&lt;/span&gt;
+            &lt;span&gt;{{ (event.room_name || &#x27;Lieu non renseigne&#x27;) | safeChars }}&lt;/span&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;session-footer&quot; *ngIf&#x3D;&quot;canCancel(event)&quot;&gt;
+            &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;action-btn&quot; (click)&#x3D;&quot;cancelBooking(event)&quot;&gt;
+              Annuler mon inscription
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class&#x3D;&quot;card&quot;&gt;
+      &lt;div class&#x3D;&quot;section-head&quot;&gt;
+        &lt;div&gt;
+          &lt;p class&#x3D;&quot;eyebrow&quot;&gt;Historique&lt;/p&gt;
+          &lt;h2&gt;Séances déjà passées&lt;/h2&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;ul class&#x3D;&quot;history&quot;&gt;
+        &lt;li *ngIf&#x3D;&quot;!historySessions.length&quot;&gt;Aucune séance passée pour le moment.&lt;/li&gt;
+        &lt;li *ngFor&#x3D;&quot;let event of historySessions&quot;&gt;
+          &lt;span&gt;{{ formatSessionMoment(event) }}&lt;/span&gt;
+          &lt;strong&gt;{{ event.title | safeChars }}&lt;/strong&gt;
+          &lt;span&gt;{{ event.coach_name | safeChars }}&lt;/span&gt;
+          &lt;span class&#x3D;&quot;status-pill&quot; [ngClass]&#x3D;&quot;getStatusClass(event)&quot;&gt;
+            {{ getStatusLabel(event) }}
+          &lt;/span&gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/ng-container&gt;
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="page">  <header class="hero">    <div>      <p class="eyebrow">Planning personnel</p>      <h1>Mes séances réservées</h1>      <p>        Retrouvez ici les séances auxquelles vous êtes déjà inscrit, avec leur statut,        l\'horaire, le coach et votre historique.      </p>    </div>  </header>  <p class="notice" *ngIf="notice">{{ notice | safeChars }}</p>  <section class="card" *ngIf="loading">Chargement de vos séances réservées...</section>  <ng-container *ngIf="!loading">    <section class="stats-grid">      <article class="stat-card">        <span class="stat-label">A venir</span>        <strong>{{ planningStats.upcoming }}</strong>        <p>Séances encore programmées</p>      </article>      <article class="stat-card">        <span class="stat-label">Confirmées</span>        <strong>{{ planningStats.confirmed }}</strong>        <p>Reservations deja validees</p>      </article>      <article class="stat-card">        <span class="stat-label">Collectives</span>        <strong>{{ planningStats.collective }}</strong>        <p>Séances de groupe à venir</p>      </article>    </section>    <section class="card">      <div class="section-head">        <div>          <p class="eyebrow">A venir</p>          <h2>Séances où je suis inscrit</h2>        </div>      </div>      <div class="session-list">        <p class="empty" *ngIf="!upcomingSessions.length">          Aucune séance à venir dans votre planning.        </p>        <article class="session-card" *ngFor="let event of upcomingSessions">          <div class="session-top">            <div>              <strong>{{ event.title | safeChars }}</strong>              <p>{{ (event.description || \'Séance planifiée avec votre coach.\') | safeChars }}</p>            </div>            <span class="status-pill" [ngClass]="getStatusClass(event)">              {{ getStatusLabel(event) }}            </span>          </div>          <div class="session-meta">            <span>{{ formatSessionMoment(event) }}</span>            <span>{{ formatTimeRange(event) }}</span>            <span>{{ getTypeLabel(event) }}</span>            <span>Coach: {{ event.coach_name | safeChars }}</span>            <span>{{ (event.room_name || \'Lieu non renseigne\') | safeChars }}</span>          </div>          <div class="session-footer" *ngIf="canCancel(event)">            <button type="button" class="action-btn" (click)="cancelBooking(event)">              Annuler mon inscription            </button>          </div>        </article>      </div>    </section>    <section class="card">      <div class="section-head">        <div>          <p class="eyebrow">Historique</p>          <h2>Séances déjà passées</h2>        </div>      </div>      <ul class="history">        <li *ngIf="!historySessions.length">Aucune séance passée pour le moment.</li>        <li *ngFor="let event of historySessions">          <span>{{ formatSessionMoment(event) }}</span>          <strong>{{ event.title | safeChars }}</strong>          <span>{{ event.coach_name | safeChars }}</span>          <span class="status-pill" [ngClass]="getStatusClass(event)">            {{ getStatusLabel(event) }}          </span>        </li>      </ul>    </section>  </ng-container></section></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ClientTrainingComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ClientTrainingComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

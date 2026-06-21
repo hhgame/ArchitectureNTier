@@ -1,0 +1,272 @@
+$primary-color: #4f46e5;
+$primary-hover: #4338ca;
+$bg-color: #f8fafc;
+$text-dark: #1e293b;
+$text-muted: #64748b;
+$card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+$card-hover-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+
+.master-page-container {
+  min-height: 100vh; padding: 40px; font-family: 'Inter', sans-serif; background-color: $bg-color;
+}
+
+// --- HEADER ---
+
+.page-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;
+
+  h1 {
+    margin: 0; font-size: 2rem; font-weight: 800; color: $text-dark;
+  }
+
+  .subtitle {
+    margin-top: 8px; font-size: 1rem; color: $text-muted;
+  }
+}
+
+.btn-primary-action {
+  display: flex; align-items: center; gap: 8px; padding: 12px 24px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; color: white; background: linear-gradient(135deg, $primary-color, #6366f1); box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.2); transition: all 0.3s ease; cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4); transform: translateY(-2px);
+  }
+}
+
+.stats-overview {
+  margin-bottom: 30px;
+
+  .stat-card {
+    display: inline-flex; align-items: center; padding: 15px 25px; border-radius: 16px; background: white; box-shadow: $card-shadow;
+
+    .stat-icon {
+      display: flex; justify-content: center; align-items: center; width: 50px; height: 50px; border-radius: 12px; margin-right: 15px; font-size: 2rem; color: $primary-color; background: #e0e7ff;
+    }
+
+    .stat-value {
+      font-size: 1.5rem; font-weight: 800; color: $text-dark;
+    }
+
+    .stat-label {
+      font-size: 0.875rem; font-weight: 500; color: $text-muted;
+    }
+  }
+}
+
+// --- GRILLE DES CARTES ---
+
+.salle-grid-container {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 30px;
+}
+
+.salle-card-modern {
+  position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.5); border-radius: 20px; background: white; box-shadow: $card-shadow; transition: all 0.3s ease;
+
+  &:hover {
+    box-shadow: $card-hover-shadow; transform: translateY(-5px);
+  }
+
+  // État inactif (Soft Delete)
+
+  &.inactive {
+    border: 2px dashed #cbd5e1; opacity: 0.7; filter: grayscale(0.8);
+
+    &:hover {
+      box-shadow: $card-shadow; transform: none;
+    }
+  }
+
+  .status-badge {
+    position: absolute; top: 15px; right: 15px; padding: 6px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+
+    &.active {
+      color: #166534; background: #dcfce7;
+    }
+
+    &.inactive {
+      color: #64748b; background: #f1f5f9;
+    }
+  }
+
+  .card-body {
+    padding: 25px;
+
+    .visual-header {
+      display: flex; gap: 15px; margin-bottom: 20px;
+
+      .icon-box-gradient {
+        display: flex; justify-content: center; align-items: center; width: 60px; height: 60px; border-radius: 16px; font-size: 1.8rem; color: $primary-color; background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+      }
+
+      h3 {
+        margin: 0 0 8px 0; font-size: 1.25rem; font-weight: 700; color: $text-dark;
+      }
+
+      .city-tag {
+        padding: 4px 10px; border-radius: 6px; font-size: 0.875rem; font-weight: 500; color: $text-muted; background: #f1f5f9;
+      }
+    }
+
+    .details-section .address-row {
+      margin: 0; font-size: 0.95rem; color: $text-muted;
+    }
+  }
+
+  .card-footer {
+    display: flex; justify-content: space-between; align-items: center; padding: 20px 25px; border-top: 1px solid #f1f5f9; background: #fafafa;
+
+    .responsable-block {
+      .label-small {
+        display: block; margin-bottom: 8px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #94a3b8;
+      }
+
+      .resp-identity {
+        display: flex; align-items: center; gap: 10px; font-size: 0.95rem; font-weight: 600; color: $text-dark;
+
+        .avatar-small {
+          display: flex; justify-content: center; align-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 0.8rem; color: white; background: $primary-color;
+        }
+
+        &.missing {
+          color: #ef4444;
+        }
+      }
+    }
+
+    .action-buttons {
+      display: flex; gap: 8px;
+
+      .btn-manage-ghost {
+        padding: 8px; border: 2px solid #e2e8f0; border-radius: 10px; font-weight: 600; background: transparent; transition: 0.2s; cursor: pointer;
+
+        &:hover {
+          border-color: $primary-color; color: $primary-color; background: #eff6ff;
+        }
+      }
+
+      // Styles Toggle Statut
+
+      .btn-status-off {
+        border: 1px solid #fecaca; border-radius: 10px; background: #fff1f2; cursor: pointer;
+      }
+
+      .btn-status-on {
+        border: 1px solid #bbf7d0; border-radius: 10px; background: #f0fdf4; cursor: pointer;
+      }
+    }
+  }
+}
+
+// --- MODALE ---
+
+.modal-backdrop {
+  position: fixed; top: 0; left: 0; z-index: 1000; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px);
+}
+
+.modal-window-modern {
+  overflow: hidden; width: 550px; max-width: 95%; border-radius: 24px; background: white; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); animation: slideUp 0.3s ease-out;
+
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center; padding: 20px 30px; border-bottom: 1px solid #f1f5f9;
+
+    h2 {
+      margin: 0; font-size: 1.5rem; color: $text-dark;
+    }
+
+    .btn-close-icon {
+      border: none; font-size: 1.5rem; color: #94a3b8; background: none; cursor: pointer;
+    }
+  }
+
+  .modal-body-scrollable {
+    overflow-y: auto; max-height: 60vh; padding: 30px;
+
+    .form-section {
+      margin-bottom: 20px;
+    }
+
+    .form-grid-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+
+    label {
+      display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600;
+
+      .required {
+        color: #ef4444;
+      }
+    }
+
+    .input-modern,
+    .select-modern {
+      width: 100%; padding: 12px 16px; border: 2px solid #e2e8f0; border-radius: 12px; transition: 0.3s; outline: none;
+
+      &:focus {
+        border-color: $primary-color; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+      }
+    }
+
+    .highlight-section {
+      padding: 20px; border: 1px solid #f1f5f9; border-radius: 16px; background: #f8fafc;
+    }
+  }
+
+  .modal-footer-modern {
+    display: flex; justify-content: flex-end; gap: 15px; padding: 20px 30px; border-top: 1px solid #f1f5f9; background: #fafafa;
+
+    .btn-ghost {
+      padding: 12px 24px; border: none; font-weight: 600; color: $text-muted; background: none; cursor: pointer;
+    }
+  }
+}
+
+// --- STAFF SECTION ---
+
+.section-label {
+  display: block; margin-bottom: 15px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: #94a3b8;
+}
+
+.coach-item-row {
+  display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 8px; background: white;
+
+  &.staff-member {
+    border-left: 4px solid #10b981;
+  }
+
+  .coach-info-meta {
+    display: flex; align-items: center; gap: 12px;
+
+    .mini-avatar {
+      display: flex; justify-content: center; align-items: center; width: 32px; height: 32px; border-radius: 50%; font-weight: bold; color: #4f46e5; background: #e0e7ff;
+
+      &.current {
+        color: #10b981; background: #dcfce7;
+      }
+    }
+
+    .c-name {
+      font-size: 0.9rem; font-weight: 600;
+    }
+
+    .c-loc {
+      font-size: 0.75rem; color: #64748b;
+    }
+  }
+}
+
+.btn-add {
+  padding: 6px 12px; border: none; border-radius: 8px; font-weight: 600; color: white; background: #4f46e5; cursor: pointer;
+}
+
+.btn-remove {
+  padding: 6px 12px; border: none; border-radius: 8px; font-weight: 600; color: #ef4444; background: #fee2e2; cursor: pointer;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0; transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1; transform: translateY(0);
+  }
+}

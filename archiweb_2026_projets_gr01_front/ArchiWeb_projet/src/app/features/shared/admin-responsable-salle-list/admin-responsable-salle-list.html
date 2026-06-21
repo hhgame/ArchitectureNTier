@@ -1,0 +1,182 @@
+<div class="master-page-container">
+  <header class="page-header">
+    <div class="header-content">
+      <h1>🏢 Gestion des Structures</h1>
+      <p class="subtitle">Pilotez votre réseau d'établissements et affectez les responsables.</p>
+    </div>
+    <button class="btn-primary-action" (click)="openCreateModal()">
+      <span class="icon">+</span> Nouvelle Structure
+    </button>
+  </header>
+
+  <div class="stats-overview" *ngIf="!loading">
+    <div class="stat-card">
+      <div class="stat-icon">📈</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ salles.length }}</span>
+        <span class="stat-label">Établissements Enregistrés</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="salle-grid-container" *ngIf="!loading">
+    <div class="salle-card-modern" *ngFor="let salle of salles" [class.inactive]="!salle.is_active">
+      
+      <div [class]="salle.is_active ? 'status-badge active' : 'status-badge inactive'">
+        {{ salle.is_active ? 'En activité' : 'Désactivée' }}
+      </div>
+      
+      <div class="card-body">
+        <div class="visual-header">
+          <div class="icon-box-gradient">🏢</div>
+          <div class="title-group">
+            <h3>{{ salle.nom }}</h3>
+            <span class="city-tag">📍 {{ salle.ville }}</span>
+          </div>
+        </div>
+        <div class="details-section">
+          <p class="address-row">
+            <span class="label">Adresse :</span>
+            <span class="value">{{ salle.adresse }}, {{ salle.code_postal }}</span>
+          </p>
+        </div>
+      </div>
+
+      <footer class="card-footer">
+        <div class="responsable-block">
+          <span class="label-small">Responsable assigné</span>
+          <div class="resp-identity" *ngIf="salle.responsable">
+            <div class="avatar-small">{{ salle.responsable.prenom[0] }}</div>
+            <span class="resp-name">{{ salle.responsable.prenom | safeChars }} {{ salle.responsable.nom | safeChars }}</span>
+          </div>
+          <div class="resp-identity missing" *ngIf="!salle.responsable">⚠️ Aucun responsable</div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-manage-ghost" (click)="openEditModal(salle)" title="Modifier">✏️</button>
+          
+          <button class="btn-manage-ghost" (click)="openStaffModal(salle)" title="Staff">🏃</button>
+          
+          <button 
+            [class]="salle.is_active ? 'btn-status-off' : 'btn-status-on'" 
+            (click)="toggleStatus(salle)"
+            [title]="salle.is_active ? 'Désactiver la salle' : 'Réactiver la salle'">
+            {{ salle.is_active ? '🚫' : '✅' }}
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div class="loading-container" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Chargement du parc immobilier...</p>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="isModalOpen">
+  <div class="modal-window-modern animated-modal">
+    <header class="modal-header">
+      <div class="header-title">
+        <span class="icon">{{ editingSalleId ? '✏️' : '✨' }}</span>
+        <h2>{{ editingSalleId ? 'Modifier la structure' : 'Ajouter un établissement' }}</h2>
+      </div> <button class="btn-close-icon" (click)="isModalOpen = false">✕</button>
+    </header>
+
+    <div class="modal-body-scrollable">
+      <div class="form-section">
+        <label>Nom de l'établissement <span class="required">*</span></label>
+        <input type="text" class="input-modern" [(ngModel)]="newSalle.nom">
+      </div>
+
+      <div class="form-section">
+        <label>Adresse complète</label>
+        <input type="text" class="input-modern" [(ngModel)]="newSalle.adresse">
+      </div>
+
+      <div class="form-grid-row">
+        <div class="form-section">
+          <label>Ville</label>
+          <input type="text" class="input-modern" [(ngModel)]="newSalle.ville">
+        </div>
+        <div class="form-section">
+          <label>Code Postal</label>
+          <input type="text" class="input-modern" [(ngModel)]="newSalle.code_postal">
+        </div>
+      </div>
+
+      <div class="form-section highlight-section" *ngIf="isAdmin">
+        <label>Responsable de Salle <span class="required">*</span></label>
+        <select class="select-modern" [(ngModel)]="newSalle.responsable_id">
+          <option [ngValue]="null">-- Sélectionner un manager --</option>
+          <option *ngFor="let r of responsables" [ngValue]="r.id">👤 {{ r.prenom | safeChars }} {{ r.nom | safeChars}}</option>
+        </select>
+      </div>
+      <div class="form-section" *ngIf="!isAdmin">
+        <p style="font-size: 0.8rem; color: #64748b; font-style: italic;">
+          Propriétaire : Vous-même (Enregistré via votre compte professionnel)
+        </p>
+      </div>
+    </div>
+
+    <footer class="modal-footer-modern">
+      <button class="btn-ghost" (click)="isModalOpen = false">Annuler</button>
+      <button class="btn-primary-action" (click)="saveSalle()">
+        {{ editingSalleId ? 'Mettre à jour' : 'Confirmer' }}
+      </button>
+    </footer>
+  </div>
+</div>
+
+<div class="modal-backdrop" *ngIf="isStaffModalOpen">
+  <div class="modal-window-modern animated-modal" style="width: 700px;">
+    <header class="modal-header">
+      <div class="header-title">
+        <span class="icon">🏃</span>
+        <h2>Staff : {{ selectedSalle?.nom }}</h2>
+      </div>
+      <button class="btn-close-icon" (click)="isStaffModalOpen = false">✕</button>
+    </header>
+
+    <div class="modal-body-scrollable">
+      <div class="staff-section">
+        <label class="section-label">Équipe actuelle</label>
+        <div class="coach-list">
+          <div class="coach-item-row staff-member" *ngFor="let coach of currentStaff">
+            <div class="coach-info-meta">
+              <div class="mini-avatar current">{{ coach.prenom[0] }}</div>
+              <div>
+                <div class="c-name">{{ coach.prenom | safeChars }} {{ coach.nom | safeChars }}</div>
+                <div class="c-loc">📍 {{ coach.ville | safeChars }}</div>
+              </div>
+            </div>
+            <button class="btn-remove" (click)="removeCoach(coach.id)">Retirer</button>
+          </div>
+          <div *ngIf="currentStaff.length === 0" class="empty-msg">Aucun coach affilié.</div>
+        </div>
+      </div>
+
+      <hr class="modal-divider">
+
+      <div class="staff-section">
+        <label class="section-label">Coachs disponibles (Recrutement)</label>
+        <div class="coach-list">
+          <div class="coach-item-row" *ngFor="let coach of availableCoaches">
+            <div class="coach-info-meta">
+              <div class="mini-avatar">{{ coach.prenom[0] }}</div>
+              <div>
+                <div class="c-name">{{ coach.prenom | safeChars }} {{ coach.nom | safeChars }}</div>
+                <div class="c-loc">📍 {{ coach.ville }}</div>
+              </div>
+            </div>
+            <button class="btn-add" (click)="assignCoach(coach.id)">Recruter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <footer class="modal-footer-modern">
+      <button class="btn-ghost" (click)="isStaffModalOpen = false">Fermer</button>
+    </footer>
+  </div>
+</div>

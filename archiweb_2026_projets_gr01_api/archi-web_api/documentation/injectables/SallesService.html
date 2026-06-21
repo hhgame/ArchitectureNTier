@@ -1,0 +1,1213 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web_api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web_api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >SallesService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/salles/salles.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service gérant la logique métier des salles de sport et des affiliations.</p>
+<ul>
+<li>@description
+Ce service permet de gérer le parc immobilier (salles) et les relations de travail
+entre les responsables de structures et les coachs (système de recrutement/affiliation).</li>
+</ul>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#addCoachToSalle" >addCoachToSalle</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#create" >create</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findAll" >findAll</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findAllByResponsable" >findAllByResponsable</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findCoachesByResponsable" >findCoachesByResponsable</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#removeCoachFromSalle" >removeCoachFromSalle</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#update" >update</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(salleRepo: <a href="../entitys/Salle.html" target="_self">Repository&lt;Salle&gt;</a>, affiliationRepo: Repository<CoachSalleAffiliation>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/salles/salles.service.ts:15</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du service SallesService.</p>
+<ul>
+<li>@param {Repository<Salle>} salleRepo Dépôt TypeORM pour l&#39;entité Salle.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>salleRepo</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Salle.html" target="_self" >Repository&lt;Salle&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt TypeORM pour l&#39;entité Salle.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>affiliationRepo</td>
+                                                  
+                                                        <td>
+                                                                    <code>Repository&lt;CoachSalleAffiliation&gt;</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour la table de liaison des affiliations.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addCoachToSalle"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>addCoachToSalle</b></span>
+                        <a href="#addCoachToSalle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>addCoachToSalle(salleId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, coachId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="64"
+                                    class="link-to-prism">src/salles/salles.service.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Affilie un coach à une salle (équivalent d&#39;un recrutement ou partenariat).</p>
+<ul>
+<li>@description
+Vérifie d&#39;abord que l&#39;utilisateur a le droit d&#39;administrer la salle (Admin ou Responsable de la salle).
+Vérifie ensuite que le coach n&#39;est pas déjà affilié pour éviter les doublons.</li>
+<li>@param {number} salleId Identifiant de la salle cible.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>salleId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant de la salle cible.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>coachId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du coach à affilier.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant l&#39;action (extrait du JWT).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;CoachSalleAffiliation&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>L&#39;entrée d&#39;affiliation créée.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>create(responsableId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, createSalleDto: <a href="../classes/CreateSalleDto.html" target="_self">CreateSalleDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="32"
+                                    class="link-to-prism">src/salles/salles.service.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crée une nouvelle salle de sport rattachée à un responsable.</p>
+<ul>
+<li>@param {number} responsableId Identifiant du responsable de la salle.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>responsableId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du responsable de la salle.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>createSalleDto</td>
+                                            <td>
+                                                            <code><a href="../classes/CreateSalleDto.html" target="_self" >CreateSalleDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Données de création (nom, adresse, etc.).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../entitys/Salle.html" target="_self" >Promise&lt;Salle&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La salle créée et sauvegardée.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findAll"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findAll</b></span>
+                        <a href="#findAll"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findAll()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="121"
+                                    class="link-to-prism">src/salles/salles.service.ts:121</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère l&#39;intégralité des salles du système.</p>
+<ul>
+<li>@description Réservé exclusivement à l&#39;usage des Administrateurs.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../entitys/Salle.html" target="_self" >Promise&lt;Salle[]&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Liste de toutes les salles avec leurs relations.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findAllByResponsable"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findAllByResponsable</b></span>
+                        <a href="#findAllByResponsable"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findAllByResponsable(responsableId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="48"
+                                    class="link-to-prism">src/salles/salles.service.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Liste toutes les salles sous la direction d&#39;un responsable spécifique.</p>
+<ul>
+<li>@param {number} responsableId Identifiant du responsable.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>responsableId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du responsable.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../entitys/Salle.html" target="_self" >Promise&lt;Salle[]&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Tableau des salles avec les relations responsable et coachs incluses.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findCoachesByResponsable"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findCoachesByResponsable</b></span>
+                        <a href="#findCoachesByResponsable"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findCoachesByResponsable(responsableId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="161"
+                                    class="link-to-prism">src/salles/salles.service.ts:161</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère la liste unique des coachs travaillant pour un responsable donné.</p>
+<ul>
+<li>@description
+Analyse toutes les salles gérées par le responsable et extrait une liste consolidée
+de coachs (sans doublons), en listant pour chaque coach les salles où il travaille.</li>
+<li>@param {number} responsableId ID du responsable.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>responsableId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>ID du responsable.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;any[]&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Tableau de coachs avec leurs informations et leurs salles respectives.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeCoachFromSalle"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>removeCoachFromSalle</b></span>
+                        <a href="#removeCoachFromSalle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>removeCoachFromSalle(salleId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, coachId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="93"
+                                    class="link-to-prism">src/salles/salles.service.ts:93</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retire un coach de l&#39;équipe d&#39;une salle spécifique.</p>
+<ul>
+<li>@description
+Rompt le lien contractuel/numérique entre un coach et un établissement.</li>
+<li>@param {number} salleId Identifiant de la salle.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>salleId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant de la salle.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>coachId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du coach à retirer.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant la requête (Admin ou Responsable).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>Promise&lt;void&gt;</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>update(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, updateSalleDto: <a href="../classes/CreateSalleDto.html" target="_self">Partial&lt;CreateSalleDto&gt;</a>, user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="137"
+                                    class="link-to-prism">src/salles/salles.service.ts:137</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour les informations d&#39;une salle.</p>
+<ul>
+<li>@description
+Inclut une vérification stricte : seul l&#39;Admin ou le Responsable assigné à
+la salle peut modifier ses informations.</li>
+<li>@param {number} id Identifiant de la salle à modifier.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant de la salle à modifier.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>updateSalleDto</td>
+                                            <td>
+                                                            <code><a href="../classes/CreateSalleDto.html" target="_self" >Partial&lt;CreateSalleDto&gt;</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Données partielles de mise à jour.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur issu du token JWT.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="../entitys/Salle.html" target="_self" >Promise&lt;Salle&gt;</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La salle mise à jour.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable, NotFoundException, ConflictException, ForbiddenException } from &#x27;@nestjs/common&#x27;;
+import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
+import { Repository } from &#x27;typeorm&#x27;;
+import { Salle } from &#x27;./entities/salle.entity&#x27;;
+import { CoachSalleAffiliation } from &#x27;./entities/coach-salle-affiliation.entity&#x27;;
+import { CreateSalleDto } from &#x27;./dto/create-salle.dto&#x27;;
+
+/**
+ * Service gérant la logique métier des salles de sport et des affiliations.
+ * * @description
+ * Ce service permet de gérer le parc immobilier (salles) et les relations de travail 
+ * entre les responsables de structures et les coachs (système de recrutement/affiliation).
+ */
+@Injectable()
+export class SallesService {
+  /**
+   * Constructeur du service SallesService.
+   * * @param {Repository&lt;Salle&gt;} salleRepo Dépôt TypeORM pour l&#x27;entité Salle.
+   * @param {Repository&lt;CoachSalleAffiliation&gt;} affiliationRepo Dépôt pour la table de liaison des affiliations.
+   */
+  constructor(
+    @InjectRepository(Salle) private salleRepo: Repository&lt;Salle&gt;,
+    @InjectRepository(CoachSalleAffiliation) private affiliationRepo: Repository&lt;CoachSalleAffiliation&gt;,
+  ) {}
+
+  /**
+   * Crée une nouvelle salle de sport rattachée à un responsable.
+   * * @param {number} responsableId Identifiant du responsable de la salle.
+   * @param {CreateSalleDto} createSalleDto Données de création (nom, adresse, etc.).
+   * @returns {Promise&lt;Salle&gt;} La salle créée et sauvegardée.
+   */
+  async create(responsableId: number, createSalleDto: CreateSalleDto): Promise&lt;Salle&gt; {
+    const { responsable_id, ...data } &#x3D; createSalleDto;
+    
+    const salle &#x3D; this.salleRepo.create({
+      ...data,
+      responsable_id: responsableId,
+    });
+    
+    return this.salleRepo.save(salle);
+  }
+
+  /**
+   * Liste toutes les salles sous la direction d&#x27;un responsable spécifique.
+   * * @param {number} responsableId Identifiant du responsable.
+   * @returns {Promise&lt;Salle[]&gt;} Tableau des salles avec les relations responsable et coachs incluses.
+   */
+  async findAllByResponsable(responsableId: number): Promise&lt;Salle[]&gt; {
+    return this.salleRepo.find({ where: { responsable_id: responsableId }, relations: [&#x27;responsable&#x27;, &#x27;coaches&#x27;]  });
+  }
+
+  /**
+   * Affilie un coach à une salle (équivalent d&#x27;un recrutement ou partenariat).
+   * * @description
+   * Vérifie d&#x27;abord que l&#x27;utilisateur a le droit d&#x27;administrer la salle (Admin ou Responsable de la salle).
+   * Vérifie ensuite que le coach n&#x27;est pas déjà affilié pour éviter les doublons.
+   * * @param {number} salleId Identifiant de la salle cible.
+   * @param {number} coachId Identifiant du coach à affilier.
+   * @param {any} user Utilisateur effectuant l&#x27;action (extrait du JWT).
+   * @returns {Promise&lt;CoachSalleAffiliation&gt;} L&#x27;entrée d&#x27;affiliation créée.
+   * @throws {NotFoundException} Si la salle n&#x27;existe pas ou droits insuffisants.
+   * @throws {ConflictException} Si le coach est déjà membre de l&#x27;équipe de cette salle.
+   */
+  async addCoachToSalle(salleId: number, coachId: number, user: any): Promise&lt;CoachSalleAffiliation&gt; {
+    const whereCondition: any &#x3D; { id: salleId };
+
+    if (user.role_id !&#x3D;&#x3D; 1) {
+      whereCondition.responsable_id &#x3D; user.userId;
+    }
+
+    const salle &#x3D; await this.salleRepo.findOne({ where: whereCondition });
+    
+    if (!salle) {
+      throw new NotFoundException(&#x27;Salle introuvable ou vous n\&#x27;avez pas les droits sur cette structure.&#x27;);
+    }
+
+    const existing &#x3D; await this.affiliationRepo.findOne({ where: { salle_id: salleId, coach_id: coachId } });
+    if (existing) throw new ConflictException(&#x27;Ce coach est déjà affilié à cette salle.&#x27;);
+
+    const affiliation &#x3D; this.affiliationRepo.create({ salle_id: salleId, coach_id: coachId });
+    return this.affiliationRepo.save(affiliation);
+  }
+
+  /**
+   * Retire un coach de l&#x27;équipe d&#x27;une salle spécifique.
+   * * @description
+   * Rompt le lien contractuel/numérique entre un coach et un établissement.
+   * * @param {number} salleId Identifiant de la salle.
+   * @param {number} coachId Identifiant du coach à retirer.
+   * @param {any} user Utilisateur effectuant la requête (Admin ou Responsable).
+   * @throws {NotFoundException} Si la salle ou l&#x27;affiliation est introuvable.
+   */
+  async removeCoachFromSalle(salleId: number, coachId: number, user: any): Promise&lt;void&gt; {
+    const whereCondition: any &#x3D; { id: salleId };
+
+    if (user.role_id !&#x3D;&#x3D; 1) {
+      whereCondition.responsable_id &#x3D; user.userId;
+    }
+
+    const salle &#x3D; await this.salleRepo.findOne({ where: whereCondition });
+
+    if (!salle) {
+      throw new NotFoundException(&#x27;Structure introuvable ou droits insuffisants.&#x27;);
+    }
+
+    const affiliation &#x3D; await this.affiliationRepo.findOne({ 
+      where: { salle_id: salleId, coach_id: coachId } 
+    });
+    
+    if (!affiliation) {
+      throw new NotFoundException(&quot;Ce coach n&#x27;est pas membre du staff de cette salle.&quot;);
+    }
+
+    await this.affiliationRepo.remove(affiliation);
+  }
+
+  /** * Récupère l&#x27;intégralité des salles du système.
+   * * @description Réservé exclusivement à l&#x27;usage des Administrateurs.
+   * @returns {Promise&lt;Salle[]&gt;} Liste de toutes les salles avec leurs relations.
+   */
+  async findAll(): Promise&lt;Salle[]&gt; {
+    return this.salleRepo.find({ relations: [&#x27;responsable&#x27;, &#x27;coaches&#x27;] }); 
+  }
+
+  /**
+   * Met à jour les informations d&#x27;une salle.
+   * * @description
+   * Inclut une vérification stricte : seul l&#x27;Admin ou le Responsable assigné à 
+   * la salle peut modifier ses informations.
+   * * @param {number} id Identifiant de la salle à modifier.
+   * @param {Partial&lt;CreateSalleDto&gt;} updateSalleDto Données partielles de mise à jour.
+   * @param {any} user Utilisateur issu du token JWT.
+   * @returns {Promise&lt;Salle&gt;} La salle mise à jour.
+   * @throws {NotFoundException} Si la salle n&#x27;existe pas.
+   * @throws {ForbiddenException} Si l&#x27;utilisateur n&#x27;est pas autorisé.
+   */
+  async update(id: number, updateSalleDto: Partial&lt;CreateSalleDto&gt;, user: any): Promise&lt;Salle&gt; {
+    const salle &#x3D; await this.salleRepo.findOne({ where: { id } });
+
+    if (!salle) {
+      throw new NotFoundException(&#x60;La salle #${id} n&#x27;existe pas.&#x60;);
+    }
+
+    if (user.role_id !&#x3D;&#x3D; 1 &amp;&amp; salle.responsable_id !&#x3D;&#x3D; user.userId) {
+      throw new ForbiddenException(&#x27;Vous n\&#x27;avez pas l\&#x27;autorisation de modifier cette structure.&#x27;);
+    }
+
+    Object.assign(salle, updateSalleDto);
+
+    return this.salleRepo.save(salle);
+  }
+
+  /**
+   * Récupère la liste unique des coachs travaillant pour un responsable donné.
+   * * @description
+   * Analyse toutes les salles gérées par le responsable et extrait une liste consolidée 
+   * de coachs (sans doublons), en listant pour chaque coach les salles où il travaille.
+   * * @param {number} responsableId ID du responsable.
+   * @returns {Promise&lt;any[]&gt;} Tableau de coachs avec leurs informations et leurs salles respectives.
+   */
+  async findCoachesByResponsable(responsableId: number): Promise&lt;any[]&gt; {
+    const salles &#x3D; await this.salleRepo.find({
+      where: { responsable_id: responsableId },
+      relations: [&#x27;coaches&#x27;],
+    });
+
+    const coachMap &#x3D; new Map&lt;number, any&gt;();
+
+    salles.forEach(salle &#x3D;&gt; {
+      const { coaches, ...salleInfo } &#x3D; salle;
+
+      salle.coaches.forEach(coach &#x3D;&gt; {
+        if (!coachMap.has(coach.id)) {
+          coachMap.set(coach.id, { ...coach, salles: [] });
+        }
+        
+        coachMap.get(coach.id).salles.push(salleInfo);
+      });
+    });
+
+    return Array.from(coachMap.values());
+  }
+}</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'SallesService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

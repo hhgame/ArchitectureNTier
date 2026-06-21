@@ -1,0 +1,51 @@
+<div class="view-container">
+  <header class="main-header">
+    <div class="header-left">
+      <h1>Dashboard Master</h1>
+      <p>Vue globale, état de l'infrastructure et statistiques en temps réel.</p>
+    </div>
+  </header>
+
+  <section class="dashboard-section">
+    <h2 class="section-title">État de l'Infrastructure</h2>
+    
+    <div class="cards-grid health-grid">
+      <div class="stat-card health-card" [ngClass]="apiStatus">
+        <div class="card-icon">
+          <span class="pulse-dot" *ngIf="apiStatus === 'online'"></span>
+          <span class="icon-text" *ngIf="apiStatus !== 'online'">🖥️</span>
+        </div>
+        <div class="card-info">
+          <h3>Serveur API (NestJS)</h3>
+          
+          <p class="value checking" *ngIf="apiStatus === 'checking'">Ping en cours...</p>
+          
+          <div *ngIf="apiStatus === 'online'">
+            <p class="value text-success">En ligne</p>
+            <span class="sub-text">Temps de réponse : <strong>{{ pingMs }} ms</strong></span>
+          </div>
+          
+          <div *ngIf="apiStatus === 'offline'">
+            <p class="value text-danger">Hors ligne</p>
+            <span class="sub-text">Vérifiez le conteneur Docker</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card health-card" [ngClass]="!loadingStats ? 'online' : 'checking'">
+        <div class="card-icon">🗄️</div>
+        <div class="card-info">
+          <h3>Base de données MySQL</h3>
+          <p class="value text-success" *ngIf="!loadingStats">Connectée & Sync</p>
+          <p class="value checking" *ngIf="loadingStats">Analyse...</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <section class="dashboard-section">
+    
+  </section>
+</div>

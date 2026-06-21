@@ -1,0 +1,2151 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminResponsableSalleList</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de gestion du parc immobilier (Salles) et du staffing (Coachs).</p>
+<ul>
+<li>@description
+Ce composant offre une double interface :</li>
+</ul>
+<ol>
+<li><strong>Mode Master Admin</strong> : Gestion complète des structures et assignation des Responsables de salle.</li>
+<li><strong>Mode Responsable</strong> : Gestion simplifiée des informations de sa propre salle et pilotage de son équipe de coachs.</li>
+</ol>
+<ul>
+<li>Il intègre une logique complexe d&#39;affiliation (ManyToMany) entre les salles et les coachs.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-salle-list</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                            <code>SafeCharsPipe</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-responsable-salle-list.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-responsable-salle-list.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#allCoaches" >allCoaches</a>
+                            </li>
+                            <li>
+                                <a href="#availableCoaches" >availableCoaches</a>
+                            </li>
+                            <li>
+                                <a href="#currentStaff" >currentStaff</a>
+                            </li>
+                            <li>
+                                <a href="#currentUserId" >currentUserId</a>
+                            </li>
+                            <li>
+                                <a href="#editingSalleId" >editingSalleId</a>
+                            </li>
+                            <li>
+                                <a href="#isAdmin" >isAdmin</a>
+                            </li>
+                            <li>
+                                <a href="#isModalOpen" >isModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#isStaffModalOpen" >isStaffModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#newSalle" >newSalle</a>
+                            </li>
+                            <li>
+                                <a href="#responsables" >responsables</a>
+                            </li>
+                            <li>
+                                <a href="#salles" >salles</a>
+                            </li>
+                            <li>
+                                <a href="#selectedSalle" >selectedSalle</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#assignCoach" >assignCoach</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#checkUserRole" >checkUserRole</a>
+                            </li>
+                            <li>
+                                <a href="#loadData" >loadData</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#openCreateModal" >openCreateModal</a>
+                            </li>
+                            <li>
+                                <a href="#openEditModal" >openEditModal</a>
+                            </li>
+                            <li>
+                                <a href="#openStaffModal" >openStaffModal</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#refreshStaffLists" >refreshStaffLists</a>
+                            </li>
+                            <li>
+                                <a href="#removeCoach" >removeCoach</a>
+                            </li>
+                            <li>
+                                <a href="#saveSalle" >saveSalle</a>
+                            </li>
+                            <li>
+                                <a href="#toggleStatus" >toggleStatus</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(salleService: <a href="../injectables/SalleService.html" target="_self">SalleService</a>, userService: <a href="../injectables/UserService.html" target="_self">UserService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:88</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant AdminResponsableSalleList.</p>
+<ul>
+<li>@param {SalleService} salleService Service pour la gestion CRUD et l&#39;affiliation des salles.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>salleService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SalleService.html" target="_self" >SalleService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour la gestion CRUD et l&#39;affiliation des salles.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour la récupération des profils utilisateurs et rôles.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour forcer la détection des changements (gestion des modales et listes filtrées).</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="assignCoach"></a>
+                    <span class="name">
+                        <span ><b>assignCoach</b></span>
+                        <a href="#assignCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>assignCoach(coachId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="237"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:237</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crée un lien d&#39;affiliation entre un coach et la salle sélectionnée.</p>
+<ul>
+<li>@param {number} coachId Identifiant du coach à recruter.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coachId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du coach à recruter.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkUserRole"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>checkUserRole</b></span>
+                        <a href="#checkUserRole"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>checkUserRole()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="114"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:114</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extrait le rôle (role_id) et l&#39;ID utilisateur à partir du token JWT stocké en local.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadData"></a>
+                    <span class="name">
+                        <span ><b>loadData</b></span>
+                        <a href="#loadData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="132"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:132</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge les salles, les coachs et (optionnellement) les responsables depuis le backend.
+Si une salle est déjà sélectionnée dans la modale staff, elle est rafraîchie automatiquement.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="105"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:105</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialisation : identification des droits de l&#39;utilisateur et chargement des données.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openCreateModal"></a>
+                    <span class="name">
+                        <span ><b>openCreateModal</b></span>
+                        <a href="#openCreateModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openCreateModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="169"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:169</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Prépare et ouvre la modale de création pour une nouvelle structure.
+Pré-affecte automatiquement le responsable s&#39;il n&#39;est pas Admin.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openEditModal"></a>
+                    <span class="name">
+                        <span ><b>openEditModal</b></span>
+                        <a href="#openEditModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openEditModal(salle: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="159"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:159</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Prépare et ouvre la modale d&#39;édition pour une salle existante.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>salle</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet salle à modifier.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openStaffModal"></a>
+                    <span class="name">
+                        <span ><b>openStaffModal</b></span>
+                        <a href="#openStaffModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openStaffModal(salle: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="212"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:212</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ouvre la modale de gestion du personnel et calcule les listes de coachs (rattachés vs disponibles).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>salle</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refreshStaffLists"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>refreshStaffLists</b></span>
+                        <a href="#refreshStaffLists"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>refreshStaffLists()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="223"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:223</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Effectue un calcul différentiel entre tous les coachs du système et ceux de la salle
+pour alimenter l&#39;interface de recrutement.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeCoach"></a>
+                    <span class="name">
+                        <span ><b>removeCoach</b></span>
+                        <a href="#removeCoach"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeCoach(coachId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="248"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:248</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime le lien d&#39;affiliation entre un coach et la salle sélectionnée après confirmation.</p>
+<ul>
+<li>@param {number} coachId Identifiant du coach à retirer.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>coachId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du coach à retirer.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveSalle"></a>
+                    <span class="name">
+                        <span ><b>saveSalle</b></span>
+                        <a href="#saveSalle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveSalle()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="183"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:183</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Soumet les données de la salle (création ou mise à jour) au backend.
+Nettoie le payload pour ne conserver que les champs scalaires et garantir le typage du responsable.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleStatus"></a>
+                    <span class="name">
+                        <span ><b>toggleStatus</b></span>
+                        <a href="#toggleStatus"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleStatus(salle: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="262"
+                                    class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:262</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Alterne l&#39;état de visibilité/activité d&#39;une salle (is_active).
+Envoie le payload complet (sans relations) pour satisfaire les validateurs stricts du backend.</p>
+<ul>
+<li>@param {any} salle L&#39;objet salle dont on veut changer le statut.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>salle</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet salle dont on veut changer le statut.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="allCoaches"></a>
+                    <span class="name">
+                        <span ><b>allCoaches</b></span>
+                        <a href="#allCoaches"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste complète de tous les coachs enregistrés dans le système.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="availableCoaches"></a>
+                    <span class="name">
+                        <span ><b>availableCoaches</b></span>
+                        <a href="#availableCoaches"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="88" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:88</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des coachs disponibles dans le système mais non encore affectés à la salle sélectionnée.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentStaff"></a>
+                    <span class="name">
+                        <span ><b>currentStaff</b></span>
+                        <a href="#currentStaff"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:83</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des coachs actuellement rattachés à la salle sélectionnée.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUserId"></a>
+                    <span class="name">
+                        <span ><b>currentUserId</b></span>
+                        <a href="#currentUserId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:63</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant technique de l&#39;utilisateur connecté, extrait du token JWT.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editingSalleId"></a>
+                    <span class="name">
+                        <span ><b>editingSalleId</b></span>
+                        <a href="#editingSalleId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:73</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant de la salle en cours d&#39;édition. Vaut <code>null</code> en mode création.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isAdmin"></a>
+                    <span class="name">
+                        <span ><b>isAdmin</b></span>
+                        <a href="#isAdmin"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:58</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Flag indiquant si l&#39;utilisateur connecté possède les droits &#39;Master Admin&#39;.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isModalOpen</b></span>
+                        <a href="#isModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:48</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle la visibilité de la modale de création/édition d&#39;une salle.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isStaffModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isStaffModalOpen</b></span>
+                        <a href="#isStaffModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:53</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle la visibilité de la modale de gestion du staff (Affiliation des coachs).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état de chargement global pour l&#39;interface.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newSalle"></a>
+                    <span class="name">
+                        <span ><b>newSalle</b></span>
+                        <a href="#newSalle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{ nom: &#x27;&#x27;, adresse: &#x27;&#x27;, ville: &#x27;&#x27;, code_postal: &#x27;&#x27;, responsable_id: null }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:68</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données pour la création ou la modification d&#39;une structure salle.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="responsables"></a>
+                    <span class="name">
+                        <span ><b>responsables</b></span>
+                        <a href="#responsables"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:33</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des utilisateurs ayant le rôle &#39;Responsable&#39; (role_id === 5), utile pour l&#39;attribution des salles.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="salles"></a>
+                    <span class="name">
+                        <span ><b>salles</b></span>
+                        <a href="#salles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:28</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste de toutes les salles (ou de la salle gérée) récupérée depuis le serveur.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedSalle"></a>
+                    <span class="name">
+                        <span ><b>selectedSalle</b></span>
+                        <a href="#selectedSalle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="78" class="link-to-prism">src/app/features/shared/admin-responsable-salle-list/admin-responsable-salle-list.ts:78</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Référence vers la salle actuellement sélectionnée pour la gestion du staff.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { SalleService } from &#x27;../../../core/services/RequetesServices/salle.service&#x27;;
+import { UserService } from &#x27;../../../core/services/RequetesServices/user.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../core/pipe/safe-chars.pipe&#x27;;
+
+/**
+ * Composant de gestion du parc immobilier (Salles) et du staffing (Coachs).
+ * * @description
+ * Ce composant offre une double interface :
+ * 1. **Mode Master Admin** : Gestion complète des structures et assignation des Responsables de salle.
+ * 2. **Mode Responsable** : Gestion simplifiée des informations de sa propre salle et pilotage de son équipe de coachs.
+ * * Il intègre une logique complexe d&#x27;affiliation (ManyToMany) entre les salles et les coachs.
+ */
+@Component({
+  selector: &#x27;app-admin-salle-list&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, SafeCharsPipe],
+  templateUrl: &#x27;./admin-responsable-salle-list.html&#x27;,
+  styleUrl: &#x27;./admin-responsable-salle-list.scss&#x27;
+})
+export class AdminResponsableSalleList implements OnInit {
+  
+  /** * Liste de toutes les salles (ou de la salle gérée) récupérée depuis le serveur.
+   * @type {any[]} 
+   */
+  salles: any[] &#x3D; [];
+
+  /** * Liste des utilisateurs ayant le rôle &#x27;Responsable&#x27; (role_id &#x3D;&#x3D;&#x3D; 5), utile pour l&#x27;attribution des salles.
+   * @type {any[]} 
+   */
+  responsables: any[] &#x3D; [];
+
+  /** * Liste complète de tous les coachs enregistrés dans le système.
+   * @type {any[]} 
+   */
+  allCoaches: any[] &#x3D; []; 
+  
+  /** * Indicateur d&#x27;état de chargement global pour l&#x27;interface.
+   * @type {boolean} 
+   */
+  loading: boolean &#x3D; true;
+
+  /** * Contrôle la visibilité de la modale de création/édition d&#x27;une salle.
+   * @type {boolean} 
+   */
+  isModalOpen: boolean &#x3D; false;
+
+  /** * Contrôle la visibilité de la modale de gestion du staff (Affiliation des coachs).
+   * @type {boolean} 
+   */
+  isStaffModalOpen: boolean &#x3D; false;
+
+  /** * Flag indiquant si l&#x27;utilisateur connecté possède les droits &#x27;Master Admin&#x27;.
+   * @type {boolean} 
+   */
+  isAdmin: boolean &#x3D; false;
+
+  /** * Identifiant technique de l&#x27;utilisateur connecté, extrait du token JWT.
+   * @type {number | null} 
+   */
+  currentUserId: number | null &#x3D; null;
+  
+  /** * Modèle de données pour la création ou la modification d&#x27;une structure salle.
+   * @type {any} 
+   */
+  newSalle: any &#x3D; { nom: &#x27;&#x27;, adresse: &#x27;&#x27;, ville: &#x27;&#x27;, code_postal: &#x27;&#x27;, responsable_id: null };
+
+  /** * Identifiant de la salle en cours d&#x27;édition. Vaut &#x60;null&#x60; en mode création.
+   * @type {number | null} 
+   */
+  editingSalleId: number | null &#x3D; null;
+
+  /** * Référence vers la salle actuellement sélectionnée pour la gestion du staff.
+   * @type {any | null} 
+   */
+  selectedSalle: any &#x3D; null;
+
+  /** * Liste des coachs actuellement rattachés à la salle sélectionnée.
+   * @type {any[]} 
+   */
+  currentStaff: any[] &#x3D; [];
+
+  /** * Liste des coachs disponibles dans le système mais non encore affectés à la salle sélectionnée.
+   * @type {any[]} 
+   */
+  availableCoaches: any[] &#x3D; [];
+
+  /**
+   * Constructeur du composant AdminResponsableSalleList.
+   * * @param {SalleService} salleService Service pour la gestion CRUD et l&#x27;affiliation des salles.
+   * @param {UserService} userService Service pour la récupération des profils utilisateurs et rôles.
+   * @param {ChangeDetectorRef} cdr Service pour forcer la détection des changements (gestion des modales et listes filtrées).
+   */
+  constructor(
+    private salleService: SalleService,
+    private userService: UserService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  /**
+   * Initialisation : identification des droits de l&#x27;utilisateur et chargement des données.
+   */
+  ngOnInit(): void {
+    this.checkUserRole();
+    this.loadData();
+  }
+
+  /**
+   * Extrait le rôle (role_id) et l&#x27;ID utilisateur à partir du token JWT stocké en local.
+   * @private
+   */
+  private checkUserRole(): void {
+    const token &#x3D; localStorage.getItem(&#x27;token&#x27;);
+    if (token) {
+      try {
+        const payload &#x3D; JSON.parse(atob(token.split(&#x27;.&#x27;)[1]));
+        this.isAdmin &#x3D; payload.role_id &#x3D;&#x3D;&#x3D; 1;
+        this.currentUserId &#x3D; payload.sub || payload.userId; 
+      } catch (e) {
+        console.error(&quot;Erreur de décodage du token&quot;, e);
+      }
+    }
+  }
+
+  /**
+   * Charge les salles, les coachs et (optionnellement) les responsables depuis le backend.
+   * Si une salle est déjà sélectionnée dans la modale staff, elle est rafraîchie automatiquement.
+   * @returns {void}
+   */
+  loadData(): void {
+    this.loading &#x3D; true;
+    this.salleService.getSalles().subscribe({
+      next: (data) &#x3D;&gt; {
+        this.salles &#x3D; data;
+        this.loading &#x3D; false;
+        if (this.selectedSalle) {
+          this.selectedSalle &#x3D; this.salles.find(s &#x3D;&gt; s.id &#x3D;&#x3D;&#x3D; this.selectedSalle.id);
+          this.refreshStaffLists();
+        }
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; this.loading &#x3D; false
+    });
+
+    this.userService.getAllUsers().subscribe(users &#x3D;&gt; {
+      this.allCoaches &#x3D; users.filter(u &#x3D;&gt; u.role_id &#x3D;&#x3D;&#x3D; 2);
+      if (this.isAdmin) {
+        this.responsables &#x3D; users.filter(u &#x3D;&gt; u.role_id &#x3D;&#x3D;&#x3D; 5);
+      }
+    });
+  }
+
+  /**
+   * Prépare et ouvre la modale d&#x27;édition pour une salle existante.
+   * @param {any} salle L&#x27;objet salle à modifier.
+   */
+  openEditModal(salle: any): void {
+    this.editingSalleId &#x3D; salle.id;
+    this.newSalle &#x3D; { ...salle }; 
+    this.isModalOpen &#x3D; true;
+  }
+
+  /**
+   * Prépare et ouvre la modale de création pour une nouvelle structure.
+   * Pré-affecte automatiquement le responsable s&#x27;il n&#x27;est pas Admin.
+   */
+  openCreateModal(): void {
+    this.editingSalleId &#x3D; null;
+    this.newSalle &#x3D; { 
+      nom: &#x27;&#x27;, adresse: &#x27;&#x27;, ville: &#x27;&#x27;, code_postal: &#x27;&#x27;, 
+      responsable_id: this.isAdmin ? null : this.currentUserId 
+    };
+    this.isModalOpen &#x3D; true;
+  }
+
+  /**
+   * Soumet les données de la salle (création ou mise à jour) au backend.
+   * Nettoie le payload pour ne conserver que les champs scalaires et garantir le typage du responsable.
+   * @returns {void}
+   */
+  saveSalle(): void {
+    if (!this.newSalle.nom || !this.newSalle.responsable_id) {
+      alert(&quot;Le nom et le responsable sont obligatoires.&quot;);
+      return;
+    }
+
+    const { id, responsable, created_at, updated_at, coaches, is_active, ...cleanData } &#x3D; this.newSalle;
+    const payload &#x3D; { ...cleanData, responsable_id: Number(this.newSalle.responsable_id) };
+
+    const request &#x3D; this.editingSalleId 
+      ? this.salleService.updateSalle(this.editingSalleId, payload)
+      : this.salleService.createSalle(payload);
+
+    request.subscribe({
+      next: () &#x3D;&gt; {
+        alert(this.editingSalleId ? &#x27;Mise à jour réussie ! ✨&#x27; : &#x27;Structure créée ! 🏢&#x27;);
+        this.isModalOpen &#x3D; false;
+        this.loadData();
+      },
+      error: (err) &#x3D;&gt; alert(&quot;Erreur : &quot; + err.error?.message)
+    });
+  }
+
+  /** --- GESTION DU STAFF (COACHS) --- **/
+
+  /**
+   * Ouvre la modale de gestion du personnel et calcule les listes de coachs (rattachés vs disponibles).
+   * @param {any} salle La salle pour laquelle on gère le staff.
+   */
+  openStaffModal(salle: any): void {
+    this.selectedSalle &#x3D; salle;
+    this.refreshStaffLists();
+    this.isStaffModalOpen &#x3D; true;
+  }
+
+  /**
+   * Effectue un calcul différentiel entre tous les coachs du système et ceux de la salle
+   * pour alimenter l&#x27;interface de recrutement.
+   * @private
+   */
+  private refreshStaffLists(): void {
+    if (!this.selectedSalle) return;
+
+    this.currentStaff &#x3D; this.selectedSalle.coaches || [];
+    const staffIds &#x3D; this.currentStaff.map(c &#x3D;&gt; c.id);
+    this.availableCoaches &#x3D; this.allCoaches.filter(c &#x3D;&gt; !staffIds.includes(c.id));
+    
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Crée un lien d&#x27;affiliation entre un coach et la salle sélectionnée.
+   * * @param {number} coachId Identifiant du coach à recruter.
+   */
+  assignCoach(coachId: number): void {
+    this.salleService.addCoachToSalle(this.selectedSalle.id, coachId).subscribe({
+      next: () &#x3D;&gt; this.loadData(),
+      error: (err) &#x3D;&gt; alert(&quot;Erreur : &quot; + err.error?.message)
+    });
+  }
+
+  /**
+   * Supprime le lien d&#x27;affiliation entre un coach et la salle sélectionnée après confirmation.
+   * * @param {number} coachId Identifiant du coach à retirer.
+   */
+  removeCoach(coachId: number): void {
+    if (!confirm(&quot;Voulez-vous vraiment retirer ce coach de l&#x27;équipe ?&quot;)) return;
+
+    this.salleService.removeCoachFromSalle(this.selectedSalle.id, coachId).subscribe({
+      next: () &#x3D;&gt; this.loadData(),
+      error: (err) &#x3D;&gt; alert(&quot;Erreur lors de la suppression.&quot;)
+    });
+  }
+
+  /**
+   * Alterne l&#x27;état de visibilité/activité d&#x27;une salle (is_active).
+   * Envoie le payload complet (sans relations) pour satisfaire les validateurs stricts du backend.
+   * * @param {any} salle L&#x27;objet salle dont on veut changer le statut.
+   */
+  toggleStatus(salle: any): void {
+    const newStatus &#x3D; !salle.is_active;
+    const confirmMsg &#x3D; newStatus 
+      ? &#x60;Réactiver la salle &quot;${salle.nom}&quot; ?&#x60; 
+      : &#x60;Désactiver la salle &quot;${salle.nom}&quot; ?&#x60;;
+
+    if (confirm(confirmMsg)) {
+      const { id, responsable, coaches, created_at, updated_at, ...fullData } &#x3D; salle;
+      const payload &#x3D; {
+        ...fullData,
+        is_active: newStatus,
+        responsable_id: Number(salle.responsable_id)
+      };
+
+      this.salleService.updateSalle(salle.id, payload).subscribe({
+        next: () &#x3D;&gt; {
+          salle.is_active &#x3D; newStatus;
+          alert(&#x60;Statut mis à jour : ${newStatus ? &#x27;Actif&#x27; : &#x27;Inactif&#x27;}&#x60;);
+          this.cdr.detectChanges();
+        },
+        error: (err) &#x3D;&gt; alert(&quot;Erreur de mise à jour du statut. Vérifiez la console.&quot;)
+      });
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;master-page-container&quot;&gt;
+  &lt;header class&#x3D;&quot;page-header&quot;&gt;
+    &lt;div class&#x3D;&quot;header-content&quot;&gt;
+      &lt;h1&gt;🏢 Gestion des Structures&lt;/h1&gt;
+      &lt;p class&#x3D;&quot;subtitle&quot;&gt;Pilotez votre réseau d&#x27;établissements et affectez les responsables.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;button class&#x3D;&quot;btn-primary-action&quot; (click)&#x3D;&quot;openCreateModal()&quot;&gt;
+      &lt;span class&#x3D;&quot;icon&quot;&gt;+&lt;/span&gt; Nouvelle Structure
+    &lt;/button&gt;
+  &lt;/header&gt;
+
+  &lt;div class&#x3D;&quot;stats-overview&quot; *ngIf&#x3D;&quot;!loading&quot;&gt;
+    &lt;div class&#x3D;&quot;stat-card&quot;&gt;
+      &lt;div class&#x3D;&quot;stat-icon&quot;&gt;📈&lt;/div&gt;
+      &lt;div class&#x3D;&quot;stat-info&quot;&gt;
+        &lt;span class&#x3D;&quot;stat-value&quot;&gt;{{ salles.length }}&lt;/span&gt;
+        &lt;span class&#x3D;&quot;stat-label&quot;&gt;Établissements Enregistrés&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;salle-grid-container&quot; *ngIf&#x3D;&quot;!loading&quot;&gt;
+    &lt;div class&#x3D;&quot;salle-card-modern&quot; *ngFor&#x3D;&quot;let salle of salles&quot; [class.inactive]&#x3D;&quot;!salle.is_active&quot;&gt;
+      
+      &lt;div [class]&#x3D;&quot;salle.is_active ? &#x27;status-badge active&#x27; : &#x27;status-badge inactive&#x27;&quot;&gt;
+        {{ salle.is_active ? &#x27;En activité&#x27; : &#x27;Désactivée&#x27; }}
+      &lt;/div&gt;
+      
+      &lt;div class&#x3D;&quot;card-body&quot;&gt;
+        &lt;div class&#x3D;&quot;visual-header&quot;&gt;
+          &lt;div class&#x3D;&quot;icon-box-gradient&quot;&gt;🏢&lt;/div&gt;
+          &lt;div class&#x3D;&quot;title-group&quot;&gt;
+            &lt;h3&gt;{{ salle.nom }}&lt;/h3&gt;
+            &lt;span class&#x3D;&quot;city-tag&quot;&gt;📍 {{ salle.ville }}&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;details-section&quot;&gt;
+          &lt;p class&#x3D;&quot;address-row&quot;&gt;
+            &lt;span class&#x3D;&quot;label&quot;&gt;Adresse :&lt;/span&gt;
+            &lt;span class&#x3D;&quot;value&quot;&gt;{{ salle.adresse }}, {{ salle.code_postal }}&lt;/span&gt;
+          &lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;footer class&#x3D;&quot;card-footer&quot;&gt;
+        &lt;div class&#x3D;&quot;responsable-block&quot;&gt;
+          &lt;span class&#x3D;&quot;label-small&quot;&gt;Responsable assigné&lt;/span&gt;
+          &lt;div class&#x3D;&quot;resp-identity&quot; *ngIf&#x3D;&quot;salle.responsable&quot;&gt;
+            &lt;div class&#x3D;&quot;avatar-small&quot;&gt;{{ salle.responsable.prenom[0] }}&lt;/div&gt;
+            &lt;span class&#x3D;&quot;resp-name&quot;&gt;{{ salle.responsable.prenom | safeChars }} {{ salle.responsable.nom | safeChars }}&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;resp-identity missing&quot; *ngIf&#x3D;&quot;!salle.responsable&quot;&gt;⚠️ Aucun responsable&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;action-buttons&quot;&gt;
+          &lt;button class&#x3D;&quot;btn-manage-ghost&quot; (click)&#x3D;&quot;openEditModal(salle)&quot; title&#x3D;&quot;Modifier&quot;&gt;✏️&lt;/button&gt;
+          
+          &lt;button class&#x3D;&quot;btn-manage-ghost&quot; (click)&#x3D;&quot;openStaffModal(salle)&quot; title&#x3D;&quot;Staff&quot;&gt;🏃&lt;/button&gt;
+          
+          &lt;button 
+            [class]&#x3D;&quot;salle.is_active ? &#x27;btn-status-off&#x27; : &#x27;btn-status-on&#x27;&quot; 
+            (click)&#x3D;&quot;toggleStatus(salle)&quot;
+            [title]&#x3D;&quot;salle.is_active ? &#x27;Désactiver la salle&#x27; : &#x27;Réactiver la salle&#x27;&quot;&gt;
+            {{ salle.is_active ? &#x27;🚫&#x27; : &#x27;✅&#x27; }}
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/footer&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;loading-container&quot; *ngIf&#x3D;&quot;loading&quot;&gt;
+    &lt;div class&#x3D;&quot;spinner&quot;&gt;&lt;/div&gt;
+    &lt;p&gt;Chargement du parc immobilier...&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-backdrop&quot; *ngIf&#x3D;&quot;isModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window-modern animated-modal&quot;&gt;
+    &lt;header class&#x3D;&quot;modal-header&quot;&gt;
+      &lt;div class&#x3D;&quot;header-title&quot;&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;{{ editingSalleId ? &#x27;✏️&#x27; : &#x27;✨&#x27; }}&lt;/span&gt;
+        &lt;h2&gt;{{ editingSalleId ? &#x27;Modifier la structure&#x27; : &#x27;Ajouter un établissement&#x27; }}&lt;/h2&gt;
+      &lt;/div&gt; &lt;button class&#x3D;&quot;btn-close-icon&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;✕&lt;/button&gt;
+    &lt;/header&gt;
+
+    &lt;div class&#x3D;&quot;modal-body-scrollable&quot;&gt;
+      &lt;div class&#x3D;&quot;form-section&quot;&gt;
+        &lt;label&gt;Nom de l&#x27;établissement &lt;span class&#x3D;&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;input-modern&quot; [(ngModel)]&#x3D;&quot;newSalle.nom&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-section&quot;&gt;
+        &lt;label&gt;Adresse complète&lt;/label&gt;
+        &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;input-modern&quot; [(ngModel)]&#x3D;&quot;newSalle.adresse&quot;&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-grid-row&quot;&gt;
+        &lt;div class&#x3D;&quot;form-section&quot;&gt;
+          &lt;label&gt;Ville&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;input-modern&quot; [(ngModel)]&#x3D;&quot;newSalle.ville&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;form-section&quot;&gt;
+          &lt;label&gt;Code Postal&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; class&#x3D;&quot;input-modern&quot; [(ngModel)]&#x3D;&quot;newSalle.code_postal&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;form-section highlight-section&quot; *ngIf&#x3D;&quot;isAdmin&quot;&gt;
+        &lt;label&gt;Responsable de Salle &lt;span class&#x3D;&quot;required&quot;&gt;*&lt;/span&gt;&lt;/label&gt;
+        &lt;select class&#x3D;&quot;select-modern&quot; [(ngModel)]&#x3D;&quot;newSalle.responsable_id&quot;&gt;
+          &lt;option [ngValue]&#x3D;&quot;null&quot;&gt;-- Sélectionner un manager --&lt;/option&gt;
+          &lt;option *ngFor&#x3D;&quot;let r of responsables&quot; [ngValue]&#x3D;&quot;r.id&quot;&gt;👤 {{ r.prenom | safeChars }} {{ r.nom | safeChars}}&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;form-section&quot; *ngIf&#x3D;&quot;!isAdmin&quot;&gt;
+        &lt;p style&#x3D;&quot;font-size: 0.8rem; color: #64748b; font-style: italic;&quot;&gt;
+          Propriétaire : Vous-même (Enregistré via votre compte professionnel)
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;footer class&#x3D;&quot;modal-footer-modern&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-ghost&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;Annuler&lt;/button&gt;
+      &lt;button class&#x3D;&quot;btn-primary-action&quot; (click)&#x3D;&quot;saveSalle()&quot;&gt;
+        {{ editingSalleId ? &#x27;Mettre à jour&#x27; : &#x27;Confirmer&#x27; }}
+      &lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-backdrop&quot; *ngIf&#x3D;&quot;isStaffModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window-modern animated-modal&quot; style&#x3D;&quot;width: 700px;&quot;&gt;
+    &lt;header class&#x3D;&quot;modal-header&quot;&gt;
+      &lt;div class&#x3D;&quot;header-title&quot;&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;🏃&lt;/span&gt;
+        &lt;h2&gt;Staff : {{ selectedSalle?.nom }}&lt;/h2&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn-close-icon&quot; (click)&#x3D;&quot;isStaffModalOpen &#x3D; false&quot;&gt;✕&lt;/button&gt;
+    &lt;/header&gt;
+
+    &lt;div class&#x3D;&quot;modal-body-scrollable&quot;&gt;
+      &lt;div class&#x3D;&quot;staff-section&quot;&gt;
+        &lt;label class&#x3D;&quot;section-label&quot;&gt;Équipe actuelle&lt;/label&gt;
+        &lt;div class&#x3D;&quot;coach-list&quot;&gt;
+          &lt;div class&#x3D;&quot;coach-item-row staff-member&quot; *ngFor&#x3D;&quot;let coach of currentStaff&quot;&gt;
+            &lt;div class&#x3D;&quot;coach-info-meta&quot;&gt;
+              &lt;div class&#x3D;&quot;mini-avatar current&quot;&gt;{{ coach.prenom[0] }}&lt;/div&gt;
+              &lt;div&gt;
+                &lt;div class&#x3D;&quot;c-name&quot;&gt;{{ coach.prenom | safeChars }} {{ coach.nom | safeChars }}&lt;/div&gt;
+                &lt;div class&#x3D;&quot;c-loc&quot;&gt;📍 {{ coach.ville | safeChars }}&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;button class&#x3D;&quot;btn-remove&quot; (click)&#x3D;&quot;removeCoach(coach.id)&quot;&gt;Retirer&lt;/button&gt;
+          &lt;/div&gt;
+          &lt;div *ngIf&#x3D;&quot;currentStaff.length &#x3D;&#x3D;&#x3D; 0&quot; class&#x3D;&quot;empty-msg&quot;&gt;Aucun coach affilié.&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;hr class&#x3D;&quot;modal-divider&quot;&gt;
+
+      &lt;div class&#x3D;&quot;staff-section&quot;&gt;
+        &lt;label class&#x3D;&quot;section-label&quot;&gt;Coachs disponibles (Recrutement)&lt;/label&gt;
+        &lt;div class&#x3D;&quot;coach-list&quot;&gt;
+          &lt;div class&#x3D;&quot;coach-item-row&quot; *ngFor&#x3D;&quot;let coach of availableCoaches&quot;&gt;
+            &lt;div class&#x3D;&quot;coach-info-meta&quot;&gt;
+              &lt;div class&#x3D;&quot;mini-avatar&quot;&gt;{{ coach.prenom[0] }}&lt;/div&gt;
+              &lt;div&gt;
+                &lt;div class&#x3D;&quot;c-name&quot;&gt;{{ coach.prenom | safeChars }} {{ coach.nom | safeChars }}&lt;/div&gt;
+                &lt;div class&#x3D;&quot;c-loc&quot;&gt;📍 {{ coach.ville }}&lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+            &lt;button class&#x3D;&quot;btn-add&quot; (click)&#x3D;&quot;assignCoach(coach.id)&quot;&gt;Recruter&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;footer class&#x3D;&quot;modal-footer-modern&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-ghost&quot; (click)&#x3D;&quot;isStaffModalOpen &#x3D; false&quot;&gt;Fermer&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="master-page-container">  <header class="page-header">    <div class="header-content">      <h1>🏢 Gestion des Structures</h1>      <p class="subtitle">Pilotez votre réseau d\'établissements et affectez les responsables.</p>    </div>    <button class="btn-primary-action" (click)="openCreateModal()">      <span class="icon">+</span> Nouvelle Structure    </button>  </header>  <div class="stats-overview" *ngIf="!loading">    <div class="stat-card">      <div class="stat-icon">📈</div>      <div class="stat-info">        <span class="stat-value">{{ salles.length }}</span>        <span class="stat-label">Établissements Enregistrés</span>      </div>    </div>  </div>  <div class="salle-grid-container" *ngIf="!loading">    <div class="salle-card-modern" *ngFor="let salle of salles" [class.inactive]="!salle.is_active">            <div [class]="salle.is_active ? \'status-badge active\' : \'status-badge inactive\'">        {{ salle.is_active ? \'En activité\' : \'Désactivée\' }}      </div>            <div class="card-body">        <div class="visual-header">          <div class="icon-box-gradient">🏢</div>          <div class="title-group">            <h3>{{ salle.nom }}</h3>            <span class="city-tag">📍 {{ salle.ville }}</span>          </div>        </div>        <div class="details-section">          <p class="address-row">            <span class="label">Adresse :</span>            <span class="value">{{ salle.adresse }}, {{ salle.code_postal }}</span>          </p>        </div>      </div>      <footer class="card-footer">        <div class="responsable-block">          <span class="label-small">Responsable assigné</span>          <div class="resp-identity" *ngIf="salle.responsable">            <div class="avatar-small">{{ salle.responsable.prenom[0] }}</div>            <span class="resp-name">{{ salle.responsable.prenom | safeChars }} {{ salle.responsable.nom | safeChars }}</span>          </div>          <div class="resp-identity missing" *ngIf="!salle.responsable">⚠️ Aucun responsable</div>        </div>        <div class="action-buttons">          <button class="btn-manage-ghost" (click)="openEditModal(salle)" title="Modifier">✏️</button>                    <button class="btn-manage-ghost" (click)="openStaffModal(salle)" title="Staff">🏃</button>                    <button             [class]="salle.is_active ? \'btn-status-off\' : \'btn-status-on\'"             (click)="toggleStatus(salle)"            [title]="salle.is_active ? \'Désactiver la salle\' : \'Réactiver la salle\'">            {{ salle.is_active ? \'🚫\' : \'✅\' }}          </button>        </div>      </footer>    </div>  </div>  <div class="loading-container" *ngIf="loading">    <div class="spinner"></div>    <p>Chargement du parc immobilier...</p>  </div></div><div class="modal-backdrop" *ngIf="isModalOpen">  <div class="modal-window-modern animated-modal">    <header class="modal-header">      <div class="header-title">        <span class="icon">{{ editingSalleId ? \'✏️\' : \'✨\' }}</span>        <h2>{{ editingSalleId ? \'Modifier la structure\' : \'Ajouter un établissement\' }}</h2>      </div> <button class="btn-close-icon" (click)="isModalOpen = false">✕</button>    </header>    <div class="modal-body-scrollable">      <div class="form-section">        <label>Nom de l\'établissement <span class="required">*</span></label>        <input type="text" class="input-modern" [(ngModel)]="newSalle.nom">      </div>      <div class="form-section">        <label>Adresse complète</label>        <input type="text" class="input-modern" [(ngModel)]="newSalle.adresse">      </div>      <div class="form-grid-row">        <div class="form-section">          <label>Ville</label>          <input type="text" class="input-modern" [(ngModel)]="newSalle.ville">        </div>        <div class="form-section">          <label>Code Postal</label>          <input type="text" class="input-modern" [(ngModel)]="newSalle.code_postal">        </div>      </div>      <div class="form-section highlight-section" *ngIf="isAdmin">        <label>Responsable de Salle <span class="required">*</span></label>        <select class="select-modern" [(ngModel)]="newSalle.responsable_id">          <option [ngValue]="null">-- Sélectionner un manager --</option>          <option *ngFor="let r of responsables" [ngValue]="r.id">👤 {{ r.prenom | safeChars }} {{ r.nom | safeChars}}</option>        </select>      </div>      <div class="form-section" *ngIf="!isAdmin">        <p style="font-size: 0.8rem; color: #64748b; font-style: italic;">          Propriétaire : Vous-même (Enregistré via votre compte professionnel)        </p>      </div>    </div>    <footer class="modal-footer-modern">      <button class="btn-ghost" (click)="isModalOpen = false">Annuler</button>      <button class="btn-primary-action" (click)="saveSalle()">        {{ editingSalleId ? \'Mettre à jour\' : \'Confirmer\' }}      </button>    </footer>  </div></div><div class="modal-backdrop" *ngIf="isStaffModalOpen">  <div class="modal-window-modern animated-modal" style="width: 700px;">    <header class="modal-header">      <div class="header-title">        <span class="icon">🏃</span>        <h2>Staff : {{ selectedSalle?.nom }}</h2>      </div>      <button class="btn-close-icon" (click)="isStaffModalOpen = false">✕</button>    </header>    <div class="modal-body-scrollable">      <div class="staff-section">        <label class="section-label">Équipe actuelle</label>        <div class="coach-list">          <div class="coach-item-row staff-member" *ngFor="let coach of currentStaff">            <div class="coach-info-meta">              <div class="mini-avatar current">{{ coach.prenom[0] }}</div>              <div>                <div class="c-name">{{ coach.prenom | safeChars }} {{ coach.nom | safeChars }}</div>                <div class="c-loc">📍 {{ coach.ville | safeChars }}</div>              </div>            </div>            <button class="btn-remove" (click)="removeCoach(coach.id)">Retirer</button>          </div>          <div *ngIf="currentStaff.length === 0" class="empty-msg">Aucun coach affilié.</div>        </div>      </div>      <hr class="modal-divider">      <div class="staff-section">        <label class="section-label">Coachs disponibles (Recrutement)</label>        <div class="coach-list">          <div class="coach-item-row" *ngFor="let coach of availableCoaches">            <div class="coach-info-meta">              <div class="mini-avatar">{{ coach.prenom[0] }}</div>              <div>                <div class="c-name">{{ coach.prenom | safeChars }} {{ coach.nom | safeChars }}</div>                <div class="c-loc">📍 {{ coach.ville }}</div>              </div>            </div>            <button class="btn-add" (click)="assignCoach(coach.id)">Recruter</button>          </div>        </div>      </div>    </div>        <footer class="modal-footer-modern">      <button class="btn-ghost" (click)="isStaffModalOpen = false">Fermer</button>    </footer>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminResponsableSalleList'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminResponsableSalleList.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,121 @@
+@import '../../style.scss';
+
+.divider {
+  height: 1px; margin: 40px 0; background: #e2e8f0;
+}
+
+.cards-grid {
+  display: grid; gap: 24px;
+
+  &.health-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  }
+
+  &.stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+}
+
+.stat-card {
+  display: flex; align-items: flex-start; gap: 20px; padding: 30px; border-radius: 24px; background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.04); transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08); transform: translateY(-5px);
+  }
+
+  .card-icon {
+    display: flex; justify-content: center; align-items: center; flex-shrink: 0; width: 60px; height: 60px; border-radius: 18px; font-size: 1.8rem; background: #f1f5f9;
+  }
+
+  .card-info {
+    h3 {
+      margin: 0 0 10px 0; font-size: 1.1rem; font-weight: 700; color: #475569;
+    }
+
+    .value {
+      margin: 0; font-size: 2.5rem; font-weight: 900; line-height: 1; color: #0f172a;
+    }
+
+    .sub-text {
+      display: block; margin-top: 10px; font-size: 0.85rem; font-weight: 600; color: #94a3b8;
+    }
+  }
+}
+
+/* --- ÉTAT DE SANTÉ DE L'API --- */
+
+.health-card {
+  &.checking {
+    border-left: 6px solid #e2e8f0;
+
+    .value {
+      font-size: 1.5rem; color: #94a3b8;
+    }
+  }
+
+  &.online {
+    border-left: 6px solid #10b981;
+
+    .card-icon {
+      background: #dcfce7;
+    }
+
+    .text-success {
+      font-size: 2rem; color: #10b981;
+    }
+  }
+
+  &.offline {
+    border-left: 6px solid #ef4444;
+
+    .card-icon {
+      background: #fee2e2;
+    }
+
+    .text-danger {
+      font-size: 2rem; color: #ef4444;
+    }
+  }
+}
+
+.pulse-dot {
+  display: block; width: 20px; height: 20px; border-radius: 50%; background: #10b981; box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); transform: scale(0.95);
+  }
+
+  70% {
+    box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); transform: scale(1);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); transform: scale(0.95);
+  }
+}
+
+/* --- THEMES DES CARTES MÉTIER --- */
+
+.metric-card {
+  &.blue .card-icon {
+    color: #2563eb; background: #eff6ff;
+  }
+
+  &.purple .card-icon {
+    color: #9333ea; background: #faf5ff;
+  }
+
+  &.orange .card-icon {
+    color: #ea580c; background: #fff7ed;
+  }
+
+  .sub-tags {
+    display: flex; gap: 10px; margin-top: 12px;
+  }
+
+  .tag {
+    padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 800; color: #475569; background: #f1f5f9;
+  }
+}

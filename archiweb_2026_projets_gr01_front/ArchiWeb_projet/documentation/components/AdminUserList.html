@@ -1,0 +1,1925 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminUserList</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/components/admin-user-list/admin-user-list.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant Master Admin pour la gestion centralisée des Utilisateurs.</p>
+<ul>
+<li>@description
+Fournit une interface d&#39;administration permettant de :</li>
+</ul>
+<ul>
+<li>Lister et rechercher tous les comptes de la plateforme.</li>
+<li>Créer de nouveaux utilisateurs (Coachs, Clients, Responsables, etc.) manuellement.</li>
+<li>Modifier les informations (Email, Nom, Prénom, Rôle, Ville) via une édition &quot;inline&quot; (directement dans le tableau).</li>
+<li>Supprimer définitivement un utilisateur de la base de données.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-user-list</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                            <code>SafeCharsPipe</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-user-list.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-user-list.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#editingUserId" >editingUserId</a>
+                            </li>
+                            <li>
+                                <a href="#filteredUsers" >filteredUsers</a>
+                            </li>
+                            <li>
+                                <a href="#isModalOpen" >isModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#newUser" >newUser</a>
+                            </li>
+                            <li>
+                                <a href="#rolesList" >rolesList</a>
+                            </li>
+                            <li>
+                                <a href="#searchTerm" >searchTerm</a>
+                            </li>
+                            <li>
+                                <a href="#users" >users</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#cancelEdit" >cancelEdit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#decodeUtf8" >decodeUtf8</a>
+                            </li>
+                            <li>
+                                <a href="#deleteUser" >deleteUser</a>
+                            </li>
+                            <li>
+                                <a href="#filterUsers" >filterUsers</a>
+                            </li>
+                            <li>
+                                <a href="#getRoleLabel" >getRoleLabel</a>
+                            </li>
+                            <li>
+                                <a href="#loadUsers" >loadUsers</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#openCreateUserModal" >openCreateUserModal</a>
+                            </li>
+                            <li>
+                                <a href="#saveNewUser" >saveNewUser</a>
+                            </li>
+                            <li>
+                                <a href="#saveUpdate" >saveUpdate</a>
+                            </li>
+                            <li>
+                                <a href="#startEdit" >startEdit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(userService: <a href="../injectables/UserService.html" target="_self">UserService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="72" class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:72</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant AdminUserList.</p>
+<ul>
+<li>@param {UserService} userService Service gérant les appels API liés aux comptes utilisateurs.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>userService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant les appels API liés aux comptes utilisateurs.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service Angular permettant de forcer le rafraîchissement de la vue.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelEdit"></a>
+                    <span class="name">
+                        <span ><b>cancelEdit</b></span>
+                        <a href="#cancelEdit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancelEdit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="159"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:159</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Annule le mode édition en cours et recharge les données originales
+pour effacer les modifications non sauvegardées.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="decodeUtf8"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>decodeUtf8</b></span>
+                        <a href="#decodeUtf8"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>decodeUtf8(str: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="275"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:275</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Répare les problèmes d&#39;encodage courants lors du transit HTTP (ex: &quot;JoÃ«l&quot; devient &quot;Joël&quot;).</p>
+<ul>
+<li>@param {string} str La chaîne corrompue à décoder.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>str</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>La chaîne corrompue à décoder.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La chaîne corrigée ou la chaîne originale si le processus échoue.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteUser"></a>
+                    <span class="name">
+                        <span ><b>deleteUser</b></span>
+                        <a href="#deleteUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteUser(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, nom: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="257"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:257</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime définitivement un compte utilisateur après confirmation de l&#39;administrateur.
+Attention : cela déclenchera d&#39;éventuelles suppressions en cascade en base de données.</p>
+<ul>
+<li>@param {number} id L&#39;identifiant technique de l&#39;utilisateur à supprimer.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;identifiant technique de l&#39;utilisateur à supprimer.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>nom</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le nom de l&#39;utilisateur (utilisé pour la boîte de dialogue).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filterUsers"></a>
+                    <span class="name">
+                        <span ><b>filterUsers</b></span>
+                        <a href="#filterUsers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>filterUsers()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="126"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:126</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre la liste des utilisateurs affichés en fonction de la saisie
+dans la barre de recherche (sur l&#39;email, le nom ou le prénom).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRoleLabel"></a>
+                    <span class="name">
+                        <span ><b>getRoleLabel</b></span>
+                        <a href="#getRoleLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getRoleLabel(roleId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="140"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:140</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Traduit un ID de rôle en un libellé lisible pour l&#39;humain.</p>
+<ul>
+<li>@param {number} roleId L&#39;identifiant technique du rôle (ex: 1, 2, 3).</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>roleId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;identifiant technique du rôle (ex: 1, 2, 3).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le libellé correspondant (ex: &#39;ADMIN&#39;, &#39;COACH&#39;) ou &#39;INCONNU&#39;.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadUsers"></a>
+                    <span class="name">
+                        <span ><b>loadUsers</b></span>
+                        <a href="#loadUsers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadUsers()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="97"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère la liste globale des utilisateurs depuis le backend.
+Applique également une correction d&#39;encodage (UTF-8) sur les noms et prénoms.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="88"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:88</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Méthode du cycle de vie Angular appelée à l&#39;initialisation.
+Déclenche le premier chargement de la liste des utilisateurs.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openCreateUserModal"></a>
+                    <span class="name">
+                        <span ><b>openCreateUserModal</b></span>
+                        <a href="#openCreateUserModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openCreateUserModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="199"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:199</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ouvre la modale de création d&#39;utilisateur et initialise un objet vierge
+avec des valeurs par défaut (ex: <code>role_id: 3</code> pour &quot;Client&quot;).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveNewUser"></a>
+                    <span class="name">
+                        <span ><b>saveNewUser</b></span>
+                        <a href="#saveNewUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveNewUser()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="217"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:217</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valide le formulaire de création et envoie le payload au backend.
+Applique un typage strict (<code>Number()</code>) pour le rôle afin d&#39;éviter des erreurs de validation (400).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveUpdate"></a>
+                    <span class="name">
+                        <span ><b>saveUpdate</b></span>
+                        <a href="#saveUpdate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveUpdate(user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="170"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:170</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Envoie au backend les modifications d&#39;un utilisateur édité dans le tableau.
+S&#39;assure de typer correctement l&#39;identifiant du rôle.</p>
+<ul>
+<li>@param {any} user L&#39;objet utilisateur contenant les nouvelles valeurs.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet utilisateur contenant les nouvelles valeurs.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="startEdit"></a>
+                    <span class="name">
+                        <span ><b>startEdit</b></span>
+                        <a href="#startEdit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>startEdit(user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="150"
+                                    class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:150</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Active le mode édition (Inline Edit) pour une ligne spécifique du tableau.</p>
+<ul>
+<li>@param {any} user L&#39;objet utilisateur sélectionné.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet utilisateur sélectionné.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editingUserId"></a>
+                    <span class="name">
+                        <span ><b>editingUserId</b></span>
+                        <a href="#editingUserId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant de l&#39;utilisateur actuellement en cours d&#39;édition &quot;inline&quot; dans le tableau.
+Vaut <code>null</code> si aucune ligne n&#39;est en mode édition.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filteredUsers"></a>
+                    <span class="name">
+                        <span ><b>filteredUsers</b></span>
+                        <a href="#filteredUsers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:33</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des utilisateurs filtrée par la barre de recherche (affichée dans le tableau).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isModalOpen</b></span>
+                        <a href="#isModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:54</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle l&#39;ouverture et la fermeture de la modale de création d&#39;utilisateur.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état de chargement global du composant.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newUser"></a>
+                    <span class="name">
+                        <span ><b>newUser</b></span>
+                        <a href="#newUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:59</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Objet contenant les données liées au formulaire de création d&#39;un nouvel utilisateur.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rolesList"></a>
+                    <span class="name">
+                        <span ><b>rolesList</b></span>
+                        <a href="#rolesList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    { id: 1, label: &#x27;ADMIN&#x27; },
+    { id: 2, label: &#x27;COACH&#x27; },
+    { id: 3, label: &#x27;CLIENT&#x27; },
+    { id: 4, label: &#x27;PROSPECT&#x27; },
+    { id: 5, label: &#x27;RESPONSABLE&#x27; }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:66</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Dictionnaire des rôles disponibles sous forme de tableau.
+Permet d&#39;itérer facilement dans les menus déroulants HTML (<code>&lt;select&gt;</code>)
+et de résoudre le nom du rôle à partir de son ID technique.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchTerm"></a>
+                    <span class="name">
+                        <span ><b>searchTerm</b></span>
+                        <a href="#searchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Terme de recherche saisi par l&#39;administrateur.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="users"></a>
+                    <span class="name">
+                        <span ><b>users</b></span>
+                        <a href="#users"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/features/admin/components/admin-user-list/admin-user-list.ts:28</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste complète de tous les utilisateurs récupérés depuis l&#39;API.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { UserService } from &#x27;../../../../core/services/RequetesServices/user.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../../core/pipe/safe-chars.pipe&#x27;;
+
+/**
+ * Composant Master Admin pour la gestion centralisée des Utilisateurs.
+ * * @description
+ * Fournit une interface d&#x27;administration permettant de :
+ * - Lister et rechercher tous les comptes de la plateforme.
+ * - Créer de nouveaux utilisateurs (Coachs, Clients, Responsables, etc.) manuellement.
+ * - Modifier les informations (Email, Nom, Prénom, Rôle, Ville) via une édition &quot;inline&quot; (directement dans le tableau).
+ * - Supprimer définitivement un utilisateur de la base de données.
+ */
+@Component({
+  selector: &#x27;app-admin-user-list&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, SafeCharsPipe],
+  templateUrl: &#x27;./admin-user-list.html&#x27;,
+  styleUrl: &#x27;./admin-user-list.scss&#x27;
+})
+export class AdminUserList implements OnInit {
+  
+  /** * Liste complète de tous les utilisateurs récupérés depuis l&#x27;API.
+   * @type {any[]} 
+   */
+  users: any[] &#x3D; [];
+
+  /** * Liste des utilisateurs filtrée par la barre de recherche (affichée dans le tableau).
+   * @type {any[]} 
+   */
+  filteredUsers: any[] &#x3D; [];
+
+  /** * Terme de recherche saisi par l&#x27;administrateur.
+   * @type {string} 
+   */
+  searchTerm: string &#x3D; &#x27;&#x27;;
+
+  /** * Indicateur d&#x27;état de chargement global du composant.
+   * @type {boolean} 
+   */
+  loading: boolean &#x3D; true;
+
+  /** * Identifiant de l&#x27;utilisateur actuellement en cours d&#x27;édition &quot;inline&quot; dans le tableau.
+   * Vaut &#x60;null&#x60; si aucune ligne n&#x27;est en mode édition.
+   * @type {number | null} 
+   */
+  editingUserId: number | null &#x3D; null;
+
+  /** * Contrôle l&#x27;ouverture et la fermeture de la modale de création d&#x27;utilisateur.
+   * @type {boolean} 
+   */
+  isModalOpen: boolean &#x3D; false;
+
+  /** * Objet contenant les données liées au formulaire de création d&#x27;un nouvel utilisateur.
+   * @type {any} 
+   */
+  newUser: any &#x3D; {};
+
+  /** * Dictionnaire des rôles disponibles sous forme de tableau.
+   * Permet d&#x27;itérer facilement dans les menus déroulants HTML (&#x60;&lt;select&gt;&#x60;) 
+   * et de résoudre le nom du rôle à partir de son ID technique.
+   * @type {Array&lt;{id: number, label: string}&gt;} 
+   */
+  rolesList &#x3D; [
+    { id: 1, label: &#x27;ADMIN&#x27; },
+    { id: 2, label: &#x27;COACH&#x27; },
+    { id: 3, label: &#x27;CLIENT&#x27; },
+    { id: 4, label: &#x27;PROSPECT&#x27; },
+    { id: 5, label: &#x27;RESPONSABLE&#x27; }
+  ];
+
+  /**
+   * Constructeur du composant AdminUserList.
+   * * @param {UserService} userService Service gérant les appels API liés aux comptes utilisateurs.
+   * @param {ChangeDetectorRef} cdr Service Angular permettant de forcer le rafraîchissement de la vue.
+   */
+  constructor(
+    private userService: UserService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  /**
+   * Méthode du cycle de vie Angular appelée à l&#x27;initialisation.
+   * Déclenche le premier chargement de la liste des utilisateurs.
+   */
+  ngOnInit(): void {
+    this.loadUsers();
+  }
+
+  /**
+   * Récupère la liste globale des utilisateurs depuis le backend.
+   * Applique également une correction d&#x27;encodage (UTF-8) sur les noms et prénoms.
+   * @returns {void}
+   */
+  loadUsers(): void {
+    this.loading &#x3D; true;
+    this.userService.getAllUsers().subscribe({
+      next: (data) &#x3D;&gt; {
+        this.users &#x3D; data;
+        this.filteredUsers &#x3D; data;
+        
+        // Correction de l&#x27;encodage des caractères spéciaux pour l&#x27;affichage
+        for(let user of this.filteredUsers) {
+          user.nom &#x3D; this.decodeUtf8(user?.nom);
+          user.prenom &#x3D; this.decodeUtf8(user?.prenom);
+        }
+
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+      error: (err) &#x3D;&gt; {
+        console.error(&#x27;Erreur API Admin:&#x27;, err);
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  /**
+   * Filtre la liste des utilisateurs affichés en fonction de la saisie 
+   * dans la barre de recherche (sur l&#x27;email, le nom ou le prénom).
+   * @returns {void}
+   */
+  filterUsers(): void {
+    const term &#x3D; this.searchTerm.toLowerCase();
+    this.filteredUsers &#x3D; this.users.filter(u &#x3D;&gt; 
+      u.email.toLowerCase().includes(term) || 
+      u.nom.toLowerCase().includes(term) ||
+      u.prenom.toLowerCase().includes(term)
+    );
+  }
+
+  /**
+   * Traduit un ID de rôle en un libellé lisible pour l&#x27;humain.
+   * * @param {number} roleId L&#x27;identifiant technique du rôle (ex: 1, 2, 3).
+   * @returns {string} Le libellé correspondant (ex: &#x27;ADMIN&#x27;, &#x27;COACH&#x27;) ou &#x27;INCONNU&#x27;.
+   */
+  getRoleLabel(roleId: number): string {
+    const role &#x3D; this.rolesList.find(r &#x3D;&gt; r.id &#x3D;&#x3D;&#x3D; roleId);
+    return role ? role.label : &#x27;INCONNU&#x27;;
+  }
+
+  /**
+   * Active le mode édition (Inline Edit) pour une ligne spécifique du tableau.
+   * * @param {any} user L&#x27;objet utilisateur sélectionné.
+   * @returns {void}
+   */
+  startEdit(user: any): void {
+    this.editingUserId &#x3D; user.id;
+  }
+
+  /**
+   * Annule le mode édition en cours et recharge les données originales 
+   * pour effacer les modifications non sauvegardées.
+   * @returns {void}
+   */
+  cancelEdit(): void {
+    this.editingUserId &#x3D; null;
+    this.loadUsers(); 
+  }
+
+  /**
+   * Envoie au backend les modifications d&#x27;un utilisateur édité dans le tableau.
+   * S&#x27;assure de typer correctement l&#x27;identifiant du rôle.
+   * * @param {any} user L&#x27;objet utilisateur contenant les nouvelles valeurs.
+   * @returns {void}
+   */
+  saveUpdate(user: any): void {
+    this.loading &#x3D; true; 
+    const updateData &#x3D; { 
+      email: user.email, 
+      nom: user.nom, 
+      prenom: user.prenom,
+      role_id: Number(user.role_id),
+      ville: user.ville,      
+      code_postal: user.code_postal 
+    };
+
+    this.userService.updateUser(user.id, updateData).subscribe({
+      next: () &#x3D;&gt; {
+        this.editingUserId &#x3D; null;
+        this.loadUsers();
+        alert(&#x27;Utilisateur mis à jour ✅&#x27;);
+      },
+      error: () &#x3D;&gt; {
+        this.loading &#x3D; false;
+        alert(&#x27;Erreur lors de la mise à jour ❌&#x27;);
+      }
+    });
+  }
+
+  /**
+   * Ouvre la modale de création d&#x27;utilisateur et initialise un objet vierge 
+   * avec des valeurs par défaut (ex: &#x60;role_id: 3&#x60; pour &quot;Client&quot;).
+   * @returns {void}
+   */
+  openCreateUserModal(): void {
+    this.newUser &#x3D; {
+      nom: &#x27;&#x27;,
+      prenom: &#x27;&#x27;,
+      email: &#x27;&#x27;,
+      password: &#x27;&#x27;,
+      role_id: 3,
+      ville: &#x27;&#x27;,       
+      code_postal: &#x27;&#x27;  
+    };
+    this.isModalOpen &#x3D; true;
+  }
+
+  /**
+   * Valide le formulaire de création et envoie le payload au backend.
+   * Applique un typage strict (&#x60;Number()&#x60;) pour le rôle afin d&#x27;éviter des erreurs de validation (400).
+   * @returns {void}
+   */
+  saveNewUser(): void {
+    if (!this.newUser.email || !this.newUser.password) {
+      alert(&quot;L&#x27;email et le mot de passe sont obligatoires.&quot;);
+      return;
+    }
+
+    this.loading &#x3D; true;
+    
+    // On s&#x27;assure que les données correspondent au CreateUserDto du backend
+    const payload &#x3D; {
+      nom: this.newUser.nom,
+      prenom: this.newUser.prenom,
+      email: this.newUser.email,
+      password: this.newUser.password,
+      role_id: Number(this.newUser.role_id), // Envoi de role_id (numérique)
+      ville: this.newUser.ville,
+      code_postal: this.newUser.code_postal
+    };
+
+    this.userService.createUser(payload).subscribe({
+      next: () &#x3D;&gt; {
+        this.isModalOpen &#x3D; false;
+        this.loadUsers();
+        alert(&#x27;Nouvel utilisateur créé avec succès 🎉&#x27;);
+      },
+      error: (err) &#x3D;&gt; {
+        this.loading &#x3D; false;
+        // Affiche l&#x27;erreur détaillée pour débugger si besoin
+        alert(&#x27;Erreur de création : &#x27; + (err.error?.message || &#x27;Vérifiez les données&#x27;));
+      }
+    });
+  }
+
+  /**
+   * Supprime définitivement un compte utilisateur après confirmation de l&#x27;administrateur.
+   * Attention : cela déclenchera d&#x27;éventuelles suppressions en cascade en base de données.
+   * * @param {number} id L&#x27;identifiant technique de l&#x27;utilisateur à supprimer.
+   * @param {string} nom Le nom de l&#x27;utilisateur (utilisé pour la boîte de dialogue).
+   * @returns {void}
+   */
+  deleteUser(id: number, nom: string): void {
+    if (confirm(&#x60;⚠️ DANGER : Supprimer DÉFINITIVEMENT l&#x27;utilisateur ${nom} ?&#x60;)) {
+      this.userService.deleteUser(id).subscribe({
+        next: () &#x3D;&gt; {
+          alert(&#x27;Utilisateur supprimé&#x27;);
+          this.loadUsers();
+        },
+        error: () &#x3D;&gt; alert(&#x27;Erreur lors de la suppression&#x27;)
+      });
+    }
+  }
+
+  /**
+   * Répare les problèmes d&#x27;encodage courants lors du transit HTTP (ex: &quot;JoÃ«l&quot; devient &quot;Joël&quot;).
+   * * @param {string} str La chaîne corrompue à décoder.
+   * @returns {string} La chaîne corrigée ou la chaîne originale si le processus échoue.
+   * @private
+   */
+  public decodeUtf8(str: string): string {
+    if (!str) return &#x27;&#x27;;
+    try { 
+      return decodeURIComponent(escape(str)); 
+    } catch { 
+      return str; 
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;admin-page-card&quot;&gt;
+  &lt;div class&#x3D;&quot;page-header&quot;&gt;
+    &lt;div class&#x3D;&quot;header-info&quot;&gt;
+      &lt;h1&gt;Supervision des Comptes&lt;/h1&gt;
+      &lt;span class&#x3D;&quot;member-count&quot;&gt;{{ filteredUsers.length }} membres enregistrés&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;header-actions&quot;&gt;
+      &lt;div class&#x3D;&quot;search-box&quot;&gt;
+        &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;searchTerm&quot; (input)&#x3D;&quot;filterUsers()&quot; placeholder&#x3D;&quot;Rechercher (Nom, Email)...&quot;&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn-primary&quot; (click)&#x3D;&quot;openCreateUserModal()&quot;&gt;+ Nouvel Utilisateur&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;table-container&quot;&gt;
+    &lt;table class&#x3D;&quot;admin-table&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Utilisateur&lt;/th&gt;
+          &lt;th&gt;Rôle&lt;/th&gt; 
+          &lt;th&gt;📍 Localisation&lt;/th&gt;
+          &lt;th class&#x3D;&quot;actions-col&quot;&gt;Actions&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr *ngFor&#x3D;&quot;let user of filteredUsers&quot;&gt;
+          
+          &lt;ng-container *ngIf&#x3D;&quot;editingUserId &#x3D;&#x3D;&#x3D; user.id; else viewMode&quot;&gt;
+            &lt;td&gt;
+              &lt;div class&#x3D;&quot;inline-edit-group&quot;&gt;
+                &lt;input [(ngModel)]&#x3D;&quot;user.nom&quot; placeholder&#x3D;&quot;Nom&quot;&gt;
+                &lt;input [(ngModel)]&#x3D;&quot;user.prenom&quot; placeholder&#x3D;&quot;Prénom&quot;&gt;
+                &lt;input [(ngModel)]&#x3D;&quot;user.email&quot; type&#x3D;&quot;email&quot; placeholder&#x3D;&quot;Email&quot;&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+            &lt;td&gt;
+              &lt;select [(ngModel)]&#x3D;&quot;user.role_id&quot;&gt;
+                &lt;option *ngFor&#x3D;&quot;let role of rolesList&quot; [value]&#x3D;&quot;role.id&quot;&gt;{{ role.label }}&lt;/option&gt;
+              &lt;/select&gt;
+            &lt;/td&gt;
+            &lt;td&gt;
+              &lt;div class&#x3D;&quot;inline-edit-group&quot;&gt;
+                &lt;input [(ngModel)]&#x3D;&quot;user.ville&quot; placeholder&#x3D;&quot;Ville&quot;&gt;
+                &lt;input [(ngModel)]&#x3D;&quot;user.code_postal&quot; placeholder&#x3D;&quot;CP&quot;&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+            &lt;td class&#x3D;&quot;actions&quot;&gt;
+              &lt;button class&#x3D;&quot;btn-action save&quot; (click)&#x3D;&quot;saveUpdate(user)&quot;&gt;💾&lt;/button&gt;
+              &lt;button class&#x3D;&quot;btn-action cancel&quot; (click)&#x3D;&quot;cancelEdit()&quot;&gt;❌&lt;/button&gt;
+            &lt;/td&gt;
+          &lt;/ng-container&gt;
+
+          &lt;ng-template #viewMode&gt;
+            &lt;td&gt;
+              &lt;div class&#x3D;&quot;user-cell&quot;&gt;
+                &lt;div class&#x3D;&quot;avatar&quot;&gt;{{ user.nom[0] }}{{ user.prenom[0] }}&lt;/div&gt;
+                &lt;div class&#x3D;&quot;user-data&quot;&gt;
+                  &lt;span class&#x3D;&quot;name&quot;&gt;{{ user.nom | safeChars }} {{ user.prenom | safeChars }}&lt;/span&gt;
+                  &lt;span class&#x3D;&quot;email&quot;&gt;{{ user.email }}&lt;/span&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/td&gt;
+            &lt;td&gt;
+              &lt;span [class]&#x3D;&quot;&#x27;role-badge role-&#x27; + user.role_id&quot;&gt;
+                {{ getRoleLabel(user.role_id) }}
+              &lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td&gt;
+              &lt;span class&#x3D;&quot;location-chip&quot; *ngIf&#x3D;&quot;user.ville&quot;&gt;
+                {{ user.ville }} &lt;small&gt;({{ user.code_postal }})&lt;/small&gt;
+              &lt;/span&gt;
+              &lt;span class&#x3D;&quot;no-location&quot; *ngIf&#x3D;&quot;!user.ville&quot;&gt;Non renseigné&lt;/span&gt;
+            &lt;/td&gt;
+            &lt;td class&#x3D;&quot;actions&quot;&gt;
+              &lt;button class&#x3D;&quot;btn-icon edit&quot; (click)&#x3D;&quot;startEdit(user)&quot;&gt;✏️&lt;/button&gt;
+              &lt;button class&#x3D;&quot;btn-icon delete&quot; (click)&#x3D;&quot;deleteUser(user.id, user.nom)&quot;&gt;🗑️&lt;/button&gt;
+            &lt;/td&gt;
+          &lt;/ng-template&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;isModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window&quot;&gt;
+    &lt;header class&#x3D;&quot;modal-header&quot;&gt;
+      &lt;h2&gt;Créer un compte&lt;/h2&gt;
+      &lt;button class&#x3D;&quot;btn-close&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class&#x3D;&quot;modal-body&quot;&gt;
+      &lt;div class&#x3D;&quot;form-grid&quot;&gt;
+        &lt;div class&#x3D;&quot;field&quot;&gt;
+          &lt;label&gt;Nom&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;newUser.nom&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;field&quot;&gt;
+          &lt;label&gt;Prénom&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;newUser.prenom&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;field&quot;&gt;
+        &lt;label&gt;Email&lt;/label&gt;
+        &lt;input type&#x3D;&quot;email&quot; [(ngModel)]&#x3D;&quot;newUser.email&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;form-grid&quot;&gt;
+        &lt;div class&#x3D;&quot;field&quot;&gt;
+          &lt;label&gt;Mot de passe&lt;/label&gt;
+          &lt;input type&#x3D;&quot;password&quot; [(ngModel)]&#x3D;&quot;newUser.password&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;field&quot;&gt;
+          &lt;label&gt;Rôle&lt;/label&gt;
+          &lt;select [(ngModel)]&#x3D;&quot;newUser.role_id&quot;&gt;
+            &lt;option *ngFor&#x3D;&quot;let role of rolesList&quot; [value]&#x3D;&quot;role.id&quot;&gt;{{ role.label }}&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;form-section-title&quot;&gt;📍 Localisation&lt;/div&gt;
+      &lt;div class&#x3D;&quot;form-grid&quot;&gt;
+        &lt;div class&#x3D;&quot;field&quot;&gt;
+          &lt;label&gt;Ville&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;newUser.ville&quot;&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;field&quot;&gt;
+          &lt;label&gt;Code Postal&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;newUser.code_postal&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;footer class&#x3D;&quot;modal-footer&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-secondary&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;Annuler&lt;/button&gt;
+      &lt;button class&#x3D;&quot;btn-primary&quot; (click)&#x3D;&quot;saveNewUser()&quot;&gt;Créer l&#x27;utilisateur&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="admin-page-card">  <div class="page-header">    <div class="header-info">      <h1>Supervision des Comptes</h1>      <span class="member-count">{{ filteredUsers.length }} membres enregistrés</span>    </div>    <div class="header-actions">      <div class="search-box">        <input type="text" [(ngModel)]="searchTerm" (input)="filterUsers()" placeholder="Rechercher (Nom, Email)...">      </div>      <button class="btn-primary" (click)="openCreateUserModal()">+ Nouvel Utilisateur</button>    </div>  </div>  <div class="table-container">    <table class="admin-table">      <thead>        <tr>          <th>Utilisateur</th>          <th>Rôle</th>           <th>📍 Localisation</th>          <th class="actions-col">Actions</th>        </tr>      </thead>      <tbody>        <tr *ngFor="let user of filteredUsers">                    <ng-container *ngIf="editingUserId === user.id; else viewMode">            <td>              <div class="inline-edit-group">                <input [(ngModel)]="user.nom" placeholder="Nom">                <input [(ngModel)]="user.prenom" placeholder="Prénom">                <input [(ngModel)]="user.email" type="email" placeholder="Email">              </div>            </td>            <td>              <select [(ngModel)]="user.role_id">                <option *ngFor="let role of rolesList" [value]="role.id">{{ role.label }}</option>              </select>            </td>            <td>              <div class="inline-edit-group">                <input [(ngModel)]="user.ville" placeholder="Ville">                <input [(ngModel)]="user.code_postal" placeholder="CP">              </div>            </td>            <td class="actions">              <button class="btn-action save" (click)="saveUpdate(user)">💾</button>              <button class="btn-action cancel" (click)="cancelEdit()">❌</button>            </td>          </ng-container>          <ng-template #viewMode>            <td>              <div class="user-cell">                <div class="avatar">{{ user.nom[0] }}{{ user.prenom[0] }}</div>                <div class="user-data">                  <span class="name">{{ user.nom | safeChars }} {{ user.prenom | safeChars }}</span>                  <span class="email">{{ user.email }}</span>                </div>              </div>            </td>            <td>              <span [class]="\'role-badge role-\' + user.role_id">                {{ getRoleLabel(user.role_id) }}              </span>            </td>            <td>              <span class="location-chip" *ngIf="user.ville">                {{ user.ville }} <small>({{ user.code_postal }})</small>              </span>              <span class="no-location" *ngIf="!user.ville">Non renseigné</span>            </td>            <td class="actions">              <button class="btn-icon edit" (click)="startEdit(user)">✏️</button>              <button class="btn-icon delete" (click)="deleteUser(user.id, user.nom)">🗑️</button>            </td>          </ng-template>        </tr>      </tbody>    </table>  </div></div><div class="modal-overlay" *ngIf="isModalOpen">  <div class="modal-window">    <header class="modal-header">      <h2>Créer un compte</h2>      <button class="btn-close" (click)="isModalOpen = false">&times;</button>    </header>    <div class="modal-body">      <div class="form-grid">        <div class="field">          <label>Nom</label>          <input type="text" [(ngModel)]="newUser.nom">        </div>        <div class="field">          <label>Prénom</label>          <input type="text" [(ngModel)]="newUser.prenom">        </div>      </div>      <div class="field">        <label>Email</label>        <input type="email" [(ngModel)]="newUser.email">      </div>      <div class="form-grid">        <div class="field">          <label>Mot de passe</label>          <input type="password" [(ngModel)]="newUser.password">        </div>        <div class="field">          <label>Rôle</label>          <select [(ngModel)]="newUser.role_id">            <option *ngFor="let role of rolesList" [value]="role.id">{{ role.label }}</option>          </select>        </div>      </div>      <div class="form-section-title">📍 Localisation</div>      <div class="form-grid">        <div class="field">          <label>Ville</label>          <input type="text" [(ngModel)]="newUser.ville">        </div>        <div class="field">          <label>Code Postal</label>          <input type="text" [(ngModel)]="newUser.code_postal">        </div>      </div>    </div>    <footer class="modal-footer">      <button class="btn-secondary" (click)="isModalOpen = false">Annuler</button>      <button class="btn-primary" (click)="saveNewUser()">Créer l\'utilisateur</button>    </footer>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminUserList'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminUserList.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

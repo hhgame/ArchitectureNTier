@@ -1,0 +1,135 @@
+<div class="admin-page-card">
+  <div class="page-header">
+    <div class="header-info">
+      <h1>Supervision des Comptes</h1>
+      <span class="member-count">{{ filteredUsers.length }} membres enregistrés</span>
+    </div>
+    <div class="header-actions">
+      <div class="search-box">
+        <input type="text" [(ngModel)]="searchTerm" (input)="filterUsers()" placeholder="Rechercher (Nom, Email)...">
+      </div>
+      <button class="btn-primary" (click)="openCreateUserModal()">+ Nouvel Utilisateur</button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Utilisateur</th>
+          <th>Rôle</th> 
+          <th>📍 Localisation</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of filteredUsers">
+          
+          <ng-container *ngIf="editingUserId === user.id; else viewMode">
+            <td>
+              <div class="inline-edit-group">
+                <input [(ngModel)]="user.nom" placeholder="Nom">
+                <input [(ngModel)]="user.prenom" placeholder="Prénom">
+                <input [(ngModel)]="user.email" type="email" placeholder="Email">
+              </div>
+            </td>
+            <td>
+              <select [(ngModel)]="user.role_id">
+                <option *ngFor="let role of rolesList" [value]="role.id">{{ role.label }}</option>
+              </select>
+            </td>
+            <td>
+              <div class="inline-edit-group">
+                <input [(ngModel)]="user.ville" placeholder="Ville">
+                <input [(ngModel)]="user.code_postal" placeholder="CP">
+              </div>
+            </td>
+            <td class="actions">
+              <button class="btn-action save" (click)="saveUpdate(user)">💾</button>
+              <button class="btn-action cancel" (click)="cancelEdit()">❌</button>
+            </td>
+          </ng-container>
+
+          <ng-template #viewMode>
+            <td>
+              <div class="user-cell">
+                <div class="avatar">{{ user.nom[0] }}{{ user.prenom[0] }}</div>
+                <div class="user-data">
+                  <span class="name">{{ user.nom | safeChars }} {{ user.prenom | safeChars }}</span>
+                  <span class="email">{{ user.email }}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span [class]="'role-badge role-' + user.role_id">
+                {{ getRoleLabel(user.role_id) }}
+              </span>
+            </td>
+            <td>
+              <span class="location-chip" *ngIf="user.ville">
+                {{ user.ville }} <small>({{ user.code_postal }})</small>
+              </span>
+              <span class="no-location" *ngIf="!user.ville">Non renseigné</span>
+            </td>
+            <td class="actions">
+              <button class="btn-icon edit" (click)="startEdit(user)">✏️</button>
+              <button class="btn-icon delete" (click)="deleteUser(user.id, user.nom)">🗑️</button>
+            </td>
+          </ng-template>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal-window">
+    <header class="modal-header">
+      <h2>Créer un compte</h2>
+      <button class="btn-close" (click)="isModalOpen = false">&times;</button>
+    </header>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field">
+          <label>Nom</label>
+          <input type="text" [(ngModel)]="newUser.nom">
+        </div>
+        <div class="field">
+          <label>Prénom</label>
+          <input type="text" [(ngModel)]="newUser.prenom">
+        </div>
+      </div>
+      <div class="field">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="newUser.email">
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Mot de passe</label>
+          <input type="password" [(ngModel)]="newUser.password">
+        </div>
+        <div class="field">
+          <label>Rôle</label>
+          <select [(ngModel)]="newUser.role_id">
+            <option *ngFor="let role of rolesList" [value]="role.id">{{ role.label }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-section-title">📍 Localisation</div>
+      <div class="form-grid">
+        <div class="field">
+          <label>Ville</label>
+          <input type="text" [(ngModel)]="newUser.ville">
+        </div>
+        <div class="field">
+          <label>Code Postal</label>
+          <input type="text" [(ngModel)]="newUser.code_postal">
+        </div>
+      </div>
+    </div>
+    <footer class="modal-footer">
+      <button class="btn-secondary" (click)="isModalOpen = false">Annuler</button>
+      <button class="btn-primary" (click)="saveNewUser()">Créer l'utilisateur</button>
+    </footer>
+  </div>
+</div>

@@ -1,0 +1,1123 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CheckoutSuccessComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/prospect/pages/checkout-success/checkout-success.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de confirmation de succès après un paiement (Checkout Success).</p>
+<ul>
+<li>@description
+Ce composant gère l&#39;étape post-paiement d&#39;un prospect. Il récupère les paramètres de la commande,
+déclenche la création effective du contrat via l&#39;API, puis force la déconnexion de l&#39;utilisateur.
+Cette déconnexion est indispensable car le rôle de l&#39;utilisateur en base de données vient
+d&#39;évoluer (de Prospect vers Client) et il doit récupérer un nouveau token JWT.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-checkout-success</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./checkout-success.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#amount" >amount</a>
+                            </li>
+                            <li>
+                                <a href="#contractProcessingError" >contractProcessingError</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#itemId" >itemId</a>
+                            </li>
+                            <li>
+                                <a href="#itemLabel" >itemLabel</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#clearSessionData" >clearSessionData</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#createContractAndForceRelogin" >createContractAndForceRelogin</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getCurrentUserIdFromToken" >getCurrentUserIdFromToken</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#formattedAmount" >formattedAmount</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(route: <a href="https://angular.io/api/router/ActivatedRoute" target="_blank">ActivatedRoute</a>, router: <a href="https://angular.io/api/router/Router" target="_blank">Router</a>, prospectDataService: <a href="../injectables/ProspectDataService.html" target="_self">ProspectDataService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:29</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du CheckoutSuccessComponent.</p>
+<ul>
+<li>@description
+Initialise le composant et s&#39;abonne aux paramètres de l&#39;URL pour récupérer
+les détails de la commande (nom de l&#39;offre, prix, ID de l&#39;offre).</li>
+<li>@param {ActivatedRoute} route Service fournissant l&#39;accès aux paramètres de l&#39;URL active.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/router/ActivatedRoute" target="_blank" >ActivatedRoute</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service fournissant l&#39;accès aux paramètres de l&#39;URL active.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/router/Router" target="_blank" >Router</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service de navigation Angular.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>prospectDataService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ProspectDataService.html" target="_self" >ProspectDataService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant l&#39;état local du prospect.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearSessionData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>clearSessionData</b></span>
+                        <a href="#clearSessionData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>clearSessionData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="125"
+                                    class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Nettoie intégralement les données de session du navigateur (localStorage).</p>
+<ul>
+<li>@description
+Supprime le token JWT, le rôle, ainsi que toutes les données temporaires
+liées au parcours du prospect (recherches récentes, favoris).</li>
+<li>@private</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createContractAndForceRelogin"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>createContractAndForceRelogin</b></span>
+                        <a href="#createContractAndForceRelogin"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createContractAndForceRelogin()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="95"
+                                    class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:95</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Déclenche la création du contrat et force la reconnexion de l&#39;utilisateur.</p>
+<ul>
+<li>@description
+Récupère l&#39;ID du client depuis le token JWT, puis appelle le service pour créer le contrat.
+En cas de succès, une alerte s&#39;affiche, la session locale est vidée, et l&#39;utilisateur est
+redirigé vers la page de connexion pour rafraîchir ses droits.</li>
+<li>@private</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getCurrentUserIdFromToken"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getCurrentUserIdFromToken</b></span>
+                        <a href="#getCurrentUserIdFromToken"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getCurrentUserIdFromToken()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="146"
+                                    class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:146</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Décode le jeton d&#39;authentification pour extraire l&#39;ID du prospect connecté.</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>number | null</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>L&#39;identifiant de l&#39;utilisateur ou null si introuvable/invalide.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="70"
+                                    class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Hook de cycle de vie appelé à l&#39;initialisation.</p>
+<ul>
+<li>@description
+Vérifie si l&#39;identifiant de l&#39;offre est manquant et tente de le récupérer depuis le panier local.
+Déclenche ensuite automatiquement la tentative de création du contrat.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="amount"></a>
+                    <span class="name">
+                        <span ><b>amount</b></span>
+                        <a href="#amount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>450</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Montant total de la transaction. Par défaut : 450.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contractProcessingError"></a>
+                    <span class="name">
+                        <span ><b>contractProcessingError</b></span>
+                        <a href="#contractProcessingError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message d&#39;erreur affiché si la création du contrat échoue après le paiement.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="itemId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>itemId</b></span>
+                        <a href="#itemId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant unique de l&#39;offre souscrite.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="itemLabel"></a>
+                    <span class="name">
+                        <span ><b>itemLabel</b></span>
+                        <a href="#itemLabel"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Votre commande PulseFit&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:23</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Libellé de l&#39;offre ou du pack acheté. Par défaut : &#39;Votre commande PulseFit&#39;.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="formattedAmount"></a>
+                        <span class="name"><b>formattedAmount</b><a href="#formattedAmount"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>formattedAmount()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="83" class="link-to-prism">src/app/features/prospect/pages/checkout-success/checkout-success.component.ts:83</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Formate le montant total de la commande pour l&#39;affichage (ex: 450,00).</p>
+<ul>
+<li>@returns {string} Le montant formaté avec une virgule.</li>
+</ul>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CommonModule } from &#x27;@angular/common&#x27;;
+import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { ActivatedRoute, Router, RouterModule } from &#x27;@angular/router&#x27;;
+import { retry } from &#x27;rxjs&#x27;;
+import { ProspectDataService } from &#x27;../../services/prospect-data.service&#x27;;
+
+/**
+ * Composant de confirmation de succès après un paiement (Checkout Success).
+ * * @description
+ * Ce composant gère l&#x27;étape post-paiement d&#x27;un prospect. Il récupère les paramètres de la commande,
+ * déclenche la création effective du contrat via l&#x27;API, puis force la déconnexion de l&#x27;utilisateur.
+ * Cette déconnexion est indispensable car le rôle de l&#x27;utilisateur en base de données vient 
+ * d&#x27;évoluer (de Prospect vers Client) et il doit récupérer un nouveau token JWT.
+ */
+@Component({
+  selector: &#x27;app-checkout-success&#x27;,
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: &#x27;./checkout-success.component.html&#x27;
+})
+export class CheckoutSuccessComponent implements OnInit {
+  /** Libellé de l&#x27;offre ou du pack acheté. Par défaut : &#x27;Votre commande PulseFit&#x27;. */
+  itemLabel: string &#x3D; &#x27;Votre commande PulseFit&#x27;;
+  /** Montant total de la transaction. Par défaut : 450. */
+  amount: number &#x3D; 450;
+  /** Message d&#x27;erreur affiché si la création du contrat échoue après le paiement. */
+  contractProcessingError: string | null &#x3D; null;
+  /** Identifiant unique de l&#x27;offre souscrite. */
+  private itemId: number | null &#x3D; null;
+
+  /**
+   * Constructeur du CheckoutSuccessComponent.
+   * * @description
+   * Initialise le composant et s&#x27;abonne aux paramètres de l&#x27;URL pour récupérer 
+   * les détails de la commande (nom de l&#x27;offre, prix, ID de l&#x27;offre).
+   * * @param {ActivatedRoute} route Service fournissant l&#x27;accès aux paramètres de l&#x27;URL active.
+   * @param {Router} router Service de navigation Angular.
+   * @param {ProspectDataService} prospectDataService Service gérant l&#x27;état local du prospect.
+   */
+  constructor(
+    private readonly route: ActivatedRoute,
+    private readonly router: Router,
+    private readonly prospectDataService: ProspectDataService
+  ) {
+    this.route.queryParamMap.subscribe((params) &#x3D;&gt; {
+      const item &#x3D; params.get(&#x27;item&#x27;);
+      const price &#x3D; Number(params.get(&#x27;price&#x27;));
+      const itemId &#x3D; Number(params.get(&#x27;itemId&#x27;));
+
+      if (item) {
+        this.itemLabel &#x3D; item;
+      }
+
+      if (!Number.isNaN(price) &amp;&amp; price &gt; 0) {
+        this.amount &#x3D; price;
+      }
+
+      if (!Number.isNaN(itemId) &amp;&amp; itemId &gt; 0) {
+        this.itemId &#x3D; itemId;
+      }
+    });
+  }
+
+  /**
+   * Hook de cycle de vie appelé à l&#x27;initialisation.
+   * * @description
+   * Vérifie si l&#x27;identifiant de l&#x27;offre est manquant et tente de le récupérer depuis le panier local.
+   * Déclenche ensuite automatiquement la tentative de création du contrat.
+   */
+  ngOnInit(): void {
+    const checkoutItem &#x3D; this.prospectDataService.getCheckoutItem();
+    if (!this.itemId &amp;&amp; checkoutItem?.itemId) {
+      this.itemId &#x3D; checkoutItem.itemId;
+    }
+
+    this.createContractAndForceRelogin();
+  }
+
+  /**
+   * Formate le montant total de la commande pour l&#x27;affichage (ex: 450,00).
+   * * @returns {string} Le montant formaté avec une virgule.
+   */
+  get formattedAmount(): string {
+    return this.amount.toFixed(2).replace(&#x27;.&#x27;, &#x27;,&#x27;);
+  }
+
+  /**
+   * Déclenche la création du contrat et force la reconnexion de l&#x27;utilisateur.
+   * * @description
+   * Récupère l&#x27;ID du client depuis le token JWT, puis appelle le service pour créer le contrat.
+   * En cas de succès, une alerte s&#x27;affiche, la session locale est vidée, et l&#x27;utilisateur est
+   * redirigé vers la page de connexion pour rafraîchir ses droits.
+   * * @private
+   */
+  private createContractAndForceRelogin(): void {
+    const clientId &#x3D; this.getCurrentUserIdFromToken();
+    const itemId &#x3D; this.itemId;
+
+    if (!clientId || !itemId) {
+      this.contractProcessingError &#x3D; &#x27;Impossible de finaliser automatiquement le contrat. Merci de vous reconnecter pour reessayer.&#x27;;
+      return;
+    }
+
+    this.prospectDataService.createContract(clientId, itemId).pipe(
+      retry(1) // Tente une deuxième fois en cas d&#x27;échec réseau éphémère
+    ).subscribe({
+      next: () &#x3D;&gt; {
+        alert(&#x27;Félicitations ! Votre contrat est validé. Vous êtes maintenant un Client VIP. Veuillez vous reconnecter pour accéder à votre nouvel espace.&#x27;);
+        this.clearSessionData();
+        this.router.navigate([&#x27;/login&#x27;]);
+      },
+      error: () &#x3D;&gt; {
+        this.contractProcessingError &#x3D; &#x27;Le paiement est valide mais la creation du contrat a echoue. Merci de vous reconnecter puis de contacter le support si besoin.&#x27;;
+      }
+    });
+  }
+
+  /**
+   * Nettoie intégralement les données de session du navigateur (localStorage).
+   * * @description
+   * Supprime le token JWT, le rôle, ainsi que toutes les données temporaires 
+   * liées au parcours du prospect (recherches récentes, favoris).
+   * * @private
+   */
+  private clearSessionData(): void {
+    const keysToRemove &#x3D; [
+      &#x27;token&#x27;,
+      &#x27;user&#x27;,
+      &#x27;userRole&#x27;,
+      &#x27;role&#x27;,
+      &#x27;user_role&#x27;,
+      &#x27;user_role_id&#x27;,
+      &#x27;prospect_recent_search&#x27;,
+      &#x27;prospect_favorite_coaches&#x27;,
+      &#x27;prospect_recent_coaches&#x27;
+    ];
+
+    keysToRemove.forEach((key) &#x3D;&gt; localStorage.removeItem(key));
+  }
+
+  /**
+   * Décode le jeton d&#x27;authentification pour extraire l&#x27;ID du prospect connecté.
+   * * @private
+   * @returns {number | null} L&#x27;identifiant de l&#x27;utilisateur ou null si introuvable/invalide.
+   */
+  private getCurrentUserIdFromToken(): number | null {
+    const token &#x3D; localStorage.getItem(&#x27;token&#x27;);
+    if (!token) {
+      return null;
+    }
+
+    try {
+      const payloadBase64 &#x3D; token.split(&#x27;.&#x27;)[1];
+      const payload &#x3D; JSON.parse(atob(payloadBase64));
+      const id &#x3D; Number(payload?.sub ?? payload?.userId ?? payload?.id);
+      return Number.isNaN(id) ? null : id;
+    } catch {
+      return null;
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;mx-auto w-full max-w-3xl p-4 sm:p-6 lg:p-8&quot;&gt;
+  &lt;article class&#x3D;&quot;rounded-3xl border border-[var(--glass-border)] bg-[var(--glass)] p-8 text-center shadow-xl backdrop-blur-xl&quot;&gt;
+    &lt;div class&#x3D;&quot;mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-white&quot;&gt;
+      &lt;svg class&#x3D;&quot;h-7 w-7&quot; viewBox&#x3D;&quot;0 0 20 20&quot; fill&#x3D;&quot;currentColor&quot; aria-hidden&#x3D;&quot;true&quot;&gt;
+        &lt;path
+          fill-rule&#x3D;&quot;evenodd&quot;
+          d&#x3D;&quot;M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.707a1 1 0 00-1.414-1.414L9 10.172 7.707 8.879a1 1 0 10-1.414 1.414l2 2a1 1 0 001.414 0l4-4z&quot;
+          clip-rule&#x3D;&quot;evenodd&quot;
+        &gt;&lt;/path&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+
+    &lt;p class&#x3D;&quot;mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600&quot;&gt;Paiement valide&lt;/p&gt;
+    &lt;h1 class&#x3D;&quot;mt-2 text-3xl font-semibold text-[var(--text)]&quot;&gt;Paiement valide&lt;/h1&gt;
+    &lt;p class&#x3D;&quot;mt-3 text-[var(--muted)]&quot;&gt;{{ itemLabel }} - {{ formattedAmount }} EUR&lt;/p&gt;
+
+    &lt;div
+      *ngIf&#x3D;&quot;contractProcessingError&quot;
+      class&#x3D;&quot;mt-5 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-left text-sm text-rose-800&quot;
+      role&#x3D;&quot;alert&quot;
+      aria-live&#x3D;&quot;assertive&quot;
+    &gt;
+      {{ contractProcessingError }}
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2&quot;&gt;
+      &lt;a
+        routerLink&#x3D;&quot;/login&quot;
+        class&#x3D;&quot;rounded-xl bg-[var(--primary)] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95&quot;
+      &gt;
+        Aller a la connexion
+      &lt;/a&gt;
+      &lt;a
+        routerLink&#x3D;&quot;/&quot;
+        class&#x3D;&quot;rounded-xl border border-[var(--glass-border)] bg-white/20 px-4 py-3 text-sm font-semibold text-[var(--text)] transition hover:bg-white/35&quot;
+      &gt;
+        Retour a l accueil
+      &lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="mx-auto w-full max-w-3xl p-4 sm:p-6 lg:p-8">  <article class="rounded-3xl border border-[var(--glass-border)] bg-[var(--glass)] p-8 text-center shadow-xl backdrop-blur-xl">    <div class="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500 text-white">      <svg class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">        <path          fill-rule="evenodd"          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.707a1 1 0 00-1.414-1.414L9 10.172 7.707 8.879a1 1 0 10-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"          clip-rule="evenodd"        ></path>      </svg>    </div>    <p class="mt-5 text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600">Paiement valide</p>    <h1 class="mt-2 text-3xl font-semibold text-[var(--text)]">Paiement valide</h1>    <p class="mt-3 text-[var(--muted)]">{{ itemLabel }} - {{ formattedAmount }} EUR</p>    <div      *ngIf="contractProcessingError"      class="mt-5 rounded-2xl border border-rose-300 bg-rose-50 px-4 py-3 text-left text-sm text-rose-800"      role="alert"      aria-live="assertive"    >      {{ contractProcessingError }}    </div>    <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">      <a        routerLink="/login"        class="rounded-xl bg-[var(--primary)] px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95"      >        Aller a la connexion      </a>      <a        routerLink="/"        class="rounded-xl border border-[var(--glass-border)] bg-white/20 px-4 py-3 text-sm font-semibold text-[var(--text)] transition hover:bg-white/35"      >        Retour a l accueil      </a>    </div>  </article></section></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'CheckoutSuccessComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CheckoutSuccessComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

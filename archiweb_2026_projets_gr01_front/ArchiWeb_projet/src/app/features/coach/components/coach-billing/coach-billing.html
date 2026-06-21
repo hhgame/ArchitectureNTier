@@ -1,0 +1,286 @@
+<section class="page-shell">
+  <section class="section-switcher card">
+    <button type="button" [class.active]="activeSection === 'overview'" (click)="setSection('overview')">Vue d'ensemble</button>
+    <button type="button" [class.active]="activeSection === 'catalogue'" (click)="setSection('catalogue')">Catalogue d'offres</button>
+    <button type="button" [class.active]="activeSection === 'contracts'" (click)="setSection('contracts')">Contrats</button>
+    <button type="button" [class.active]="activeSection === 'billing'" (click)="setSection('billing')">Facturation</button>
+  </section>
+
+  @if (activeSection === 'overview') {
+    <section class="kpi-grid">
+      <article class="kpi-card">
+        <span>CA hebdo</span>
+        <strong>{{ getRevenue('week') | currency:'EUR':'symbol':'1.0-0' }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span>CA mensuel</span>
+        <strong>{{ getRevenue('month') | currency:'EUR':'symbol':'1.0-0' }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Contrats actifs</span>
+        <strong>{{ getContractCountByStatus('actif') }}</strong>
+      </article>
+      <article class="kpi-card">
+        <span>Expirations proches</span>
+        <strong>{{ getExpiringContractsCount() }}</strong>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="card highlight-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Creer un contrat client</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Client</span>
+            <select [(ngModel)]="contractForm.client_id">
+              <option [ngValue]="0">Choisir un client</option>
+              @for (client of clients; track client.user_id) {
+                <option [ngValue]="client.user_id">{{ client.user.prenom }} {{ client.user.nom }}</option>
+              }
+            </select>
+          </label>
+          <label>
+            <span>Offre</span>
+            <select [(ngModel)]="contractForm.item_id">
+              <option [ngValue]="0">Choisir une offre</option>
+              @for (offer of offers; track offer.id) {
+                <option [ngValue]="offer.id">{{ offer.name }}</option>
+              }
+            </select>
+          </label>
+        </div>
+
+        <div class="card-actions sale-actions">
+          <button type="button" (click)="createContract()">Creer le contrat</button>
+          <button type="button" class="ghost" (click)="setSection('contracts')">Voir tous les contrats</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Catalogue</p>
+            <h2>Offres recentes</h2>
+          </div>
+          <button type="button" class="ghost" (click)="setSection('catalogue')">Ouvrir le catalogue</button>
+        </div>
+
+        <div class="list">
+          @for (offer of offers.slice(0, 4); track offer.id) {
+            <div class="row compact-row">
+              <div>
+                <strong>{{ offer.name }}</strong>
+                <p>{{ getOfferTypeLabel(offer.type_item) }} • {{ getOfferMeta(offer) }}</p>
+              </div>
+              <strong>{{ getOfferTtc(offer) | currency:'EUR':'symbol':'1.0-0' }}</strong>
+            </div>
+          }
+          @if (!offers.length) {
+            <p class="empty-state">Aucune offre disponible pour le moment.</p>
+          }
+        </div>
+      </article>
+    </section>
+  }
+
+  @if (activeSection === 'catalogue') {
+    <section class="card">
+      <div class="card-head">
+        <button type="button" (click)="openCreateOffer()">Ajouter une offre</button>
+      </div>
+
+      <div class="offer-grid">
+        @for (offer of offers; track offer.id) {
+          <article class="offer-card">
+            <div class="offer-top">
+              <span class="offer-type">{{ getOfferTypeLabel(offer.type_item) }}</span>
+              <strong>{{ getOfferTtc(offer) | currency:'EUR':'symbol':'1.0-0' }}</strong>
+            </div>
+            <h3>{{ offer.name }}</h3>
+            <p>{{ offer.description || 'Aucune description renseignee.' }}</p>
+            <div class="offer-meta">
+              <span>{{ getOfferMeta(offer) }}</span>
+              <span>TVA {{ offer.taux_tva || 0 }}%</span>
+            </div>
+            <div class="row-actions">
+              <button type="button" class="ghost" (click)="editOffer(offer)">Editer</button>
+              <button type="button" class="danger" (click)="deleteOffer(offer.id)">Supprimer</button>
+            </div>
+          </article>
+        }
+        @if (!offers.length) {
+          <p class="empty-state">Aucune offre enregistree.</p>
+        }
+      </div>
+    </section>
+  }
+
+  @if (activeSection === 'contracts') {
+    <section class="card">
+      <div class="card-head">
+        <div class="contract-filters">
+          <input
+            class="contract-search"
+            [(ngModel)]="contractSearchTerm"
+            placeholder="Rechercher un client ou une offre"
+          />
+          <select class="contract-status-filter" [(ngModel)]="contractStatusFilter">
+            <option value="all">Tous les statuts</option>
+            <option value="actif">Actifs</option>
+            <option value="inactive">Termines</option>
+            <option value="annule">Annules</option>
+          </select>
+        </div>
+        <button type="button" class="ghost" (click)="setSection('overview')">Nouvelle vente</button>
+      </div>
+
+      <div class="list contract-list-scroll">
+        @for (contract of getFilteredContracts(); track contract.id) {
+          <div class="row contract-row">
+            <div class="contract-primary">
+              <strong>{{ contract.client?.prenom || 'Client' }} {{ contract.client?.nom || '' }}</strong>
+              <p>{{ contract.offer?.name || 'Offre' }}</p>
+            </div>
+
+            <div class="contract-metrics">
+              <span class="status-pill" [class.expired]="contract.statut !== 'actif'">{{ contract.statut }}</span>
+              @if (shouldShowRemainingSessions(contract)) {
+                <span>Reste {{ contract.seances_restantes || 0 }} seance(s)</span>
+              }
+              @if (contract.date_expiration) {
+                <span>Expire le {{ contract.date_expiration | date:'dd/MM/yyyy' }}</span>
+              }
+            </div>
+
+            <div class="row-actions">
+              <button type="button" class="ghost" (click)="focusInvoicesForClient(contract.client_id)">Voir</button>
+              @if (contract.statut !== 'annule') {
+                <button
+                  type="button"
+                  class="icon-action danger-icon"
+                  (click)="cancelContract(contract.id)"
+                  aria-label="Annuler le contrat"
+                  title="Annuler le contrat"
+                >
+                  ×
+                </button>
+              }
+            </div>
+          </div>
+        }
+        @if (!getFilteredContracts().length) {
+          <p class="empty-state">Aucun contrat client pour le moment.</p>
+        }
+      </div>
+    </section>
+  }
+
+  @if (activeSection === 'billing') {
+    <section class="billing-shell">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h2>Historique de facturation</h2>
+          </div>
+        </div>
+
+        <div class="invoice-filter">
+          <select [ngModel]="selectedClientId" (ngModelChange)="onInvoiceClientChange($event)">
+            <option [value]="0">Choisir un client</option>
+            @for (client of clients; track client.user_id) {
+              <option [value]="client.user_id">{{ client.user.prenom }} {{ client.user.nom }}</option>
+            }
+          </select>
+          <div class="invoice-actions">
+            <div class="invoice-total-inline">
+              <span>Total TTC</span>
+              <strong>{{ getSelectedInvoicesTotal() | currency:'EUR':'symbol':'1.0-0' }}</strong>
+            </div>
+            <button type="button" class="ghost" (click)="exportAccounting()">Exporter CSV</button>
+          </div>
+        </div>
+
+        <div class="list invoice-list-scroll">
+          @for (invoice of selectedClientInvoices; track invoice.id) {
+            <div class="row compact-row">
+              <div>
+                <strong>{{ invoice.reference }}</strong>
+                <p>{{ invoice.date_emission | date:'dd/MM/yyyy' }} • {{ invoice.statut }}</p>
+              </div>
+              <strong>{{ invoice.montant_ttc | currency:'EUR':'symbol':'1.0-0' }}</strong>
+            </div>
+          }
+          @if (!selectedClientInvoices.length) {
+            <p class="empty-state">Aucune facture chargee pour le client selectionne.</p>
+          }
+        </div>
+      </article>
+
+    </section>
+  }
+
+  @if (isOfferModalOpen) {
+    <div class="overlay" (click)="closeOfferModal()">
+      <form class="modal" (click)="$event.stopPropagation()">
+        <header>
+          <div>
+            <p class="eyebrow">Catalogue coach</p>
+            <h2>{{ offerForm.id ? "Modifier l'offre" : 'Nouvelle offre' }}</h2>
+            <p>Configure le contenu commercial puis publie-le dans le catalogue coach.</p>
+          </div>
+          <button type="button" class="ghost" (click)="closeOfferModal()">Fermer</button>
+        </header>
+
+        <div class="form-grid">
+          <label>
+            <span>Nom</span>
+            <input [(ngModel)]="offerForm.name" name="name" />
+          </label>
+          <label>
+            <span>Type</span>
+            <select [(ngModel)]="offerForm.type_item" name="type_item">
+              <option value="pack_seance">Pack seance</option>
+              <option value="abonnement">Abonnement</option>
+              <option value="programme_digital">Programme digital</option>
+              <option value="produit_physique">Produit physique</option>
+            </select>
+          </label>
+          <label class="full">
+            <span>Description</span>
+            <textarea [(ngModel)]="offerForm.description" name="description"></textarea>
+          </label>
+          <label>
+            <span>Prix HT</span>
+            <input [(ngModel)]="offerForm.price" name="price" type="number" min="0" />
+          </label>
+          <label>
+            <span>TVA</span>
+            <input [(ngModel)]="offerForm.taux_tva" name="taux_tva" type="number" min="0" />
+          </label>
+          <label>
+            <span>Credits seances</span>
+            <input [(ngModel)]="offerForm.session_count" name="session_count" type="number" min="0" />
+          </label>
+          <label>
+            <span>Duree jours</span>
+            <input [(ngModel)]="offerForm.duree_jours" name="duree_jours" type="number" min="0" />
+          </label>
+          <div class="preview-card full">
+            <span class="preview-label">Apercu TTC</span>
+            <strong>{{ getOfferTtc(offerForm) | currency:'EUR':'symbol':'1.0-0' }}</strong>
+          </div>
+        </div>
+
+        <footer>
+          <button type="button" class="ghost" (click)="closeOfferModal()">Annuler</button>
+          <button type="button" (click)="saveOffer()">Enregistrer l'offre</button>
+        </footer>
+      </form>
+    </div>
+  }
+</section>

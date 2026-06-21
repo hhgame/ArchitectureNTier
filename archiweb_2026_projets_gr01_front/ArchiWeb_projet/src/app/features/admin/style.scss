@@ -1,0 +1,246 @@
+/* ==========================================================================
+   FICHIER GLOBAL : style.scss
+   Regroupe tous les styles réutilisables de l'espace Administrateur & Responsable
+   ========================================================================== */
+/* --- VARIABLES GLOBALES --- */
+$primary-color: #3b82f6;
+$primary-hover: #2563eb;
+$primary-indigo: #4f46e5;
+
+// Utilisé par le responsable
+$bg-color: #f8fafc;
+$text-dark: #0f172a;
+$text-muted: #64748b;
+$card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+
+/* --- ANIMATIONS GLOBALES --- */
+
+@keyframes slideUp {
+  from {
+    opacity: 0; transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1; transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- CONTAINERS & HEADERS --- */
+
+.view-container,
+.master-page-container {
+  min-height: 100vh; padding: 40px; font-family: 'Inter', sans-serif; background-color: $bg-color;
+}
+
+.main-header,
+.page-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;
+
+  h1 {
+    margin: 0; font-size: 2.2rem; font-weight: 800; letter-spacing: -0.5px; color: $text-dark;
+  }
+
+  p,
+  .subtitle {
+    margin-top: 5px; font-size: 1rem; color: $text-muted;
+  }
+}
+
+/* --- BOUTONS STANDARDISÉS --- */
+
+.btn-primary,
+.btn-primary-action {
+  display: flex; align-items: center; gap: 8px; padding: 12px 24px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; color: white; background-color: $primary-color; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2); transition: all 0.2s ease; cursor: pointer;
+
+  &:hover {
+    background-color: $primary-hover; box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3); transform: translateY(-2px);
+  }
+}
+
+.btn-circle,
+.btn-icon-only {
+  display: flex; justify-content: center; align-items: center; width: 36px; height: 36px; border: none; border-radius: 50%; color: $text-dark; background: #f1f5f9; transition: 0.2s; cursor: pointer;
+
+  &:hover {
+    background: #e2e8f0; transform: scale(1.1);
+  }
+
+  &.delete:hover {
+    color: #ef4444; background: #fee2e2;
+  }
+
+  &.edit:hover {
+    color: $primary-color; background: #dbeafe;
+  }
+}
+
+.btn-ghost {
+  padding: 8px 16px; border: none; font-weight: 700; color: $text-muted; background: none; transition: 0.2s; cursor: pointer;
+
+  &:hover {
+    color: $text-dark;
+  }
+}
+
+/* --- TABLEAUX (DATA TABLES) --- */
+
+.table-card {
+  overflow-x: auto; border: 1px solid #f1f5f9; border-radius: 20px; background: white; box-shadow: $card-shadow;
+}
+
+.premium-table {
+  width: 100%; text-align: left; border-collapse: collapse;
+
+  th {
+    padding: 18px 24px; border-bottom: 2px solid #e2e8f0; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; color: $text-muted; background: $bg-color;
+  }
+
+  td {
+    padding: 20px 24px; border-bottom: 1px solid #f1f5f9; color: $text-dark; transition: background-color 0.2s; cursor: pointer; vertical-align: middle;
+  }
+
+  tr:hover td {
+    background-color: $bg-color;
+  }
+}
+
+/* --- MODALES (FUSION DES STYLES) --- */
+
+.modal-overlay,
+.modal-backdrop {
+  position: fixed; z-index: 2000; display: flex; justify-content: center; align-items: center; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(5px); animation: fadeIn 0.2s ease-out; inset: 0;
+}
+
+.modal-window,
+.modal-window-modern,
+.large-modal {
+  display: flex; overflow: hidden; flex-direction: column; width: 95%; max-width: 600px; max-height: 90vh; border-radius: 24px; background: white; box-shadow: 0 30px 60px -12px rgba(0,0,0,0.3); animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.large-modal {
+    max-width: 900px;
+  }
+}
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center; padding: 24px 32px; border-bottom: 1px solid #f1f5f9; background: white;
+
+  .header-content,
+  .header-title {
+    display: flex; align-items: center; gap: 15px;
+  }
+
+  .icon-box,
+  .icon-box-detail {
+    display: flex; justify-content: center; align-items: center; width: 48px; height: 48px; border-radius: 12px; font-size: 20px; color: $primary-color; background: #eff6ff;
+  }
+
+  h2 {
+    margin: 0; font-size: 1.4rem; font-weight: 800; color: $text-dark;
+  }
+
+  .subtitle {
+    margin: 0; font-size: 0.9rem; color: $text-muted;
+  }
+
+  .btn-close,
+  .btn-close-icon,
+  .btn-close-circle {
+    border: none; font-size: 1.5rem; color: #94a3b8; background: transparent; transition: 0.2s; cursor: pointer;
+
+    &:hover {
+      color: $text-dark; transform: scale(1.1);
+    }
+  }
+}
+
+.modal-body,
+.modal-body-scrollable {
+  overflow-y: auto; flex: 1; padding: 32px;
+}
+
+.complex-body {
+  display: flex; overflow: hidden; flex: 1; padding: 0;
+
+  .settings-column {
+    overflow-y: auto; flex: 1.2; padding: 32px; border-right: 1px solid #e2e8f0;
+  }
+
+  .participants-column,
+  .financial-column {
+    overflow-y: auto; flex: 1; padding: 32px; background: #f8fafc;
+  }
+}
+
+.modal-footer,
+.modal-footer-modern {
+  display: flex; justify-content: flex-end; align-items: center; gap: 15px; padding: 20px 32px; border-top: 1px solid #f1f5f9; background: #fafafa;
+}
+
+/* --- FORMULAIRES --- */
+
+.section-title {
+  display: block; padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; margin-bottom: 20px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: $text-muted;
+}
+
+.form-grid,
+.form-grid-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+
+.form-section,
+.field {
+  margin-bottom: 16px;
+
+  label {
+    display: block; margin-bottom: 8px; font-size: 0.85rem; font-weight: 700; color: #475569;
+
+    .required {
+      color: #ef4444;
+    }
+  }
+
+  input,
+  select,
+  textarea,
+  .input-modern,
+  .select-modern,
+  .premium-input {
+    width: 100%; padding: 12px 15px; border: 1.5px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 0.95rem; background: white; transition: border-color 0.2s; outline: none;
+
+    &:focus {
+      border-color: $primary-color; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+  }
+}
+
+/* --- LOADERS --- */
+
+.loading-container,
+.loader-backdrop {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 50px;
+
+  p {
+    margin-top: 15px; font-weight: 600; color: $text-muted;
+  }
+}
+
+.spinner,
+.spinner-premium {
+  width: 40px; height: 40px; border: 4px solid #e2e8f0; border-radius: 50%; animation: spin 1s linear infinite; border-top-color: $primary-color;
+}

@@ -1,0 +1,192 @@
+<div class="master-page-container">
+  <header class="page-header">
+    <div class="header-content">
+      <h1>💼 CRM & Supervision Globale</h1>
+      <p class="subtitle">Pilotez les affectations et le suivi financier de vos adhérents.</p>
+    </div>
+  </header>
+
+  <div class="stats-overview" *ngIf="!loading">
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-info">
+        <span class="stat-value">{{ clients.length }}</span>
+        <span class="stat-label">Adhérents Actifs</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-toolbar shadow-sm" *ngIf="!loading">
+    <div class="search-input-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="corporate-search-input" [(ngModel)]="searchQuery" placeholder="Rechercher par nom, email...">
+    </div>
+    
+    <div class="filter-group">
+      <label>Structure :</label>
+      <select class="select-modern" [(ngModel)]="selectedFilterSalle">
+        <option value="ALL">Toutes mes salles</option>
+        <option *ngFor="let s of mySalles" [value]="s.id">🏢 {{ s.nom | safeChars }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="loading-container" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Extraction des données CRM...</p>
+  </div>
+
+  <div class="table-card" *ngIf="!loading">
+    <table class="premium-table">
+      <thead>
+        <tr>
+          <th>Adhérent</th>
+          <th>Contact</th>
+          <th>Structure d'Affectation</th>
+          <th>Coach Assigné</th>
+          <th class="actions-col">Supervision</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let client of filteredClients" (click)="openSupervisionModal(client)">
+          <td>
+            <div class="client-identity">
+              <div class="avatar">{{ client.user.prenom.charAt(0) }}{{ client.user.nom.charAt(0) }}</div>
+              <div>
+                <span class="name">{{ client.user.prenom }} {{ client.user.nom | uppercase }}</span>
+                <span class="id">ID: {{ client.user_id }}</span>
+              </div>
+            </div>
+          </td>
+          <td>
+            <span class="contact-info">📧 {{ client.user.email }}</span>
+          </td>
+          <td>
+            <div class="salle-tag" *ngIf="client.salle">🏢 {{ client.salle.nom | safeChars }}</div>
+            <div class="unassigned-tag" *ngIf="!client.salle">⚠️ Sans salle</div>
+          </td>
+          <td>
+            <div class="coach-tag" *ngIf="client.coach">👤 {{ client.coach.prenom | safeChars }} {{ client.coach.nom | safeChars }}</div>
+            <div class="unassigned-tag" *ngIf="!client.coach">⚠️ Aucun coach</div>
+          </td>
+          <td class="actions-cell">
+            <button class="btn-manage-ghost" title="Gérer ce dossier">⚙️ Gérer</button>
+          </td>
+        </tr>
+        <tr *ngIf="filteredClients.length === 0">
+          <td colspan="5" style="text-align: center; padding: 30px; color: #64748b;">Aucun client ne correspond à votre recherche.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal-window large-modal supervision-modal">
+    <header class="modal-header">
+      <div class="header-content">
+        <div class="icon-box">💼</div>
+        <div>
+          <h2>Supervision : {{ currentClient.prenom | safeChars }} {{ currentClient.nom | safeChars }}</h2>
+          <p class="subtitle">Affectations et suivi administratif</p>
+        </div>
+      </div>
+      <button class="btn-close" (click)="isModalOpen = false">&times;</button>
+    </header>
+
+    <div class="modal-body complex-body">
+      
+      <div class="settings-column">
+        <label class="section-title">1. Réassignation d'équipe</label>
+        
+        <div class="info-banner">
+          <p>ℹ️ Les modifications médicales ou d'objectifs sont réservées au coach assigné.</p>
+        </div>
+
+        <div class="field">
+          <label>Structure d'accueil <span class="required">*</span></label>
+          <select class="input-modern" [(ngModel)]="currentClient.salle_id">
+            <option [ngValue]="null">-- Suspendre l'accès (Aucune salle) --</option>
+            <option *ngFor="let s of mySalles" [ngValue]="s.id">🏢 {{ s.nom | safeChars }} ({{ s.ville | safeChars }})</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Coach référent</label>
+          <select class="input-modern" [(ngModel)]="currentClient.coach_id">
+            <option [ngValue]="null">-- Aucun coach --</option>
+            <option *ngFor="let c of myTeam" [ngValue]="c.id">👤 {{ c.prenom | safeChars }} {{ c.nom | safeChars }}</option>
+          </select>
+        </div>
+
+        <button class="btn-primary" style="margin-top: 20px; width: 100%; justify-content: center;" (click)="saveAssignments()">
+          💾 Enregistrer les affectations
+        </button>
+      </div>
+
+      <div class="participants-column financial-column">
+        <label class="section-title">2. État Financier & Facturation</label>
+        
+        <div class="loading-spinner-small" *ngIf="isLoadingFinances">Chargement...</div>
+
+        <div *ngIf="!isLoadingFinances">
+          <h4 class="sub-heading">Contrats & Factures</h4>
+          <div class="contract-list">
+            
+            <div class="finance-card" *ngFor="let contract of clientContracts">
+              <div class="card-header">
+                <span class="status-badge" [class.active]="contract.statut === 'actif'">{{ contract.statut | uppercase }}</span>
+                <span class="date">Créé le {{ contract.date_achat | date:'dd/MM/yyyy' }}</span>
+              </div>
+              <p class="contract-ref">Réf: C-{{ contract.id }}</p>
+              
+              <div class="billing-action" *ngIf="!contract.isInvoiced">
+                <span class="warning-text">⚠️ Non facturé</span>
+                <button class="btn-generate-invoice" (click)="triggerInvoicing(contract.id)">Générer facture</button>
+              </div>
+              
+              <div class="billing-action success" *ngIf="contract.isInvoiced">
+                <span class="success-text">✅ Facturé</span>
+                <button class="btn-link-small" (click)="contract.showDetails = !contract.showDetails">
+                  {{ contract.showDetails ? 'Masquer détails' : 'Voir les détails' }}
+                </button>
+              </div>
+
+              <div class="contract-details" *ngIf="contract.showDetails">
+                <div class="detail-row">
+                  <span>Séances restantes :</span> <strong>{{ contract.seances_restantes }} / {{ contract.seances_totales }}</strong>
+                </div>
+                <div class="detail-row" *ngIf="contract.date_expiration">
+                  <span>Expiration :</span> <strong>{{ contract.date_expiration | date:'dd/MM/yyyy' }}</strong>
+                </div>
+
+                <ng-container *ngIf="getInvoiceForContract(contract.id) as invoice">
+                  <hr class="detail-divider">
+                  <div class="detail-row">
+                    <span>Réf. Facture :</span> <strong>{{ invoice.reference }}</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Date d'émission :</span> <strong>{{ invoice.date_emission | date:'dd/MM/yyyy' }}</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Montant :</span> <strong>{{ invoice.montant_ttc }} € (TTC)</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Statut :</span> 
+                    <strong [class.text-success]="invoice.statut === 'payee'" [class.text-warning]="invoice.statut !== 'payee'">
+                      {{ invoice.statut | uppercase }}
+                    </strong>
+                  </div>
+                </ng-container>
+              </div>
+
+            </div>
+
+            <div class="empty-state" *ngIf="clientContracts.length === 0">Aucun contrat actif.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

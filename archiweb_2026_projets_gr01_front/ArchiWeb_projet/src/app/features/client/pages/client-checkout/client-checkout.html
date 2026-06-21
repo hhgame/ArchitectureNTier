@@ -1,0 +1,172 @@
+<section class="checkout-page">
+  <div class="checkout-shell">
+    <aside class="summary-column">
+      <div class="brand-row">
+        <div class="brand-mark">PF</div>
+        <div>
+          <p class="brand-title">PulseFit</p>
+          <p class="brand-subtitle">Paiement sécurisé</p>
+        </div>
+      </div>
+
+      <div class="summary-copy">
+        <span class="section-kicker">Paiement sécurisé</span>
+        <h1>Récapitulatif de la commande</h1>
+        <p>
+          Vérifiez votre sélection avant de confirmer votre achat et finalisez
+          votre commande dans un environnement clair et sécurisé.
+        </p>
+      </div>
+
+      <article class="product-card">
+        <div class="product-header">
+          <div>
+            <p class="product-label">Produit sélectionné</p>
+            <h2>{{ selectedProduct.name | safeChars }}</h2>
+          </div>
+          <strong class="product-price">{{ formattedPrice }} €</strong>
+        </div>
+
+        <p class="product-coach" *ngIf="selectedProduct.coach">
+          {{ selectedProduct.coach | safeChars }}
+        </p>
+        <p class="product-subtext" *ngIf="selectedProduct.subtitle">
+          {{ selectedProduct.subtitle | safeChars }}
+        </p>
+      </article>
+
+      <article class="total-card">
+        <div>
+          <p class="total-label">Total à payer</p>
+          <strong>{{ formattedPrice }} €</strong>
+        </div>
+        <span class="total-badge">Paiement unique</span>
+      </article>
+
+      <p class="security-note">
+        Vos informations sont sécurisées et utilisées uniquement pour finaliser
+        votre achat.
+      </p>
+    </aside>
+
+    <article class="payment-column">
+      <div class="payment-header">
+        <div>
+          <p class="section-kicker">Checkout</p>
+          <h2>Mode de paiement</h2>
+        </div>
+        <a class="back-link" routerLink="/client/boutique">Retour boutique</a>
+      </div>
+
+      <p
+        class="feedback"
+        [class.error]="feedbackTone === 'error'"
+        *ngIf="feedback"
+      >
+        {{ feedback | safeChars }}
+      </p>
+
+      <div class="payment-options">
+        <button
+          type="button"
+          class="payment-option"
+          [class.active]="selectedPaymentMethod === 'apple_pay'"
+          (click)="selectPaymentMethod('apple_pay')"
+        >
+          <span class="option-title">Apple Pay</span>
+          <span class="option-caption">Paiement rapide</span>
+        </button>
+
+        <button
+          type="button"
+          class="payment-option"
+          [class.active]="selectedPaymentMethod === 'google_pay'"
+          (click)="selectPaymentMethod('google_pay')"
+        >
+          <span class="option-title">Google Pay</span>
+          <span class="option-caption">Validation instantanée</span>
+        </button>
+
+        <button
+          type="button"
+          class="payment-option"
+          [class.active]="selectedPaymentMethod === 'card'"
+          (click)="selectPaymentMethod('card')"
+        >
+          <span class="option-title">Carte bancaire</span>
+          <span class="option-caption">Visa, Mastercard, CB</span>
+        </button>
+      </div>
+
+      <form class="payment-form" (ngSubmit)="payNow()">
+        <div class="wallet-panel" *ngIf="!isCardSelected">
+          <p class="wallet-title">
+            {{ selectedPaymentMethod === 'apple_pay' ? 'Apple Pay sélectionné' : 'Google Pay sélectionné' }}
+          </p>
+          <p>
+            Confirmez votre achat pour finaliser la commande avec le mode de
+            paiement choisi.
+          </p>
+        </div>
+
+        <div class="card-form" *ngIf="isCardSelected">
+          <label class="field">
+            <span>Nom du titulaire</span>
+            <input
+              type="text"
+              name="holderName"
+              [(ngModel)]="paymentForm.holderName"
+              placeholder="Nom complet"
+              autocomplete="cc-name"
+            />
+          </label>
+
+          <label class="field">
+            <span>Numéro de carte</span>
+            <input
+              type="text"
+              name="cardNumber"
+              [ngModel]="paymentForm.cardNumber"
+              (ngModelChange)="onCardNumberChange($event)"
+              placeholder="1234 5678 9012 3456"
+              autocomplete="cc-number"
+              inputmode="numeric"
+            />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Date d’expiration</span>
+              <input
+                type="text"
+                name="expiryDate"
+                [ngModel]="paymentForm.expiryDate"
+                (ngModelChange)="onExpiryDateChange($event)"
+                placeholder="MM/AA"
+                autocomplete="cc-exp"
+                inputmode="numeric"
+              />
+            </label>
+
+            <label class="field">
+              <span>CVC</span>
+              <input
+                type="text"
+                name="cvc"
+                [ngModel]="paymentForm.cvc"
+                (ngModelChange)="onCvcChange($event)"
+                placeholder="123"
+                autocomplete="cc-csc"
+                inputmode="numeric"
+              />
+            </label>
+          </div>
+        </div>
+
+        <button class="pay-button" type="submit" [disabled]="!canSubmit">
+          {{ isSubmitting ? 'Traitement du paiement...' : 'Payer ' + formattedPrice + ' €' }}
+        </button>
+      </form>
+    </article>
+  </div>
+</section>

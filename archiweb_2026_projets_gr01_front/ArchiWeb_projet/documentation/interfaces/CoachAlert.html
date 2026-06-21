@@ -1,0 +1,822 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  CoachAlert</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/features/coach/components/coach-dashboard/coach-dashboard.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Interface représentant une alerte opérationnelle pour le coach.</p>
+
+            </p>
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#detail" 
+>
+                                            detail
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#level" 
+>
+                                            level
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#title" 
+>
+                                            title
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="detail"></a>
+                                        <span class="name "><b>detail</b>
+                                            <a href="#detail">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>detail:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Description détaillée de l&#39;événement</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="level"></a>
+                                        <span class="name "><b>level</b>
+                                            <a href="#level">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>level:     <code>&quot;critical&quot; | &quot;warning&quot; | &quot;info&quot;</code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>    <code>&quot;critical&quot; | &quot;warning&quot; | &quot;info&quot;</code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Niveau de sévérité de l&#39;alerte</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="title"></a>
+                                        <span class="name "><b>title</b>
+                                            <a href="#title">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>title:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-description"><p>Titre synthétique de l&#39;alerte</p>
+</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, OnInit } from &#x27;@angular/core&#x27;;
+import { CommonModule, CurrencyPipe, DatePipe, DecimalPipe } from &#x27;@angular/common&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+import { catchError, forkJoin, of, timeout } from &#x27;rxjs&#x27;;
+import { Client, ClientService } from &#x27;../../../../core/services/RequetesServices/client.service&#x27;;
+import { ContractBillingService } from &#x27;../../../../core/services/RequetesServices/contract-billing.service&#x27;;
+import { EventService } from &#x27;../../../../core/services/RequetesServices/event.service&#x27;;
+import { OfferService } from &#x27;../../../../core/services/RequetesServices/offer.service&#x27;;
+import { ProgrammeService } from &#x27;../../../../core/services/RequetesServices/programme.service&#x27;;
+import { TrackingStatsService } from &#x27;../../../../core/services/RequetesServices/tracking-stats.service&#x27;;
+import { Auth } from &#x27;../../../../core/services/auth.service&#x27;;
+
+/**
+ * Interface représentant une alerte opérationnelle pour le coach.
+ */
+interface CoachAlert {
+  /** Niveau de sévérité de l&#x27;alerte */
+  level: &#x27;critical&#x27; | &#x27;warning&#x27; | &#x27;info&#x27;;
+  /** Titre synthétique de l&#x27;alerte */
+  title: string;
+  /** Description détaillée de l&#x27;événement */
+  detail: string;
+}
+
+interface RevenueTrendPoint {
+  label: string;
+  value: number;
+  height: number;
+}
+
+interface SessionMixItem {
+  label: string;
+  count: number;
+  share: number;
+  tone: &#x27;collective&#x27; | &#x27;individual&#x27; | &#x27;blocked&#x27;;
+}
+
+/**
+ * Composant Tableau de bord du Coach (Dashboard).
+ * * @description
+ * Ce composant constitue la page d&#x27;accueil de l&#x27;espace Coach. Il agrège les données 
+ * de multiples services pour offrir une vue d&#x27;ensemble sur :
+ * 1. **Indicateurs de performance** (Revenus, Taux d&#x27;occupation, Rétention).
+ * 2. **Prochaines séances** programmées.
+ * 3. **Système d&#x27;alertes** (Contrats expirant bientôt, soldes de séances faibles).
+ * * Le composant filtre automatiquement toutes les données pour ne présenter que celles 
+ * rattachées à l&#x27;identifiant du coach connecté.
+ */
+@Component({
+  selector: &#x27;app-coach-dashboard&#x27;,
+  standalone: true,
+  imports: [CommonModule, RouterModule, CurrencyPipe, DecimalPipe, DatePipe],
+  templateUrl: &#x27;./coach-dashboard.html&#x27;,
+  styleUrls: [&#x27;./coach-dashboard.scss&#x27;]
+})
+export class CoachDashboard implements OnInit {
+  /** État de chargement global du tableau de bord */
+  loading &#x3D; true;
+  /** Identifiant unique du coach extrait de la session */
+  coachId: number | null &#x3D; null;
+
+  /** Objet regroupant les indicateurs clés de performance (KPI) */
+  stats &#x3D; {
+    weeklyRevenue: 0,
+    monthlyRevenue: 0,
+    yearlyRevenue: 0,
+    occupancyRate: 0,
+    activeClients: 0,
+    retentionRate: 0,
+    averageBasket: 0,
+    digitalProgramSales: 0,
+  };
+
+  /** Liste des clients rattachés au coach */
+  clients: Client[] &#x3D; [];
+  /** Catalogue des offres du coach */
+  offers: any[] &#x3D; [];
+  /** Historique des contrats liés à la clientèle du coach */
+  contracts: any[] &#x3D; [];
+  /** Liste des programmes d&#x27;entraînement créés */
+  programmes: any[] &#x3D; [];
+  /** Les 5 prochaines séances à venir chronologiquement */
+  upcomingEvents: any[] &#x3D; [];
+  /** Liste des notifications prioritaires générées */
+  alerts: CoachAlert[] &#x3D; [];
+  revenueTrend: RevenueTrendPoint[] &#x3D; [];
+  sessionMix: SessionMixItem[] &#x3D; [];
+
+  constructor(
+    private authService: Auth,
+    private trackingStatsService: TrackingStatsService,
+    private clientService: ClientService,
+    private eventService: EventService,
+    private offerService: OfferService,
+    private programmeService: ProgrammeService,
+    private contractBillingService: ContractBillingService,
+    private cdr: ChangeDetectorRef,
+  ) {}
+
+  /**
+   * Initialisation : Récupère le profil utilisateur pour obtenir le coachId 
+   * et lance le chargement des données.
+   */
+  ngOnInit(): void {
+    this.authService.getProfile().subscribe({
+      next: (profile) &#x3D;&gt; {
+        this.coachId &#x3D; profile.userId;
+        this.loadDashboard();
+      },
+      error: () &#x3D;&gt; {
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  /**
+   * Orchestre le chargement de toutes les données du dashboard.
+   * * @description
+   * Utilise &#x60;forkJoin&#x60; pour exécuter 6 requêtes API en parallèle. Chaque requête est 
+   * protégée par un timeout et une valeur de repli pour garantir l&#x27;affichage même 
+   * en cas d&#x27;échec partiel d&#x27;un service.
+   * @private
+   */
+  private loadDashboard(): void {
+    forkJoin({
+      dashboard: this.withTimeout(this.trackingStatsService.getCoachDashboardStats(), {}),
+      clients: this.withTimeout(this.clientService.getClients(), []),
+      events: this.withTimeout(this.eventService.getEvents(), []),
+      offers: this.withTimeout(this.offerService.getAllAdmin(), []),
+      programmes: this.withTimeout(this.programmeService.getProgrammes(), []),
+      contracts: this.withTimeout(this.contractBillingService.getContracts(), []),
+    }).subscribe({
+      next: (data: any) &#x3D;&gt; {
+        const clients &#x3D; this.ensureArray(data.clients);
+        const offers &#x3D; this.ensureArray(data.offers);
+        const programmes &#x3D; this.ensureArray(data.programmes);
+        const contracts &#x3D; this.ensureArray(data.contracts);
+        const events &#x3D; this.ensureArray(data.events);
+
+        // Filtrage des données par périmètre Coach
+        this.clients &#x3D; this.filterClientsForCoach(clients);
+        this.offers &#x3D; this.filterOffersForCoach(offers);
+        this.programmes &#x3D; this.filterProgrammesForCoach(programmes);
+        this.contracts &#x3D; this.filterContractsForCoach(contracts);
+
+        // Traitement du planning
+        const filteredEvents &#x3D; this.filterEventsForCoach(events);
+        this.upcomingEvents &#x3D; filteredEvents
+          .filter((event: any) &#x3D;&gt; new Date(event.start_time).getTime() &gt;&#x3D; Date.now())
+          .sort((a: any, b: any) &#x3D;&gt; new Date(a.start_time).getTime() - new Date(b.start_time).getTime())
+          .slice(0, 5);
+
+        // Calcul final des indicateurs et alertes
+        this.computeStats(filteredEvents);
+
+        this.buildAlerts();
+        
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; {
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+    });
+  }
+
+  /** Filtre la liste des clients pour ne garder que ceux suivis par le coach connecté. @private */
+  private filterClientsForCoach(clients: Client[]): Client[] {
+    if (!this.coachId) return clients;
+    return clients.filter((client) &#x3D;&gt; !client.coach?.id || client.coach.id &#x3D;&#x3D;&#x3D; this.coachId);
+  }
+
+  /** Filtre les événements d&#x27;agenda rattachés au coach. @private */
+  private filterEventsForCoach(events: any[]): any[] {
+    if (!this.coachId) return events;
+    return events.filter((event) &#x3D;&gt; !event.coach_id || event.coach_id &#x3D;&#x3D;&#x3D; this.coachId);
+  }
+
+  /** Filtre les offres commerciales créées par le coach. @private */
+  private filterOffersForCoach(offers: any[]): any[] {
+    if (!this.coachId) return offers;
+    return offers.filter((offer) &#x3D;&gt; !offer.coach_id || offer.coach_id &#x3D;&#x3D;&#x3D; this.coachId);
+  }
+
+  /** Filtre les programmes d&#x27;entraînement appartenant au coach. @private */
+  private filterProgrammesForCoach(programmes: any[]): any[] {
+    if (!this.coachId) return programmes;
+    return programmes.filter((programme) &#x3D;&gt; !programme.coach_id || programme.coach_id &#x3D;&#x3D;&#x3D; this.coachId);
+  }
+
+  /** Filtre les contrats en fonction de la liste des clients filtrés. @private */
+  private filterContractsForCoach(contracts: any[]): any[] {
+    const clientIds &#x3D; new Set(this.clients.map((client) &#x3D;&gt; client.user_id));
+    return contracts.filter((contract) &#x3D;&gt; clientIds.has(contract.client_id));
+  }
+
+  /**
+   * Calcule les statistiques financières et opérationnelles.
+   * * @description
+   * En complément des données reçues du service &#x60;TrackingStats&#x60;, cette méthode 
+   * effectue des calculs manuels sur les contrats et les événements pour 
+   * assurer des stats fraîches (Revenu, Taux de rétention, Panier moyen).
+   * @private
+   */
+  private computeStats(events: any[]): void {
+    const now &#x3D; new Date();
+    const weekAgo &#x3D; new Date(now); weekAgo.setDate(now.getDate() - 7);
+    const monthAgo &#x3D; new Date(now); monthAgo.setMonth(now.getMonth() - 1);
+    const yearAgo &#x3D; new Date(now); yearAgo.setFullYear(now.getFullYear() - 1);
+
+
+    /** Helper pour calculer le revenu sur une période donnée à partir des contrats */
+    const billableContracts &#x3D; this.contracts.filter((contract) &#x3D;&gt; this.isBillableContract(contract));
+    const revenueFromContracts &#x3D; (since: Date) &#x3D;&gt;
+      billableContracts
+        .filter((contract) &#x3D;&gt; new Date(contract.date_achat).getTime() &gt;&#x3D; since.getTime())
+        .reduce((sum, contract) &#x3D;&gt; sum + this.getOfferPrice(contract.offer), 0);
+
+    const reservableEvents &#x3D; events.filter((event) &#x3D;&gt; this.isReservableEvent(event));
+    const totalCapacity &#x3D; reservableEvents.reduce((sum, event) &#x3D;&gt; sum + Number(event.max_participants || 0), 0);
+    const totalBookings &#x3D; reservableEvents.reduce((sum, event) &#x3D;&gt; sum + this.getConfirmedBookingCount(event), 0);
+
+    const activeClientIds &#x3D; new Set(
+      this.contracts
+        .filter((contract) &#x3D;&gt; this.isActiveContract(contract))
+        .map((contract) &#x3D;&gt; Number(contract.client_id || contract.client?.id || 0))
+        .filter(Boolean),
+    );
+
+    const contractsByClient &#x3D; new Map&lt;number, number&gt;();
+    for (const contract of billableContracts) {
+      const clientId &#x3D; Number(contract.client_id || contract.client?.id || 0);
+      if (!clientId) {
+        continue;
+      }
+      contractsByClient.set(clientId, (contractsByClient.get(clientId) || 0) + 1);
+    }
+
+    const repeatClients &#x3D; Array.from(contractsByClient.values()).filter((count) &#x3D;&gt; count &gt;&#x3D; 2).length;
+    const digitalContracts &#x3D; billableContracts.filter((contract) &#x3D;&gt; contract.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;programme_digital&#x27;).length;
+    const totalRevenueAllTime &#x3D; billableContracts.reduce((sum, contract) &#x3D;&gt; sum + this.getOfferPrice(contract.offer), 0);
+
+    this.stats.weeklyRevenue &#x3D; revenueFromContracts(weekAgo);
+    this.stats.monthlyRevenue &#x3D; revenueFromContracts(monthAgo);
+    this.stats.yearlyRevenue &#x3D; revenueFromContracts(yearAgo);
+    this.stats.occupancyRate &#x3D; totalCapacity ? (totalBookings / totalCapacity) * 100 : 0;
+    this.stats.activeClients &#x3D; activeClientIds.size;
+    this.stats.retentionRate &#x3D; contractsByClient.size ? (repeatClients / contractsByClient.size) * 100 : 0;
+    this.stats.averageBasket &#x3D; billableContracts.length ? totalRevenueAllTime / billableContracts.length : 0;
+    this.stats.digitalProgramSales &#x3D; digitalContracts;
+    this.revenueTrend &#x3D; this.buildRevenueTrend(billableContracts);
+    this.sessionMix &#x3D; this.buildSessionMix(
+      events.filter((event) &#x3D;&gt;
+        this.isReservableEvent(event) &amp;&amp; new Date(event.start_time).getTime() &gt;&#x3D; Date.now(),
+      ),
+    );
+  }
+
+  /**
+   * Analyse les contrats et le contenu pour générer des alertes opérationnelles.
+   * * @description
+   * - Alertes critiques : Contrats expirant sous 14 jours.
+   * - Alertes warnings : Clients ayant moins de 2 séances restantes.
+   * - Alertes info : Présence de contenu non publié.
+   * @private
+   */
+  private buildAlerts(): void {
+    const expiringContracts &#x3D; this.contracts.filter((contract) &#x3D;&gt; {
+      if (!contract.date_expiration) return false;
+      const daysLeft &#x3D; Math.ceil((new Date(contract.date_expiration).getTime() - Date.now()) / 86400000);
+      return daysLeft &gt;&#x3D; 0 &amp;&amp; daysLeft &lt;&#x3D; 14;
+    });
+
+    const almostEmptyContracts &#x3D; this.contracts.filter(
+      (contract) &#x3D;&gt; Number(contract.seances_restantes ?? 0) &gt; 0 &amp;&amp; Number(contract.seances_restantes) &lt;&#x3D; 2,
+    );
+
+    const unpublishedContent &#x3D; this.programmes.filter((programme) &#x3D;&gt; !programme.is_public).length;
+
+    this.alerts &#x3D; [
+      ...expiringContracts.slice(0, 3).map((contract) &#x3D;&gt; ({
+        level: &#x27;critical&#x27; as const,
+        title: &#x60;Expiration proche: ${contract.offer?.name || &#x27;contrat&#x27;}&#x60;,
+        detail: &#x60;${contract.client?.prenom || &#x27;Client&#x27;} expire le ${contract.date_expiration}.&#x60;,
+      })),
+      ...almostEmptyContracts.slice(0, 2).map((contract) &#x3D;&gt; ({
+        level: &#x27;warning&#x27; as const,
+        title: &#x60;Solde faible: ${contract.offer?.name || &#x27;pack&#x27;}&#x60;,
+        detail: &#x60;${contract.seances_restantes} seance(s) restante(s) pour ${contract.client?.prenom || &#x27;un client&#x27;}.&#x60;,
+      })),
+    ];
+
+    if (!this.alerts.length) {
+      this.alerts.push({
+        level: &#x27;info&#x27;,
+        title: &#x27;Alerte operationnelle&#x27;,
+        detail: unpublishedContent
+          ? &#x60;${unpublishedContent} programme(s) restent en prive avant diffusion.&#x60;
+          : &#x27;Aucune expiration critique detectee cette semaine.&#x27;,
+      });
+    }
+  }
+
+  /** Retourne le prix d&#x27;une offre. @private */
+  private getOfferPrice(offer: any): number {
+    return Number(offer?.price || 0);
+  }
+
+  /** Encapsule un Observable avec un timeout et un repli en cas d&#x27;erreur. @private */
+  formatEventType(type: string | null | undefined): string {
+    switch (type) {
+      case &#x27;seance_individuelle&#x27;:
+        return &#x27;Seance individuelle&#x27;;
+      case &#x27;seance_collective&#x27;:
+        return &#x27;Seance collective&#x27;;
+      case &#x27;indisponibilite&#x27;:
+        return &#x27;Indisponibilite&#x27;;
+      case &#x27;conge&#x27;:
+        return &#x27;Conge&#x27;;
+      default:
+        return type || &#x27;Type inconnu&#x27;;
+    }
+  }
+
+  showEventLocation(event: any): boolean {
+    return ![&#x27;indisponibilite&#x27;, &#x27;conge&#x27;].includes(String(event?.type_event || &#x27;&#x27;));
+  }
+
+  get occupancyRingOffset(): number {
+    const safeRate &#x3D; Math.max(0, Math.min(100, Number(this.stats.occupancyRate || 0)));
+    const circumference &#x3D; 2 * Math.PI * 52;
+    return circumference - (safeRate / 100) * circumference;
+  }
+
+  private isBillableContract(contract: any): boolean {
+    return contract?.statut !&#x3D;&#x3D; &#x27;annule&#x27;;
+  }
+
+  private isActiveContract(contract: any): boolean {
+    return [&#x27;actif&#x27;, &#x27;epuise&#x27;].includes(String(contract?.statut || &#x27;&#x27;));
+  }
+
+  private isReservableEvent(event: any): boolean {
+    return [&#x27;seance_individuelle&#x27;, &#x27;seance_collective&#x27;].includes(String(event?.type_event || &#x27;&#x27;));
+  }
+
+  private getConfirmedBookingCount(event: any): number {
+    if (!Array.isArray(event?.bookings)) {
+      return Number(event?.confirmed_bookings || event?.current_bookings || 0);
+    }
+
+    return event.bookings.filter((booking: any) &#x3D;&gt;
+      [&#x27;confirme&#x27;, &#x27;realise&#x27;].includes(String(booking?.statut || &#x27;&#x27;)),
+    ).length;
+  }
+
+  private buildRevenueTrend(contracts: any[]): RevenueTrendPoint[] {
+    const monthLabels &#x3D; [&#x27;Jan&#x27;, &#x27;Fev&#x27;, &#x27;Mar&#x27;, &#x27;Avr&#x27;, &#x27;Mai&#x27;, &#x27;Juin&#x27;, &#x27;Juil&#x27;, &#x27;Aou&#x27;, &#x27;Sep&#x27;, &#x27;Oct&#x27;, &#x27;Nov&#x27;, &#x27;Dec&#x27;];
+    const now &#x3D; new Date();
+    const buckets: Array&lt;{ label: string; key: string; value: number }&gt; &#x3D; [];
+
+    for (let offset &#x3D; 5; offset &gt;&#x3D; 0; offset -&#x3D; 1) {
+      const date &#x3D; new Date(now.getFullYear(), now.getMonth() - offset, 1);
+      const year &#x3D; date.getFullYear();
+      const month &#x3D; date.getMonth();
+      buckets.push({
+        label: monthLabels[month],
+        key: &#x60;${year}-${month}&#x60;,
+        value: 0,
+      });
+    }
+
+    for (const contract of contracts) {
+      const purchaseDate &#x3D; new Date(contract.date_achat);
+      const bucketKey &#x3D; &#x60;${purchaseDate.getFullYear()}-${purchaseDate.getMonth()}&#x60;;
+      const bucket &#x3D; buckets.find((item) &#x3D;&gt; item.key &#x3D;&#x3D;&#x3D; bucketKey);
+      if (bucket) {
+        bucket.value +&#x3D; this.getOfferPrice(contract.offer);
+      }
+    }
+
+    const maxValue &#x3D; Math.max(...buckets.map((item) &#x3D;&gt; item.value), 0);
+
+    return buckets.map((bucket) &#x3D;&gt; ({
+      label: bucket.label,
+      value: bucket.value,
+      height: maxValue ? Math.max(14, (bucket.value / maxValue) * 100) : 14,
+    }));
+  }
+
+  private buildSessionMix(events: any[]): SessionMixItem[] {
+    const definitions: Array&lt;{ label: string; type: string; tone: SessionMixItem[&#x27;tone&#x27;] }&gt; &#x3D; [
+      { label: &#x27;Collectives&#x27;, type: &#x27;seance_collective&#x27;, tone: &#x27;collective&#x27; },
+      { label: &#x27;Individuelles&#x27;, type: &#x27;seance_individuelle&#x27;, tone: &#x27;individual&#x27; },
+    ];
+
+    const total &#x3D; events.length || 1;
+
+    return definitions.map((definition) &#x3D;&gt; {
+      const count &#x3D; events.filter((event) &#x3D;&gt; String(event?.type_event || &#x27;&#x27;) &#x3D;&#x3D;&#x3D; definition.type).length;
+      return {
+        label: definition.label,
+        count,
+        share: (count / total) * 100,
+        tone: definition.tone,
+      };
+    });
+  }
+
+  private withTimeout&lt;T&gt;(source$: any, fallback: T) {
+    return source$.pipe(
+      timeout(8000),
+      catchError(() &#x3D;&gt; of(fallback)),
+    );
+  }
+
+  /** Sécurise le type array d&#x27;une valeur inconnue. @private */
+  private ensureArray(value: unknown): any[] {
+    return Array.isArray(value) ? value : [];
+  }
+}</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'CoachAlert.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

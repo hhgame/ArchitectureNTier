@@ -1,0 +1,390 @@
+<section class="page-shell">
+  <section class="summary-grid with-action">
+    @for (item of getTodaySummary(); track item.label) {
+      <article class="summary-card">
+        <span>{{ item.label }}</span>
+        <strong>{{ item.value }}</strong>
+      </article>
+    }
+    <div class="summary-action">
+      <button type="button" (click)="openCreate()">Nouveau creneau</button>
+    </div>
+  </section>
+
+  <section class="section-switcher card">
+    <button type="button" [class.active]="activeSection === 'calendar'" (click)="setSection('calendar')">Calendrier</button>
+    <button type="button" [class.active]="activeSection === 'queue'" (click)="setSection('queue')">Participants et attentes</button>
+    <button type="button" [class.active]="activeSection === 'exports'" (click)="setSection('exports')">Exports et notifications</button>
+  </section>
+
+  @if (activeSection === 'calendar') {
+    <section class="agenda-grid">
+      <article class="calendar-card">
+        <full-calendar [options]="calendarOptions"></full-calendar>
+      </article>
+
+      <aside class="side-column">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <p class="eyebrow">A venir</p>
+              <h2>Prochains creneaux</h2>
+            </div>
+          </div>
+          <div class="list compact-list">
+            @for (event of getUpcomingEvents(); track event.id) {
+              <button type="button" class="upcoming-item" (click)="openEditById(event.id)">
+                <strong>{{ event.titre }}</strong>
+                <span>{{ getTypeLabel(mapPlanningType(event)) }}</span>
+                <span>{{ event.start_time | date:'dd/MM HH:mm' }}</span>
+              </button>
+            }
+            @if (!getUpcomingEvents().length) {
+              <p class="empty-state">Aucun creneau a venir.</p>
+            }
+          </div>
+        </article>
+      </aside>
+    </section>
+  }
+
+  @if (activeSection === 'queue') {
+    <section class="queue-grid">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Remplissage</p>
+            <h2>Seances collectives et individuelles</h2>
+          </div>
+        </div>
+
+        <div class="list queue-list">
+          @for (event of getUpcomingEvents(); track event.id) {
+            <div class="queue-row">
+              <div class="queue-main">
+                  <div class="badge-row">
+                    <span class="type-badge" [class.collective]="event.type_event === 'seance_collective'" [class.blocked]="event.type_event === 'indisponibilite'">
+                      {{ getTypeLabel(mapPlanningType(event)) }}
+                    </span>
+                    @if (isReservableSession(event)) {
+                      <span class="subtle-badge">{{ getConfirmedBookings(event).length }} / {{ event.max_participants || 1 }}</span>
+                    }
+                    @if (getWaitingBookings(event).length) {
+                      <span class="warning-badge">{{ getWaitingBookings(event).length }} attente</span>
+                    }
+                </div>
+                <strong>{{ event.titre }}</strong>
+                <p>{{ event.start_time | date:'dd/MM/yyyy HH:mm' }} @if (event.lieu) { • {{ event.lieu }} }</p>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="ghost" (click)="openEditById(event.id)">Gerer</button>
+              </div>
+            </div>
+          }
+
+          @if (!getUpcomingEvents().length) {
+            <p class="empty-state">Aucun creneau a gerer pour le moment.</p>
+          }
+        </div>
+      </article>
+    </section>
+  }
+
+  @if (activeSection === 'exports') {
+    <section class="exports-grid">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Synchronisation</p>
+            <h2>Exports agenda</h2>
+          </div>
+        </div>
+        <div class="export-actions">
+          <button type="button" class="ghost" (click)="exportCalendar('ical')">Telecharger iCal</button>
+          <button type="button" class="ghost" (click)="exportCalendar('google')">Fichier Google</button>
+          <button type="button" class="ghost" (click)="exportCalendar('outlook')">Fichier Outlook</button>
+        </div>
+        <p class="card-copy">Le fichier genere peut etre importe dans Google Calendar, iCal ou Outlook pour une synchro unidirectionnelle.</p>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Notifications</p>
+            <h2>Historique coach</h2>
+          </div>
+        </div>
+        <div class="list notice-list">
+          @for (notice of notices; track notice.id) {
+            <div class="notice-row">
+              <div>
+                <strong>{{ notice.title }}</strong>
+                <p>{{ notice.message }}</p>
+                <p class="notice-meta">{{ notice.createdAt | date:'dd/MM/yyyy HH:mm' }} • {{ notice.recipients.length }} destinataire(s)</p>
+              </div>
+            </div>
+          }
+          @if (!notices.length) {
+            <p class="empty-state">Aucune notification locale enregistree.</p>
+          }
+        </div>
+      </article>
+    </section>
+  }
+
+  @if (showModal) {
+    <div class="overlay" (click)="showModal = false">
+      <div class="modal" (click)="$event.stopPropagation()">
+        <header>
+          <div>
+            <p class="eyebrow">{{ eventForm.id ? 'Modifier la seance' : 'Nouvelle seance' }}</p>
+          </div>
+          <button type="button" class="ghost" (click)="showModal = false">Fermer</button>
+        </header>
+
+        @if (isLoadingEvent) {
+          <div class="loading-panel">
+            Chargement du creneau...
+          </div>
+        }
+
+        @if (!isLoadingEvent) {
+        <div class="form-grid">
+          <label>
+            <span>Titre</span>
+            <input [(ngModel)]="eventForm.titre" />
+          </label>
+          <label>
+            <span>Type</span>
+            <select [(ngModel)]="eventForm.planning_type" (ngModelChange)="onPlanningTypeChange()">
+              <option value="seance_individuelle">Seance individuelle</option>
+              <option value="seance_collective">Seance collective</option>
+              <option value="indisponibilite">Indisponibilite</option>
+              <option value="conge">Conge</option>
+            </select>
+          </label>
+          <label>
+            <span>Debut</span>
+            <div class="datetime-field">
+              <input [(ngModel)]="startDate" (ngModelChange)="onStartPartsChange()" type="date" />
+              <select [(ngModel)]="startHour" (ngModelChange)="onStartPartsChange()">
+                @for (hour of hourOptions; track hour) {
+                  <option [value]="hour">{{ hour }}</option>
+                }
+              </select>
+              <select [(ngModel)]="startMinute" (ngModelChange)="onStartPartsChange()">
+                @for (minute of minuteOptions; track minute) {
+                  <option [value]="minute">{{ minute }}</option>
+                }
+              </select>
+            </div>
+          </label>
+          <label>
+            <span>Fin</span>
+            <div class="datetime-field">
+              <input [(ngModel)]="endDate" (ngModelChange)="onEndPartsChange()" type="date" />
+              <select [(ngModel)]="endHour" (ngModelChange)="onEndPartsChange()">
+                @for (hour of hourOptions; track hour) {
+                  <option [value]="hour">{{ hour }}</option>
+                }
+              </select>
+              <select [(ngModel)]="endMinute" (ngModelChange)="onEndPartsChange()">
+                @for (minute of minuteOptions; track minute) {
+                  <option [value]="minute">{{ minute }}</option>
+                }
+              </select>
+            </div>
+          </label>
+          <label>
+            <span>Lieu</span>
+            <input [(ngModel)]="eventForm.lieu" />
+          </label>
+          <label [class.locked-field]="eventForm.planning_type !== 'seance_collective'">
+            <span>Capacite max</span>
+            <input
+              [(ngModel)]="eventForm.max_participants"
+              type="number"
+              min="1"
+              [disabled]="eventForm.planning_type !== 'seance_collective'"
+            />
+          </label>
+          <label class="full">
+            <span>Description / message coach</span>
+            <textarea [(ngModel)]="eventForm.description"></textarea>
+          </label>
+        </div>
+
+        @if (!selectedEvent && canManageParticipants()) {
+          <section class="detail-grid single-detail-grid">
+            <article class="detail-card polished-card">
+              <h3>Client a ajouter</h3>
+              <p class="section-help">Tu peux remplir le creneau tout de suite, ou le laisser libre pour que les clients s inscrivent plus tard.</p>
+
+              <div class="participant-adder">
+                <select [(ngModel)]="selectedClientId">
+                  <option value="" disabled hidden>Creneau libre</option>
+                  @for (client of getSelectableClients(); track client.user_id) {
+                    <option [value]="client.user_id">{{ client.user.prenom }} {{ client.user.nom }}</option>
+                  }
+                </select>
+                <button type="button" (click)="addPendingParticipant()">Ajouter</button>
+              </div>
+
+              <div class="list booking-list">
+                @for (client of getPendingParticipants(); track client.user_id) {
+                  <div class="booking-row">
+                    <div>
+                      <strong>{{ client.user.prenom }} {{ client.user.nom }}</strong>
+                      @if (getPendingParticipantState(client.user_id) === 'liste_attente') {
+                        <p>En liste d'attente</p>
+                      } @else {
+                        <p>Inscrit sur ce creneau</p>
+                      }
+                    </div>
+                    <button type="button" class="ghost" (click)="removePendingParticipant(client.user_id)">Retirer</button>
+                  </div>
+                }
+                @if (!getPendingParticipants().length) {
+                  <p class="empty-state">Aucun client affecte pour le moment.</p>
+                }
+              </div>
+            </article>
+          </section>
+        }
+
+        @if (getConflictingEvents().length) {
+          <div class="warning-banner">
+            Ce creneau chevauche {{ getConflictingEvents().length }} autre(s) element(s) de ton agenda.
+          </div>
+        }
+
+        @if (agendaMessage) {
+          <div class="info-banner">{{ agendaMessage }}</div>
+        }
+
+        @if (selectedEvent && isReservableSession(selectedEvent)) {
+          <section class="detail-grid">
+            <article class="detail-card">
+              <p class="eyebrow">Participants confirmes</p>
+              <p class="detail-summary">{{ getConfirmedBookings(selectedEvent).length }} / {{ selectedEvent.max_participants || 1 }} places occupees</p>
+
+              <div class="participant-adder">
+                <select [(ngModel)]="selectedClientId">
+                  <option value="" disabled hidden>Ajouter un participant</option>
+                  @for (client of getSelectableClients(); track client.user_id) {
+                    <option [value]="client.user_id">{{ client.user.prenom }} {{ client.user.nom }}</option>
+                  }
+                </select>
+                <button type="button" (click)="addParticipant()">Ajouter</button>
+              </div>
+
+              <div class="list booking-list">
+                @for (booking of getConfirmedBookings(selectedEvent); track booking.id) {
+                  <div class="booking-row boxed-row">
+                    <div>
+                      <strong>{{ booking.client?.prenom || booking.client?.user?.prenom }} {{ booking.client?.nom || booking.client?.user?.nom }}</strong>
+                      <p>{{ booking.statut }}</p>
+                    </div>
+                    <button type="button" class="ghost" (click)="removeParticipant(booking)">Retirer</button>
+                  </div>
+                }
+                @if (!getConfirmedBookings(selectedEvent).length) {
+                  <p class="empty-state">Aucun participant confirme.</p>
+                }
+              </div>
+            </article>
+
+            @if (selectedEvent.type_event === 'seance_collective') {
+              <article class="detail-card">
+                <p class="eyebrow">Liste d'attente</p>
+                <p class="detail-summary">{{ getWaitingBookings(selectedEvent).length }} client(s) en attente</p>
+                <div class="list booking-list">
+                  @for (booking of getWaitingBookings(selectedEvent); track booking.id) {
+                    <div class="booking-row boxed-row">
+                      <div>
+                        <strong>{{ booking.client?.prenom || booking.client?.user?.prenom }} {{ booking.client?.nom || booking.client?.user?.nom }}</strong>
+                        <p>Liste d'attente</p>
+                      </div>
+                      <div class="booking-actions">
+                        @if (canPromoteWaitingBooking(selectedEvent)) {
+                          <button type="button" class="ghost accent-action" (click)="promoteWaitingParticipant(booking)">Transferer</button>
+                        }
+                        <button type="button" class="ghost" (click)="removeParticipant(booking)">Retirer</button>
+                      </div>
+                    </div>
+                  }
+                  @if (!getWaitingBookings(selectedEvent).length) {
+                    <p class="empty-state">Aucune attente actuellement.</p>
+                  }
+                </div>
+              </article>
+            }
+          </section>
+
+          <section class="detail-grid">
+            <article class="detail-card">
+              <p class="eyebrow">Suivi global de la seance</p>
+              <select [(ngModel)]="followUp.attendanceStatus">
+                <option value="planifie">Planifie</option>
+                <option value="realise">Realise</option>
+                <option value="absent">Absent</option>
+              </select>
+              <textarea [(ngModel)]="followUp.attendanceNotes" placeholder="Notes de presence"></textarea>
+              <textarea [(ngModel)]="followUp.feedback" placeholder="Feedback general post-seance"></textarea>
+            </article>
+
+            <article class="detail-card">
+              <p class="eyebrow">Presences individuelles</p>
+              <div class="list booking-review-list">
+                @for (booking of getConfirmedBookings(selectedEvent); track booking.id) {
+                  <div class="review-row">
+                    <div class="review-header">
+                      <strong>{{ booking.client?.prenom || booking.client?.user?.prenom }} {{ booking.client?.nom || booking.client?.user?.nom }}</strong>
+                      <select
+                        [ngModel]="getBookingFollowUp(booking).attendanceStatus"
+                        (ngModelChange)="updateBookingFollowUpField(booking, 'attendanceStatus', $event)"
+                      >
+                        <option value="confirme">Confirme</option>
+                        <option value="realise">Realise</option>
+                        <option value="absent">Absent</option>
+                        <option value="annule">Annule</option>
+                      </select>
+                    </div>
+                    <div class="review-fields">
+                      <textarea
+                        [ngModel]="getBookingFollowUp(booking).coachNote"
+                        (ngModelChange)="updateBookingFollowUpField(booking, 'coachNote', $event)"
+                        placeholder="Note coach"
+                      ></textarea>
+                      <textarea
+                        [ngModel]="getBookingFollowUp(booking).feedback"
+                        (ngModelChange)="updateBookingFollowUpField(booking, 'feedback', $event)"
+                        placeholder="Feedback client"
+                      ></textarea>
+                    </div>
+                  </div>
+                }
+                @if (!getConfirmedBookings(selectedEvent).length) {
+                  <p class="empty-state">Ajoute d'abord des participants pour noter leur presence.</p>
+                }
+              </div>
+            </article>
+          </section>
+        }
+
+        <footer>
+          @if (selectedEvent) {
+            <button type="button" class="danger" (click)="cancelEvent()">Annuler le creneau</button>
+          }
+          <div class="footer-actions">
+            <button type="button" class="ghost" (click)="showModal = false">Fermer</button>
+            <button type="button" [disabled]="isSavingEvent" (click)="saveEvent()">
+              {{ isSavingEvent ? 'Enregistrement...' : 'Enregistrer' }}
+            </button>
+          </div>
+        </footer>
+        }
+      </div>
+    </div>
+  }
+</section>

@@ -1,0 +1,1070 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content interface">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Interfaces</li>
+  <li class="breadcrumb-item"
+  >
+  ProspectCoach</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/features/prospect/services/prospect-data.service.ts</code>
+        </p>
+
+
+
+
+        <section data-compodoc="block-index">
+            <h3 id="index">Index</h3>
+            <table class="table table-sm table-bordered index-table">
+                <tbody>
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Properties</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                        <a href="#bio" 
+>
+                                            bio
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#freePrograms" 
+>
+                                            freePrograms
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#id" 
+>
+                                            id
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#location" 
+>
+                                            location
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#name" 
+>
+                                            name
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#photoUrl" 
+>
+                                            photoUrl
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#price" 
+>
+                                            price
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#rating" 
+>
+                                            rating
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#reviews" 
+>
+                                            reviews
+                                        </a>
+                                </li>
+                                <li>
+                                        <a href="#specialty" 
+>
+                                            specialty
+                                        </a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+
+            <section data-compodoc="block-properties">
+                <h3 id="inputs">Properties</h3>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="bio"></a>
+                                        <span class="name "><b>bio</b>
+                                            <a href="#bio">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>bio:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="freePrograms"></a>
+                                        <span class="name "><b>freePrograms</b>
+                                            <a href="#freePrograms">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>freePrograms:         <code><a href="../interfaces/ProspectFreeProgram.html" target="_self" >ProspectFreeProgram[]</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="../interfaces/ProspectFreeProgram.html" target="_self" >ProspectFreeProgram[]</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="id"></a>
+                                        <span class="name "><b>id</b>
+                                            <a href="#id">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>id:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="location"></a>
+                                        <span class="name "><b>location</b>
+                                            <a href="#location">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>location:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="name"></a>
+                                        <span class="name "><b>name</b>
+                                            <a href="#name">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>name:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="photoUrl"></a>
+                                        <span class="name "><b>photoUrl</b>
+                                            <a href="#photoUrl">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>photoUrl:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="price"></a>
+                                        <span class="name "><b>price</b>
+                                            <a href="#price">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>price:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="rating"></a>
+                                        <span class="name "><b>rating</b>
+                                            <a href="#rating">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>rating:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="reviews"></a>
+                                        <span class="name "><b>reviews</b>
+                                            <a href="#reviews">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>reviews:         <code><a href="../interfaces/ProspectReview.html" target="_self" >ProspectReview[]</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="../interfaces/ProspectReview.html" target="_self" >ProspectReview[]</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+                    <table class="table table-sm table-bordered">
+                        <tbody>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <a name="specialty"></a>
+                                        <span class="name "><b>specialty</b>
+                                            <a href="#specialty">
+                                                <span class="icon ion-ios-link"></span>
+                                            </a>
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="col-md-4">
+                                        <code>specialty:         <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+</code>
+                                    </td>
+                                </tr>
+
+
+                                    <tr>
+                                        <td class="col-md-4">
+                                            <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                        </td>
+                                    </tr>
+
+
+
+
+
+                        </tbody>
+                    </table>
+            </section>
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+import { HttpClient, HttpParams } from &#x27;@angular/common/http&#x27;;
+import { BehaviorSubject, map, Observable, of, tap } from &#x27;rxjs&#x27;;
+import { environment } from &#x27;../../../../environments/environment&#x27;;
+
+export interface ProspectFreeProgram {
+  id: number;
+  title: string;
+  duration: string;
+  description: string;
+}
+
+export interface ProspectReview {
+  id: number;
+  author: string;
+  rating: number;
+  comment: string;
+}
+
+export interface ProspectCoach {
+  id: number;
+  name: string;
+  specialty: string;
+  location: string;
+  rating: number;
+  price: number;
+  photoUrl: string;
+  bio: string;
+  freePrograms: ProspectFreeProgram[];
+  reviews: ProspectReview[];
+}
+
+export interface ProspectGym {
+  id: number;
+  name: string;
+  address: string;
+  city?: string;
+  equipments: string[];
+  price: number;
+  photoUrl: string;
+}
+
+export interface ProspectOffer {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  coach?: {
+    id: number;
+    name?: string;
+  };
+}
+
+export interface ProspectRecentSearch {
+  lastArea: string;
+  favoriteSpecialties: string[];
+  budgetRange: string;
+}
+
+export interface ProspectCoachReference {
+  id: number;
+  name: string;
+  specialty: string;
+  location: string;
+  photoUrl: string;
+  viewedAt?: string;
+}
+
+export interface ProspectCheckoutItem {
+  itemId?: number;
+  itemName?: string;
+  id?: number;
+  name?: string;
+  price: number;
+}
+
+interface CoachSearchApiItem {
+  id: number;
+  nom?: string;
+  prenom?: string;
+  ville?: string;
+  code_postal?: string;
+  specialty?: string;
+  rating?: number;
+  price?: number;
+  photoUrl?: string;
+}
+
+interface SalleApiItem {
+  id: number;
+  nom?: string;
+  adresse?: string;
+  ville?: string;
+  code_postal?: string;
+}
+
+interface OfferApiItem {
+  id: number;
+  nom?: string;
+  title?: string;
+  name?: string;
+  description?: string;
+  details?: string;
+  prix?: number;
+  price?: number;
+  coach?: {
+    id?: number;
+    nom?: string;
+    prenom?: string;
+    name?: string;
+  };
+}
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class ProspectDataService {
+  private readonly usersApiUrl &#x3D; &#x60;${environment.apiUrl}/api/users&#x60;;
+  private readonly sallesApiUrl &#x3D; &#x60;${environment.apiUrl}/api/salles&#x60;;
+  private readonly offersApiUrl &#x3D; &#x60;${environment.apiUrl}/api/offers&#x60;;
+  private readonly authApiUrl &#x3D; &#x60;${environment.apiUrl}/api/auth&#x60;;
+  private readonly contractsApiUrl &#x3D; &#x60;${environment.apiUrl}/api/contracts&#x60;;
+  private readonly recentSearchStorageKey &#x3D; &#x27;prospect_recent_search&#x27;;
+  private readonly favoriteCoachesStorageKey &#x3D; &#x27;prospect_favorite_coaches&#x27;;
+  private readonly recentCoachesStorageKey &#x3D; &#x27;prospect_recent_coaches&#x27;;
+  private cachedOffers: ProspectOffer[] | null &#x3D; null;
+  private checkoutItem: ProspectCheckoutItem | null &#x3D; null;
+  private readonly coachesCache$ &#x3D; new BehaviorSubject&lt;ProspectCoach[] | null&gt;(null);
+  private readonly gymsCache$ &#x3D; new BehaviorSubject&lt;ProspectGym[] | null&gt;(null);
+
+  constructor(private readonly http: HttpClient) {}
+
+  getCoaches(ville?: string): Observable&lt;ProspectCoach[]&gt; {
+    if (!ville || ville.trim().length &#x3D;&#x3D;&#x3D; 0) {
+      const cachedCoaches &#x3D; this.coachesCache$.value;
+      if (cachedCoaches) {
+        return of(cachedCoaches);
+      }
+    }
+
+    let params &#x3D; new HttpParams();
+    const endpoint &#x3D; &#x60;${this.usersApiUrl}/search-coaches&#x60;;
+
+    if (ville &amp;&amp; ville.trim().length &gt; 0) {
+      params &#x3D; params.set(&#x27;ville&#x27;, ville.trim());
+    }
+
+    // TEMP debug trace to validate API routing during backend sync.
+    console.debug(&#x27;[ProspectDataService] GET&#x27;, endpoint, {
+      ville: params.get(&#x27;ville&#x27;)
+    });
+
+    return this.http
+      .get&lt;CoachSearchApiItem[]&gt;(endpoint, { params })
+      .pipe(
+        map((users) &#x3D;&gt; users.map((item) &#x3D;&gt; this.mapApiCoachToProspectCoach(item))),
+        tap((coaches) &#x3D;&gt; {
+          if (!ville || ville.trim().length &#x3D;&#x3D;&#x3D; 0) {
+            this.coachesCache$.next(coaches);
+          }
+        })
+      );
+  }
+
+  getGyms(): Observable&lt;ProspectGym[]&gt; {
+    const cachedGyms &#x3D; this.gymsCache$.value;
+    if (cachedGyms) {
+      return of(cachedGyms);
+    }
+
+    return this.http
+      .get&lt;SalleApiItem[]&gt;(this.sallesApiUrl)
+      .pipe(
+        map((salles) &#x3D;&gt; salles.map((salle) &#x3D;&gt; this.mapApiSalleToProspectGym(salle))),
+        tap((gyms) &#x3D;&gt; this.gymsCache$.next(gyms))
+      );
+  }
+
+  getOffers(): Observable&lt;ProspectOffer[]&gt; {
+    if (this.cachedOffers !&#x3D;&#x3D; null) {
+      return of(this.cachedOffers);
+    }
+
+    return this.http.get&lt;OfferApiItem[]&gt;(this.offersApiUrl).pipe(
+      map((offers) &#x3D;&gt; offers.map((offer) &#x3D;&gt; this.mapApiOfferToProspectOffer(offer))),
+      tap((offers) &#x3D;&gt; {
+        this.cachedOffers &#x3D; offers;
+      })
+    );
+  }
+
+  hasCachedOffers(): boolean {
+    return this.cachedOffers !&#x3D;&#x3D; null;
+  }
+
+  getCoachByName(name: string): Observable&lt;ProspectCoach | undefined&gt; {
+    const normalizedName &#x3D; name.trim().toLowerCase();
+    return this.getCoaches().pipe(
+      map((coaches) &#x3D;&gt; coaches.find((item) &#x3D;&gt; item.name.toLowerCase() &#x3D;&#x3D;&#x3D; normalizedName))
+    );
+  }
+
+  getUserProfile(): Observable&lt;any&gt; {
+    return this.http.get&lt;any&gt;(&#x60;${this.authApiUrl}/profile&#x60;);
+  }
+
+  setCheckoutItem(
+    itemOrId: number | ProspectCheckoutItem,
+    itemName?: string,
+    price?: number
+  ): void {
+    if (typeof itemOrId &#x3D;&#x3D;&#x3D; &#x27;number&#x27;) {
+      this.checkoutItem &#x3D; {
+        itemId: itemOrId,
+        id: itemOrId,
+        itemName: itemName ?? &#x27;Offre PulseFit&#x27;,
+        name: itemName ?? &#x27;Offre PulseFit&#x27;,
+        price: price ?? 0
+      };
+      return;
+    }
+
+    this.checkoutItem &#x3D; {
+      ...itemOrId,
+      id: itemOrId.id ?? itemOrId.itemId,
+      itemId: itemOrId.itemId ?? itemOrId.id,
+      name: itemOrId.name ?? itemOrId.itemName,
+      itemName: itemOrId.itemName ?? itemOrId.name,
+    };
+  }
+
+  getCheckoutItem(): ProspectCheckoutItem | null {
+    return this.checkoutItem;
+  }
+
+  createContract(clientId: number, itemId: number): Observable&lt;any&gt; {
+    return this.http.post(this.contractsApiUrl, {
+      client_id: clientId,
+      item_id: itemId
+    });
+  }
+
+  saveRecentSearch(search: ProspectRecentSearch): void {
+    this.setInStorage&lt;ProspectRecentSearch&gt;(this.recentSearchStorageKey, search);
+  }
+
+  getRecentSearch(): ProspectRecentSearch | null {
+    return this.getFromStorage&lt;ProspectRecentSearch | null&gt;(this.recentSearchStorageKey, null);
+  }
+
+  toggleFavoriteCoach(coach: ProspectCoach): boolean {
+    const favorites &#x3D; this.getFavoriteCoaches();
+    const alreadyFavorite &#x3D; favorites.some((item) &#x3D;&gt; item.id &#x3D;&#x3D;&#x3D; coach.id);
+
+    if (alreadyFavorite) {
+      const nextFavorites &#x3D; favorites.filter((item) &#x3D;&gt; item.id !&#x3D;&#x3D; coach.id);
+      this.setInStorage&lt;ProspectCoachReference[]&gt;(this.favoriteCoachesStorageKey, nextFavorites);
+      return false;
+    }
+
+    const nextFavorites &#x3D; [this.toCoachReference(coach), ...favorites].slice(0, 12);
+    this.setInStorage&lt;ProspectCoachReference[]&gt;(this.favoriteCoachesStorageKey, nextFavorites);
+    return true;
+  }
+
+  isFavoriteCoach(coachId: number): boolean {
+    return this.getFavoriteCoaches().some((item) &#x3D;&gt; item.id &#x3D;&#x3D;&#x3D; coachId);
+  }
+
+  getFavoriteCoaches(): ProspectCoachReference[] {
+    return this.getFromStorage&lt;ProspectCoachReference[]&gt;(this.favoriteCoachesStorageKey, []);
+  }
+
+  addRecentCoachVisit(coach: ProspectCoach): void {
+    const recents &#x3D; this.getRecentCoaches();
+    const nextRecents: ProspectCoachReference[] &#x3D; [
+      {
+        ...this.toCoachReference(coach),
+        viewedAt: new Date().toISOString()
+      },
+      ...recents.filter((item) &#x3D;&gt; item.id !&#x3D;&#x3D; coach.id)
+    ].slice(0, 12);
+
+    this.setInStorage&lt;ProspectCoachReference[]&gt;(this.recentCoachesStorageKey, nextRecents);
+  }
+
+  getRecentCoaches(): ProspectCoachReference[] {
+    return this.getFromStorage&lt;ProspectCoachReference[]&gt;(this.recentCoachesStorageKey, []);
+  }
+
+  clearLocalHistory(): void {
+    this.removeFromStorage(this.recentSearchStorageKey);
+    this.removeFromStorage(this.favoriteCoachesStorageKey);
+    this.removeFromStorage(this.recentCoachesStorageKey);
+  }
+
+  private fixEncoding(text: string): string {
+    try {
+      return decodeURIComponent(escape(text));
+    } catch {
+      return text;
+    }
+  }
+
+  private toCoachReference(coach: ProspectCoach): ProspectCoachReference {
+    return {
+      id: coach.id,
+      name: coach.name,
+      specialty: coach.specialty,
+      location: coach.location,
+      photoUrl: coach.photoUrl
+    };
+  }
+
+  private getFromStorage&lt;T&gt;(key: string, fallbackValue: T): T {
+    try {
+      const rawValue &#x3D; localStorage.getItem(key);
+      if (!rawValue) {
+        return fallbackValue;
+      }
+
+      return JSON.parse(rawValue) as T;
+    } catch {
+      return fallbackValue;
+    }
+  }
+
+  private setInStorage&lt;T&gt;(key: string, value: T): void {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // No-op: storage can fail in private mode or quota exhaustion.
+    }
+  }
+
+  private removeFromStorage(key: string): void {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // No-op: storage can fail in private mode or quota exhaustion.
+    }
+  }
+
+  private mapApiCoachToProspectCoach(item: CoachSearchApiItem): ProspectCoach {
+    const firstName &#x3D; this.fixEncoding((item.prenom ?? &#x27;&#x27;).trim());
+    const lastName &#x3D; this.fixEncoding((item.nom ?? &#x27;&#x27;).trim());
+    const city &#x3D; this.fixEncoding((item.ville ?? &#x27;&#x27;).trim());
+    const fullName &#x3D; &#x60;${firstName} ${lastName}&#x60;.trim() || &#x27;Coach PulseFit&#x27;;
+    const fallbackCoachPhotos: string[] &#x3D; [
+      &#x27;https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+      &#x27;https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+      &#x27;https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+      &#x27;https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+      &#x27;https://images.unsplash.com/photo-1599058917765-a780eda07a3e?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;
+    ];
+    const fallbackPhoto &#x3D; fallbackCoachPhotos[Math.abs(item.id) % fallbackCoachPhotos.length];
+
+    return {
+      id: item.id,
+      name: fullName,
+      specialty: item.specialty?.trim() || &#x27;Coaching sportif&#x27;,
+      location: city || &#x27;France&#x27;,
+      rating: item.rating ?? 4.7,
+      price: item.price ?? 45,
+      photoUrl: item.photoUrl || fallbackPhoto,
+      bio:
+        &#x27;Coach certifie PulseFit. Accompagnement personnalise pour progresser durablement selon vos objectifs.&#x27;,
+      freePrograms: [],
+      reviews: []
+    };
+  }
+
+  private mapApiSalleToProspectGym(item: SalleApiItem): ProspectGym {
+    const city &#x3D; this.fixEncoding((item.ville ?? &#x27;&#x27;).trim());
+    const address &#x3D; this.fixEncoding((item.adresse ?? &#x27;&#x27;).trim());
+    const codePostal &#x3D; this.fixEncoding((item.code_postal ?? &#x27;&#x27;).trim());
+
+    const fullAddress &#x3D; [address, codePostal, city].filter((part) &#x3D;&gt; part.length &gt; 0).join(&#x27;, &#x27;) || &#x27;Adresse a confirmer&#x27;;
+    const index &#x3D; Math.abs(item.id) % 4;
+
+    const fallbackEquipments: string[][] &#x3D; [
+      [&#x27;CrossFit&#x27;, &#x27;Halterophilie&#x27;, &#x27;Cardio&#x27;],
+      [&#x27;Musculation guidee&#x27;, &#x27;Poids libres&#x27;, &#x27;Cardio&#x27;],
+      [&#x27;Yoga&#x27;, &#x27;Pilates&#x27;, &#x27;Mobilite&#x27;],
+      [&#x27;Functional training&#x27;, &#x27;Boxe&#x27;, &#x27;Cardio&#x27;]
+    ];
+
+    const fallbackPhotos: string[] &#x3D; [
+      &#x27;https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+      &#x27;https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+      &#x27;https://images.unsplash.com/photo-1576678927484-cc907957088c?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;,
+      &#x27;https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto&#x3D;format&amp;fit&#x3D;crop&amp;w&#x3D;900&amp;q&#x3D;80&#x27;
+    ];
+
+    return {
+      id: item.id,
+      name: this.fixEncoding((item.nom ?? &#x27;&#x27;).trim()) || &#x27;Salle PulseFit&#x27;,
+      address: fullAddress,
+      city,
+      equipments: fallbackEquipments[index],
+      price: 35 + index * 8,
+      photoUrl: fallbackPhotos[index]
+    };
+  }
+
+  private mapApiOfferToProspectOffer(item: OfferApiItem): ProspectOffer {
+    const coachFirstName &#x3D; this.fixEncoding((item.coach?.prenom ?? &#x27;&#x27;).trim());
+    const coachLastName &#x3D; this.fixEncoding((item.coach?.nom ?? &#x27;&#x27;).trim());
+    const coachName &#x3D; &#x60;${coachFirstName} ${coachLastName}&#x60;.trim() || item.coach?.name?.trim() || &#x27;Coach PulseFit&#x27;;
+
+    return {
+      id: item.id,
+      name: item.nom?.trim() || item.title?.trim() || item.name?.trim() || &#x60;Offre #${item.id}&#x60;,
+      description: item.description?.trim() || item.details?.trim() || &#x27;Offre premium PulseFit&#x27;,
+      price: item.prix ?? item.price ?? 0,
+      coach: {
+        id: item.coach?.id ?? 0,
+        name: coachName,
+      },
+    };
+  }
+}
+</code></pre>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'interface';
+            var COMPODOC_CURRENT_PAGE_URL = 'ProspectCoach.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

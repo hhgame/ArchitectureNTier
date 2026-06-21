@@ -1,0 +1,2703 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web_api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web_api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >EventsService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/events/events.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service gérant la logique métier des événements et du planning.</p>
+<ul>
+<li>@description
+Ce service orchestre la création, la modification et la suppression des séances,
+ainsi que le système complexe de réservation (gestion des crédits, liste d&#39;attente,
+et remboursements).</li>
+</ul>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#ADMIN_ROLE_ID" >ADMIN_ROLE_ID</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#CLIENT_ROLE_ID" >CLIENT_ROLE_ID</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#COACH_ROLE_ID" >COACH_ROLE_ID</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#RESPONSABLE_ROLE_ID" >RESPONSABLE_ROLE_ID</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#addBookingAdmin" >addBookingAdmin</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#book" >book</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#bookForCurrentClient" >bookForCurrentClient</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#cancelBooking" >cancelBooking</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#cancelForCurrentClient" >cancelForCurrentClient</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#create" >create</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findAll" >findAll</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#findClientEvents" >findClientEvents</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findOne" >findOne</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#getRoleId" >getRoleId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#promoteNextFromWaitingList" >promoteNextFromWaitingList</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#promoteWaitingBooking" >promoteWaitingBooking</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#refundBalance" >refundBalance</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#remove" >remove</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#removeBooking" >removeBooking</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#update" >update</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#validateAndConsumeBalance" >validateAndConsumeBalance</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(eventsRepository: <a href="../entitys/Event.html" target="_self">Repository&lt;Event&gt;</a>, bookingRepository: <a href="../entitys/Booking.html" target="_self">Repository&lt;Booking&gt;</a>, contractRepository: <a href="../entitys/Contract.html" target="_self">Repository&lt;Contract&gt;</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/events/events.service.ts:31</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du service EventsService.</p>
+<ul>
+<li>@param {Repository<Event>} eventsRepository Dépôt pour les événements (séances).</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>eventsRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Event.html" target="_self" >Repository&lt;Event&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour les événements (séances).</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>bookingRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Booking.html" target="_self" >Repository&lt;Booking&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour les réservations.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>contractRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Contract.html" target="_self" >Repository&lt;Contract&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour les contrats clients.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addBookingAdmin"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>addBookingAdmin</b></span>
+                        <a href="#addBookingAdmin"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>addBookingAdmin(eventId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="238"
+                                    class="link-to-prism">src/events/events.service.ts:238</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Action administrative d&#39;ajout d&#39;un client à une séance.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>eventId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="book"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>book</b></span>
+                        <a href="#book"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>book(eventId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="351"
+                                    class="link-to-prism">src/events/events.service.ts:351</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Logique interne de création de réservation.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>eventId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bookForCurrentClient"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>bookForCurrentClient</b></span>
+                        <a href="#bookForCurrentClient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>bookForCurrentClient(eventId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="215"
+                                    class="link-to-prism">src/events/events.service.ts:215</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Effectue une réservation pour le client connecté.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>eventId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelBooking"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>cancelBooking</b></span>
+                        <a href="#cancelBooking"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>cancelBooking(eventId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="413"
+                                    class="link-to-prism">src/events/events.service.ts:413</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Logique interne d&#39;annulation de réservation.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>eventId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelForCurrentClient"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>cancelForCurrentClient</b></span>
+                        <a href="#cancelForCurrentClient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>cancelForCurrentClient(eventId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="230"
+                                    class="link-to-prism">src/events/events.service.ts:230</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Annule la réservation du client connecté.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>eventId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>create(createEventDto: <a href="../classes/CreateEventDto.html" target="_self">CreateEventDto</a>, user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="59"
+                                    class="link-to-prism">src/events/events.service.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crée une nouvelle séance dans le planning.</p>
+<ul>
+<li>@description
+Vérifie la cohérence des dates et gère l&#39;assignation automatique du coach.
+Si l&#39;utilisateur est Admin/Responsable, il peut assigner un coach tiers,
+sinon la séance est assignée à l&#39;utilisateur connecté.</li>
+<li>@param {CreateEventDto} createEventDto Données de création de la séance.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>createEventDto</td>
+                                            <td>
+                                                            <code><a href="../classes/CreateEventDto.html" target="_self" >CreateEventDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Données de création de la séance.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant l&#39;action (extrait du JWT).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La séance créée.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findAll"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findAll</b></span>
+                        <a href="#findAll"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findAll(user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="97"
+                                    class="link-to-prism">src/events/events.service.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère toutes les séances selon le rôle de l&#39;utilisateur.</p>
+<ul>
+<li>@description</li>
+</ul>
+<ul>
+<li>Client : voit les séances disponibles enrichies de son statut de réservation.</li>
+<li>Coach : voit uniquement ses propres séances.</li>
+<li>Admin/Responsable : voit toutes les séances.</li>
+</ul>
+<ul>
+<li>@param {any} user Utilisateur effectuant la requête.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant la requête.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findClientEvents"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>findClientEvents</b></span>
+                        <a href="#findClientEvents"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findClientEvents(clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="557"
+                                    class="link-to-prism">src/events/events.service.ts:557</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Inscrit un client à une séance.</p>
+<ul>
+<li>Vérifie si le créneau est un événement de type <code>INDISPONIBILITE</code> (non réservable).</li>
+<li>Empêche les doublons (un client ne peut pas s&#39;inscrire 2 fois).</li>
+<li><strong>Gestion de la capacité</strong> : Si <code>nb_inscrits &gt;= max_participants</code>, le statut passe automatiquement en <code>LISTE_ATTENTE</code>.</li>
+<li><h1>@param eventId - L&#39;ID de la séance visée.
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; main</h1>
+Formate les séances pour la vue client.<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>main</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <ul>
+<li>L&#39;ID du client qui s&#39;inscrit.</li>
+</ul>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>L&#39;entité <code>Booking</code> créée avec le statut calculé.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findOne"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findOne</b></span>
+                        <a href="#findOne"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findOne(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="119"
+                                    class="link-to-prism">src/events/events.service.ts:119</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère les détails d&#39;une séance précise.</p>
+<ul>
+<li>@param {number} id Identifiant de la séance.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant de la séance.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant la requête.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>L&#39;objet séance avec ses relations.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getRoleId"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>getRoleId</b></span>
+                        <a href="#getRoleId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>getRoleId(user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="619"
+                                    class="link-to-prism">src/events/events.service.ts:619</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extrait de manière sécurisée l&#39;ID du rôle de l&#39;utilisateur.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="promoteNextFromWaitingList"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>promoteNextFromWaitingList</b></span>
+                        <a href="#promoteNextFromWaitingList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>promoteNextFromWaitingList(eventId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="519"
+                                    class="link-to-prism">src/events/events.service.ts:519</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Tente de confirmer automatiquement le prochain client en liste d&#39;attente.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>eventId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="promoteWaitingBooking"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>promoteWaitingBooking</b></span>
+                        <a href="#promoteWaitingBooking"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>promoteWaitingBooking(eventId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, bookingId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="304"
+                                    class="link-to-prism">src/events/events.service.ts:304</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Promu manuellement une réservation de la liste d&#39;attente vers la liste confirmée.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>eventId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>bookingId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refundBalance"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>refundBalance</b></span>
+                        <a href="#refundBalance"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>refundBalance(contractId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="496"
+                                    class="link-to-prism">src/events/events.service.ts:496</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crédite une séance au pack d&#39;un client (remboursement).</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contractId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="remove"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>remove</b></span>
+                        <a href="#remove"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>remove(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="281"
+                                    class="link-to-prism">src/events/events.service.ts:281</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime définitivement une séance du planning.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeBooking"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>removeBooking</b></span>
+                        <a href="#removeBooking"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>removeBooking(eventId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, bookingId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="256"
+                                    class="link-to-prism">src/events/events.service.ts:256</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retire un participant d&#39;une séance (action Coach/Admin).</p>
+<ul>
+<li>@description
+Déclenche le remboursement du crédit si nécessaire et tente de promouvoir
+le premier client en liste d&#39;attente.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>eventId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>bookingId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>update(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, updateEventDto: <a href="../classes/UpdateEventDto.html" target="_self">UpdateEventDto</a>, user: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="151"
+                                    class="link-to-prism">src/events/events.service.ts:151</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour les informations d&#39;une séance.</p>
+<ul>
+<li>@description
+Gère les permissions (Coach vs Admin) et force le rechargement des relations
+après modification (notamment en cas de changement de coach).</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>updateEventDto</td>
+                                            <td>
+                                                            <code><a href="../classes/UpdateEventDto.html" target="_self" >UpdateEventDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>user</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validateAndConsumeBalance"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>validateAndConsumeBalance</b></span>
+                        <a href="#validateAndConsumeBalance"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>validateAndConsumeBalance(clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="444"
+                                    class="link-to-prism">src/events/events.service.ts:444</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie et consomme un crédit de séance sur le contrat du client.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ADMIN_ROLE_ID"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>ADMIN_ROLE_ID</b></span>
+                        <a href="#ADMIN_ROLE_ID"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>1</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/events/events.service.ts:25</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant du rôle Administrateur</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="CLIENT_ROLE_ID"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>CLIENT_ROLE_ID</b></span>
+                        <a href="#CLIENT_ROLE_ID"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>3</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/events/events.service.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant du rôle Client</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="COACH_ROLE_ID"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>COACH_ROLE_ID</b></span>
+                        <a href="#COACH_ROLE_ID"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>2</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/events/events.service.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant du rôle Coach</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="RESPONSABLE_ROLE_ID"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Readonly</span>
+                        <span ><b>RESPONSABLE_ROLE_ID</b></span>
+                        <a href="#RESPONSABLE_ROLE_ID"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>5</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/events/events.service.ts:31</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant du rôle Responsable de salle</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from &#x27;@nestjs/common&#x27;;
+import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
+import { Repository } from &#x27;typeorm&#x27;;
+import { Contract, ContractStatus } from &#x27;../contracts/entities/contracts.entity&#x27;;
+import { CreateEventDto } from &#x27;./dto/create-event.dto&#x27;;
+import { UpdateEventDto } from &#x27;./dto/update-event.dto&#x27;;
+import { Booking, BookingStatus } from &#x27;./entities/booking.entity&#x27;;
+import { Event, EventType } from &#x27;./entities/event.entity&#x27;;
+
+/**
+ * Service gérant la logique métier des événements et du planning.
+ * * @description
+ * Ce service orchestre la création, la modification et la suppression des séances,
+ * ainsi que le système complexe de réservation (gestion des crédits, liste d&#x27;attente,
+ * et remboursements).
+ */
+@Injectable()
+export class EventsService {
+  /** Identifiant du rôle Administrateur */
+  private readonly ADMIN_ROLE_ID &#x3D; 1;
+  /** Identifiant du rôle Coach */
+  private readonly COACH_ROLE_ID &#x3D; 2;
+  /** Identifiant du rôle Client */
+  private readonly CLIENT_ROLE_ID &#x3D; 3;
+  /** Identifiant du rôle Responsable de salle */
+  private readonly RESPONSABLE_ROLE_ID &#x3D; 5;
+
+  /**
+   * Constructeur du service EventsService.
+   * * @param {Repository&lt;Event&gt;} eventsRepository Dépôt pour les événements (séances).
+   * @param {Repository&lt;Booking&gt;} bookingRepository Dépôt pour les réservations.
+   * @param {Repository&lt;Contract&gt;} contractRepository Dépôt pour les contrats clients.
+   */
+  constructor(
+    @InjectRepository(Event)
+    private readonly eventsRepository: Repository&lt;Event&gt;,
+    @InjectRepository(Booking)
+    private readonly bookingRepository: Repository&lt;Booking&gt;,
+    @InjectRepository(Contract)
+    private readonly contractRepository: Repository&lt;Contract&gt;,
+  ) {}
+
+
+  /**
+   * Crée une nouvelle séance dans le planning.
+   * * @description
+   * Vérifie la cohérence des dates et gère l&#x27;assignation automatique du coach.
+   * Si l&#x27;utilisateur est Admin/Responsable, il peut assigner un coach tiers, 
+   * sinon la séance est assignée à l&#x27;utilisateur connecté.
+   * * @param {CreateEventDto} createEventDto Données de création de la séance.
+   * @param {any} user Utilisateur effectuant l&#x27;action (extrait du JWT).
+   * @returns {Promise&lt;Event&gt;} La séance créée.
+   */
+  async create(createEventDto: CreateEventDto, user: any) {
+    if (new Date(createEventDto.end_time) &lt;&#x3D; new Date(createEventDto.start_time)) {
+      throw new BadRequestException(
+        &#x27;La date de fin doit etre apres la date de debut.&#x27;,
+      );
+    }
+
+    const roleId &#x3D; this.getRoleId(user);
+    const canAssignCoach &#x3D;
+      roleId &#x3D;&#x3D;&#x3D; this.ADMIN_ROLE_ID || roleId &#x3D;&#x3D;&#x3D; this.RESPONSABLE_ROLE_ID;
+    const coachId &#x3D;
+      canAssignCoach &amp;&amp; createEventDto.coach_id
+        ? createEventDto.coach_id
+        : user.userId;
+
+    const event &#x3D; this.eventsRepository.create({
+      titre: createEventDto.titre,
+      description: createEventDto.description ?? null,
+      start_time: new Date(createEventDto.start_time),
+      end_time: new Date(createEventDto.end_time),
+      type_event: createEventDto.type_event ?? EventType.SEANCE_COLLECTIVE,
+      max_participants: createEventDto.max_participants ?? 1,
+      lieu: createEventDto.lieu ?? null,
+      coach_id: coachId,
+      salle_id: createEventDto.salle_id ?? null,
+    });
+
+    return this.eventsRepository.save(event);
+  }
+
+  /**
+   * Récupère toutes les séances selon le rôle de l&#x27;utilisateur.
+   * * @description
+   * - Client : voit les séances disponibles enrichies de son statut de réservation.
+   * - Coach : voit uniquement ses propres séances.
+   * - Admin/Responsable : voit toutes les séances.
+   * * @param {any} user Utilisateur effectuant la requête.
+   */
+  async findAll(user: any) {
+    const roleId &#x3D; this.getRoleId(user);
+
+    if (roleId &#x3D;&#x3D;&#x3D; this.CLIENT_ROLE_ID) {
+      return this.findClientEvents(user.userId);
+    }
+    const where &#x3D;
+      roleId &#x3D;&#x3D;&#x3D; this.COACH_ROLE_ID ? { coach_id: user.userId } : undefined;
+
+    return this.eventsRepository.find({
+      where,
+      relations: [&#x27;coach&#x27;, &#x27;bookings&#x27;],
+      order: { start_time: &#x27;ASC&#x27; },
+    });
+  }
+
+  /**
+   * Récupère les détails d&#x27;une séance précise.
+   * * @param {number} id Identifiant de la séance.
+   * @param {any} user Utilisateur effectuant la requête.
+   * @returns {Promise&lt;any&gt;} L&#x27;objet séance avec ses relations.
+   */
+  async findOne(id: number, user: any) {
+    const roleId &#x3D; this.getRoleId(user);
+
+    if (roleId &#x3D;&#x3D;&#x3D; this.CLIENT_ROLE_ID) {
+      const clientEvents &#x3D; await this.findClientEvents(user.userId);
+      const event &#x3D; clientEvents.find((entry) &#x3D;&gt; entry.id &#x3D;&#x3D;&#x3D; id);
+
+      if (!event) {
+        throw new NotFoundException(&quot;La seance demandee n&#x27;est pas accessible.&quot;);
+      }
+
+      return event;
+    }
+
+    const event &#x3D; await this.eventsRepository.findOne({
+      where: { id },
+      relations: [&#x27;coach&#x27;, &#x27;bookings&#x27;, &#x27;bookings.client&#x27;],
+    });
+
+    if (!event) {
+      throw new NotFoundException(&quot;La seance demandee n&#x27;existe pas.&quot;);
+    }
+
+    return event;
+  }
+
+  /**
+   * Met à jour les informations d&#x27;une séance.
+   * * @description
+   * Gère les permissions (Coach vs Admin) et force le rechargement des relations
+   * après modification (notamment en cas de changement de coach).
+   */
+  async update(id: number, updateEventDto: UpdateEventDto, user: any) {
+    const event &#x3D; await this.eventsRepository.findOne({
+      where: { id },
+      relations: [&#x27;coach&#x27;],
+    });
+
+    if (!event) {
+      throw new NotFoundException(&quot;La seance demandee n&#x27;existe pas.&quot;);
+    }
+
+    const roleId &#x3D; this.getRoleId(user);
+    const isPrivileged &#x3D;
+      roleId &#x3D;&#x3D;&#x3D; this.ADMIN_ROLE_ID || roleId &#x3D;&#x3D;&#x3D; this.RESPONSABLE_ROLE_ID;
+
+    if (!isPrivileged &amp;&amp; event.coach_id !&#x3D;&#x3D; user.userId) {
+      throw new ForbiddenException(
+        &#x27;Vous ne pouvez modifier que vos propres seances.&#x27;,
+      );
+    }
+
+    const nextStart &#x3D; updateEventDto.start_time
+      ? new Date(updateEventDto.start_time)
+      : event.start_time;
+    const nextEnd &#x3D; updateEventDto.end_time
+      ? new Date(updateEventDto.end_time)
+      : event.end_time;
+
+    if (nextEnd &lt;&#x3D; nextStart) {
+      throw new BadRequestException(
+        &#x27;La date de fin doit etre apres la date de debut.&#x27;,
+      );
+    }
+
+    event.titre &#x3D; updateEventDto.titre ?? event.titre;
+    event.description &#x3D;
+      updateEventDto.description !&#x3D;&#x3D; undefined
+        ? updateEventDto.description
+        : event.description;
+    event.start_time &#x3D; nextStart;
+    event.end_time &#x3D; nextEnd;
+    event.type_event &#x3D; updateEventDto.type_event ?? event.type_event;
+    event.max_participants &#x3D;
+      updateEventDto.max_participants ?? event.max_participants;
+    event.lieu &#x3D;
+      updateEventDto.lieu !&#x3D;&#x3D; undefined ? updateEventDto.lieu : event.lieu;
+    event.salle_id &#x3D;
+      updateEventDto.salle_id !&#x3D;&#x3D; undefined
+        ? updateEventDto.salle_id
+        : event.salle_id;
+
+    if (isPrivileged &amp;&amp; updateEventDto.coach_id !&#x3D;&#x3D; undefined) {
+      event.coach_id &#x3D; updateEventDto.coach_id;
+      event.coach &#x3D; { id: updateEventDto.coach_id } as any; 
+    }
+
+
+    await this.eventsRepository.save(event);
+
+    return this.findOne(id, user);
+  }
+
+  /**
+   * Effectue une réservation pour le client connecté.
+   */
+  async bookForCurrentClient(eventId: number, clientId: number) {
+    const booking &#x3D; await this.book(eventId, clientId);
+
+    return {
+      bookingId: booking.id,
+      status:
+        booking.statut &#x3D;&#x3D;&#x3D; BookingStatus.LISTE_ATTENTE
+          ? &#x27;WAITLISTED&#x27;
+          : &#x27;CONFIRMED&#x27;,
+    };
+  }
+
+  /**
+   * Annule la réservation du client connecté.
+   */
+  async cancelForCurrentClient(eventId: number, clientId: number) {
+    await this.cancelBooking(eventId, clientId);
+    return { status: &#x27;CANCELLED&#x27; };
+  }
+
+  /**
+   * Action administrative d&#x27;ajout d&#x27;un client à une séance.
+   */
+  async addBookingAdmin(eventId: number, clientId: number) {
+    const booking &#x3D; await this.book(eventId, clientId);
+
+    return {
+      bookingId: booking.id,
+      status:
+        booking.statut &#x3D;&#x3D;&#x3D; BookingStatus.LISTE_ATTENTE
+          ? &#x27;WAITLISTED&#x27;
+          : &#x27;CONFIRMED&#x27;,
+    };
+  }
+
+  /**
+   * Retire un participant d&#x27;une séance (action Coach/Admin).
+   * * @description
+   * Déclenche le remboursement du crédit si nécessaire et tente de promouvoir 
+   * le premier client en liste d&#x27;attente.
+   */
+  async removeBooking(eventId: number, bookingId: number) {
+    const booking &#x3D; await this.bookingRepository.findOne({
+      where: { id: bookingId, event_id: eventId },
+      relations: [&#x27;contract&#x27;],
+    });
+
+    if (!booking) {
+      throw new NotFoundException(&quot;La reservation demandee n&#x27;existe pas.&quot;);
+    }
+
+    const previousStatus &#x3D; booking.statut;
+    booking.statut &#x3D; BookingStatus.ANNULE_COACH;
+    await this.bookingRepository.save(booking);
+
+    if (previousStatus &#x3D;&#x3D;&#x3D; BookingStatus.CONFIRME &amp;&amp; booking.contract_id) {
+      await this.refundBalance(booking.contract_id);
+      await this.promoteNextFromWaitingList(eventId);
+    }
+
+    return { status: &#x27;REMOVED&#x27; };
+  }
+
+  /**
+   * Supprime définitivement une séance du planning.
+   */
+  async remove(id: number, user: any) {
+    const event &#x3D; await this.eventsRepository.findOne({ where: { id } });
+
+    if (!event) {
+      throw new NotFoundException(&quot;La seance demandee n&#x27;existe pas.&quot;);
+    }
+
+    const roleId &#x3D; this.getRoleId(user);
+    const isPrivileged &#x3D;
+      roleId &#x3D;&#x3D;&#x3D; this.ADMIN_ROLE_ID || roleId &#x3D;&#x3D;&#x3D; this.RESPONSABLE_ROLE_ID;
+
+    if (!isPrivileged &amp;&amp; event.coach_id !&#x3D;&#x3D; user.userId) {
+      throw new ForbiddenException(
+        &quot;Vous n&#x27;avez pas les droits pour supprimer cette seance.&quot;,
+      );
+    }
+
+    return this.eventsRepository.remove(event);
+  }
+
+  /**
+   * Promu manuellement une réservation de la liste d&#x27;attente vers la liste confirmée.
+   */
+  async promoteWaitingBooking(eventId: number, bookingId: number) {
+    const event &#x3D; await this.eventsRepository.findOne({
+      where: { id: eventId },
+      relations: [&#x27;bookings&#x27;],
+    });
+
+    if (!event) {
+      throw new NotFoundException(&quot;La seance demandee n&#x27;existe pas.&quot;);
+    }
+
+    const booking &#x3D; await this.bookingRepository.findOne({
+      where: { id: bookingId, event_id: eventId },
+    });
+
+    if (!booking) {
+      throw new NotFoundException(&#x27;Reservation introuvable.&#x27;);
+    }
+
+    if (booking.statut !&#x3D;&#x3D; BookingStatus.LISTE_ATTENTE) {
+      throw new BadRequestException(
+        &quot;Cette reservation n&#x27;est pas en liste d&#x27;attente.&quot;,
+      );
+    }
+
+    const confirmedCount &#x3D; (event.bookings ?? []).filter((entry) &#x3D;&gt;
+      [BookingStatus.CONFIRME, BookingStatus.REALISE].includes(entry.statut),
+    ).length;
+
+    if (confirmedCount &gt;&#x3D; (event.max_participants ?? 1)) {
+      throw new BadRequestException(
+        &quot;Aucune place libre n&#x27;est disponible sur ce creneau.&quot;,
+      );
+    }
+
+    const contractIdUsed &#x3D; await this.validateAndConsumeBalance(
+      booking.client_id,
+    );
+    booking.statut &#x3D; BookingStatus.CONFIRME;
+    booking.contract_id &#x3D; contractIdUsed;
+
+    return this.bookingRepository.save(booking);
+  }
+
+  /**
+   * Logique interne de création de réservation.
+   * @private
+   */
+  private async book(eventId: number, clientId: number) {
+    const event &#x3D; await this.eventsRepository.findOne({
+      where: { id: eventId },
+      relations: [&#x27;bookings&#x27;, &#x27;coach&#x27;],
+    });
+
+    if (!event) {
+      throw new NotFoundException(&quot;La seance demandee n&#x27;existe pas.&quot;);
+    }
+
+    if (event.type_event &#x3D;&#x3D;&#x3D; EventType.INDISPONIBILITE) {
+      throw new ForbiddenException(&quot;Ce creneau n&#x27;est pas reservable.&quot;);
+    }
+
+    const existingBooking &#x3D; await this.bookingRepository.findOne({
+      where: { event_id: eventId, client_id: clientId },
+      order: { id: &#x27;DESC&#x27; },
+    });
+
+    if (
+      existingBooking &amp;&amp;
+      ![
+        BookingStatus.ANNULE_CLIENT,
+        BookingStatus.ANNULE_COACH,
+      ].includes(existingBooking.statut)
+    ) {
+      throw new BadRequestException(&#x27;Client deja inscrit a cette seance.&#x27;);
+    }
+
+    const confirmedBookings &#x3D; (event.bookings ?? []).filter((booking) &#x3D;&gt;
+      [BookingStatus.CONFIRME, BookingStatus.REALISE].includes(booking.statut),
+    );
+
+    let status &#x3D; BookingStatus.CONFIRME;
+    let contractId: number | null &#x3D; null;
+
+    if (confirmedBookings.length &gt;&#x3D; (event.max_participants || 1)) {
+      status &#x3D; BookingStatus.LISTE_ATTENTE;
+    } else {
+      contractId &#x3D; await this.validateAndConsumeBalance(clientId);
+    }
+
+    if (existingBooking) {
+      existingBooking.statut &#x3D; status;
+      existingBooking.contract_id &#x3D; contractId;
+      return this.bookingRepository.save(existingBooking);
+    }
+
+    const booking &#x3D; this.bookingRepository.create({
+      event_id: event.id,
+      client_id: clientId,
+      contract_id: contractId,
+      statut: status,
+    });
+
+    return this.bookingRepository.save(booking);
+  }
+
+  /**
+   * Logique interne d&#x27;annulation de réservation.
+   * @private
+   */
+  private async cancelBooking(eventId: number, clientId: number) {
+    const booking &#x3D; await this.bookingRepository.findOne({
+      where: { event_id: eventId, client_id: clientId },
+      order: { id: &#x27;DESC&#x27; },
+    });
+
+    if (
+      !booking ||
+      [BookingStatus.ANNULE_CLIENT, BookingStatus.ANNULE_COACH].includes(
+        booking.statut,
+      )
+    ) {
+      throw new NotFoundException(&quot;Aucune reservation active n&#x27;a ete trouvee.&quot;);
+    }
+
+    const previousStatus &#x3D; booking.statut;
+    booking.statut &#x3D; BookingStatus.ANNULE_CLIENT;
+    await this.bookingRepository.save(booking);
+
+    if (previousStatus &#x3D;&#x3D;&#x3D; BookingStatus.CONFIRME &amp;&amp; booking.contract_id) {
+      await this.refundBalance(booking.contract_id);
+      await this.promoteNextFromWaitingList(eventId);
+    }
+
+    return booking;
+  }
+
+  /**
+   * Vérifie et consomme un crédit de séance sur le contrat du client.
+   * @private
+   */
+  private async validateAndConsumeBalance(clientId: number) {
+    const contracts &#x3D; await this.contractRepository.find({
+      where: { client_id: clientId, statut: ContractStatus.ACTIF },
+      relations: [&#x27;offer&#x27;],
+      order: { date_achat: &#x27;DESC&#x27; },
+    });
+
+    if (!contracts.length) {
+      throw new ForbiddenException(
+        &#x27;Aucun contrat actif trouve. Veuillez souscrire une offre.&#x27;,
+      );
+    }
+
+    const now &#x3D; new Date();
+
+    const activeSubscription &#x3D; contracts.find(
+      (contract) &#x3D;&gt;
+        contract.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;abonnement&#x27; &amp;&amp;
+        (!contract.date_expiration || new Date(contract.date_expiration) &gt; now),
+    );
+
+    if (activeSubscription) {
+      return activeSubscription.id;
+    }
+
+    const activePack &#x3D; contracts.find(
+      (contract) &#x3D;&gt;
+        contract.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;pack_seance&#x27; &amp;&amp;
+        contract.seances_restantes &gt; 0,
+    );
+
+    if (!activePack) {
+      throw new ForbiddenException(
+        &#x27;Credit insuffisant : vos packs sont epuises et aucun abonnement actif.&#x27;,
+      );
+    }
+
+    activePack.seances_restantes -&#x3D; 1;
+
+    if (activePack.seances_restantes &lt;&#x3D; 0) {
+      activePack.seances_restantes &#x3D; 0;
+      activePack.statut &#x3D; ContractStatus.EPUISE;
+    }
+
+    await this.contractRepository.save(activePack);
+    return activePack.id;
+  }
+
+  /**
+   * Crédite une séance au pack d&#x27;un client (remboursement).
+   * @private
+   */
+  private async refundBalance(contractId: number) {
+    const contract &#x3D; await this.contractRepository.findOne({
+      where: { id: contractId },
+      relations: [&#x27;offer&#x27;],
+    });
+
+    if (!contract || contract.offer?.type_item !&#x3D;&#x3D; &#x27;pack_seance&#x27;) {
+      return;
+    }
+
+    contract.seances_restantes +&#x3D; 1;
+
+    if (contract.statut &#x3D;&#x3D;&#x3D; ContractStatus.EPUISE) {
+      contract.statut &#x3D; ContractStatus.ACTIF;
+    }
+
+    await this.contractRepository.save(contract);
+  }
+
+  /**
+   * Tente de confirmer automatiquement le prochain client en liste d&#x27;attente.
+   * @private
+   */
+  private async promoteNextFromWaitingList(eventId: number) {
+    const waitingBookings &#x3D; await this.bookingRepository.find({
+      where: { event_id: eventId, statut: BookingStatus.LISTE_ATTENTE },
+      order: { created_at: &#x27;ASC&#x27; },
+    });
+
+    for (const waitingBooking of waitingBookings) {
+      try {
+        const contractId &#x3D; await this.validateAndConsumeBalance(
+          waitingBooking.client_id,
+        );
+        waitingBooking.statut &#x3D; BookingStatus.CONFIRME;
+        waitingBooking.contract_id &#x3D; contractId;
+        await this.bookingRepository.save(waitingBooking);
+        break;
+      } catch {
+        continue;
+      }
+    }
+  }
+
+  /**
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+   * Inscrit un client à une séance.
+   * * Vérifie si le créneau est un événement de type &#x60;INDISPONIBILITE&#x60; (non réservable).
+   * * Empêche les doublons (un client ne peut pas s&#x27;inscrire 2 fois).
+   * * **Gestion de la capacité** : Si &#x60;nb_inscrits &gt;&#x3D; max_participants&#x60;, le statut passe automatiquement en &#x60;LISTE_ATTENTE&#x60;.
+   * * @param eventId - L&#x27;ID de la séance visée.
+   * @param clientId - L&#x27;ID du client qui s&#x27;inscrit.
+   * @returns L&#x27;entité &#x60;Booking&#x60; créée avec le statut calculé.
+   * @throws ForbiddenException Si le créneau est une indisponibilité ou solde insuffisant.
+   * @throws BadRequestException Si le client est déjà inscrit.
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; main
+&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;&#x3D;
+   * Formate les séances pour la vue client.
+   * @private
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; main
+   */
+  private async findClientEvents(clientId: number) {
+    const events &#x3D; await this.eventsRepository.find({
+      relations: [&#x27;coach&#x27;, &#x27;bookings&#x27;],
+      order: { start_time: &#x27;ASC&#x27; },
+    });
+    return events
+      .filter((event) &#x3D;&gt; event.type_event !&#x3D;&#x3D; EventType.INDISPONIBILITE)
+      .map((event) &#x3D;&gt; {
+        const activeBookings &#x3D; (event.bookings ?? []).filter(
+          (booking) &#x3D;&gt;
+            ![
+              BookingStatus.ANNULE_CLIENT,
+              BookingStatus.ANNULE_COACH,
+            ].includes(booking.statut),
+        );
+        const confirmedBookings &#x3D; activeBookings.filter((booking) &#x3D;&gt;
+          [BookingStatus.CONFIRME, BookingStatus.REALISE].includes(
+            booking.statut,
+          ),
+        );
+        const clientBooking &#x3D; activeBookings.find(
+          (booking) &#x3D;&gt; booking.client_id &#x3D;&#x3D;&#x3D; clientId,
+        );
+
+        return {
+          id: event.id,
+          titre: event.titre,
+          title: event.titre,
+          description: event.description,
+          start_time: event.start_time,
+          end_time: event.end_time,
+          start_date: event.start_time,
+          end_date: event.end_time,
+          type_event: event.type_event,
+          lieu: event.lieu,
+          room_name: event.lieu,
+          coach_id: event.coach_id,
+          coach_name: event.coach
+            ? &#x60;${event.coach.prenom} ${event.coach.nom}&#x60;
+            : null,
+          coach: event.coach
+            ? {
+                id: event.coach.id,
+                prenom: event.coach.prenom,
+                nom: event.coach.nom,
+                email: event.coach.email,
+              }
+            : null,
+          max_participants: event.max_participants ?? 1,
+          participants: confirmedBookings.length,
+          booking_id: clientBooking?.id ?? null,
+          booking_status: clientBooking?.statut ?? null,
+          isBooked: Boolean(clientBooking),
+          isFull: confirmedBookings.length &gt;&#x3D; (event.max_participants ?? 1),
+        };
+      });
+  }
+
+  /**
+   * Extrait de manière sécurisée l&#x27;ID du rôle de l&#x27;utilisateur.
+   * @private
+   */
+  private getRoleId(user: any) {
+    return Number(user?.role_id ?? user?.role ?? 0);
+  }
+}</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'EventsService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

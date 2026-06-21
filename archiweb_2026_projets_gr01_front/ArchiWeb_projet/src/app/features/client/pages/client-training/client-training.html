@@ -1,0 +1,99 @@
+<section class="page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Planning personnel</p>
+      <h1>Mes séances réservées</h1>
+      <p>
+        Retrouvez ici les séances auxquelles vous êtes déjà inscrit, avec leur statut,
+        l'horaire, le coach et votre historique.
+      </p>
+    </div>
+  </header>
+
+  <p class="notice" *ngIf="notice">{{ notice | safeChars }}</p>
+  <section class="card" *ngIf="loading">Chargement de vos séances réservées...</section>
+
+  <ng-container *ngIf="!loading">
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-label">A venir</span>
+        <strong>{{ planningStats.upcoming }}</strong>
+        <p>Séances encore programmées</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Confirmées</span>
+        <strong>{{ planningStats.confirmed }}</strong>
+        <p>Reservations deja validees</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Collectives</span>
+        <strong>{{ planningStats.collective }}</strong>
+        <p>Séances de groupe à venir</p>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">A venir</p>
+          <h2>Séances où je suis inscrit</h2>
+        </div>
+      </div>
+
+      <div class="session-list">
+        <p class="empty" *ngIf="!upcomingSessions.length">
+          Aucune séance à venir dans votre planning.
+        </p>
+
+        <article class="session-card" *ngFor="let event of upcomingSessions">
+          <div class="session-top">
+            <div>
+              <strong>{{ event.title | safeChars }}</strong>
+              <p>{{ (event.description || 'Séance planifiée avec votre coach.') | safeChars }}</p>
+            </div>
+            <span class="status-pill" [ngClass]="getStatusClass(event)">
+              {{ getStatusLabel(event) }}
+            </span>
+          </div>
+
+          <div class="session-meta">
+            <span>{{ formatSessionMoment(event) }}</span>
+            <span>{{ formatTimeRange(event) }}</span>
+            <span>{{ getTypeLabel(event) }}</span>
+            <span>Coach: {{ event.coach_name | safeChars }}</span>
+            <span>{{ (event.room_name || 'Lieu non renseigne') | safeChars }}</span>
+          </div>
+
+          <div class="session-footer" *ngIf="canCancel(event)">
+            <button type="button" class="action-btn" (click)="cancelBooking(event)">
+              Annuler mon inscription
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Historique</p>
+          <h2>Séances déjà passées</h2>
+        </div>
+      </div>
+
+      <ul class="history">
+        <li *ngIf="!historySessions.length">Aucune séance passée pour le moment.</li>
+        <li *ngFor="let event of historySessions">
+          <span>{{ formatSessionMoment(event) }}</span>
+          <strong>{{ event.title | safeChars }}</strong>
+          <span>{{ event.coach_name | safeChars }}</span>
+          <span class="status-pill" [ngClass]="getStatusClass(event)">
+            {{ getStatusLabel(event) }}
+          </span>
+        </li>
+      </ul>
+    </section>
+  </ng-container>
+</section>

@@ -1,0 +1,137 @@
+<div class="view-container">
+  <header class="main-header flex justify-between items-center mb-6">
+    <div class="text">
+      <h1 class="text-3xl font-extrabold text-gray-800 tracking-tight">Agenda Interactif</h1>
+      <p class="text-gray-500 mt-1">Cliquez sur une case vide pour créer, ou sur une séance pour l'éditer.</p>
+    </div>
+  </header>
+
+  <div class="calendar-wrapper bg-white p-4 rounded-xl shadow border border-gray-200">
+    <full-calendar [options]="calendarOptions"></full-calendar>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen">
+  <div class="modal-window large-modal">
+    
+    <header class="modal-header">
+      <div class="header-content">
+        <div class="icon-box">{{ isEditMode ? '⚙️' : '🗓️' }}</div>
+        <div>
+          <h2>{{ isEditMode ? 'Détails & Édition de la Séance' : 'Nouvelle Planification' }}</h2>
+          <p class="subtitle">Gérez les paramètres et supervisez les inscriptions</p>
+        </div>
+      </div>
+      <button class="btn-close" (click)="isModalOpen = false">&times;</button>
+    </header>
+
+    <div class="modal-body complex-body">
+      
+      <div class="settings-column flex-grow">
+        <form [formGroup]="eventForm">
+          
+          <div class="form-section mb-6">
+            <label class="section-title block font-bold text-gray-700 mb-4 border-b pb-2">1. Informations générales</label>
+            
+            <div class="field mb-4">
+              <label class="block text-sm font-semibold mb-1">Titre de la séance</label>
+              <input type="text" formControlName="titre" class="w-full border p-2 rounded" placeholder="ex: CrossFit, Yoga...">
+            </div>
+
+            <div class="form-grid grid grid-cols-2 gap-4 mb-4">
+              <div class="field">
+                <label class="block text-sm font-semibold mb-1">Type de séance</label>
+                <select formControlName="type_event" class="w-full border p-2 rounded">
+                  <option value="seance_collective">Collective (Groupe)</option>
+                  <option value="seance_individuelle">Individuelle (1-to-1)</option>
+                  <option value="indisponibilite">Congé / Blocage</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="block text-sm font-semibold mb-1">Salle rattachée</label>
+                <select formControlName="salle_id" class="w-full border p-2 rounded">
+                  <option [value]="null">-- Aucune salle --</option>
+                  <option *ngFor="let salle of salles" [value]="salle.id">{{ salle.nom }}</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section mb-4">
+            <label class="section-title block font-bold text-gray-700 mb-4 border-b pb-2">2. Planification</label>
+            
+            <div class="form-grid grid grid-cols-2 gap-4 mb-4">
+              <div class="field">
+                <label class="block text-sm font-semibold mb-1">Début</label>
+                <input type="datetime-local" formControlName="start_time" class="w-full border p-2 rounded">
+              </div>
+              <div class="field">
+                <label class="block text-sm font-semibold mb-1">Fin</label>
+                <input type="datetime-local" formControlName="end_time" class="w-full border p-2 rounded">
+              </div>
+            </div>
+
+            <div class="form-grid grid grid-cols-2 gap-4">
+              <div class="field">
+                <label class="block text-sm font-semibold mb-1">Coach Responsable</label>
+                <select formControlName="coach_id" class="w-full border p-2 rounded">
+                  <option [value]="null">-- Choisir un coach --</option>
+                  <option *ngFor="let coach of coachsDisponibles" [value]="coach.id">{{ coach.prenom }} {{ coach.nom }}</option>
+                </select>
+              </div>
+              <div class="field" *ngIf="eventForm.get('type_event')?.value !== 'indisponibilite'">
+                <label class="block text-sm font-semibold mb-1">Capacité Max.</label>
+                <input type="number" formControlName="max_participants" class="w-full border p-2 rounded">
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="participants-column w-1/3 bg-gray-50 p-4 rounded-lg border ml-4" *ngIf="isEditMode && currentEvent?.type_event !== 'indisponibilite'">
+        <label class="section-title block font-bold text-gray-700 mb-4 border-b pb-2">3. État des Réservations</label>
+        
+        <div class="mb-6">
+          <div class="flex justify-between text-sm font-bold text-gray-600 mb-1">
+            <span>Remplissage</span>
+            <span>{{ currentEvent.bookings?.length || 0 }} / {{ currentEvent.max_participants }}</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2.5">
+            <div class="bg-blue-600 h-2.5 rounded-full" [style.width.%]="getFillRate()"></div>
+          </div>
+        </div>
+
+        <div class="participants-list flex flex-col gap-2 overflow-y-auto max-h-64 pr-2">
+          <div class="participant-item flex items-center p-3 bg-white border border-gray-200 rounded shadow-sm" *ngFor="let booking of currentEvent.bookings">
+            <div class="p-info flex flex-col">
+              <span class="p-name font-semibold text-gray-800 text-sm">👤 {{ booking.client?.prenom }} {{ booking.client?.nom }}</span>
+              <span class="p-status text-xs font-bold text-green-600 uppercase">{{ booking.statut || 'Confirmé' }}</span>
+            </div>
+          </div>
+          
+          <div class="empty-list text-center text-gray-500 italic text-sm mt-4" *ngIf="currentEvent.bookings?.length === 0">
+            Aucun client n'est inscrit.
+          </div>
+        </div>
+        
+        <div class="mt-4 p-3 bg-blue-50 text-blue-800 text-xs rounded border border-blue-100">
+          ℹ️ La gestion manuelle des participants (ajout/retrait) se fait depuis le Dashboard "Agenda Admin".
+        </div>
+      </div>
+
+    </div>
+
+    <footer class="modal-footer flex justify-between mt-6 border-t pt-4">
+      <button *ngIf="isEditMode" class="px-4 py-2 text-red-600 font-bold hover:bg-red-50 rounded transition" (click)="deleteEvent()">
+        🗑️ Supprimer la séance
+      </button>
+      <div class="flex gap-2 ml-auto">
+        <button class="px-4 py-2 text-gray-600 font-bold bg-gray-100 hover:bg-gray-200 rounded transition" (click)="isModalOpen = false">Annuler</button>
+        <button class="px-6 py-2 text-white font-bold bg-blue-600 hover:bg-blue-700 rounded shadow transition" (click)="saveEvent()" [disabled]="eventForm.invalid">
+          {{ isEditMode ? 'Mettre à jour' : 'Planifier' }}
+        </button>
+      </div>
+    </footer>
+
+  </div>
+</div>

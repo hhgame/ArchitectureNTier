@@ -1,0 +1,1506 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web_api documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web_api documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >ClientsService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/clients/clients.service.ts</code>
+        </p>
+
+
+            <p class="comment">
+                <h3>Description</h3>
+            </p>
+            <p class="comment">
+                <p>Service gérant la logique métier des clients (CRM).</p>
+<ul>
+<li>@description
+Ce service assure la gestion complète du cycle de vie des clients, incluant
+la création de compte utilisateur, la gestion des profils sportifs, la conformité RGPD
+et la détermination automatique du coach référent.</li>
+</ul>
+
+            </p>
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#assertCanAccessClient" >assertCanAccessClient</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#create" >create</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findAll" >findAll</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findClientsByResponsable" >findClientsByResponsable</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#findCoachForClient" >findCoachForClient</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#findOne" >findOne</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                    <span class="modifier">Async</span>
+                                <a href="#findRawClient" >findRawClient</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#update" >update</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Async</span>
+                                <a href="#updateRgpd" >updateRgpd</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(clientRepository: <a href="../entitys/Client.html" target="_self">Repository&lt;Client&gt;</a>, userRepository: <a href="../entitys/User.html" target="_self">Repository&lt;User&gt;</a>, contractRepository: <a href="../entitys/Contract.html" target="_self">Repository&lt;Contract&gt;</a>, bookingRepository: <a href="../entitys/Booking.html" target="_self">Repository&lt;Booking&gt;</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/clients/clients.service.ts:27</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du service ClientsService.</p>
+<ul>
+<li>@param {Repository<Client>} clientRepository Dépôt pour les profils clients.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>clientRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Client.html" target="_self" >Repository&lt;Client&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour les profils clients.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/User.html" target="_self" >Repository&lt;User&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour les comptes utilisateurs.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>contractRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Contract.html" target="_self" >Repository&lt;Contract&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour les contrats.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>bookingRepository</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../entitys/Booking.html" target="_self" >Repository&lt;Booking&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Dépôt pour les réservations.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="assertCanAccessClient"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>assertCanAccessClient</b></span>
+                        <a href="#assertCanAccessClient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>assertCanAccessClient(targetUserId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, actor?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="239"
+                                    class="link-to-prism">src/clients/clients.service.ts:239</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie les droits d&#39;accès à un profil client.</p>
+<ul>
+<li>@description
+Empêche un utilisateur avec le rôle &quot;Client&quot; d&#39;accéder à un autre profil que le sien.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>targetUserId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>actor</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="create"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>create</b></span>
+                        <a href="#create"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>create(createClientDto: <a href="../classes/CreateClientDto.html" target="_self">CreateClientDto</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="57"
+                                    class="link-to-prism">src/clients/clients.service.ts:57</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Crée un nouveau profil Client ainsi que son compte Utilisateur associé.</p>
+<ul>
+<li>@description
+Si aucun mot de passe n&#39;est fourni, génère un mot de passe temporaire aléatoire.
+Procède au hachage du mot de passe via Bcrypt avant la sauvegarde.
+Enregistre d&#39;abord l&#39;entité User, puis l&#39;entité Client liée par user_id.</li>
+<li>@param {CreateClientDto} createClientDto Données de création du client.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>createClientDto</td>
+                                            <td>
+                                                            <code><a href="../classes/CreateClientDto.html" target="_self" >CreateClientDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Données de création du client.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>L&#39;objet client créé avec les infos user et le mot de passe temporaire si applicable.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findAll"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findAll</b></span>
+                        <a href="#findAll"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findAll()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="125"
+                                    class="link-to-prism">src/clients/clients.service.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère la liste de tous les clients enregistrés.</p>
+<ul>
+<li>@returns {Promise&lt;Client[]&gt;} Un tableau contenant tous les profils clients avec leurs relations.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Un tableau contenant tous les profils clients avec leurs relations.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findClientsByResponsable"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findClientsByResponsable</b></span>
+                        <a href="#findClientsByResponsable"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findClientsByResponsable(responsableId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="136"
+                                    class="link-to-prism">src/clients/clients.service.ts:136</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère les clients rattachés aux salles gérées par un responsable spécifique.</p>
+<ul>
+<li>@param {number} responsableId Identifiant de l&#39;utilisateur responsable.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>responsableId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant de l&#39;utilisateur responsable.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Liste des clients triés par nom et prénom.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findCoachForClient"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>findCoachForClient</b></span>
+                        <a href="#findCoachForClient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findCoachForClient(clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="278"
+                                    class="link-to-prism">src/clients/clients.service.ts:278</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Détermine quel coach est rattaché à un client.</p>
+<ul>
+<li>@description</li>
+</ul>
+<ol>
+<li>Cherche la dernière réservation confirmée ou réalisée pour identifier le coach.</li>
+<li>Si aucune séance n&#39;est trouvée, cherche le coach associé au dernier contrat actif.</li>
+</ol>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findOne"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>findOne</b></span>
+                        <a href="#findOne"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findOne(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, actor?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="157"
+                                    class="link-to-prism">src/clients/clients.service.ts:157</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère un profil client par son identifiant utilisateur.</p>
+<ul>
+<li>@description
+Tente d&#39;identifier le coach rattaché au client (soit via le profil, soit via les réservations/contrats).</li>
+<li>@param {number} id Identifiant utilisateur du client.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant utilisateur du client.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>actor</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant la requête (pour contrôle de sécurité).</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le profil client complet.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="findRawClient"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                            <span class="modifier">Async</span>
+                        <span ><b>findRawClient</b></span>
+                        <a href="#findRawClient"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>findRawClient(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="258"
+                                    class="link-to-prism">src/clients/clients.service.ts:258</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Récupère l&#39;entité Client brute pour modification interne.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="update"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>update</b></span>
+                        <a href="#update"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>update(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, updateClientDto: <a href="../classes/UpdateClientDto.html" target="_self">UpdateClientDto</a>, actor?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="184"
+                                    class="link-to-prism">src/clients/clients.service.ts:184</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour les informations d&#39;un client.</p>
+<ul>
+<li>@param {number} id Identifiant utilisateur du client.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant utilisateur du client.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>updateClientDto</td>
+                                            <td>
+                                                            <code><a href="../classes/UpdateClientDto.html" target="_self" >UpdateClientDto</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Champs à modifier.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>actor</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant la requête.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le profil client mis à jour.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateRgpd"></a>
+                    <span class="name">
+                            <span class="modifier">Async</span>
+                        <span ><b>updateRgpd</b></span>
+                        <a href="#updateRgpd"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>updateRgpd(userId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>, consent: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank">boolean</a>, actor?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="222"
+                                    class="link-to-prism">src/clients/clients.service.ts:222</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour le consentement RGPD d&#39;un client.</p>
+<ul>
+<li>@param {number} userId Identifiant du client.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>userId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du client.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>consent</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>État du consentement.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>actor</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Utilisateur effectuant la requête.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>unknown</code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>Le profil mis à jour.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import {
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  InternalServerErrorException,
+  NotFoundException,
+} from &#x27;@nestjs/common&#x27;;
+import { InjectRepository } from &#x27;@nestjs/typeorm&#x27;;
+import * as bcrypt from &#x27;bcrypt&#x27;;
+import * as crypto from &#x27;crypto&#x27;;
+import { In, Repository } from &#x27;typeorm&#x27;;
+import { Contract, ContractStatus } from &#x27;../contracts/entities/contracts.entity&#x27;;
+import { Booking, BookingStatus } from &#x27;../events/entities/booking.entity&#x27;;
+import { User } from &#x27;../users/entities/user.entity&#x27;;
+import { CreateClientDto } from &#x27;./dto/create-client.dto&#x27;;
+import { UpdateClientDto } from &#x27;./dto/update-client.dto&#x27;;
+import { Client, ClientLevel } from &#x27;./entities/client.entity&#x27;;
+
+/**
+ * Service gérant la logique métier des clients (CRM).
+ * * @description
+ * Ce service assure la gestion complète du cycle de vie des clients, incluant 
+ * la création de compte utilisateur, la gestion des profils sportifs, la conformité RGPD 
+ * et la détermination automatique du coach référent.
+ */
+@Injectable()
+export class ClientsService {
+  /**
+   * Constructeur du service ClientsService.
+   * * @param {Repository&lt;Client&gt;} clientRepository Dépôt pour les profils clients.
+   * @param {Repository&lt;User&gt;} userRepository Dépôt pour les comptes utilisateurs.
+   * @param {Repository&lt;Contract&gt;} contractRepository Dépôt pour les contrats.
+   * @param {Repository&lt;Booking&gt;} bookingRepository Dépôt pour les réservations.
+   */
+  constructor(
+    @InjectRepository(Client)
+    private readonly clientRepository: Repository&lt;Client&gt;,
+    @InjectRepository(User)
+    private readonly userRepository: Repository&lt;User&gt;,
+    @InjectRepository(Contract)
+    private readonly contractRepository: Repository&lt;Contract&gt;,
+    @InjectRepository(Booking)
+    private readonly bookingRepository: Repository&lt;Booking&gt;,
+  ) {}
+
+  /**
+   * Crée un nouveau profil Client ainsi que son compte Utilisateur associé.
+   * * @description
+   * Si aucun mot de passe n&#x27;est fourni, génère un mot de passe temporaire aléatoire.
+   * Procède au hachage du mot de passe via Bcrypt avant la sauvegarde.
+   * Enregistre d&#x27;abord l&#x27;entité User, puis l&#x27;entité Client liée par user_id.
+   * * @param {CreateClientDto} createClientDto Données de création du client.
+   * @returns {Promise&lt;any&gt;} L&#x27;objet client créé avec les infos user et le mot de passe temporaire si applicable.
+   * @throws {ConflictException} Si l&#x27;email est déjà utilisé par un autre utilisateur.
+   * @throws {InternalServerErrorException} En cas d&#x27;erreur technique lors de la création.
+   */
+  async create(createClientDto: CreateClientDto) {
+    const existingUser &#x3D; await this.userRepository.findOne({
+      where: { email: createClientDto.email },
+    });
+
+    if (existingUser) {
+      throw new ConflictException(
+        &#x60;L&#x27;email ${createClientDto.email} est deja utilise.&#x60;,
+      );
+    }
+
+    const isPasswordProvided &#x3D; !!createClientDto.password;
+    const plainPassword &#x3D;
+      createClientDto.password || crypto.randomBytes(4).toString(&#x27;hex&#x27;);
+
+    const user &#x3D; this.userRepository.create({
+      email: createClientDto.email,
+      prenom: createClientDto.prenom,
+      nom: createClientDto.nom,
+      role_id: createClientDto.role_id || 3,
+    });
+
+    const salt &#x3D; await bcrypt.genSalt();
+    user.password_hash &#x3D; await bcrypt.hash(plainPassword, salt);
+
+    try {
+      const savedUser &#x3D; await this.userRepository.save(user);
+
+      const client &#x3D; this.clientRepository.create({
+        user_id: savedUser.id,
+        user: savedUser,
+        telephone: createClientDto.telephone,
+        adresse: createClientDto.adresse,
+        objectifs: createClientDto.objectifs,
+        pathologies: createClientDto.pathologies,
+        niveau_sportif:
+          createClientDto.niveau_sportif || ClientLevel.DEBUTANT,
+        salle_id: createClientDto.salle_id,
+        coach_id: createClientDto.coach_id,
+        rgpd_consent: createClientDto.rgpd_consent ?? true, 
+        rgpd_date: new Date(),
+      });
+
+      const savedClient &#x3D; await this.clientRepository.save(client);
+
+      return {
+        ...savedClient,
+        user: {
+          id: savedUser.id,
+          nom: savedUser.nom,
+          prenom: savedUser.prenom,
+          email: savedUser.email,
+          role_id: savedUser.role_id,
+        },
+        temporaryPassword: isPasswordProvided ? null : plainPassword,
+      };
+    } catch (error) {
+      console.error(error);
+      throw new InternalServerErrorException(
+        &#x27;Erreur lors de la creation du client.&#x27;,
+      );
+    }
+  }
+
+  /**
+   * Récupère la liste de tous les clients enregistrés.
+   * * @returns {Promise&lt;Client[]&gt;} Un tableau contenant tous les profils clients avec leurs relations.
+   */
+  async findAll() {
+    return this.clientRepository.find({
+      relations: [&#x27;user&#x27;, &#x27;salle&#x27;, &#x27;coach&#x27;],
+    });
+  }
+
+  /**
+   * Récupère les clients rattachés aux salles gérées par un responsable spécifique.
+   * * @param {number} responsableId Identifiant de l&#x27;utilisateur responsable.
+   * @returns {Promise&lt;Client[]&gt;} Liste des clients triés par nom et prénom.
+   */
+  async findClientsByResponsable(responsableId: number) {
+    return this.clientRepository
+      .createQueryBuilder(&#x27;client&#x27;)
+      .leftJoinAndSelect(&#x27;client.user&#x27;, &#x27;user&#x27;)
+      .leftJoinAndSelect(&#x27;client.salle&#x27;, &#x27;salle&#x27;)
+      .leftJoinAndSelect(&#x27;client.coach&#x27;, &#x27;coach&#x27;)
+      .where(&#x27;salle.responsable_id &#x3D; :responsableId&#x27;, { responsableId })
+      .orderBy(&#x27;user.nom&#x27;, &#x27;ASC&#x27;)
+      .addOrderBy(&#x27;user.prenom&#x27;, &#x27;ASC&#x27;)
+      .getMany();
+  }
+
+  /**
+   * Récupère un profil client par son identifiant utilisateur.
+   * * @description
+   * Tente d&#x27;identifier le coach rattaché au client (soit via le profil, soit via les réservations/contrats).
+   * * @param {number} id Identifiant utilisateur du client.
+   * @param {any} [actor] Utilisateur effectuant la requête (pour contrôle de sécurité).
+   * @returns {Promise&lt;any&gt;} Le profil client complet.
+   * @throws {NotFoundException} Si le client n&#x27;existe pas.
+   */
+  async findOne(id: number, actor?: any) {
+    this.assertCanAccessClient(id, actor);
+
+    const client &#x3D; await this.clientRepository.findOne({
+      where: { user_id: id },
+      relations: [&#x27;user&#x27;, &#x27;salle&#x27;, &#x27;coach&#x27;],
+    });
+
+    if (!client) {
+      throw new NotFoundException(&#x60;Le client avec l&#x27;ID ${id} n&#x27;existe pas.&#x60;);
+    }
+
+    const coach &#x3D; client.coach || (await this.findCoachForClient(id)) || null;
+
+    return {
+      ...client,
+      coach,
+    };
+  }
+
+  /**
+   * Met à jour les informations d&#x27;un client.
+   * * @param {number} id Identifiant utilisateur du client.
+   * @param {UpdateClientDto} updateClientDto Champs à modifier.
+   * @param {any} [actor] Utilisateur effectuant la requête.
+   * @returns {Promise&lt;any&gt;} Le profil client mis à jour.
+   */
+  async update(id: number, updateClientDto: UpdateClientDto, actor?: any) {
+    this.assertCanAccessClient(id, actor);
+
+    const client &#x3D; await this.findRawClient(id);
+
+    if (updateClientDto.telephone !&#x3D;&#x3D; undefined) {
+      client.telephone &#x3D; updateClientDto.telephone;
+    }
+    if (updateClientDto.adresse !&#x3D;&#x3D; undefined) {
+      client.adresse &#x3D; updateClientDto.adresse;
+    }
+    if (updateClientDto.objectifs !&#x3D;&#x3D; undefined) {
+      client.objectifs &#x3D; updateClientDto.objectifs;
+    }
+    if (updateClientDto.pathologies !&#x3D;&#x3D; undefined) {
+      client.pathologies &#x3D; updateClientDto.pathologies;
+    }
+    if (updateClientDto.niveau_sportif !&#x3D;&#x3D; undefined) {
+      client.niveau_sportif &#x3D; updateClientDto.niveau_sportif as ClientLevel;
+    }
+    if (updateClientDto.salle_id !&#x3D;&#x3D; undefined) {
+      client.salle_id &#x3D; updateClientDto.salle_id;
+    }
+    if (updateClientDto.coach_id !&#x3D;&#x3D; undefined) {
+      client.coach_id &#x3D; updateClientDto.coach_id;
+    }
+
+    await this.clientRepository.save(client);
+    return this.findOne(id, actor);
+  }
+
+  /**
+   * Met à jour le consentement RGPD d&#x27;un client.
+   * * @param {number} userId Identifiant du client.
+   * @param {boolean} consent État du consentement.
+   * @param {any} [actor] Utilisateur effectuant la requête.
+   * @returns {Promise&lt;any&gt;} Le profil mis à jour.
+   */
+  async updateRgpd(userId: number, consent: boolean, actor?: any) {
+    this.assertCanAccessClient(userId, actor);
+
+    const client &#x3D; await this.findRawClient(userId);
+    client.rgpd_consent &#x3D; consent;
+    client.rgpd_date &#x3D; consent ? new Date() : null;
+
+    await this.clientRepository.save(client);
+    return this.findOne(userId, actor);
+  }
+
+  /**
+   * Vérifie les droits d&#x27;accès à un profil client.
+   * * @description
+   * Empêche un utilisateur avec le rôle &quot;Client&quot; d&#x27;accéder à un autre profil que le sien.
+   * @private
+   */
+  private assertCanAccessClient(targetUserId: number, actor?: any) {
+    if (!actor) {
+      return;
+    }
+
+    const actorRoleId &#x3D; Number(actor.role_id ?? actor.role ?? 0);
+    const actorUserId &#x3D; Number(actor.userId ?? actor.sub ?? actor.id ?? 0);
+
+    if (actorRoleId &#x3D;&#x3D;&#x3D; 3 &amp;&amp; actorUserId !&#x3D;&#x3D; targetUserId) {
+      throw new ForbiddenException(
+        &#x27;Un client ne peut consulter ou modifier que son propre profil.&#x27;,
+      );
+    }
+  }
+
+  /**
+   * Récupère l&#x27;entité Client brute pour modification interne.
+   * @private
+   */
+  private async findRawClient(id: number) {
+    const client &#x3D; await this.clientRepository.findOne({
+      where: { user_id: id },
+      relations: [&#x27;user&#x27;, &#x27;salle&#x27;, &#x27;coach&#x27;],
+    });
+
+    if (!client) {
+      throw new NotFoundException(&#x60;Le client avec l&#x27;ID ${id} n&#x27;existe pas.&#x60;);
+    }
+
+    return client;
+  }
+
+  /**
+   * Détermine quel coach est rattaché à un client.
+   * * @description
+   * 1. Cherche la dernière réservation confirmée ou réalisée pour identifier le coach.
+   * 2. Si aucune séance n&#x27;est trouvée, cherche le coach associé au dernier contrat actif.
+   * @private
+   */
+  private async findCoachForClient(clientId: number) {
+    const latestBooking &#x3D; await this.bookingRepository.findOne({
+      where: {
+        client_id: clientId,
+        statut: In([
+          BookingStatus.CONFIRME,
+          BookingStatus.LISTE_ATTENTE,
+          BookingStatus.REALISE,
+        ]),
+      },
+      relations: [&#x27;event&#x27;, &#x27;event.coach&#x27;],
+      order: { created_at: &#x27;DESC&#x27; },
+    });
+
+    if (latestBooking?.event?.coach) {
+      return latestBooking.event.coach;
+    }
+
+    const contract &#x3D; await this.contractRepository.findOne({
+      where: {
+        client_id: clientId,
+        statut: ContractStatus.ACTIF,
+      },
+      relations: [&#x27;offer&#x27;, &#x27;offer.coach&#x27;],
+      order: { date_achat: &#x27;DESC&#x27; },
+    });
+
+    if (contract?.offer?.coach) {
+      return contract.offer.coach;
+    }
+
+    return null;
+  }
+}</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'ClientsService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

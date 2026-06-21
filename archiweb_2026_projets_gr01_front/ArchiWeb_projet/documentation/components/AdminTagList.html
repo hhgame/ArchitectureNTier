@@ -1,0 +1,1914 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminTagList</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/components/admin-tag-list/admin-tag-list.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant Master Admin pour la gestion des Tags CRM.</p>
+<ul>
+<li>@description
+Ce composant permet à l&#39;administrateur de gérer la taxonomie et la segmentation des clients.
+Il gère la création de nouveaux tags personnalisés (couleur, libellé),
+leur assignation dynamique aux profils clients (toggle), et leur suppression en cascade.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-tag-list</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                            <code>SafeCharsPipe</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-tag-list.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-tag-list.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#clients" >clients</a>
+                            </li>
+                            <li>
+                                <a href="#coaches" >coaches</a>
+                            </li>
+                            <li>
+                                <a href="#filteredTags" >filteredTags</a>
+                            </li>
+                            <li>
+                                <a href="#isAssignModalOpen" >isAssignModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#isCreateModalOpen" >isCreateModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#newTag" >newTag</a>
+                            </li>
+                            <li>
+                                <a href="#searchTerm" >searchTerm</a>
+                            </li>
+                            <li>
+                                <a href="#selectedTag" >selectedTag</a>
+                            </li>
+                            <li>
+                                <a href="#tags" >tags</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#clientHasTag" >clientHasTag</a>
+                            </li>
+                            <li>
+                                <a href="#deleteTag" >deleteTag</a>
+                            </li>
+                            <li>
+                                <a href="#loadAllData" >loadAllData</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onSearch" >onSearch</a>
+                            </li>
+                            <li>
+                                <a href="#openAssignModal" >openAssignModal</a>
+                            </li>
+                            <li>
+                                <a href="#openCreateModal" >openCreateModal</a>
+                            </li>
+                            <li>
+                                <a href="#refreshSelectedTagIfNeeded" >refreshSelectedTagIfNeeded</a>
+                            </li>
+                            <li>
+                                <a href="#saveTag" >saveTag</a>
+                            </li>
+                            <li>
+                                <a href="#toggleClientTag" >toggleClientTag</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(tagService: <a href="../injectables/TagService.html" target="_self">TagService</a>, userService: <a href="../injectables/UserService.html" target="_self">UserService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:73</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant AdminTagList.</p>
+<ul>
+<li>@param {TagService} tagService Service gérant les appels API liés aux opérations sur les tags (CRUD et Assignation).</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>tagService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/TagService.html" target="_self" >TagService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant les appels API liés aux opérations sur les tags (CRUD et Assignation).</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>userService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/UserService.html" target="_self" >UserService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant les appels API liés aux utilisateurs (récupération des coachs et clients).</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service Angular permettant de forcer le rafraîchissement de la vue.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clientHasTag"></a>
+                    <span class="name">
+                        <span ><b>clientHasTag</b></span>
+                        <a href="#clientHasTag"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>clientHasTag(clientId: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="189"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:189</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Vérifie si un client spécifique possède actuellement le tag ouvert dans la modale d&#39;assignation.
+Utilisé pour cocher/décocher visuellement la checkbox dans l&#39;interface.</p>
+<ul>
+<li>@param {number} clientId L&#39;identifiant technique du client à vérifier.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>clientId</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;identifiant technique du client à vérifier.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p><code>true</code> si le client possède le tag, <code>false</code> sinon.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteTag"></a>
+                    <span class="name">
+                        <span ><b>deleteTag</b></span>
+                        <a href="#deleteTag"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteTag(event: <a href="https://angular.io/api/router/Event" target="_blank">Event</a>, id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="241"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:241</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime définitivement un tag de la base de données après confirmation de l&#39;administrateur.
+Grâce aux règles de suppression en cascade de la base de données, ce tag sera
+automatiquement et instantanément retiré des profils de tous les clients qui le possédaient.</p>
+<ul>
+<li>@param {Event} event L&#39;événement JavaScript de clic (pour stopper la propagation).</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.io/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement JavaScript de clic (pour stopper la propagation).</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;identifiant technique du tag à supprimer.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadAllData"></a>
+                    <span class="name">
+                        <span ><b>loadAllData</b></span>
+                        <a href="#loadAllData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadAllData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="101"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:101</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge la liste des tags et la liste globale des utilisateurs depuis le backend.
+Filtre et sépare les utilisateurs en deux listes distinctes : <code>coaches</code> et <code>clients</code>.
+Gère la fin du chargement et le rafraîchissement de la modale d&#39;assignation si elle est ouverte.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="91"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:91</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Méthode du cycle de vie Angular appelée à l&#39;initialisation.
+Lance le chargement global de toutes les données nécessaires à la page (Tags et Utilisateurs).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSearch"></a>
+                    <span class="name">
+                        <span ><b>onSearch</b></span>
+                        <a href="#onSearch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSearch()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="128"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:128</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre dynamiquement la liste des tags affichés en fonction du texte saisi
+dans la barre de recherche (recherche insensible à la casse sur le nom du tag).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openAssignModal"></a>
+                    <span class="name">
+                        <span ><b>openAssignModal</b></span>
+                        <a href="#openAssignModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openAssignModal(tag: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="178"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:178</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ouvre la modale d&#39;assignation pour gérer la liste des clients rattachés à un tag spécifique.</p>
+<ul>
+<li>@param {any} tag L&#39;objet tag sélectionné par l&#39;administrateur.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>tag</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet tag sélectionné par l&#39;administrateur.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openCreateModal"></a>
+                    <span class="name">
+                        <span ><b>openCreateModal</b></span>
+                        <a href="#openCreateModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openCreateModal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="139"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:139</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ouvre la modale de création et réinitialise le formulaire <code>newTag</code> avec ses valeurs par défaut.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="refreshSelectedTagIfNeeded"></a>
+                    <span class="name">
+                        <span ><b>refreshSelectedTagIfNeeded</b></span>
+                        <a href="#refreshSelectedTagIfNeeded"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>refreshSelectedTagIfNeeded()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="225"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:225</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Met à jour l&#39;objet <code>selectedTag</code> après un rechargement asynchrone des données (<code>loadAllData</code>).
+Cela permet de garder la liste des clients du tag synchronisée dans la modale d&#39;assignation
+(sans que la modale ne se ferme ou n&#39;affiche des données obsolètes).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveTag"></a>
+                    <span class="name">
+                        <span ><b>saveTag</b></span>
+                        <a href="#saveTag"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveTag()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="149"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:149</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valide et sauvegarde le nouveau tag en base de données via l&#39;API.
+Applique un typage strict (<code>Number()</code>) sur l&#39;ID du coach pour respecter le DTO NestJS.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleClientTag"></a>
+                    <span class="name">
+                        <span ><b>toggleClientTag</b></span>
+                        <a href="#toggleClientTag"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleClientTag(client: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="201"
+                                    class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:201</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Fonction Toggle (Interrupteur) : Ajoute le tag au client s&#39;il ne l&#39;a pas,
+ou le retire s&#39;il le possède déjà.
+Effectue un appel API distinct (POST ou DELETE) en fonction de l&#39;état actuel.</p>
+<ul>
+<li>@param {any} client L&#39;objet client sur lequel on clique dans la liste.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>client</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet client sur lequel on clique dans la liste.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clients"></a>
+                    <span class="name">
+                        <span ><b>clients</b></span>
+                        <a href="#clients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:37</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste globale des clients (utilisateurs avec role_id === 3), utilisée pour la modale d&#39;assignation.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="coaches"></a>
+                    <span class="name">
+                        <span ><b>coaches</b></span>
+                        <a href="#coaches"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:42</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste globale des coachs/admins (utilisateurs avec role_id 1 ou 2), utilisée pour définir le propriétaire du tag.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filteredTags"></a>
+                    <span class="name">
+                        <span ><b>filteredTags</b></span>
+                        <a href="#filteredTags"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des tags filtrée par la barre de recherche (affichée dans le tableau).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isAssignModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isAssignModalOpen</b></span>
+                        <a href="#isAssignModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:62</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle la visibilité de la modale permettant d&#39;assigner/retirer un tag aux clients.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isCreateModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isCreateModalOpen</b></span>
+                        <a href="#isCreateModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="57" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:57</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle la visibilité de la modale de création d&#39;un nouveau tag.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:47</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état de chargement pour afficher un spinner pendant les requêtes réseau.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newTag"></a>
+                    <span class="name">
+                        <span ><b>newTag</b></span>
+                        <a href="#newTag"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{ nom: &#x27;&#x27;, couleur: &#x27;#3b82f6&#x27;, coach_id: null }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:68</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données stockant les informations du tag en cours de création.
+Initialisé par défaut avec une couleur bleue (#3b82f6).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchTerm"></a>
+                    <span class="name">
+                        <span ><b>searchTerm</b></span>
+                        <a href="#searchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:52</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Terme de recherche saisi par l&#39;utilisateur pour filtrer la liste des tags.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedTag"></a>
+                    <span class="name">
+                        <span ><b>selectedTag</b></span>
+                        <a href="#selectedTag"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="73" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:73</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contient les données détaillées du tag actuellement sélectionné pour l&#39;assignation des clients.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tags"></a>
+                    <span class="name">
+                        <span ><b>tags</b></span>
+                        <a href="#tags"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/features/admin/components/admin-tag-list/admin-tag-list.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste complète de tous les tags récupérés depuis l&#39;API.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { TagService } from &#x27;../../../../core/services/RequetesServices/tag.service&#x27;;
+import { UserService } from &#x27;../../../../core/services/RequetesServices/user.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../../core/pipe/safe-chars.pipe&#x27;;
+
+/**
+ * Composant Master Admin pour la gestion des Tags CRM.
+ * * @description 
+ * Ce composant permet à l&#x27;administrateur de gérer la taxonomie et la segmentation des clients.
+ * Il gère la création de nouveaux tags personnalisés (couleur, libellé), 
+ * leur assignation dynamique aux profils clients (toggle), et leur suppression en cascade.
+ */
+@Component({
+  selector: &#x27;app-admin-tag-list&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, SafeCharsPipe],
+  templateUrl: &#x27;./admin-tag-list.html&#x27;,
+  styleUrl: &#x27;./admin-tag-list.scss&#x27;
+})
+export class AdminTagList implements OnInit {
+  
+  /** * Liste complète de tous les tags récupérés depuis l&#x27;API.
+   * @type {any[]} 
+   */
+  tags: any[] &#x3D; [];
+
+  /** * Liste des tags filtrée par la barre de recherche (affichée dans le tableau).
+   * @type {any[]} 
+   */
+  filteredTags: any[] &#x3D; [];
+  
+  /** * Liste globale des clients (utilisateurs avec role_id &#x3D;&#x3D;&#x3D; 3), utilisée pour la modale d&#x27;assignation.
+   * @type {any[]} 
+   */
+  clients: any[] &#x3D; [];
+
+  /** * Liste globale des coachs/admins (utilisateurs avec role_id 1 ou 2), utilisée pour définir le propriétaire du tag.
+   * @type {any[]} 
+   */
+  coaches: any[] &#x3D; [];
+
+  /** * Indicateur d&#x27;état de chargement pour afficher un spinner pendant les requêtes réseau.
+   * @type {boolean} 
+   */
+  loading: boolean &#x3D; true;
+
+  /** * Terme de recherche saisi par l&#x27;utilisateur pour filtrer la liste des tags.
+   * @type {string} 
+   */
+  searchTerm: string &#x3D; &#x27;&#x27;;
+
+  /** * Contrôle la visibilité de la modale de création d&#x27;un nouveau tag.
+   * @type {boolean} 
+   */
+  isCreateModalOpen: boolean &#x3D; false;
+
+  /** * Contrôle la visibilité de la modale permettant d&#x27;assigner/retirer un tag aux clients.
+   * @type {boolean} 
+   */
+  isAssignModalOpen: boolean &#x3D; false;
+
+  /** * Modèle de données stockant les informations du tag en cours de création.
+   * Initialisé par défaut avec une couleur bleue (#3b82f6).
+   * @type {any} 
+   */
+  newTag: any &#x3D; { nom: &#x27;&#x27;, couleur: &#x27;#3b82f6&#x27;, coach_id: null };
+
+  /** * Contient les données détaillées du tag actuellement sélectionné pour l&#x27;assignation des clients.
+   * @type {any | null} 
+   */
+  selectedTag: any &#x3D; null;
+
+  /**
+   * Constructeur du composant AdminTagList.
+   * * @param {TagService} tagService Service gérant les appels API liés aux opérations sur les tags (CRUD et Assignation).
+   * @param {UserService} userService Service gérant les appels API liés aux utilisateurs (récupération des coachs et clients).
+   * @param {ChangeDetectorRef} cdr Service Angular permettant de forcer le rafraîchissement de la vue.
+   */
+  constructor(
+    private tagService: TagService,
+    private userService: UserService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  /**
+   * Méthode du cycle de vie Angular appelée à l&#x27;initialisation.
+   * Lance le chargement global de toutes les données nécessaires à la page (Tags et Utilisateurs).
+   */
+  ngOnInit(): void {
+    this.loadAllData();
+  }
+
+  /**
+   * Charge la liste des tags et la liste globale des utilisateurs depuis le backend.
+   * Filtre et sépare les utilisateurs en deux listes distinctes : &#x60;coaches&#x60; et &#x60;clients&#x60;.
+   * Gère la fin du chargement et le rafraîchissement de la modale d&#x27;assignation si elle est ouverte.
+   * @returns {void}
+   */
+  loadAllData(): void {
+    this.loading &#x3D; true;
+
+    // 1. Récupération des tags
+    this.tagService.getTags().subscribe({
+      next: (data) &#x3D;&gt; {
+        this.tags &#x3D; data;
+        this.filteredTags &#x3D; [...this.tags];
+        this.refreshSelectedTagIfNeeded();
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; this.loading &#x3D; false
+    });
+
+    // 2. Récupération des utilisateurs pour séparer Coachs et Clients
+    this.userService.getAllUsers().subscribe(users &#x3D;&gt; {
+      this.coaches &#x3D; users.filter(u &#x3D;&gt; u.role_id &#x3D;&#x3D;&#x3D; 1 || u.role_id &#x3D;&#x3D;&#x3D; 2);
+      this.clients &#x3D; users.filter(u &#x3D;&gt; u.role_id &#x3D;&#x3D;&#x3D; 3); // Ajustez l&#x27;ID selon votre rôle Client
+    });
+  }
+
+  /**
+   * Filtre dynamiquement la liste des tags affichés en fonction du texte saisi 
+   * dans la barre de recherche (recherche insensible à la casse sur le nom du tag).
+   * @returns {void}
+   */
+  onSearch(): void {
+    const term &#x3D; this.searchTerm.toLowerCase().trim();
+    this.filteredTags &#x3D; this.tags.filter(t &#x3D;&gt; t.nom?.toLowerCase().includes(term));
+  }
+
+  // --- CRÉATION DE TAG ---
+
+  /**
+   * Ouvre la modale de création et réinitialise le formulaire &#x60;newTag&#x60; avec ses valeurs par défaut.
+   * @returns {void}
+   */
+  openCreateModal(): void {
+    this.newTag &#x3D; { nom: &#x27;&#x27;, couleur: &#x27;#3b82f6&#x27;, coach_id: null };
+    this.isCreateModalOpen &#x3D; true;
+  }
+
+  /**
+   * Valide et sauvegarde le nouveau tag en base de données via l&#x27;API.
+   * Applique un typage strict (&#x60;Number()&#x60;) sur l&#x27;ID du coach pour respecter le DTO NestJS.
+   * @returns {void}
+   */
+  saveTag(): void {
+    if (!this.newTag.nom || !this.newTag.coach_id) {
+      alert(&quot;Le nom du tag et le coach propriétaire sont obligatoires.&quot;);
+      return;
+    }
+
+    const payload &#x3D; {
+      libelle: this.newTag.nom,
+      couleur: this.newTag.couleur,
+      coach_id: Number(this.newTag.coach_id)
+    };
+
+    this.tagService.createTag(payload).subscribe({
+      next: () &#x3D;&gt; {
+        alert(&quot;Tag créé avec succès !&quot;);
+        this.isCreateModalOpen &#x3D; false;
+        this.loadAllData();
+      },
+      error: (err) &#x3D;&gt; alert(&quot;Erreur lors de la création : &quot; + (err.error?.message || &quot;Action impossible&quot;))
+    });
+  }
+
+  // --- ASSIGNATION DES CLIENTS ---
+
+  /**
+   * Ouvre la modale d&#x27;assignation pour gérer la liste des clients rattachés à un tag spécifique.
+   * * @param {any} tag L&#x27;objet tag sélectionné par l&#x27;administrateur.
+   * @returns {void}
+   */
+  openAssignModal(tag: any): void {
+    this.selectedTag &#x3D; tag;
+    this.isAssignModalOpen &#x3D; true;
+  }
+
+  /**
+   * Vérifie si un client spécifique possède actuellement le tag ouvert dans la modale d&#x27;assignation.
+   * Utilisé pour cocher/décocher visuellement la checkbox dans l&#x27;interface.
+   * * @param {number} clientId L&#x27;identifiant technique du client à vérifier.
+   * @returns {boolean} &#x60;true&#x60; si le client possède le tag, &#x60;false&#x60; sinon.
+   */
+  clientHasTag(clientId: number): boolean {
+    if (!this.selectedTag || !this.selectedTag.clients) return false;
+    return this.selectedTag.clients.some((c: any) &#x3D;&gt; c.id &#x3D;&#x3D;&#x3D; clientId);
+  }
+
+  /**
+   * Fonction Toggle (Interrupteur) : Ajoute le tag au client s&#x27;il ne l&#x27;a pas, 
+   * ou le retire s&#x27;il le possède déjà.
+   * Effectue un appel API distinct (POST ou DELETE) en fonction de l&#x27;état actuel.
+   * * @param {any} client L&#x27;objet client sur lequel on clique dans la liste.
+   * @returns {void}
+   */
+  toggleClientTag(client: any): void {
+    const hasTag &#x3D; this.clientHasTag(client.id);
+
+    if (hasTag) {
+      // DELETE /api/tags/{tagId}/client/{clientId}
+      this.tagService.removeTagFromClient(this.selectedTag.id, client.id).subscribe({
+        next: () &#x3D;&gt; this.loadAllData(), // Recharge pour mettre à jour la liste des clients du tag
+        error: () &#x3D;&gt; alert(&quot;Erreur lors du retrait du tag.&quot;)
+      });
+    } else {
+      // POST /api/tags/{tagId}/client/{clientId}
+      this.tagService.assignTagToClient(this.selectedTag.id, client.id).subscribe({
+        next: () &#x3D;&gt; this.loadAllData(),
+        error: () &#x3D;&gt; alert(&quot;Erreur lors de l&#x27;assignation du tag.&quot;)
+      });
+    }
+  }
+
+  /**
+   * Met à jour l&#x27;objet &#x60;selectedTag&#x60; après un rechargement asynchrone des données (&#x60;loadAllData&#x60;).
+   * Cela permet de garder la liste des clients du tag synchronisée dans la modale d&#x27;assignation
+   * (sans que la modale ne se ferme ou n&#x27;affiche des données obsolètes).
+   * @returns {void}
+   */
+  refreshSelectedTagIfNeeded(): void {
+    if (this.selectedTag) {
+      this.selectedTag &#x3D; this.tags.find(t &#x3D;&gt; t.id &#x3D;&#x3D;&#x3D; this.selectedTag.id) || this.selectedTag;
+    }
+  }
+
+  // --- SUPPRESSION ---
+
+  /**
+   * Supprime définitivement un tag de la base de données après confirmation de l&#x27;administrateur.
+   * Grâce aux règles de suppression en cascade de la base de données, ce tag sera 
+   * automatiquement et instantanément retiré des profils de tous les clients qui le possédaient.
+   * * @param {Event} event L&#x27;événement JavaScript de clic (pour stopper la propagation).
+   * @param {number} id L&#x27;identifiant technique du tag à supprimer.
+   * @returns {void}
+   */
+  deleteTag(event: Event, id: number): void {
+    event.stopPropagation();
+    // Avertissement de suppression en cascade
+    const warning &#x3D; &quot;⚠️ WARNING : La suppression de ce tag est définitive.\n\nIl sera automatiquement retiré du profil de tous les clients qui le possèdent (Suppression en cascade). Confirmez-vous cette action ?&quot;;
+    
+    if (confirm(warning)) {
+      this.tagService.deleteTag(id).subscribe({
+        next: () &#x3D;&gt; {
+          alert(&quot;Tag supprimé définitivement.&quot;);
+          this.loadAllData();
+        },
+        error: () &#x3D;&gt; alert(&quot;Erreur serveur lors de la suppression.&quot;)
+      });
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;view-container&quot;&gt;
+  &lt;header class&#x3D;&quot;main-header&quot;&gt;
+    &lt;div class&#x3D;&quot;header-left&quot;&gt;
+      &lt;h1&gt;Gestion CRM : Tags&lt;/h1&gt;
+      &lt;p&gt;Créez des étiquettes personnalisées et segmentez votre base client&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;div class&#x3D;&quot;header-actions&quot;&gt;
+      &lt;div class&#x3D;&quot;search-bar&quot;&gt;
+        &lt;span class&#x3D;&quot;search-icon&quot;&gt;🔍&lt;/span&gt;
+        &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;searchTerm&quot; (input)&#x3D;&quot;onSearch()&quot; placeholder&#x3D;&quot;Rechercher un tag...&quot;&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn-primary-gradient&quot; (click)&#x3D;&quot;openCreateModal()&quot;&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;🏷️&lt;/span&gt; Nouveau Tag
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class&#x3D;&quot;table-card&quot; *ngIf&#x3D;&quot;!loading&quot;&gt;
+    &lt;table class&#x3D;&quot;premium-table&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Visuel du Tag&lt;/th&gt;
+          &lt;th&gt;Coach Propriétaire&lt;/th&gt;
+          &lt;th&gt;Taille du segment&lt;/th&gt;
+          &lt;th class&#x3D;&quot;actions-col text-right&quot;&gt;Actions CRM&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr *ngFor&#x3D;&quot;let t of filteredTags&quot;&gt;
+          &lt;td&gt;
+            &lt;div class&#x3D;&quot;main-info&quot;&gt;
+              &lt;span class&#x3D;&quot;badge-tag&quot; [style.backgroundColor]&#x3D;&quot;t.couleur || &#x27;#3b82f6&#x27;&quot;&gt;
+                {{ t.nom | safeChars }}
+              &lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+          &lt;td&gt;
+            &lt;div class&#x3D;&quot;resp-identity&quot; *ngIf&#x3D;&quot;t.coach&quot;&gt;
+              &lt;div class&#x3D;&quot;avatar-small&quot;&gt;{{ t.coach.prenom[0] }}&lt;/div&gt;
+              &lt;span class&#x3D;&quot;name&quot;&gt;{{ t.coach.prenom | safeChars }} {{ t.coach.nom | safeChars }}&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;span class&#x3D;&quot;text-muted&quot; *ngIf&#x3D;&quot;!t.coach&quot;&gt;Non assigné&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td&gt;
+            &lt;span class&#x3D;&quot;badge-count&quot;&gt;{{ t.clients?.length || 0 }} client(s)&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class&#x3D;&quot;actions-cell text-right&quot;&gt;
+            &lt;div class&#x3D;&quot;btn-group justify-end&quot;&gt;
+              &lt;button class&#x3D;&quot;btn-assign&quot; (click)&#x3D;&quot;openAssignModal(t)&quot; title&#x3D;&quot;Gérer les clients de ce tag&quot;&gt;
+                👥 Gérer Segment
+              &lt;/button&gt;
+              &lt;button class&#x3D;&quot;btn-icon-only delete&quot; (click)&#x3D;&quot;deleteTag($event, t.id)&quot; title&#x3D;&quot;Supprimer (Cascade)&quot;&gt;🗑️&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr *ngIf&#x3D;&quot;filteredTags.length &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+          &lt;td colspan&#x3D;&quot;5&quot; class&#x3D;&quot;empty-state text-center&quot;&gt;Aucun programme trouvé dans la bibliothèque.&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;loader-backdrop&quot; *ngIf&#x3D;&quot;loading&quot;&gt;
+    &lt;div class&#x3D;&quot;spinner-premium&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;isCreateModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window shadow-xl&quot;&gt;
+    &lt;header class&#x3D;&quot;modal-header premium-detail-header&quot;&gt;
+      &lt;div class&#x3D;&quot;header-content&quot;&gt;
+        &lt;div class&#x3D;&quot;icon-box-detail&quot;&gt;🏷️&lt;/div&gt;
+        &lt;div class&#x3D;&quot;title-wrapper&quot;&gt;
+          &lt;h2&gt;Créer une étiquette CRM&lt;/h2&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn-close-circle&quot; (click)&#x3D;&quot;isCreateModalOpen &#x3D; false&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;/header&gt;
+    
+    &lt;div class&#x3D;&quot;modal-body form-grid&quot;&gt;
+      &lt;div class&#x3D;&quot;field full-width&quot;&gt;
+        &lt;label&gt;Nom du tag *&lt;/label&gt;
+        &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;newTag.nom&quot; placeholder&#x3D;&quot;Ex: Blessure Genou, Client VIP...&quot; class&#x3D;&quot;premium-input&quot;&gt;
+      &lt;/div&gt;
+      
+      &lt;div class&#x3D;&quot;field&quot;&gt;
+        &lt;label&gt;Couleur du tag&lt;/label&gt;
+        &lt;div class&#x3D;&quot;color-picker-wrapper&quot;&gt;
+          &lt;input type&#x3D;&quot;color&quot; [(ngModel)]&#x3D;&quot;newTag.couleur&quot; class&#x3D;&quot;color-picker&quot;&gt;
+          &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;newTag.couleur&quot; class&#x3D;&quot;premium-input color-text&quot;&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;field&quot;&gt;
+        &lt;label&gt;Assigner à un Coach *&lt;/label&gt;
+        &lt;select [(ngModel)]&#x3D;&quot;newTag.coach_id&quot; class&#x3D;&quot;premium-input&quot;&gt;
+          &lt;option [ngValue]&#x3D;&quot;null&quot;&gt;-- Sélectionner --&lt;/option&gt;
+          &lt;option *ngFor&#x3D;&quot;let c of coaches&quot; [ngValue]&#x3D;&quot;c.id&quot;&gt;{{ c.prenom | safeChars }} {{ c.nom | safeChars }}&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;footer class&#x3D;&quot;modal-footer&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-ghost&quot; (click)&#x3D;&quot;isCreateModalOpen &#x3D; false&quot;&gt;Annuler&lt;/button&gt;
+      &lt;button class&#x3D;&quot;btn-primary-gradient&quot; (click)&#x3D;&quot;saveTag()&quot;&gt;Créer le tag&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;isAssignModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window shadow-xl&quot;&gt;
+    &lt;header class&#x3D;&quot;modal-header premium-detail-header&quot;&gt;
+      &lt;div class&#x3D;&quot;header-content&quot;&gt;
+        &lt;div class&#x3D;&quot;icon-box-detail&quot;&gt;👥&lt;/div&gt;
+        &lt;div class&#x3D;&quot;title-wrapper&quot;&gt;
+          &lt;h2&gt;Segmentation Client&lt;/h2&gt;
+          &lt;span class&#x3D;&quot;badge-tag mt-2&quot; [style.backgroundColor]&#x3D;&quot;selectedTag?.couleur&quot;&gt;
+            {{ selectedTag?.nom }}
+          &lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn-close-circle&quot; (click)&#x3D;&quot;isAssignModalOpen &#x3D; false&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;/header&gt;
+    
+    &lt;div class&#x3D;&quot;modal-body scroll-modal&quot;&gt;
+      &lt;p class&#x3D;&quot;text-muted mb-4&quot;&gt;Cliquez sur un client pour lui assigner ou lui retirer ce tag.&lt;/p&gt;
+      
+      &lt;div class&#x3D;&quot;client-toggle-list&quot;&gt;
+        &lt;div class&#x3D;&quot;client-row&quot; *ngFor&#x3D;&quot;let client of clients&quot; (click)&#x3D;&quot;toggleClientTag(client)&quot;&gt;
+          &lt;div class&#x3D;&quot;client-info&quot;&gt;
+            &lt;div class&#x3D;&quot;avatar-small&quot;&gt;{{ client.prenom[0] }}&lt;/div&gt;
+            &lt;span class&#x3D;&quot;name&quot;&gt;{{ client.prenom | safeChars }} {{ client.nom | safeChars }}&lt;/span&gt;
+          &lt;/div&gt;
+          
+          &lt;div class&#x3D;&quot;toggle-switch&quot; [class.active]&#x3D;&quot;clientHasTag(client.id)&quot;&gt;
+            &lt;span class&#x3D;&quot;toggle-knob&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;footer class&#x3D;&quot;modal-footer&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-primary-gradient&quot; (click)&#x3D;&quot;isAssignModalOpen &#x3D; false&quot;&gt;Terminer la sélection&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="view-container">  <header class="main-header">    <div class="header-left">      <h1>Gestion CRM : Tags</h1>      <p>Créez des étiquettes personnalisées et segmentez votre base client</p>    </div>        <div class="header-actions">      <div class="search-bar">        <span class="search-icon">🔍</span>        <input type="text" [(ngModel)]="searchTerm" (input)="onSearch()" placeholder="Rechercher un tag...">      </div>      <button class="btn-primary-gradient" (click)="openCreateModal()">        <span class="icon">🏷️</span> Nouveau Tag      </button>    </div>  </header>  <div class="table-card" *ngIf="!loading">    <table class="premium-table">      <thead>        <tr>          <th>Visuel du Tag</th>          <th>Coach Propriétaire</th>          <th>Taille du segment</th>          <th class="actions-col text-right">Actions CRM</th>        </tr>      </thead>      <tbody>        <tr *ngFor="let t of filteredTags">          <td>            <div class="main-info">              <span class="badge-tag" [style.backgroundColor]="t.couleur || \'#3b82f6\'">                {{ t.nom | safeChars }}              </span>            </div>          </td>          <td>            <div class="resp-identity" *ngIf="t.coach">              <div class="avatar-small">{{ t.coach.prenom[0] }}</div>              <span class="name">{{ t.coach.prenom | safeChars }} {{ t.coach.nom | safeChars }}</span>            </div>            <span class="text-muted" *ngIf="!t.coach">Non assigné</span>          </td>          <td>            <span class="badge-count">{{ t.clients?.length || 0 }} client(s)</span>          </td>          <td class="actions-cell text-right">            <div class="btn-group justify-end">              <button class="btn-assign" (click)="openAssignModal(t)" title="Gérer les clients de ce tag">                👥 Gérer Segment              </button>              <button class="btn-icon-only delete" (click)="deleteTag($event, t.id)" title="Supprimer (Cascade)">🗑️</button>            </div>          </td>        </tr>        <tr *ngIf="filteredTags.length === 0">          <td colspan="5" class="empty-state text-center">Aucun programme trouvé dans la bibliothèque.</td>        </tr>      </tbody>    </table>  </div>  <div class="loader-backdrop" *ngIf="loading">    <div class="spinner-premium"></div>  </div></div><div class="modal-overlay" *ngIf="isCreateModalOpen">  <div class="modal-window shadow-xl">    <header class="modal-header premium-detail-header">      <div class="header-content">        <div class="icon-box-detail">🏷️</div>        <div class="title-wrapper">          <h2>Créer une étiquette CRM</h2>        </div>      </div>      <button class="btn-close-circle" (click)="isCreateModalOpen = false">&times;</button>    </header>        <div class="modal-body form-grid">      <div class="field full-width">        <label>Nom du tag *</label>        <input type="text" [(ngModel)]="newTag.nom" placeholder="Ex: Blessure Genou, Client VIP..." class="premium-input">      </div>            <div class="field">        <label>Couleur du tag</label>        <div class="color-picker-wrapper">          <input type="color" [(ngModel)]="newTag.couleur" class="color-picker">          <input type="text" [(ngModel)]="newTag.couleur" class="premium-input color-text">        </div>      </div>      <div class="field">        <label>Assigner à un Coach *</label>        <select [(ngModel)]="newTag.coach_id" class="premium-input">          <option [ngValue]="null">-- Sélectionner --</option>          <option *ngFor="let c of coaches" [ngValue]="c.id">{{ c.prenom | safeChars }} {{ c.nom | safeChars }}</option>        </select>      </div>    </div>    <footer class="modal-footer">      <button class="btn-ghost" (click)="isCreateModalOpen = false">Annuler</button>      <button class="btn-primary-gradient" (click)="saveTag()">Créer le tag</button>    </footer>  </div></div><div class="modal-overlay" *ngIf="isAssignModalOpen">  <div class="modal-window shadow-xl">    <header class="modal-header premium-detail-header">      <div class="header-content">        <div class="icon-box-detail">👥</div>        <div class="title-wrapper">          <h2>Segmentation Client</h2>          <span class="badge-tag mt-2" [style.backgroundColor]="selectedTag?.couleur">            {{ selectedTag?.nom }}          </span>        </div>      </div>      <button class="btn-close-circle" (click)="isAssignModalOpen = false">&times;</button>    </header>        <div class="modal-body scroll-modal">      <p class="text-muted mb-4">Cliquez sur un client pour lui assigner ou lui retirer ce tag.</p>            <div class="client-toggle-list">        <div class="client-row" *ngFor="let client of clients" (click)="toggleClientTag(client)">          <div class="client-info">            <div class="avatar-small">{{ client.prenom[0] }}</div>            <span class="name">{{ client.prenom | safeChars }} {{ client.nom | safeChars }}</span>          </div>                    <div class="toggle-switch" [class.active]="clientHasTag(client.id)">            <span class="toggle-knob"></span>          </div>        </div>      </div>    </div>    <footer class="modal-footer">      <button class="btn-primary-gradient" (click)="isAssignModalOpen = false">Terminer la sélection</button>    </footer>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminTagList'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminTagList.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

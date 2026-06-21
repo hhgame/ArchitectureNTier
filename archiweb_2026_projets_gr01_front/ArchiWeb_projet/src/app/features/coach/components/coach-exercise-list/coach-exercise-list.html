@@ -1,0 +1,196 @@
+<section class="page-shell">
+  <section class="section-switcher card">
+    <button type="button" [class.active]="activeSection === 'exercises'" (click)="setSection('exercises')">
+      Exercices
+    </button>
+    <button type="button" [class.active]="activeSection === 'programmes'" (click)="setSection('programmes')">
+      Programmes
+    </button>
+  </section>
+
+  @if (activeSection === 'exercises') {
+    <section class="grid content-grid">
+      <article class="card editor-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">{{ exerciseForm.id ? "Modifier l'exercice" : 'Nouvel exercice' }}</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Nom</span>
+            <input [(ngModel)]="exerciseForm.nom" />
+          </label>
+          <label>
+            <span>Categorie</span>
+            <select [(ngModel)]="exerciseForm.categorie">
+              @for (category of categories; track category) {
+                <option [value]="category">{{ category }}</option>
+              }
+            </select>
+          </label>
+          <label class="full">
+            <span>Description et consignes</span>
+            <textarea [(ngModel)]="exerciseForm.description"></textarea>
+          </label>
+          <label class="full">
+            <span>Media URL</span>
+            <input [(ngModel)]="exerciseForm.mediaUrl" placeholder="https://..." type="url" />
+          </label>
+        </div>
+
+        @if (exerciseError) {
+          <p class="form-error">{{ exerciseError }}</p>
+        }
+
+        <div class="stack-actions">
+          @if (exerciseForm.id) {
+            <button type="button" class="ghost" (click)="cancelExerciseEdit()">Retour</button>
+          }
+          <button type="button" (click)="saveExercise()" [disabled]="isSavingExercise">
+            {{ isSavingExercise ? 'Enregistrement...' : "Enregistrer l'exercice" }}
+          </button>
+        </div>
+      </article>
+
+      <article class="card library-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Bibliotheque</p>
+            <h2>{{ exercises.length }} exercice(s)</h2>
+          </div>
+        </div>
+
+        <div class="list scroll-list">
+          @for (exercise of exercises; track exercise.id) {
+            <div class="row content-row">
+              <div class="content-main">
+                <div class="badge-row">
+                  <span class="type-badge">{{ exercise.categorie }}</span>
+                  @if (exercise.mediaUrl) {
+                    <span class="subtle-badge">Media</span>
+                  }
+                </div>
+                <strong>{{ exercise.nom }}</strong>
+                <p>{{ exercise.description || 'Aucune consigne renseignee.' }}</p>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="ghost" (click)="editExercise(exercise)">Editer</button>
+                <button
+                  type="button"
+                  class="icon-action danger-icon"
+                  (click)="deleteExercise(exercise.id)"
+                  aria-label="Supprimer l'exercice"
+                  title="Supprimer l'exercice"
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+          }
+
+          @if (!exercises.length) {
+            <p class="empty-state">Aucun exercice enregistre pour le moment.</p>
+          }
+        </div>
+      </article>
+    </section>
+  }
+
+  @if (activeSection === 'programmes') {
+    <section class="grid content-grid">
+      <article class="card editor-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Programmes</p>
+            <h2>{{ programmeForm.id ? 'Modifier le programme' : 'Nouveau programme' }}</h2>
+            <p class="card-copy">Assemble tes exercices, ajoute une note nutritionnelle et choisis si le programme est public.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>Titre</span>
+            <input [(ngModel)]="programmeForm.titre" />
+          </label>
+          <label class="toggle">
+            <span>Publier pour les prospects</span>
+            <div class="toggle-control">
+              <input [(ngModel)]="programmeForm.is_public" type="checkbox" />
+            </div>
+          </label>
+          <label class="full">
+            <span>Description</span>
+            <textarea [(ngModel)]="programmeForm.description"></textarea>
+          </label>
+          <label class="full">
+            <span>Plan nutritionnel</span>
+            <textarea [(ngModel)]="programmeForm.nutritionNotes"></textarea>
+          </label>
+        </div>
+
+        <div class="line-builder">
+          <div class="line-builder-head">
+            <h3>Composition du programme</h3>
+            <button type="button" class="ghost" (click)="addExerciseLine()">Ajouter un exercice</button>
+          </div>
+
+          <div class="exercise-lines">
+            @for (line of programmeForm.exercices; track $index) {
+              <div class="line">
+                <select [(ngModel)]="line.exercice_id">
+                  <option [ngValue]="0">Choisir un exercice</option>
+                  @for (exercise of exercises; track exercise.id) {
+                    <option [ngValue]="exercise.id">{{ exercise.nom }}</option>
+                  }
+                </select>
+                <input [(ngModel)]="line.series" min="0" type="number" placeholder="Series" />
+                <input [(ngModel)]="line.reps" placeholder="Reps" />
+                <button type="button" class="ghost" (click)="removeExerciseLine($index)">Retirer</button>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="stack-actions">
+          <button type="button" (click)="saveProgramme()">Enregistrer le programme</button>
+        </div>
+      </article>
+
+      <article class="card library-card">
+        <div class="card-head">
+          <div>
+            <p class="eyebrow">Catalogue</p>
+            <h2>{{ programmes.length }} programme(s)</h2>
+          </div>
+        </div>
+
+        <div class="list scroll-list">
+          @for (programme of programmes; track programme.id) {
+            <div class="row content-row">
+              <div class="content-main">
+                <div class="badge-row">
+                  <span class="type-badge" [class.public-badge]="programme.is_public">
+                    {{ programme.is_public ? 'Public' : 'Prive' }}
+                  </span>
+                  <span class="subtle-badge">{{ getProgrammeSales(programme) }} vente(s)</span>
+                </div>
+                <strong>{{ programme.titre }}</strong>
+                <p>{{ programme.description || 'Aucune description renseignee.' }}</p>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="ghost" (click)="editProgramme(programme)">Editer</button>
+                <button type="button" class="danger" (click)="deleteProgramme(programme.id)">Supprimer</button>
+              </div>
+            </div>
+          }
+
+          @if (!programmes.length) {
+            <p class="empty-state">Aucun programme enregistre pour le moment.</p>
+          }
+        </div>
+      </article>
+    </section>
+  }
+</section>

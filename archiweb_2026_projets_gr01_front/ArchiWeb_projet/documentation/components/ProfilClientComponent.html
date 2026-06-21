@@ -1,0 +1,1059 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  ProfilClientComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/profil-client/pages/profil-client.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant d&#39;affichage du profil personnel du client.</p>
+<ul>
+<li>@description
+Ce composant orchestre la récupération des données de l&#39;utilisateur connecté en deux temps :</li>
+</ul>
+<ol>
+<li>Récupération des informations de session via le endpoint d&#39;authentification.</li>
+<li>Récupération des détails métier du client via l&#39;identifiant obtenu.</li>
+</ol>
+<ul>
+<li>Il gère également l&#39;affichage des états de chargement, les erreurs de communication API
+et expose des getters pour formater l&#39;identité du client (initiales, nom complet).</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-profil-client</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/router/RouterModule" target="_blank" >RouterModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./profil-client.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./profil-client.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#API" >API</a>
+                            </li>
+                            <li>
+                                <a href="#authMe" >authMe</a>
+                            </li>
+                            <li>
+                                <a href="#error" >error</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#me" >me</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <h6><b>Accessors</b></h6>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="col-md-4">
+                            <ul class="index-list">
+                                <li>
+                                    <a href="#initials" >initials</a>
+                                </li>
+                                <li>
+                                    <a href="#fullName" >fullName</a>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(http: <a href="../interfaces/Client.html" target="_self">HttpClient</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/features/profil-client/pages/profil-client.ts:41</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>http</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../interfaces/Client.html" target="_self" >HttpClient</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="55"
+                                    class="link-to-prism">src/app/features/profil-client/pages/profil-client.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialise le composant et lance la chaîne de récupération des données.</p>
+<ul>
+<li>@description
+Le processus suit cette séquence :</li>
+</ul>
+<ul>
+<li>Vérification de la présence du token dans le localStorage.</li>
+<li>Appel HTTP vers <code>/auth/profile</code>.</li>
+<li>Utilisation de <code>switchMap</code> pour enchaîner sur l&#39;appel <code>/clients/{userId}</code> une fois l&#39;ID récupéré.</li>
+<li>Mise à jour des propriétés <code>authMe</code> et <code>me</code>.</li>
+<li>Gestion centralisée des erreurs et arrêt de l&#39;état <code>loading</code>.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="API"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>API</b></span>
+                        <a href="#API"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;/api&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/features/profil-client/pages/profil-client.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Préfixe de l&#39;URL de l&#39;API. @private</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authMe"></a>
+                    <span class="name">
+                        <span ><b>authMe</b></span>
+                        <a href="#authMe"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/features/profil-client/pages/profil-client.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Résultat brut de l&#39;appel à /auth/profile.
+Contient généralement l&#39;ID technique, l&#39;email et le rôle de l&#39;utilisateur.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="error"></a>
+                    <span class="name">
+                        <span ><b>error</b></span>
+                        <a href="#error"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/features/profil-client/pages/profil-client.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message d&#39;erreur à afficher en cas d&#39;échec de récupération des données.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/features/profil-client/pages/profil-client.ts:35</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état de chargement asynchrone.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="me"></a>
+                    <span class="name">
+                        <span ><b>me</b></span>
+                        <a href="#me"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/features/profil-client/pages/profil-client.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Objet contenant le profil client complet (données issues de /clients/:id).
+Inclut les informations physiologiques, objectifs et données utilisateur liées.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-accessors">
+    <h3 id="accessors">
+        Accessors
+    </h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="initials"></a>
+                        <span class="name"><b>initials</b><a href="#initials"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>initials()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="110" class="link-to-prism">src/app/features/profil-client/pages/profil-client.ts:110</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Génère les initiales du client à partir de son prénom et de son nom.</p>
+<ul>
+<li>@returns {string} Les initiales en majuscules (ex: &quot;JD&quot;) ou &quot;CL&quot; par défaut.</li>
+</ul>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="fullName"></a>
+                        <span class="name"><b>fullName</b><a href="#fullName"><span class="icon ion-ios-link"></span></a></span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <span class="accessor"><b>get</b><code>fullName()</code></span>
+                    </td>
+                </tr>
+                            <tr>
+                                <td class="col-md-4">
+                                    <div class="io-line">Defined in <a href="" data-line="121" class="link-to-prism">src/app/features/profil-client/pages/profil-client.ts:121</a></div>
+                                </td>
+                            </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-description"><p>Formate le nom complet du client.</p>
+<ul>
+<li>@returns {string} Le format &quot;Prénom Nom&quot; ou &quot;Utilisateur&quot; par défaut.</li>
+</ul>
+</div>
+
+                                <div>
+                                </div>
+                                <div class="io-description">
+                                    <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                                </div>
+                        </td>
+                    </tr>
+
+            </tbody>
+        </table>
+</section>
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { RouterModule } from &#x27;@angular/router&#x27;;
+import { HttpClient } from &#x27;@angular/common/http&#x27;;
+import { catchError, finalize, of, switchMap, tap } from &#x27;rxjs&#x27;;
+
+/**
+ * Composant d&#x27;affichage du profil personnel du client.
+ * * @description
+ * Ce composant orchestre la récupération des données de l&#x27;utilisateur connecté en deux temps :
+ * 1. Récupération des informations de session via le endpoint d&#x27;authentification.
+ * 2. Récupération des détails métier du client via l&#x27;identifiant obtenu.
+ * * Il gère également l&#x27;affichage des états de chargement, les erreurs de communication API
+ * et expose des getters pour formater l&#x27;identité du client (initiales, nom complet).
+ */
+@Component({
+  selector: &#x27;app-profil-client&#x27;,
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: &#x27;./profil-client.html&#x27;,
+  styleUrl: &#x27;./profil-client.scss&#x27;,
+})
+export class ProfilClientComponent implements OnInit {
+  /** * Objet contenant le profil client complet (données issues de /clients/:id).
+   * Inclut les informations physiologiques, objectifs et données utilisateur liées.
+   */
+  me: any &#x3D; null;
+
+  /** * Résultat brut de l&#x27;appel à /auth/profile.
+   * Contient généralement l&#x27;ID technique, l&#x27;email et le rôle de l&#x27;utilisateur.
+   */
+  authMe: any &#x3D; null;
+
+  /** Indicateur d&#x27;état de chargement asynchrone. */
+  loading &#x3D; true;
+
+  /** Message d&#x27;erreur à afficher en cas d&#x27;échec de récupération des données. */
+  error &#x3D; &#x27;&#x27;;
+
+  /** Préfixe de l&#x27;URL de l&#x27;API. @private */
+  private API &#x3D; &#x27;/api&#x27;;
+
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
+
+  /**
+   * Initialise le composant et lance la chaîne de récupération des données.
+   * * @description
+   * Le processus suit cette séquence :
+   * - Vérification de la présence du token dans le localStorage.
+   * - Appel HTTP vers &#x60;/auth/profile&#x60;.
+   * - Utilisation de &#x60;switchMap&#x60; pour enchaîner sur l&#x27;appel &#x60;/clients/{userId}&#x60; une fois l&#x27;ID récupéré.
+   * - Mise à jour des propriétés &#x60;authMe&#x60; et &#x60;me&#x60;.
+   * - Gestion centralisée des erreurs et arrêt de l&#x27;état &#x60;loading&#x60;.
+   */
+  ngOnInit(): void {
+    console.log(&#x27;PROFIL INIT&#x27;);
+    this.loading &#x3D; true;
+    this.error &#x3D; &#x27;&#x27;;
+
+    // 1) Vérifier token (optionnel si tu as déjà authGuard)
+    const token &#x3D; localStorage.getItem(&#x27;access_token&#x27;);
+    if (!token) {
+      this.error &#x3D; &#x27;Utilisateur non authentifié.&#x27;;
+      this.loading &#x3D; false;
+      return;
+    }
+
+    // 2) Appel /auth/profile (qui renvoie { userId, email, role })
+    this.http.get(&#x60;${this.API}/auth/profile&#x60;).pipe(
+      tap((data) &#x3D;&gt; {
+        console.log(&#x27;ME DATA &#x3D;&#x27;, data);
+        this.authMe &#x3D; data;
+      }),
+
+      // 3) Enchaîner vers /clients/:id
+      switchMap((data: any) &#x3D;&gt; {
+        const userId &#x3D; Number(data?.userId ?? data?.user_id ?? data?.sub);
+        if (!userId) {
+          this.error &#x3D; &quot;Impossible de récupérer l&#x27;identifiant utilisateur.&quot;;
+          return of(null);
+        }
+        return this.http.get(&#x60;${this.API}/clients/${userId}&#x60;);
+      }),
+
+      tap((client) &#x3D;&gt; {
+        console.log(&#x27;CLIENT DATA &#x3D;&#x27;, client);
+        this.me &#x3D; client;
+      }),
+
+      catchError((err) &#x3D;&gt; {
+        console.error(&#x27;HTTP ERROR &#x3D;&#x27;, err);
+        this.error &#x3D; &#x27;Impossible de charger le profil.&#x27;;
+        return of(null);
+      }),
+
+      finalize(() &#x3D;&gt; {
+        // ✅ garanti exécuté (succès ou erreur)
+        this.loading &#x3D; false;
+
+        // ✅ au cas où (si ton app est en mode “zoneless” / vite / etc.)
+        this.cdr.detectChanges();
+      })
+    ).subscribe();
+  }
+
+  /**
+   * Génère les initiales du client à partir de son prénom et de son nom.
+   * * @returns {string} Les initiales en majuscules (ex: &quot;JD&quot;) ou &quot;CL&quot; par défaut.
+   */
+  get initials(): string {
+    const prenom &#x3D; this.me?.user?.prenom ?? &#x27;&#x27;;
+    const nom &#x3D; this.me?.user?.nom ?? &#x27;&#x27;;
+    const ini &#x3D; ((prenom[0] ?? &#x27;&#x27;) + (nom[0] ?? &#x27;&#x27;)).toUpperCase();
+    return ini || &#x27;CL&#x27;;
+  }
+
+  /**
+   * Formate le nom complet du client.
+   * * @returns {string} Le format &quot;Prénom Nom&quot; ou &quot;Utilisateur&quot; par défaut.
+   */
+  get fullName(): string {
+    const prenom &#x3D; this.me?.user?.prenom ?? &#x27;&#x27;;
+    const nom &#x3D; this.me?.user?.nom ?? &#x27;&#x27;;
+    return &#x60;${prenom} ${nom}&#x60;.trim() || &#x27;Utilisateur&#x27;;
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;page&quot;&gt;
+  &lt;!-- TOP --&gt;
+  &lt;header class&#x3D;&quot;top glass&quot;&gt;
+    &lt;div class&#x3D;&quot;topLeft&quot;&gt;
+      &lt;h1&gt;Profil&lt;/h1&gt;
+      &lt;div class&#x3D;&quot;muted&quot;&gt;Informations du compte et bio&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;topRight&quot;&gt;
+      &lt;a class&#x3D;&quot;btn ghost&quot; routerLink&#x3D;&quot;/accueil&quot;&gt;← Retour&lt;/a&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;!-- LOADING --&gt;
+  &lt;section class&#x3D;&quot;card glass&quot; *ngIf&#x3D;&quot;loading&quot;&gt;
+    Chargement du profil...
+  &lt;/section&gt;
+
+  &lt;!-- ERROR --&gt;
+  &lt;section class&#x3D;&quot;card glass&quot; *ngIf&#x3D;&quot;!loading &amp;&amp; error&quot;&gt;
+    &lt;div class&#x3D;&quot;errorTitle&quot;&gt;Erreur&lt;/div&gt;
+    &lt;div class&#x3D;&quot;errorText&quot;&gt;{{ error }}&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- CONTENT --&gt;
+  &lt;section class&#x3D;&quot;grid&quot; *ngIf&#x3D;&quot;!loading &amp;&amp; !error &amp;&amp; me&quot;&gt;
+    &lt;!-- LEFT: identity + bio-like blocks --&gt;
+    &lt;article class&#x3D;&quot;card glass&quot;&gt;
+      &lt;div class&#x3D;&quot;head&quot;&gt;
+        &lt;div class&#x3D;&quot;avatar&quot;&gt;{{ initials }}&lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;who&quot;&gt;
+          &lt;div class&#x3D;&quot;name&quot;&gt;{{ fullName }}&lt;/div&gt;
+          &lt;div class&#x3D;&quot;meta muted&quot;&gt;
+            {{ me?.user?.email }} ·
+            &lt;span *ngIf&#x3D;&quot;me?.user?.role_id &#x3D;&#x3D;&#x3D; 3&quot;&gt;Client&lt;/span&gt;
+            &lt;span *ngIf&#x3D;&quot;me?.user?.role_id !&#x3D;&#x3D; 3&quot;&gt;Utilisateur&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;bio&quot;&gt;
+        &lt;div class&#x3D;&quot;label&quot;&gt;Objectifs&lt;/div&gt;
+        &lt;p class&#x3D;&quot;text&quot;&gt;{{ me?.objectifs || &#x27;Non renseigné&#x27; }}&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;bio&quot;&gt;
+        &lt;div class&#x3D;&quot;label&quot;&gt;Pathologies&lt;/div&gt;
+        &lt;p class&#x3D;&quot;text&quot;&gt;{{ me?.pathologies || &#x27;Aucune&#x27; }}&lt;/p&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;bio&quot;&gt;
+        &lt;div class&#x3D;&quot;label&quot;&gt;Notes privées coach&lt;/div&gt;
+        &lt;p class&#x3D;&quot;text&quot;&gt;{{ me?.notes_privees_coach || &#x27;Aucune note&#x27; }}&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+
+    &lt;!-- RIGHT: informations --&gt;
+    &lt;aside class&#x3D;&quot;card glass&quot;&gt;
+      &lt;div class&#x3D;&quot;sectionTitle&quot;&gt;Informations&lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;k&quot;&gt;E-mail&lt;/div&gt;
+        &lt;div class&#x3D;&quot;v&quot;&gt;{{ me?.user?.email || &#x27;-&#x27; }}&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;k&quot;&gt;Téléphone&lt;/div&gt;
+        &lt;div class&#x3D;&quot;v&quot;&gt;{{ me?.telephone || &#x27;-&#x27; }}&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;k&quot;&gt;Localisation&lt;/div&gt;
+        &lt;div class&#x3D;&quot;v&quot;&gt;{{ me?.adresse || &#x27;-&#x27; }}&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;k&quot;&gt;Niveau sportif&lt;/div&gt;
+        &lt;div class&#x3D;&quot;v&quot;&gt;{{ me?.niveau_sportif || &#x27;-&#x27; }}&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;k&quot;&gt;Date de naissance&lt;/div&gt;
+        &lt;div class&#x3D;&quot;v&quot;&gt;
+          &lt;span *ngIf&#x3D;&quot;me?.date_naissance; else noBirth&quot;&gt;{{ me.date_naissance }}&lt;/span&gt;
+          &lt;ng-template #noBirth&gt;-&lt;/ng-template&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;k&quot;&gt;RGPD&lt;/div&gt;
+        &lt;div class&#x3D;&quot;v&quot;&gt;
+          &lt;span *ngIf&#x3D;&quot;me?.rgpd_consent; else noRgpd&quot;&gt;Consentement OK&lt;/span&gt;
+          &lt;ng-template #noRgpd&gt;Non&lt;/ng-template&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;k&quot;&gt;Dernière maj&lt;/div&gt;
+        &lt;div class&#x3D;&quot;v&quot;&gt;{{ me?.updated_at || &#x27;-&#x27; }}&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;k&quot;&gt;Créé le&lt;/div&gt;
+        &lt;div class&#x3D;&quot;v&quot;&gt;{{ me?.created_at || &#x27;-&#x27; }}&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/aside&gt;
+  &lt;/section&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="page">  <!-- TOP -->  <header class="top glass">    <div class="topLeft">      <h1>Profil</h1>      <div class="muted">Informations du compte et bio</div>    </div>    <div class="topRight">      <a class="btn ghost" routerLink="/accueil">← Retour</a>    </div>  </header>  <!-- LOADING -->  <section class="card glass" *ngIf="loading">    Chargement du profil...  </section>  <!-- ERROR -->  <section class="card glass" *ngIf="!loading && error">    <div class="errorTitle">Erreur</div>    <div class="errorText">{{ error }}</div>  </section>  <!-- CONTENT -->  <section class="grid" *ngIf="!loading && !error && me">    <!-- LEFT: identity + bio-like blocks -->    <article class="card glass">      <div class="head">        <div class="avatar">{{ initials }}</div>        <div class="who">          <div class="name">{{ fullName }}</div>          <div class="meta muted">            {{ me?.user?.email }} ·            <span *ngIf="me?.user?.role_id === 3">Client</span>            <span *ngIf="me?.user?.role_id !== 3">Utilisateur</span>          </div>        </div>      </div>      <div class="bio">        <div class="label">Objectifs</div>        <p class="text">{{ me?.objectifs || \'Non renseigné\' }}</p>      </div>      <div class="bio">        <div class="label">Pathologies</div>        <p class="text">{{ me?.pathologies || \'Aucune\' }}</p>      </div>      <div class="bio">        <div class="label">Notes privées coach</div>        <p class="text">{{ me?.notes_privees_coach || \'Aucune note\' }}</p>      </div>    </article>    <!-- RIGHT: informations -->    <aside class="card glass">      <div class="sectionTitle">Informations</div>      <div class="row">        <div class="k">E-mail</div>        <div class="v">{{ me?.user?.email || \'-\' }}</div>      </div>      <div class="row">        <div class="k">Téléphone</div>        <div class="v">{{ me?.telephone || \'-\' }}</div>      </div>      <div class="row">        <div class="k">Localisation</div>        <div class="v">{{ me?.adresse || \'-\' }}</div>      </div>      <div class="row">        <div class="k">Niveau sportif</div>        <div class="v">{{ me?.niveau_sportif || \'-\' }}</div>      </div>      <div class="row">        <div class="k">Date de naissance</div>        <div class="v">          <span *ngIf="me?.date_naissance; else noBirth">{{ me.date_naissance }}</span>          <ng-template #noBirth>-</ng-template>        </div>      </div>      <div class="row">        <div class="k">RGPD</div>        <div class="v">          <span *ngIf="me?.rgpd_consent; else noRgpd">Consentement OK</span>          <ng-template #noRgpd>Non</ng-template>        </div>      </div>      <div class="row">        <div class="k">Dernière maj</div>        <div class="v">{{ me?.updated_at || \'-\' }}</div>      </div>      <div class="row">        <div class="k">Créé le</div>        <div class="v">{{ me?.created_at || \'-\' }}</div>      </div>    </aside>  </section></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'ProfilClientComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'ProfilClientComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

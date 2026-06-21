@@ -1,0 +1,296 @@
+<section class="page-shell">
+  <section class="toolbar">
+    <button type="button" class="toolbar-action" (click)="openCreate()">Nouveau client</button>
+    <input [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" placeholder="Rechercher un client ou un objectif" />
+    <select [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()">
+      <option value="active">Actifs</option>
+      <option value="archived">Archives</option>
+      <option value="all">Tous</option>
+    </select>
+    <select [(ngModel)]="selectedTagId" (ngModelChange)="applyFilters()">
+      <option value="all">Tous les tags</option>
+      @for (tag of tags; track tag.id) {
+        <option [value]="tag.id">{{ tag.libelle }}</option>
+      }
+    </select>
+  </section>
+
+  <section class="tag-creator">
+    <input [(ngModel)]="newTag.libelle" placeholder="Nouveau tag" />
+    <label class="color-picker" [style.--tag-preview]="newTag.couleur">
+      <span class="color-preview"></span>
+      <span class="color-value">{{ newTag.couleur }}</span>
+      <input [(ngModel)]="newTag.couleur" type="color" aria-label="Choisir la couleur du tag" />
+    </label>
+    <div class="tag-creator-actions">
+      <button type="button" (click)="createTag()">Ajouter un tag</button>
+      <button type="button" class="ghost" (click)="toggleTagLibrary()">
+        {{ isTagLibraryOpen ? 'Fermer la liste' : 'Liste des tags' }}
+      </button>
+    </div>
+  </section>
+
+  @if (isTagLibraryOpen) {
+    <section class="tag-library card">
+      @if (tagDeleteMessage) {
+        <p class="tag-delete-message">{{ tagDeleteMessage }}</p>
+      }
+      <div class="tag-library-list">
+        @for (tag of tags; track tag.id) {
+          <div class="tag-library-item">
+            <span class="tag-chip" [style.background]="tag.couleur || '#dbeafe'">
+              {{ tag.libelle }}
+            </span>
+            <button type="button" class="tag-delete-button" (click)="deleteTag(tag.id)" aria-label="Supprimer le tag">×</button>
+          </div>
+        }
+        @if (!tags.length) {
+          <p class="empty-tags">Aucun tag cree pour le moment.</p>
+        }
+      </div>
+    </section>
+  }
+
+  @if (loading) {
+    <article class="card">Chargement des fiches clients...</article>
+  } @else {
+    <section class="table-shell card">
+      <div class="client-table head-row">
+        <span>Client</span>
+        <span>Contact</span>
+        <span>Niveau</span>
+        <span>Seances restantes</span>
+        <span>RGPD</span>
+        <span>Alertes</span>
+        <span>Actions</span>
+      </div>
+
+      @for (client of filteredClients; track client.user_id) {
+        <article class="client-table client-row">
+          <div class="identity-cell">
+            <div class="avatar">{{ client.user.prenom.charAt(0) }}{{ client.user.nom.charAt(0) }}</div>
+            <div>
+              <strong>{{ client.user.prenom }} {{ client.user.nom }}</strong>
+              <p>{{ client.objectifs || 'Aucun objectif renseigne' }}</p>
+            </div>
+          </div>
+
+          <div class="stack-cell">
+            <strong>{{ client.user.email }}</strong>
+            <span>{{ client.telephone || 'Telephone non renseigne' }}</span>
+          </div>
+
+          <span class="value-chip">{{ client.niveau_sportif || 'debutant' }}</span>
+          <strong>{{ getConsumptionBalance(client.user_id) }}</strong>
+          <strong>{{ getRgpdState(client) ? 'Valide' : 'A confirmer' }}</strong>
+
+          <div class="alerts-cell">
+            @if (getExpiringContracts(client.user_id).length) {
+              <span class="pill alert">Expiration proche</span>
+            } @else {
+              <span class="pill neutral">RAS</span>
+            }
+          </div>
+
+          <div class="row-actions">
+            <button type="button" class="ghost" (click)="openDetail(client)">Details</button>
+            <button type="button" class="ghost" (click)="toggleArchive(client)">
+              {{ archivedIds.has(client.user_id) ? 'Desarchiver' : 'Archiver' }}
+            </button>
+          </div>
+        </article>
+      }
+
+      @if (!filteredClients.length) {
+        <div class="empty-row">Aucun client ne correspond aux filtres en cours.</div>
+      }
+    </section>
+  }
+
+  @if (isFormOpen) {
+    <div class="overlay" (click)="isFormOpen = false">
+      <form class="modal" (click)="$event.stopPropagation()">
+        <header>
+          <div>
+            <h2>
+              @if (formMode === 'create') {
+                Creer une fiche client
+              } @else if (formMode === 'edit') {
+                Modifier la fiche client
+              } @else {
+                Detail de la fiche client
+              }
+            </h2>
+            <p>
+              @if (formMode === 'detail') {
+                Vue complete du profil, de l'historique et des donnees CRM.
+              } @else {
+                Identite, coordonnees, objectifs, restrictions et consentement.
+              }
+            </p>
+          </div>
+          <div class="modal-header-actions">
+            @if (formMode === 'detail' && selectedClient) {
+              <button type="button" (click)="startEditingSelectedClient()">Activer la modification</button>
+            }
+            <button type="button" class="ghost" (click)="isFormOpen = false">Fermer</button>
+          </div>
+        </header>
+
+        <div class="modal-body" [class.single-column]="!selectedClient || formMode === 'create'">
+          @if (selectedClient && formMode !== 'create') {
+            <aside class="summary-panel">
+              <div class="summary-card">
+                <span class="summary-label">Client</span>
+                <strong>{{ selectedClient.user.prenom }} {{ selectedClient.user.nom }}</strong>
+                <p>{{ selectedClient.user.email }}</p>
+              </div>
+
+              <div class="summary-card">
+                <span class="summary-label">Indicateurs</span>
+                <ul class="summary-list">
+                  <li>Seances restantes: <strong>{{ getConsumptionBalance(selectedClient.user_id) }}</strong></li>
+                  <li>RGPD: <strong>{{ getRgpdState(selectedClient) ? 'Valide' : 'A confirmer' }}</strong></li>
+                  <li>Statut: <strong>{{ archivedIds.has(selectedClient.user_id) ? 'Archive' : 'Actif' }}</strong></li>
+                </ul>
+              </div>
+
+              <div class="summary-card">
+                <span class="summary-label">Tags</span>
+                <div class="tag-list">
+                  @for (tag of getSelectedClientTags(); track tag.id) {
+                    <span class="tag-chip" [style.background]="tag.couleur || '#dbeafe'">
+                      {{ tag.libelle }}
+                    </span>
+                  }
+                  @if (!getSelectedClientTags().length) {
+                    <p>Aucun tag assigne.</p>
+                  }
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <span class="summary-label">Historique recent</span>
+                <div class="history-list compact">
+                  @for (event of getSelectedClientEvents(); track event.id) {
+                    <div>
+                      <strong>{{ event.titre }}</strong>
+                      <span>{{ event.start_time | date:'dd/MM/yyyy HH:mm' }}</span>
+                    </div>
+                  }
+                  @if (!getSelectedClientEvents().length) {
+                    <p>Aucune seance recente.</p>
+                  }
+                </div>
+              </div>
+
+              <div class="summary-card">
+                <span class="summary-label">Contrats</span>
+                <div class="history-list compact">
+                  @for (contract of getSelectedClientContracts(); track contract.id) {
+                    <div>
+                      <strong>{{ contract.offer?.name || 'Offre sans nom' }}</strong>
+                      <span>{{ contract.seances_restantes || 0 }} seance(s)</span>
+                    </div>
+                  }
+                  @if (!getSelectedClientContracts().length) {
+                    <p>Aucun contrat actif.</p>
+                  }
+                </div>
+              </div>
+            </aside>
+          }
+
+          <div class="form-panel">
+            @if (formMode !== 'detail') {
+              <div class="form-intro">
+                <div class="intro-badge">
+                  {{ formMode === 'create' ? 'Nouveau client' : 'Edition coach' }}
+                </div>
+                <p>
+                  {{ formMode === 'create'
+                    ? 'Renseigne les informations essentielles, puis ajoute les tags utiles pour le suivi.'
+                    : 'Ajuste les donnees de suivi et les tags sans quitter la fiche client.' }}
+                </p>
+              </div>
+            }
+            <div class="form-grid">
+              <label>
+                <span>Prenom <strong class="required-star">*</strong></span>
+                <input [(ngModel)]="clientForm.prenom" [disabled]="!canEditIdentityFields()" name="prenom" />
+              </label>
+              <label>
+                <span>Nom <strong class="required-star">*</strong></span>
+                <input [(ngModel)]="clientForm.nom" [disabled]="!canEditIdentityFields()" name="nom" />
+              </label>
+              <label>
+                <span>Email <strong class="required-star">*</strong></span>
+                <input [(ngModel)]="clientForm.email" [disabled]="!canEditIdentityFields()" name="email" />
+              </label>
+              <label>
+                <span>Telephone</span>
+                <input [(ngModel)]="clientForm.telephone" [disabled]="!canEditForm()" name="telephone" />
+              </label>
+              <label class="full">
+                <span>Adresse</span>
+                <input [(ngModel)]="clientForm.adresse" [disabled]="!canEditForm()" name="adresse" />
+              </label>
+              <label>
+                <span>Niveau sportif</span>
+                <select [(ngModel)]="clientForm.niveau_sportif" [disabled]="!canEditForm()" name="niveau_sportif">
+                  <option value="debutant">Debutant</option>
+                  <option value="intermediaire">Intermediaire</option>
+                  <option value="avance">Avance</option>
+                  <option value="athlete">Athlete</option>
+                </select>
+              </label>
+              <label class="checkbox checkbox-card">
+                <input [(ngModel)]="clientForm.rgpd_consent" [disabled]="!canEditForm()" name="rgpd_consent" type="checkbox" />
+                <span>Consentement RGPD collecte</span>
+              </label>
+              <label class="full">
+                <span>Objectifs sportifs</span>
+                <textarea [(ngModel)]="clientForm.objectifs" [disabled]="!canEditForm()" name="objectifs"></textarea>
+              </label>
+              <label class="full">
+                <span>Pathologies, blessures, restrictions</span>
+                <textarea [(ngModel)]="clientForm.pathologies" [disabled]="!canEditForm()" name="pathologies"></textarea>
+              </label>
+              <label class="full">
+                <span>Notes privees coach</span>
+                <textarea [(ngModel)]="clientForm.notes_privees_coach" [disabled]="!canEditForm()" name="notes_privees_coach"></textarea>
+              </label>
+              <div class="full tag-editor">
+                <span>Tags client</span>
+                <div class="tag-selector">
+                  @for (tag of tags; track tag.id) {
+                    <label class="tag-option" [class.disabled]="!canEditForm()">
+                      <input
+                        type="checkbox"
+                        [checked]="hasFormTag(tag.id)"
+                        [disabled]="!canEditForm()"
+                        (change)="toggleFormTag(tag.id, $any($event.target).checked)"
+                      />
+                      <span class="tag-dot" [style.background]="tag.couleur || '#dbeafe'"></span>
+                      <span>{{ tag.libelle }}</span>
+                    </label>
+                  }
+                  @if (!tags.length) {
+                    <p>Aucun tag disponible. Cree d'abord un tag en haut de page.</p>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer>
+          <button type="button" class="ghost" (click)="isFormOpen = false">Annuler</button>
+          @if (canEditForm()) {
+            <button type="button" (click)="saveClient()">Enregistrer</button>
+          }
+        </footer>
+      </form>
+    </div>
+  }
+</section>

@@ -1,0 +1,136 @@
+<section class="page">
+  <p class="feedback" *ngIf="message">{{ message | safeChars }}</p>
+
+  <section class="loading" *ngIf="loading">Chargement du dashboard client...</section>
+
+  <ng-container *ngIf="!loading">
+    <section class="hero-shell reveal" #revealSection>
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Tableau de bord</p>
+          <h1>Prenez le contrôle de votre progression</h1>
+          <p class="lede">
+            Suivez vos entraînements, optimisez vos performances et avancez vers vos
+            objectifs avec précision.
+          </p>
+
+          <div class="actions">
+            <a class="btn ghost" routerLink="/client/planning">Voir le planning</a>
+            <a class="btn primary" routerLink="/client/profil">Mon profil santé</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="stats-cluster">
+        <article class="card stat-card stat-card-primary">
+          <span class="label">Objectif actif</span>
+          <strong>{{ objectiveTitle | safeChars }}</strong>
+          <small>{{ objectiveSubtitle | safeChars }}</small>
+        </article>
+
+        <article class="card stat-card stat-card-compact">
+          <span class="label">Crédits restants</span>
+          <strong>{{ contractSummary.remainingSessions }}</strong>
+          <small>{{ contractSummary.contractMode | safeChars }}</small>
+        </article>
+
+        <article class="card stat-card stat-card-compact">
+          <span class="label">Validité</span>
+          <strong>{{ contractSummary.validityDate }}</strong>
+          <small>Date de fin de validite</small>
+        </article>
+      </section>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="card next-session reveal" #revealSection>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Widget Prochaine séance</p>
+            <h2>Votre prochain rendez-vous</h2>
+          </div>
+          <div class="section-decor session-decor" aria-hidden="true"></div>
+        </div>
+
+        <div *ngIf="nextSession; else noSession" class="session-body">
+          <div class="session-title">
+            {{ getNextSessionTitle() }}
+          </div>
+
+          <div class="session-meta-grid">
+            <div class="session-meta-card">
+              <span class="meta-label">Coach</span>
+              <strong>
+                {{ getNextSessionCoach() }}
+              </strong>
+            </div>
+
+            <div class="session-meta-card">
+              <span class="meta-label">Heure</span>
+              <strong>{{ formatSessionTime(nextSession?.start_date || nextSession?.start) }}</strong>
+            </div>
+
+            <div class="session-meta-card">
+              <span class="meta-label">Salle</span>
+              <strong>{{ getNextSessionRoom() }}</strong>
+            </div>
+          </div>
+
+          <button class="btn danger" type="button" (click)="cancelNextSession()">
+            Se desister
+          </button>
+        </div>
+
+        <ng-template #noSession>
+          <p class="empty">Aucune séance planifiée pour le moment.</p>
+        </ng-template>
+      </article>
+
+      <article class="card performance reveal" #revealSection>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Focus Performance</p>
+            <h2>Activité de la semaine</h2>
+          </div>
+          <span class="pill">TrackingStatsService</span>
+        </div>
+
+        <div class="chart-shell">
+          <div class="chart">
+            <div class="bar-group" *ngFor="let value of weeklySeries; let index = index">
+              <div class="bar-track">
+                <div
+                  class="bar"
+                  [style.height.%]="(value / maxWeeklyValue) * 100"
+                  [attr.aria-label]="weeklyLabels[index] + ': ' + value"
+                ></div>
+              </div>
+              <span>{{ weeklyLabels[index] }}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card notifications reveal" #revealSection>
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Notifications systeme</p>
+            <h2>Alertes in-app</h2>
+          </div>
+          <div class="section-decor notification-decor" aria-hidden="true"></div>
+        </div>
+
+        <ul>
+          <li
+            *ngFor="let notification of dashboardNotifications"
+            [class.is-success]="notification.tone === 'success'"
+            [class.is-warning]="notification.tone === 'warning'"
+          >
+            <strong>{{ notification.title | safeChars }}</strong>
+            <span>{{ notification.message | safeChars }}</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+  </ng-container>
+</section>

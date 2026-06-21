@@ -1,0 +1,1692 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminProgrammeList</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/components/admin-programme-list/admin-programme-list.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant Master Admin pour la gestion des programmes sportifs.</p>
+<ul>
+<li>@description
+Fournit une interface avancée avec une architecture en &quot;Builder&quot; permettant
+de composer dynamiquement des programmes d&#39;entraînement à partir de la bibliothèque d&#39;exercices.
+Gère la création, la modification (avec récupération de la composition), et la suppression des programmes.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-programme-list</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                            <code>SafeCharsPipe</code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-programme-list.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-programme-list.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#allExercises" >allExercises</a>
+                            </li>
+                            <li>
+                                <a href="#currentProgramme" >currentProgramme</a>
+                            </li>
+                            <li>
+                                <a href="#editingId" >editingId</a>
+                            </li>
+                            <li>
+                                <a href="#filteredProgrammes" >filteredProgrammes</a>
+                            </li>
+                            <li>
+                                <a href="#isModalOpen" >isModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#programmes" >programmes</a>
+                            </li>
+                            <li>
+                                <a href="#searchTerm" >searchTerm</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addExerciseToDraft" >addExerciseToDraft</a>
+                            </li>
+                            <li>
+                                <a href="#deleteProgramme" >deleteProgramme</a>
+                            </li>
+                            <li>
+                                <a href="#loadAllData" >loadAllData</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onSearch" >onSearch</a>
+                            </li>
+                            <li>
+                                <a href="#openModal" >openModal</a>
+                            </li>
+                            <li>
+                                <a href="#removeExerciseFromDraft" >removeExerciseFromDraft</a>
+                            </li>
+                            <li>
+                                <a href="#saveProgramme" >saveProgramme</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(programmeService: <a href="../injectables/ProgrammeService.html" target="_self">ProgrammeService</a>, exerciseService: <a href="../injectables/ExerciseService.html" target="_self">ExerciseService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:69</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant AdminProgrammeList.</p>
+<ul>
+<li>@param {ProgrammeService} programmeService Service gérant les appels API liés aux programmes.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>programmeService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ProgrammeService.html" target="_self" >ProgrammeService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant les appels API liés aux programmes.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>exerciseService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ExerciseService.html" target="_self" >ExerciseService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant les appels API liés aux exercices.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service Angular pour forcer la détection des changements de la vue.</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addExerciseToDraft"></a>
+                    <span class="name">
+                        <span ><b>addExerciseToDraft</b></span>
+                        <a href="#addExerciseToDraft"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addExerciseToDraft()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ajoute une nouvelle ligne vide (un exercice) dans l&#39;interface du &quot;Builder&quot; de programme.
+Initialise les valeurs par défaut (3 séries, 12 répétitions, et auto-incrémente l&#39;ordre).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteProgramme"></a>
+                    <span class="name">
+                        <span ><b>deleteProgramme</b></span>
+                        <a href="#deleteProgramme"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteProgramme(event: <a href="https://angular.io/api/router/Event" target="_blank">Event</a>, id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="225"
+                                    class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:225</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Tente de supprimer définitivement un programme de la base de données.
+Stoppe la propagation du clic pour éviter d&#39;ouvrir la modale d&#39;édition.
+Gère intelligemment les erreurs 500 si la base de données bloque la suppression
+(ex: programme utilisé par des clients).</p>
+<ul>
+<li>@param {Event} event L&#39;événement JavaScript natif de clic.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.io/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement JavaScript natif de clic.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;identifiant technique du programme à supprimer.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadAllData"></a>
+                    <span class="name">
+                        <span ><b>loadAllData</b></span>
+                        <a href="#loadAllData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadAllData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="96"
+                                    class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:96</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge la liste complète des programmes et la bibliothèque globale d&#39;exercices depuis le backend.
+Met fin à l&#39;état de chargement une fois les programmes reçus.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="87"
+                                    class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:87</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Méthode du cycle de vie Angular appelée à l&#39;initialisation.
+Déclenche le chargement de toutes les données nécessaires (programmes et bibliothèque d&#39;exercices).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSearch"></a>
+                    <span class="name">
+                        <span ><b>onSearch</b></span>
+                        <a href="#onSearch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSearch()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="211"
+                                    class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:211</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre la liste des programmes affichés dans le tableau en fonction du texte saisi
+dans la barre de recherche (recherche sur le titre).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openModal"></a>
+                    <span class="name">
+                        <span ><b>openModal</b></span>
+                        <a href="#openModal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openModal(prog?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="143"
+                                    class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:143</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ouvre la modale du Builder pour créer un nouveau programme ou en modifier un existant.
+Si un programme est fourni, pré-remplit le formulaire et mappe les exercices liés
+(<code>programme_exercices</code>) pour les afficher dans le Builder.</p>
+<ul>
+<li>@param {any} [prog] (Optionnel) Les données du programme à modifier. Si non fourni, ouvre un formulaire vierge.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>prog</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                            <td>
+                                                    <p>(Optionnel) Les données du programme à modifier. Si non fourni, ouvre un formulaire vierge.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeExerciseFromDraft"></a>
+                    <span class="name">
+                        <span ><b>removeExerciseFromDraft</b></span>
+                        <a href="#removeExerciseFromDraft"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeExerciseFromDraft(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="132"
+                                    class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:132</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retire une ligne spécifique d&#39;exercice depuis l&#39;interface du &quot;Builder&quot;.</p>
+<ul>
+<li>@param {number} index L&#39;index du tableau correspondant à la ligne à supprimer.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;index du tableau correspondant à la ligne à supprimer.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveProgramme"></a>
+                    <span class="name">
+                        <span ><b>saveProgramme</b></span>
+                        <a href="#saveProgramme"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveProgramme()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="172"
+                                    class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:172</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Sauvegarde le programme construit via l&#39;API.
+Nettoie et type strictement le payload (filtre les lignes vides, convertit les types en Number/String/Boolean)
+pour éviter les rejets (erreurs 400) par le validateur du backend NestJS.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="allExercises"></a>
+                    <span class="name">
+                        <span ><b>allExercises</b></span>
+                        <a href="#allExercises"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste complète de tous les exercices disponibles dans la base de données,
+utilisée pour alimenter les menus déroulants du &quot;Builder&quot;.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentProgramme"></a>
+                    <span class="name">
+                        <span ><b>currentProgramme</b></span>
+                        <a href="#currentProgramme"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    titre: &#x27;&#x27;,
+    description: &#x27;&#x27;,
+    is_public: false,
+    exercices: [] 
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:59</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données stockant le programme en cours d&#39;édition ou de création.
+Aligné strictement sur le DTO attendu par le backend (titre, description, is_public, exercices).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editingId"></a>
+                    <span class="name">
+                        <span ><b>editingId</b></span>
+                        <a href="#editingId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:69</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant du programme en cours d&#39;édition. Vaut <code>null</code> si on est en mode création.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filteredProgrammes"></a>
+                    <span class="name">
+                        <span ><b>filteredProgrammes</b></span>
+                        <a href="#filteredProgrammes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:32</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des programmes filtrée par la barre de recherche (affichée dans le tableau).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isModalOpen</b></span>
+                        <a href="#isModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:48</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle la visibilité de la modale du Builder de programme.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur d&#39;état de chargement global de la page.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="programmes"></a>
+                    <span class="name">
+                        <span ><b>programmes</b></span>
+                        <a href="#programmes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:27</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste complète des programmes récupérés depuis l&#39;API.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchTerm"></a>
+                    <span class="name">
+                        <span ><b>searchTerm</b></span>
+                        <a href="#searchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/features/admin/components/admin-programme-list/admin-programme-list.ts:53</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Terme de recherche saisi par l&#39;utilisateur pour filtrer les programmes.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { ProgrammeService } from &#x27;../../../../core/services/RequetesServices/programme.service&#x27;;
+import { ExerciseService } from &#x27;../../../../core/services/RequetesServices/exercise.service&#x27;;
+import { SafeCharsPipe } from &#x27;../../../../core/pipe/safe-chars.pipe&#x27;;
+
+/**
+ * Composant Master Admin pour la gestion des programmes sportifs.
+ * * @description
+ * Fournit une interface avancée avec une architecture en &quot;Builder&quot; permettant 
+ * de composer dynamiquement des programmes d&#x27;entraînement à partir de la bibliothèque d&#x27;exercices.
+ * Gère la création, la modification (avec récupération de la composition), et la suppression des programmes.
+ */
+@Component({
+  selector: &#x27;app-admin-programme-list&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule, SafeCharsPipe],
+  templateUrl: &#x27;./admin-programme-list.html&#x27;,
+  styleUrl: &#x27;./admin-programme-list.scss&#x27;
+})
+export class AdminProgrammeList implements OnInit {
+  
+  /** * Liste complète des programmes récupérés depuis l&#x27;API.
+   * @type {any[]} 
+   */
+  programmes: any[] &#x3D; [];
+
+  /** * Liste des programmes filtrée par la barre de recherche (affichée dans le tableau).
+   * @type {any[]} 
+   */
+  filteredProgrammes: any[] &#x3D; [];
+
+  /** * Liste complète de tous les exercices disponibles dans la base de données, 
+   * utilisée pour alimenter les menus déroulants du &quot;Builder&quot;.
+   * @type {any[]} 
+   */
+  allExercises: any[] &#x3D; []; 
+  
+  /** * Indicateur d&#x27;état de chargement global de la page.
+   * @type {boolean} 
+   */
+  loading: boolean &#x3D; true;
+
+  /** * Contrôle la visibilité de la modale du Builder de programme.
+   * @type {boolean} 
+   */
+  isModalOpen: boolean &#x3D; false;
+
+  /** * Terme de recherche saisi par l&#x27;utilisateur pour filtrer les programmes.
+   * @type {string} 
+   */
+  searchTerm: string &#x3D; &#x27;&#x27;;
+
+  /** * Modèle de données stockant le programme en cours d&#x27;édition ou de création.
+   * Aligné strictement sur le DTO attendu par le backend (titre, description, is_public, exercices).
+   * @type {any} 
+   */
+  currentProgramme: any &#x3D; {
+    titre: &#x27;&#x27;,
+    description: &#x27;&#x27;,
+    is_public: false,
+    exercices: [] 
+  };
+
+  /** * Identifiant du programme en cours d&#x27;édition. Vaut &#x60;null&#x60; si on est en mode création.
+   * @type {number | null} 
+   */
+  editingId: number | null &#x3D; null;
+
+  /**
+   * Constructeur du composant AdminProgrammeList.
+   * * @param {ProgrammeService} programmeService Service gérant les appels API liés aux programmes.
+   * @param {ExerciseService} exerciseService Service gérant les appels API liés aux exercices.
+   * @param {ChangeDetectorRef} cdr Service Angular pour forcer la détection des changements de la vue.
+   */
+  constructor(
+    private programmeService: ProgrammeService,
+    private exerciseService: ExerciseService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  /**
+   * Méthode du cycle de vie Angular appelée à l&#x27;initialisation.
+   * Déclenche le chargement de toutes les données nécessaires (programmes et bibliothèque d&#x27;exercices).
+   */
+  ngOnInit(): void {
+    this.loadAllData();
+  }
+
+  /**
+   * Charge la liste complète des programmes et la bibliothèque globale d&#x27;exercices depuis le backend.
+   * Met fin à l&#x27;état de chargement une fois les programmes reçus.
+   * @returns {void}
+   */
+  loadAllData(): void {
+    this.loading &#x3D; true;
+    this.programmeService.getProgrammes().subscribe({
+      next: (data) &#x3D;&gt; {
+        this.programmes &#x3D; data;
+        this.filteredProgrammes &#x3D; [...this.programmes];
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; this.loading &#x3D; false
+    });
+
+    this.exerciseService.getExercises().subscribe(exos &#x3D;&gt; {
+      this.allExercises &#x3D; exos;
+    });
+  }
+
+  /**
+   * Ajoute une nouvelle ligne vide (un exercice) dans l&#x27;interface du &quot;Builder&quot; de programme.
+   * Initialise les valeurs par défaut (3 séries, 12 répétitions, et auto-incrémente l&#x27;ordre).
+   * @returns {void}
+   */
+  addExerciseToDraft(): void {
+    this.currentProgramme.exercices.push({
+      exercice_id: null,
+      series: 3,
+      reps: &#x27;12&#x27;,
+      ordre: this.currentProgramme.exercices.length + 1
+    });
+  }
+
+  /**
+   * Retire une ligne spécifique d&#x27;exercice depuis l&#x27;interface du &quot;Builder&quot;.
+   * * @param {number} index L&#x27;index du tableau correspondant à la ligne à supprimer.
+   * @returns {void}
+   */
+  removeExerciseFromDraft(index: number): void {
+    this.currentProgramme.exercices.splice(index, 1);
+  }
+
+  /**
+   * Ouvre la modale du Builder pour créer un nouveau programme ou en modifier un existant.
+   * Si un programme est fourni, pré-remplit le formulaire et mappe les exercices liés 
+   * (&#x60;programme_exercices&#x60;) pour les afficher dans le Builder.
+   * * @param {any} [prog] (Optionnel) Les données du programme à modifier. Si non fourni, ouvre un formulaire vierge.
+   * @returns {void}
+   */
+  openModal(prog?: any): void {
+    if (prog) {
+      this.editingId &#x3D; prog.id;
+      this.currentProgramme &#x3D; {
+        titre: prog.titre,
+        description: prog.description,
+        is_public: prog.is_public,
+        exercices: prog.programme_exercices?.map((pe: any) &#x3D;&gt; ({
+          exercice_id: pe.exercice_id,
+          series: pe.series,
+          reps: pe.reps,
+          ordre: pe.ordre
+        })) || []
+      };
+    } else {
+      this.editingId &#x3D; null;
+      this.currentProgramme &#x3D; { titre: &#x27;&#x27;, description: &#x27;&#x27;, is_public: false, exercices: [] };
+      this.addExerciseToDraft(); // Ajoute une première ligne vide par défaut
+    }
+    this.isModalOpen &#x3D; true;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Sauvegarde le programme construit via l&#x27;API.
+   * Nettoie et type strictement le payload (filtre les lignes vides, convertit les types en Number/String/Boolean) 
+   * pour éviter les rejets (erreurs 400) par le validateur du backend NestJS.
+   * @returns {void}
+   */
+  saveProgramme(): void {
+    if (!this.currentProgramme.titre) {
+      alert(&quot;Le titre est obligatoire.&quot;);
+      return;
+    }
+
+    const payload &#x3D; {
+      titre: this.currentProgramme.titre,
+      description: this.currentProgramme.description || &#x27;&#x27;,
+      is_public: !!this.currentProgramme.is_public,
+      // Nettoyage et typage strict des exercices du builder
+      exercices: this.currentProgramme.exercices
+        .filter((e: any) &#x3D;&gt; e.exercice_id)
+        .map((e: any) &#x3D;&gt; ({
+          exercice_id: Number(e.exercice_id),
+          ordre: Number(e.ordre),
+          series: Number(e.series),
+          reps: String(e.reps)
+        }))
+    };
+
+    const request &#x3D; this.editingId 
+      ? this.programmeService.updateProgramme(this.editingId, payload)
+      : this.programmeService.createProgramme(payload);
+
+    request.subscribe({
+      next: () &#x3D;&gt; {
+        this.isModalOpen &#x3D; false;
+        this.loadAllData();
+      },
+      error: (err) &#x3D;&gt; alert(&quot;Erreur serveur : &quot; + (err.error?.message || &quot;Vérifiez vos champs&quot;))
+    });
+  }
+
+  /**
+   * Filtre la liste des programmes affichés dans le tableau en fonction du texte saisi 
+   * dans la barre de recherche (recherche sur le titre).
+   * @returns {void}
+   */
+  onSearch(): void {
+    const term &#x3D; this.searchTerm.toLowerCase().trim();
+    this.filteredProgrammes &#x3D; this.programmes.filter(p &#x3D;&gt; p.titre?.toLowerCase().includes(term));
+  }
+
+  /**
+   * Tente de supprimer définitivement un programme de la base de données.
+   * Stoppe la propagation du clic pour éviter d&#x27;ouvrir la modale d&#x27;édition.
+   * Gère intelligemment les erreurs 500 si la base de données bloque la suppression 
+   * (ex: programme utilisé par des clients).
+   * * @param {Event} event L&#x27;événement JavaScript natif de clic.
+   * @param {number} id L&#x27;identifiant technique du programme à supprimer.
+   * @returns {void}
+   */
+  deleteProgramme(event: Event, id: number): void {
+    event.stopPropagation();
+    if (confirm(&quot;Supprimer définitivement ce programme ? (Cette action effacera aussi sa composition)&quot;)) {
+      
+      this.programmeService.deleteProgramme(id).subscribe({
+        next: () &#x3D;&gt; {
+          alert(&quot;Programme supprimé avec succès !&quot;);
+          this.loadAllData();
+        },
+        error: (err) &#x3D;&gt; {
+          console.error(&quot;Erreur de suppression :&quot;, err);
+          // On affiche une erreur compréhensible à l&#x27;utilisateur
+          if (err.status &#x3D;&#x3D;&#x3D; 500) {
+            alert(&quot;Erreur 500 : Le serveur a refusé la suppression. Le programme est probablement lié à d&#x27;autres données.&quot;);
+          } else {
+            alert(&quot;Erreur : &quot; + (err.error?.message || &quot;Impossible de supprimer le programme.&quot;));
+          }
+        }
+      });
+      
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;view-container&quot;&gt;
+  &lt;header class&#x3D;&quot;main-header&quot;&gt;
+    &lt;div class&#x3D;&quot;header-left&quot;&gt;
+      &lt;h1&gt;Catalogue des Programmes&lt;/h1&gt;
+      &lt;p&gt;Gérez les parcours d&#x27;entraînement et leur composition&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;div class&#x3D;&quot;header-actions&quot;&gt;
+      &lt;div class&#x3D;&quot;search-bar&quot;&gt;
+        &lt;span class&#x3D;&quot;search-icon&quot;&gt;🔍&lt;/span&gt;
+        &lt;input 
+          type&#x3D;&quot;text&quot; 
+          [(ngModel)]&#x3D;&quot;searchTerm&quot; 
+          (input)&#x3D;&quot;onSearch()&quot; 
+          placeholder&#x3D;&quot;Rechercher un titre...&quot;&gt;
+      &lt;/div&gt;
+      
+      &lt;button class&#x3D;&quot;btn-primary-gradient&quot; (click)&#x3D;&quot;openModal()&quot;&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;🚀&lt;/span&gt; Nouveau Programme
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class&#x3D;&quot;table-card&quot; *ngIf&#x3D;&quot;!loading&quot;&gt;
+    &lt;table class&#x3D;&quot;premium-table&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;Titre du programme&lt;/th&gt;
+          &lt;th&gt;Description&lt;/th&gt;
+          &lt;th&gt;Visibilité&lt;/th&gt;
+          &lt;th&gt;Composition&lt;/th&gt;
+          &lt;th class&#x3D;&quot;actions-col text-right&quot;&gt;Actions&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr *ngFor&#x3D;&quot;let p of filteredProgrammes&quot;&gt;
+          &lt;td&gt;
+            &lt;div class&#x3D;&quot;main-info&quot;&gt;
+              &lt;span class&#x3D;&quot;name&quot;&gt;{{ p.titre | safeChars }}&lt;/span&gt;
+              &lt;span class&#x3D;&quot;sub&quot;&gt;ID: {{ p.id }}&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+          &lt;td class&#x3D;&quot;text-truncate&quot;&gt;{{ p.description || &#x27;Aucune description&#x27; }}&lt;/td&gt;
+          &lt;td&gt;
+            &lt;span class&#x3D;&quot;badge-category&quot; [ngClass]&#x3D;&quot;{&#x27;public&#x27;: p.is_public}&quot;&gt;
+              {{ p.is_public ? &#x27;Public&#x27; : &#x27;Privé&#x27; }}
+            &lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td&gt;
+            &lt;span class&#x3D;&quot;text-muted&quot;&gt;{{ p.programme_exercices?.length || 0 }} exercice(s)&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class&#x3D;&quot;actions-cell text-right&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+            &lt;div class&#x3D;&quot;btn-group justify-end&quot;&gt;
+              &lt;button class&#x3D;&quot;btn-icon-only edit&quot; (click)&#x3D;&quot;openModal(p)&quot; title&#x3D;&quot;Modifier&quot;&gt;✏️&lt;/button&gt;
+              &lt;button class&#x3D;&quot;btn-icon-only delete&quot; (click)&#x3D;&quot;deleteProgramme($event, p.id)&quot; title&#x3D;&quot;Supprimer&quot;&gt;🗑️&lt;/button&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr *ngIf&#x3D;&quot;filteredProgrammes.length &#x3D;&#x3D;&#x3D; 0&quot;&gt;
+          &lt;td colspan&#x3D;&quot;5&quot; class&#x3D;&quot;empty-state text-center&quot;&gt;Aucun programme trouvé dans la bibliothèque.&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;isModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window shadow-xl wide-modal&quot;&gt;
+    &lt;header class&#x3D;&quot;modal-header premium-detail-header&quot;&gt;
+      &lt;div class&#x3D;&quot;header-content&quot;&gt;
+        &lt;div class&#x3D;&quot;icon-box-detail&quot;&gt;📝&lt;/div&gt;
+        &lt;div class&#x3D;&quot;title-wrapper&quot;&gt;
+          &lt;h2&gt;{{ currentProgramme.id ? &#x27;Modifier le programme&#x27; : &#x27;Ajouter un programme&#x27; }}&lt;/h2&gt;
+          &lt;span class&#x3D;&quot;badge-id&quot; *ngIf&#x3D;&quot;currentProgramme.id&quot;&gt;ID #{{ currentProgramme.id }}&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn-close-circle&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;/header&gt;
+    
+    &lt;div class&#x3D;&quot;modal-body scrollable-content&quot;&gt;
+      &lt;div class&#x3D;&quot;form-grid&quot;&gt;
+        &lt;div class&#x3D;&quot;field full-width&quot;&gt;
+          &lt;label&gt;Titre du programme *&lt;/label&gt;
+          &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;currentProgramme.titre&quot; placeholder&#x3D;&quot;Ex: Full Body Débutant&quot; class&#x3D;&quot;premium-input&quot;&gt;
+        &lt;/div&gt;
+        
+        &lt;div class&#x3D;&quot;field full-width&quot;&gt;
+          &lt;label&gt;Visibilité&lt;/label&gt;
+          &lt;select [(ngModel)]&#x3D;&quot;currentProgramme.is_public&quot; class&#x3D;&quot;premium-input&quot;&gt;
+            &lt;option [ngValue]&#x3D;&quot;true&quot;&gt;Public (Visible par tous les membres)&lt;/option&gt;
+            &lt;option [ngValue]&#x3D;&quot;false&quot;&gt;Privé (Usage interne coach)&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;field full-width&quot;&gt;
+          &lt;label&gt;Description détaillée&lt;/label&gt;
+          &lt;textarea [(ngModel)]&#x3D;&quot;currentProgramme.description&quot; rows&#x3D;&quot;3&quot; placeholder&#x3D;&quot;Explications et consignes générales...&quot; class&#x3D;&quot;premium-input&quot;&gt;&lt;/textarea&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;builder-header&quot;&gt;
+        &lt;h3&gt;Composition du parcours&lt;/h3&gt;
+        &lt;button class&#x3D;&quot;btn-add-line&quot; (click)&#x3D;&quot;addExerciseToDraft()&quot;&gt;+ Ajouter un exercice&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;exercise-builder-container&quot;&gt;
+        &lt;div class&#x3D;&quot;builder-row header&quot;&gt;
+          &lt;span&gt;Exercice&lt;/span&gt;
+          &lt;span&gt;Séries&lt;/span&gt;
+          &lt;span&gt;Reps&lt;/span&gt;
+          &lt;span&gt;Ordre&lt;/span&gt;
+          &lt;span&gt;&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;builder-row&quot; *ngFor&#x3D;&quot;let item of currentProgramme.exercices; let i &#x3D; index&quot;&gt;
+          &lt;select [(ngModel)]&#x3D;&quot;item.exercice_id&quot; class&#x3D;&quot;premium-input&quot;&gt;
+            &lt;option [ngValue]&#x3D;&quot;null&quot;&gt;-- Sélectionner --&lt;/option&gt;
+            &lt;option *ngFor&#x3D;&quot;let ex of allExercises&quot; [ngValue]&#x3D;&quot;ex.id&quot;&gt;{{ ex.nom }}&lt;/option&gt;
+          &lt;/select&gt;
+          &lt;input type&#x3D;&quot;number&quot; [(ngModel)]&#x3D;&quot;item.series&quot; placeholder&#x3D;&quot;Séries&quot; class&#x3D;&quot;premium-input&quot;&gt;
+          &lt;input type&#x3D;&quot;text&quot; [(ngModel)]&#x3D;&quot;item.reps&quot; placeholder&#x3D;&quot;Reps&quot; class&#x3D;&quot;premium-input&quot;&gt;
+          &lt;input type&#x3D;&quot;number&quot; [(ngModel)]&#x3D;&quot;item.ordre&quot; placeholder&#x3D;&quot;Ordre&quot; class&#x3D;&quot;premium-input&quot;&gt;
+          &lt;button class&#x3D;&quot;btn-remove-line&quot; (click)&#x3D;&quot;removeExerciseFromDraft(i)&quot; title&#x3D;&quot;Retirer&quot;&gt;✕&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div *ngIf&#x3D;&quot;currentProgramme.exercices.length &#x3D;&#x3D;&#x3D; 0&quot; class&#x3D;&quot;empty-builder-msg&quot;&gt;
+          Aucun exercice. Cliquez sur &quot;+ Ajouter un exercice&quot; pour commencer.
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;footer class&#x3D;&quot;modal-footer&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-ghost&quot; (click)&#x3D;&quot;isModalOpen &#x3D; false&quot;&gt;Annuler&lt;/button&gt;
+      &lt;button class&#x3D;&quot;btn-primary-gradient&quot; (click)&#x3D;&quot;saveProgramme()&quot;&gt;Sauvegarder&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="view-container">  <header class="main-header">    <div class="header-left">      <h1>Catalogue des Programmes</h1>      <p>Gérez les parcours d\'entraînement et leur composition</p>    </div>        <div class="header-actions">      <div class="search-bar">        <span class="search-icon">🔍</span>        <input           type="text"           [(ngModel)]="searchTerm"           (input)="onSearch()"           placeholder="Rechercher un titre...">      </div>            <button class="btn-primary-gradient" (click)="openModal()">        <span class="icon">🚀</span> Nouveau Programme      </button>    </div>  </header>  <div class="table-card" *ngIf="!loading">    <table class="premium-table">      <thead>        <tr>          <th>Titre du programme</th>          <th>Description</th>          <th>Visibilité</th>          <th>Composition</th>          <th class="actions-col text-right">Actions</th>        </tr>      </thead>      <tbody>        <tr *ngFor="let p of filteredProgrammes">          <td>            <div class="main-info">              <span class="name">{{ p.titre | safeChars }}</span>              <span class="sub">ID: {{ p.id }}</span>            </div>          </td>          <td class="text-truncate">{{ p.description || \'Aucune description\' }}</td>          <td>            <span class="badge-category" [ngClass]="{\'public\': p.is_public}">              {{ p.is_public ? \'Public\' : \'Privé\' }}            </span>          </td>          <td>            <span class="text-muted">{{ p.programme_exercices?.length || 0 }} exercice(s)</span>          </td>          <td class="actions-cell text-right" (click)="$event.stopPropagation()">            <div class="btn-group justify-end">              <button class="btn-icon-only edit" (click)="openModal(p)" title="Modifier">✏️</button>              <button class="btn-icon-only delete" (click)="deleteProgramme($event, p.id)" title="Supprimer">🗑️</button>            </div>          </td>        </tr>        <tr *ngIf="filteredProgrammes.length === 0">          <td colspan="5" class="empty-state text-center">Aucun programme trouvé dans la bibliothèque.</td>        </tr>      </tbody>    </table>  </div></div><div class="modal-overlay" *ngIf="isModalOpen">  <div class="modal-window shadow-xl wide-modal">    <header class="modal-header premium-detail-header">      <div class="header-content">        <div class="icon-box-detail">📝</div>        <div class="title-wrapper">          <h2>{{ currentProgramme.id ? \'Modifier le programme\' : \'Ajouter un programme\' }}</h2>          <span class="badge-id" *ngIf="currentProgramme.id">ID #{{ currentProgramme.id }}</span>        </div>      </div>      <button class="btn-close-circle" (click)="isModalOpen = false">&times;</button>    </header>        <div class="modal-body scrollable-content">      <div class="form-grid">        <div class="field full-width">          <label>Titre du programme *</label>          <input type="text" [(ngModel)]="currentProgramme.titre" placeholder="Ex: Full Body Débutant" class="premium-input">        </div>                <div class="field full-width">          <label>Visibilité</label>          <select [(ngModel)]="currentProgramme.is_public" class="premium-input">            <option [ngValue]="true">Public (Visible par tous les membres)</option>            <option [ngValue]="false">Privé (Usage interne coach)</option>          </select>        </div>        <div class="field full-width">          <label>Description détaillée</label>          <textarea [(ngModel)]="currentProgramme.description" rows="3" placeholder="Explications et consignes générales..." class="premium-input"></textarea>        </div>      </div>      <div class="builder-header">        <h3>Composition du parcours</h3>        <button class="btn-add-line" (click)="addExerciseToDraft()">+ Ajouter un exercice</button>      </div>      <div class="exercise-builder-container">        <div class="builder-row header">          <span>Exercice</span>          <span>Séries</span>          <span>Reps</span>          <span>Ordre</span>          <span></span>        </div>        <div class="builder-row" *ngFor="let item of currentProgramme.exercices; let i = index">          <select [(ngModel)]="item.exercice_id" class="premium-input">            <option [ngValue]="null">-- Sélectionner --</option>            <option *ngFor="let ex of allExercises" [ngValue]="ex.id">{{ ex.nom }}</option>          </select>          <input type="number" [(ngModel)]="item.series" placeholder="Séries" class="premium-input">          <input type="text" [(ngModel)]="item.reps" placeholder="Reps" class="premium-input">          <input type="number" [(ngModel)]="item.ordre" placeholder="Ordre" class="premium-input">          <button class="btn-remove-line" (click)="removeExerciseFromDraft(i)" title="Retirer">✕</button>        </div>        <div *ngIf="currentProgramme.exercices.length === 0" class="empty-builder-msg">          Aucun exercice. Cliquez sur "+ Ajouter un exercice" pour commencer.        </div>      </div>    </div>    <footer class="modal-footer">      <button class="btn-ghost" (click)="isModalOpen = false">Annuler</button>      <button class="btn-primary-gradient" (click)="saveProgramme()">Sauvegarder</button>    </footer>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminProgrammeList'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminProgrammeList.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

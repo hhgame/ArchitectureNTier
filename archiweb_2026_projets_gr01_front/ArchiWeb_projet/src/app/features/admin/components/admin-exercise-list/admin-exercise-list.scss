@@ -1,0 +1,108 @@
+@import '../../style.scss';
+$grad: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+
+.header-actions {
+  display: flex; align-items: center; gap: 20px;
+}
+
+.search-bar {
+  position: relative;
+
+  .search-icon {
+    position: absolute; top: 50%; left: 15px; color: #94a3b8; transform: translateY(-50%);
+  }
+
+  input {
+    width: 300px; padding: 12px 12px 12px 45px; border: 2px solid #e2e8f0; border-radius: 12px; transition: 0.3s;
+
+    &:focus {
+      width: 350px; border-color: #3b82f6; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.1); outline: none;
+    }
+  }
+}
+
+.btn-primary-gradient {
+  display: flex; align-items: center; gap: 8px; padding: 12px 24px; border: none; border-radius: 12px; font-weight: 700; color: white; background: $grad; cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 10px 15px rgba(37,99,235,0.2); transform: translateY(-2px);
+  }
+}
+
+.main-info {
+  display: flex; flex-direction: column;
+
+  .name {
+    font-size: 1rem; font-weight: 800; color: #0f172a;
+  }
+
+  .sub {
+    font-family: monospace; font-size: 0.75rem; color: #94a3b8;
+  }
+}
+
+.badge-category {
+  padding: 6px 14px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.8rem; font-weight: 700; color: #475569; background: #f1f5f9;
+}
+
+.text-truncate {
+  overflow: hidden; max-width: 250px; font-size: 0.9rem; text-overflow: ellipsis; white-space: nowrap; color: #64748b;
+}
+
+.btn-media {
+  padding: 6px 12px; border: none; border-radius: 8px; font-size: 0.8rem; font-weight: 700; color: #dc2626; background: #fef2f2; cursor: pointer;
+
+  &:hover {
+    color: white; background: #dc2626;
+  }
+}
+
+.btn-group {
+  display: flex; align-items: center; gap: 8px;
+}
+
+.justify-end {
+  justify-content: flex-end;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.premium-detail-header {
+  display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;
+
+  .title-wrapper h2 {
+    margin: 0; font-size: 1.4rem; font-weight: 900; color: #0f172a;
+  }
+
+  .badge-id {
+    display: inline-block; padding: 4px 10px; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.75rem; font-weight: 800; color: #475569; background: #f1f5f9;
+  }
+}
+
+.detail-title {
+  margin-bottom: 20px; font-size: 1.8rem; font-weight: 900; color: #0f172a;
+}
+
+.media-box {
+  padding: 15px; border: 1px solid #e2e8f0; border-radius: 12px; margin-bottom: 20px; background: #f8fafc;
+
+  .media-link {
+    display: flex; align-items: center; gap: 10px; font-weight: 700; text-decoration: none; color: #dc2626;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.description-box {
+  h4 {
+    margin: 0 0 10px 0; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: #64748b;
+  }
+
+  p {
+    margin: 0; line-height: 1.6; white-space: pre-wrap; color: #334155;
+  }
+}

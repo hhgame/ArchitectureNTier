@@ -1,0 +1,89 @@
+<!-- LOADING -->
+<div class="page" *ngIf="loading">
+  <div class="card">
+    <h2>Loading...</h2>
+    <p class="muted">Fetching client data</p>
+  </div>
+</div>
+
+<!-- ERROR -->
+<div class="page" *ngIf="!loading && error">
+  <div class="card">
+    <h2>Client not found</h2>
+    <p class="muted">{{ error }}</p>
+    <button class="btn primary" (click)="back()">Back to clients</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="page" *ngIf="!loading && !error && client as c">
+  <div class="topbar">
+    <button class="btn ghost" (click)="back()">← Back</button>
+
+    <div class="title">
+      <div class="name">{{ c.user?.prenom }} {{ c.user?.nom }}</div>
+      <div class="email">{{ c.user?.email }}</div>
+    </div>
+
+    <button class="btn primary" (click)="save()">Save changes</button>
+  </div>
+
+  <div class="content">
+    <div class="card">
+      <h2>User identity</h2>
+
+      <div class="row">
+        <label>First name</label>
+        <input [(ngModel)]="c.user.prenom" />
+      </div>
+
+      <div class="row">
+        <label>Last name</label>
+        <input [(ngModel)]="c.user.nom" />
+      </div>
+
+      <div class="row">
+        <label>Email</label>
+        <input [(ngModel)]="c.user.email" />
+      </div>
+
+      <div class="row">
+        <label>Telephone</label>
+        <input [(ngModel)]="c.telephone" />
+      </div>
+
+      <div class="row">
+        <label>Date of birth</label>
+        <input type="date" [(ngModel)]="c.date_naissance" />
+      </div>
+
+      <div class="row">
+        <label>Address</label>
+        <input [(ngModel)]="c.adresse" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Health & sports profile</h2>
+
+      <div class="row">
+        <label>Pathologies</label>
+        <textarea rows="4" [(ngModel)]="c.pathologies"></textarea>
+      </div>
+
+      <div class="row">
+        <label>Goals</label>
+        <textarea rows="4" [(ngModel)]="c.objectifs"></textarea>
+      </div>
+
+      <div class="row">
+        <label>Sporting level</label>
+        <select [(ngModel)]="c.niveau_sportif">
+          <option value="debutant">Débutant</option>
+          <option value="intermediaire">Intermédiaire</option>
+          <option value="avance">Avancé</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="./images/favicon.ico">
+	   <link rel="stylesheet" href="./styles/style.css">
+        <link rel="stylesheet" href="./styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="./" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content readme">
+                   <div class="content-data">
+
+
+<h1>Frontend - Plateforme Coach Sportif (ArchiWeb)</h1>
+<p>Bienvenue sur l&#39;interface utilisateur de la solution <strong>ArchiWeb</strong>. Ce frontend est une application <strong>SPA (Single Page Application)</strong> robuste, développée avec <strong>Angular 17+</strong>, offrant une expérience fluide et réactive pour les coachs, les clients et les administrateurs.</p>
+<h2>Technologies &amp; Frameworks</h2>
+<ul>
+<li><strong>Core :</strong> Angular (v17+) avec Signaux (Signals) pour la réactivité.</li>
+<li><strong>Design :</strong> Tailwind CSS (pour le styling personnalisé) &amp; Angular Material (pour les composants UI).</li>
+<li><strong>Charts :</strong> Chart.js ou Ngx-charts (pour le suivi du tracking et les stats).</li>
+<li><strong>Icons :</strong> Lucide Icons ou FontAwesome.</li>
+<li><strong>API :</strong> Client HTTP Angular avec Intercepteurs pour la gestion des JWT.</li>
+</ul>
+<h2>Architecture du Projet</h2>
+<p>L&#39;application suit une structure <strong>modulaire</strong> et <strong>orientée domaines</strong> pour garantir la maintenabilité :</p>
+<b>Example :</b><div><pre class="line-numbers"><code class="language-text">src/app/
+├── core/              # Singleton (Services d&#39;Auth, Intercepteurs, Guards)
+├── shared/            # Composants réutilisables, Pipes, Directives
+├── features/          # Modules métiers (Lazy-loaded)
+│   ├── auth/          # Login, Register
+│   ├── dashboard/     # Vue d&#39;ensemble (Coach/Client)
+│   ├── planning/      # Calendrier et réservations
+│   ├── tracking/      # Graphiques et suivi santé
+│   └── billing/       # Factures et abonnements
+├── data/              # Modèles (Interfaces) et DTOs
+└── assets/            # Images, icônes et styles globaux</code></pre></div><h2>Installation et Lancement</h2>
+<ol>
+<li><strong>Prérequis :</strong> Node.js (v18+) et Angular CLI installés globalement.</li>
+<li><strong>Installation des dépendances :</strong><b>Example :</b><div><pre class="line-numbers"><code class="language-bash">npm install</code></pre></div></li>
+<li><strong>Configuration :</strong>
+Modifiez le fichier <code>src/environments/environment.ts</code> pour pointer vers l&#39;URL de votre API (par défaut <code>http://localhost:3000/api</code>).</li>
+<li><strong>Lancement en développement :</strong><b>Example :</b><div><pre class="line-numbers"><code class="language-bash">ng serve</code></pre></div>L&#39;application sera accessible sur <code>http://localhost:4200</code>.</li>
+</ol>
+<h2>Flux de Données &amp; État (State Management)</h2>
+<ul>
+<li><strong>Signals :</strong> Utilisation des Signaux Angular pour une gestion fine de la détection de changements.</li>
+<li><strong>Services :</strong> Chaque module possède un service dédié pour communiquer avec le Backend.</li>
+<li><strong>Intercepteurs :</strong> Un intercepteur injecte automatiquement le token JWT présent dans le <code>localStorage</code> pour chaque requête sortante.</li>
+</ul>
+<h2>Guide de Style &amp; UI</h2>
+<h3>Couleurs de la marque</h3>
+<ul>
+<li><strong>Primaire :</strong> <code>#10b981</code> (Emeraude - Énergie et Santé)</li>
+<li><strong>Secondaire :</strong> <code>#1f2937</code> (Gris Foncé - Professionnalisme)</li>
+<li><strong>Accent :</strong> <code>#f59e0b</code> (Ambre - Alertes et Notifications)</li>
+</ul>
+<h3>Responsive Design</h3>
+<p>L&#39;application est entièrement <strong>Mobile-First</strong>. Les coachs peuvent gérer leurs séances directement depuis leur smartphone sur le terrain.</p>
+<h2>Conventions de Nommage (Versioning UI)</h2>
+<p>Pour les mises à jour graphiques et les refontes de composants :</p>
+<ul>
+<li><strong>V1 (Legacy) :</strong> Composants basés sur les classes (Modules classiques).</li>
+<li><strong>V2 (Current) :</strong> Composants Standalone et Signaux.</li>
+<li><strong>V3 (Next) :</strong> Intégration du mode Sombre (Dark Mode) et accessibilité WCAG.</li>
+</ul>
+<p>Lors d&#39;une modification de composant majeur, créez une branche : <code>feature/ui-v2-dashboard</code>.</p>
+<h2>Documentation Frontend</h2>
+<p>Comme pour le backend, nous utilisons <strong>Compodoc</strong> pour documenter l&#39;architecture frontend.</p>
+<ul>
+<li><strong>Générer la doc :</strong> <code>npm run doc:generate</code></li>
+<li><strong>Consulter la doc :</strong> Utilisez les scripts dans <code>/scripts/open_documentation</code> à la racine du projet global.</li>
+</ul>
+<h2>Tests</h2>
+<ul>
+<li><strong>Unitaires :</strong> <code>ng test</code> (Karma/Jasmine) pour valider la logique des services et des pipes.</li>
+<li><strong>E2E :</strong> Cypress (optionnel) pour les parcours critiques (Paiement, Réservation).</li>
+</ul>
+<p><em>Dernière mise à jour : Mars 2026 - ArchiWeb UI Team</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 0;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'readme';
+            var COMPODOC_CURRENT_PAGE_URL = 'index.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="./js/libs/custom-elements.min.js"></script>
+       <script src="./js/libs/lit-html.js"></script>
+
+       <script src="./js/menu-wc.js" defer></script>
+       <script nomodule src="./js/menu-wc_es5.js" defer></script>
+
+       <script src="./js/libs/bootstrap-native.js"></script>
+
+       <script src="./js/libs/es6-shim.min.js"></script>
+       <script src="./js/libs/EventDispatcher.js"></script>
+       <script src="./js/libs/promise.min.js"></script>
+
+       <script src="./js/compodoc.js"></script>
+
+       <script src="./js/tabs.js"></script>
+       <script src="./js/menu.js"></script>
+       <script src="./js/libs/clipboard.min.js"></script>
+       <script src="./js/libs/prism.js"></script>
+       <script src="./js/sourceCode.js"></script>
+          <script src="./js/search/search.js"></script>
+          <script src="./js/search/lunr.min.js"></script>
+          <script src="./js/search/search-lunr.js"></script>
+          <script src="./js/search/search_index.js"></script>
+       <script src="./js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

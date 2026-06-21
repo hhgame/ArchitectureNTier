@@ -1,0 +1,3029 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CoachExerciseList</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de gestion de la bibliothèque d&#39;exercices et des programmes d&#39;entraînement pour le Coach.</p>
+<ul>
+<li>@description
+Ce composant permet aux coachs de :</li>
+</ul>
+<ol>
+<li>Gérer un catalogue d&#39;exercices personnalisés (CRUD).</li>
+<li>Créer des programmes d&#39;entraînement complexes en assemblant des exercices.</li>
+<li>Assigner des séries, répétitions et un ordre précis aux exercices au sein d&#39;un programme.</li>
+<li>Suivre les ventes de programmes digitaux associés.</li>
+</ol>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-coach-exercise-list</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                </td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./coach-exercise-list.scss</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./coach-exercise-list.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#activeSection" >activeSection</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#categories" >categories</a>
+                            </li>
+                            <li>
+                                <a href="#coachId" >coachId</a>
+                            </li>
+                            <li>
+                                <a href="#contracts" >contracts</a>
+                            </li>
+                            <li>
+                                <a href="#exerciseError" >exerciseError</a>
+                            </li>
+                            <li>
+                                <a href="#exerciseForm" >exerciseForm</a>
+                            </li>
+                            <li>
+                                <a href="#exercises" >exercises</a>
+                            </li>
+                            <li>
+                                <a href="#isSavingExercise" >isSavingExercise</a>
+                            </li>
+                            <li>
+                                <a href="#programmeForm" >programmeForm</a>
+                            </li>
+                            <li>
+                                <a href="#programmes" >programmes</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addExerciseLine" >addExerciseLine</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#buildExercisePayload" >buildExercisePayload</a>
+                            </li>
+                            <li>
+                                <a href="#cancelExerciseEdit" >cancelExerciseEdit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#createExerciseForm" >createExerciseForm</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#createProgrammeForm" >createProgrammeForm</a>
+                            </li>
+                            <li>
+                                <a href="#deleteExercise" >deleteExercise</a>
+                            </li>
+                            <li>
+                                <a href="#deleteProgramme" >deleteProgramme</a>
+                            </li>
+                            <li>
+                                <a href="#editExercise" >editExercise</a>
+                            </li>
+                            <li>
+                                <a href="#editProgramme" >editProgramme</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#extractNutrition" >extractNutrition</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#flushView" >flushView</a>
+                            </li>
+                            <li>
+                                <a href="#getProgrammeSales" >getProgrammeSales</a>
+                            </li>
+                            <li>
+                                <a href="#loadData" >loadData</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#normalizeMediaUrl" >normalizeMediaUrl</a>
+                            </li>
+                            <li>
+                                <a href="#removeExerciseLine" >removeExerciseLine</a>
+                            </li>
+                            <li>
+                                <a href="#saveExercise" >saveExercise</a>
+                            </li>
+                            <li>
+                                <a href="#saveProgramme" >saveProgramme</a>
+                            </li>
+                            <li>
+                                <a href="#setSection" >setSection</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#upsertExercise" >upsertExercise</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(authService: <a href="../injectables/Auth.html" target="_self">Auth</a>, exerciseService: <a href="../injectables/ExerciseService.html" target="_self">ExerciseService</a>, programmeService: <a href="../injectables/ProgrammeService.html" target="_self">ProgrammeService</a>, contractBillingService: <a href="../injectables/ContractBillingService.html" target="_self">ContractBillingService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>, ngZone: <a href="https://angular.io/api/core/NgZone" target="_blank">NgZone</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:55</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>authService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/Auth.html" target="_self" >Auth</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>exerciseService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ExerciseService.html" target="_self" >ExerciseService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>programmeService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ProgrammeService.html" target="_self" >ProgrammeService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>contractBillingService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ContractBillingService.html" target="_self" >ContractBillingService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>ngZone</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/NgZone" target="_blank" >NgZone</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addExerciseLine"></a>
+                    <span class="name">
+                        <span ><b>addExerciseLine</b></span>
+                        <a href="#addExerciseLine"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addExerciseLine()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="185"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:185</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ajoute une nouvelle ligne d&#39;exercice (série/reps) à la fin du programme en cours de création.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="buildExercisePayload"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>buildExercisePayload</b></span>
+                        <a href="#buildExercisePayload"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>buildExercisePayload()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="326"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:326</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Construit l&#39;objet propre pour l&#39;API d&#39;exercices. @private</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="cancelExerciseEdit"></a>
+                    <span class="name">
+                        <span ><b>cancelExerciseEdit</b></span>
+                        <a href="#cancelExerciseEdit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>cancelExerciseEdit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="164"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:164</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Réinitialise le formulaire d&#39;exercice et annule l&#39;édition en cours.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createExerciseForm"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>createExerciseForm</b></span>
+                        <a href="#createExerciseForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createExerciseForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="299"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:299</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialise un formulaire d&#39;exercice vide. @private</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createProgrammeForm"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>createProgrammeForm</b></span>
+                        <a href="#createProgrammeForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>createProgrammeForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="337"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:337</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialise un formulaire de programme vide avec une première ligne d&#39;exercice. @private</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteExercise"></a>
+                    <span class="name">
+                        <span ><b>deleteExercise</b></span>
+                        <a href="#deleteExercise"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteExercise(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="175"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:175</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime un exercice du catalogue après confirmation.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant de l&#39;exercice.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="deleteProgramme"></a>
+                    <span class="name">
+                        <span ><b>deleteProgramme</b></span>
+                        <a href="#deleteProgramme"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>deleteProgramme(id: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="266"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:266</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Supprime un programme d&#39;entraînement.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>id</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Identifiant du programme.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editExercise"></a>
+                    <span class="name">
+                        <span ><b>editExercise</b></span>
+                        <a href="#editExercise"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editExercise(exercise: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="155"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:155</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Prépare le formulaire pour l&#39;édition d&#39;un exercice.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>exercise</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet exercice à charger.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="editProgramme"></a>
+                    <span class="name">
+                        <span ><b>editProgramme</b></span>
+                        <a href="#editProgramme"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>editProgramme(programme: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="242"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:242</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Prépare le formulaire pour l&#39;édition d&#39;un programme existant.
+Extrait les notes de nutrition de la description globale.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>programme</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet programme complet.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="extractNutrition"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>extractNutrition</b></span>
+                        <a href="#extractNutrition"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>extractNutrition(description: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="293"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:293</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Extrait le texte situé après le marqueur &#39;Nutrition:&#39; dans la description.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>description</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="flushView"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>flushView</b></span>
+                        <a href="#flushView"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>flushView()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="361"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:361</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Mise-à-jour de la fenêtre. @private</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getProgrammeSales"></a>
+                    <span class="name">
+                        <span ><b>getProgrammeSales</b></span>
+                        <a href="#getProgrammeSales"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getProgrammeSales(programme: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="285"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:285</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Calcule le nombre de ventes pour un programme donné en parcourant les contrats de type digital.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>programme</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Le programme à analyser.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadData"></a>
+                    <span class="name">
+                        <span ><b>loadData</b></span>
+                        <a href="#loadData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="83"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:83</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge les exercices, programmes et contrats en parallèle.
+Filtre les résultats pour ne montrer que les données appartenant au coach connecté.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="70"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Initialisation du composant.
+Récupère le profil pour identifier le propriétaire des données et charge le catalogue.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="normalizeMediaUrl"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>normalizeMediaUrl</b></span>
+                        <a href="#normalizeMediaUrl"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>normalizeMediaUrl(value: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="312"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:312</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valide et normalise une URL de média.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>    <code>string | null</code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeExerciseLine"></a>
+                    <span class="name">
+                        <span ><b>removeExerciseLine</b></span>
+                        <a href="#removeExerciseLine"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeExerciseLine(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="194"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:194</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Retire une ligne d&#39;exercice d&#39;un programme et recalcule l&#39;ordre des exercices restants.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>Position de l&#39;exercice dans le tableau local.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveExercise"></a>
+                    <span class="name">
+                        <span ><b>saveExercise</b></span>
+                        <a href="#saveExercise"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveExercise()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="100"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:100</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Enregistre un nouvel exercice ou met à jour un exercice existant.
+Valide la catégorie et l&#39;URL du média avant l&#39;envoi.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveProgramme"></a>
+                    <span class="name">
+                        <span ><b>saveProgramme</b></span>
+                        <a href="#saveProgramme"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveProgramme()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="206"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:206</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Enregistre le programme d&#39;entraînement.
+Concatène les notes de nutrition à la description et formate la liste des exercices.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setSection"></a>
+                    <span class="name">
+                        <span ><b>setSection</b></span>
+                        <a href="#setSection"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setSection(section: "exercises" | "programmes")</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="276"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:276</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Change l&#39;onglet actif entre la gestion des exercices et celle des programmes.</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>section</td>
+                                            <td>
+                                                        <code>&quot;exercises&quot; | &quot;programmes&quot;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upsertExercise"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>upsertExercise</b></span>
+                        <a href="#upsertExercise"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>upsertExercise(exercise: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="348"
+                                    class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:348</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Insertion d&#39;un exercice. @private</p>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>exercise</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activeSection"></a>
+                    <span class="name">
+                        <span ><b>activeSection</b></span>
+                        <a href="#activeSection"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;exercises&quot; | &quot;programmes&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;exercises&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:31</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Section actuellement affichée dans l&#39;interface</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="categories"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>categories</b></span>
+                        <a href="#categories"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;Cardio&#x27;, &#x27;Muscu&#x27;, &#x27;Stretching&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:28</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste immuable des catégories d&#39;exercices disponibles</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="coachId"></a>
+                    <span class="name">
+                        <span ><b>coachId</b></span>
+                        <a href="#coachId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>number | null</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:40</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Identifiant du coach connecté extrait du profil</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="contracts"></a>
+                    <span class="name">
+                        <span ><b>contracts</b></span>
+                        <a href="#contracts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des contrats pour le calcul des statistiques de vente</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="exerciseError"></a>
+                    <span class="name">
+                        <span ><b>exerciseError</b></span>
+                        <a href="#exerciseError"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Message d&#39;erreur spécifique à la gestion des exercices</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="exerciseForm"></a>
+                    <span class="name">
+                        <span ><b>exerciseForm</b></span>
+                        <a href="#exerciseForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.createExerciseForm()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:52</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données pour le formulaire d&#39;exercice</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="exercises"></a>
+                    <span class="name">
+                        <span ><b>exercises</b></span>
+                        <a href="#exercises"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:43</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des exercices appartenant au coach ou partagés</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isSavingExercise"></a>
+                    <span class="name">
+                        <span ><b>isSavingExercise</b></span>
+                        <a href="#isSavingExercise"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:37</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>État de verrouillage pendant la sauvegarde d&#39;un exercice</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="programmeForm"></a>
+                    <span class="name">
+                        <span ><b>programmeForm</b></span>
+                        <a href="#programmeForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>unknown</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>this.createProgrammeForm()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:55</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données pour le formulaire de programme</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="programmes"></a>
+                    <span class="name">
+                        <span ><b>programmes</b></span>
+                        <a href="#programmes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="46" class="link-to-prism">src/app/features/coach/components/coach-exercise-list/coach-exercise-list.ts:46</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des programmes créés par le coach</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, NgZone, OnInit } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { catchError, finalize, forkJoin, of } from &#x27;rxjs&#x27;;
+import { Auth } from &#x27;../../../../core/services/auth.service&#x27;;
+import { ContractBillingService } from &#x27;../../../../core/services/RequetesServices/contract-billing.service&#x27;;
+import { ExerciseService } from &#x27;../../../../core/services/RequetesServices/exercise.service&#x27;;
+import { ProgrammeService } from &#x27;../../../../core/services/RequetesServices/programme.service&#x27;;
+
+/**
+ * Composant de gestion de la bibliothèque d&#x27;exercices et des programmes d&#x27;entraînement pour le Coach.
+ * * @description
+ * Ce composant permet aux coachs de :
+ * 1. Gérer un catalogue d&#x27;exercices personnalisés (CRUD).
+ * 2. Créer des programmes d&#x27;entraînement complexes en assemblant des exercices.
+ * 3. Assigner des séries, répétitions et un ordre précis aux exercices au sein d&#x27;un programme.
+ * 4. Suivre les ventes de programmes digitaux associés.
+ */
+@Component({
+  selector: &#x27;app-coach-exercise-list&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: &#x27;./coach-exercise-list.html&#x27;,
+  styleUrls: [&#x27;./coach-exercise-list.scss&#x27;],
+})
+export class CoachExerciseList implements OnInit {
+  /** Liste immuable des catégories d&#x27;exercices disponibles */
+  readonly categories &#x3D; [&#x27;Cardio&#x27;, &#x27;Muscu&#x27;, &#x27;Stretching&#x27;];
+
+  /** Section actuellement affichée dans l&#x27;interface */
+  activeSection: &#x27;exercises&#x27; | &#x27;programmes&#x27; &#x3D; &#x27;exercises&#x27;;
+
+  /** Message d&#x27;erreur spécifique à la gestion des exercices */
+  exerciseError &#x3D; &#x27;&#x27;;
+
+  /** État de verrouillage pendant la sauvegarde d&#x27;un exercice */
+  isSavingExercise &#x3D; false;
+
+  /** Identifiant du coach connecté extrait du profil */
+  coachId: number | null &#x3D; null;
+
+  /** Liste des exercices appartenant au coach ou partagés */
+  exercises: any[] &#x3D; [];
+
+  /** Liste des programmes créés par le coach */
+  programmes: any[] &#x3D; [];
+
+  /** Liste des contrats pour le calcul des statistiques de vente */
+  contracts: any[] &#x3D; [];
+
+  /** Modèle de données pour le formulaire d&#x27;exercice */
+  exerciseForm &#x3D; this.createExerciseForm();
+
+  /** Modèle de données pour le formulaire de programme */
+  programmeForm &#x3D; this.createProgrammeForm();
+
+  constructor(
+    private authService: Auth,
+    private exerciseService: ExerciseService,
+    private programmeService: ProgrammeService,
+    private contractBillingService: ContractBillingService,
+    private cdr: ChangeDetectorRef,
+    private ngZone: NgZone,
+  ) {}
+
+  /**
+   * Initialisation du composant.
+   * Récupère le profil pour identifier le propriétaire des données et charge le catalogue.
+   */
+  ngOnInit(): void {
+    this.authService.getProfile().subscribe({
+      next: (profile) &#x3D;&gt; {
+        this.coachId &#x3D; profile.userId;
+        this.loadData();
+      },
+    });
+  }
+
+  /**
+   * Charge les exercices, programmes et contrats en parallèle.
+   * Filtre les résultats pour ne montrer que les données appartenant au coach connecté.
+   */
+  loadData(): void {
+    forkJoin({
+      exercises: this.exerciseService.getExercises().pipe(catchError(() &#x3D;&gt; of([]))),
+      programmes: this.programmeService.getProgrammes().pipe(catchError(() &#x3D;&gt; of([]))),
+      contracts: this.contractBillingService.getContracts().pipe(catchError(() &#x3D;&gt; of([]))),
+    }).subscribe((data: any) &#x3D;&gt; {
+      this.exercises &#x3D; (data.exercises || []).filter((exercise: any) &#x3D;&gt; !exercise.coachOwnerId || exercise.coachOwnerId &#x3D;&#x3D;&#x3D; this.coachId);
+      this.programmes &#x3D; (data.programmes || []).filter((programme: any) &#x3D;&gt; !programme.coach_id || programme.coach_id &#x3D;&#x3D;&#x3D; this.coachId);
+      this.contracts &#x3D; data.contracts || [];
+      this.cdr.detectChanges();
+    });
+  }
+
+  /**
+   * Enregistre un nouvel exercice ou met à jour un exercice existant.
+   * Valide la catégorie et l&#x27;URL du média avant l&#x27;envoi.
+   */
+  saveExercise(): void {
+    if (this.isSavingExercise || !this.exerciseForm.nom?.trim() || !this.categories.includes(this.exerciseForm.categorie)) {
+      return;
+    }
+
+    const payload &#x3D; this.buildExercisePayload();
+    const normalizedMediaUrl &#x3D; payload.mediaUrl;
+    
+    if (this.exerciseForm.mediaUrl?.trim() &amp;&amp; !normalizedMediaUrl) {
+      this.exerciseError &#x3D; &#x27;Le lien media doit etre une URL valide.&#x27;;
+      this.flushView();
+      return;
+    }
+
+    const request &#x3D; this.exerciseForm.id
+      ? this.exerciseService.updateExercise(this.exerciseForm.id, payload)
+      : this.exerciseService.createExercise(payload);
+
+    this.isSavingExercise &#x3D; true;
+    this.exerciseError &#x3D; &#x27;&#x27;;
+    this.flushView();
+    request.pipe(
+      finalize(() &#x3D;&gt; {
+        this.ngZone.run(() &#x3D;&gt; {
+          this.isSavingExercise &#x3D; false;
+          this.flushView();
+        });
+      }),
+    ).subscribe({
+      next: (savedExercise) &#x3D;&gt; {
+        this.ngZone.run(() &#x3D;&gt; {
+          if (savedExercise?.id) {
+            this.upsertExercise(savedExercise);
+          } else {
+            this.loadData();
+          }
+
+          this.exerciseForm &#x3D; this.createExerciseForm();
+          this.exerciseError &#x3D; &#x27;&#x27;;
+          this.flushView();
+        });
+      },
+      error: () &#x3D;&gt; {
+        this.ngZone.run(() &#x3D;&gt; {
+          this.exerciseError &#x3D; &quot;Impossible d&#x27;enregistrer l&#x27;exercice.&quot;;
+          this.flushView();
+        });
+      },
+    });
+  }
+
+  /**
+   * Prépare le formulaire pour l&#x27;édition d&#x27;un exercice.
+   * @param exercise L&#x27;objet exercice à charger.
+   */
+  editExercise(exercise: any): void {
+    this.exerciseForm &#x3D; { ...exercise };
+    this.exerciseError &#x3D; &#x27;&#x27;;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Réinitialise le formulaire d&#x27;exercice et annule l&#x27;édition en cours.
+   */
+  cancelExerciseEdit(): void {
+    this.exerciseForm &#x3D; this.createExerciseForm();
+    this.exerciseError &#x3D; &#x27;&#x27;;
+    this.isSavingExercise &#x3D; false;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Supprime un exercice du catalogue après confirmation.
+   * @param id Identifiant de l&#x27;exercice.
+   */
+  deleteExercise(id: number): void {
+    this.exerciseService.deleteExercise(id).subscribe({
+      next: () &#x3D;&gt; this.loadData(),
+      error: () &#x3D;&gt; undefined,
+    });
+  }
+
+  /**
+   * Ajoute une nouvelle ligne d&#x27;exercice (série/reps) à la fin du programme en cours de création.
+   */
+  addExerciseLine(): void {
+    this.programmeForm.exercices.push({ exercice_id: 0, ordre: this.programmeForm.exercices.length + 1, series: 3, reps: &#x27;10&#x27; });
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Retire une ligne d&#x27;exercice d&#x27;un programme et recalcule l&#x27;ordre des exercices restants.
+   * @param index Position de l&#x27;exercice dans le tableau local.
+   */
+  removeExerciseLine(index: number): void {
+    this.programmeForm.exercices.splice(index, 1);
+    this.programmeForm.exercices.forEach((line: any, lineIndex: number) &#x3D;&gt; {
+      line.ordre &#x3D; lineIndex + 1;
+    });
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Enregistre le programme d&#x27;entraînement.
+   * Concatène les notes de nutrition à la description et formate la liste des exercices.
+   */
+  saveProgramme(): void {
+    const description &#x3D; [this.programmeForm.description?.trim(), this.programmeForm.nutritionNotes?.trim() ? &#x60;Nutrition: ${this.programmeForm.nutritionNotes.trim()}&#x60; : &#x27;&#x27;]
+      .filter(Boolean)
+      .join(&#x27;\n\n&#x27;);
+
+    const payload &#x3D; {
+      titre: this.programmeForm.titre?.trim() || &#x27;&#x27;,
+      description,
+      is_public: !!this.programmeForm.is_public,
+      exercices: this.programmeForm.exercices.filter((line: any) &#x3D;&gt; Number(line.exercice_id) &gt; 0).map((line: any, index: number) &#x3D;&gt; ({
+        exercice_id: Number(line.exercice_id),
+        ordre: index + 1,
+        series: Number(line.series || 0),
+        reps: line.reps || &#x27;&#x27;,
+      })),
+    };
+
+    const request &#x3D; this.programmeForm.id
+      ? this.programmeService.updateProgramme(this.programmeForm.id, payload)
+      : this.programmeService.createProgramme(payload);
+
+    request.subscribe({
+      next: () &#x3D;&gt; {
+        this.programmeForm &#x3D; this.createProgrammeForm();
+        this.loadData();
+        this.cdr.detectChanges();
+      },
+      error: () &#x3D;&gt; undefined,
+    });
+  }
+
+  /**
+   * Prépare le formulaire pour l&#x27;édition d&#x27;un programme existant.
+   * Extrait les notes de nutrition de la description globale.
+   * @param programme L&#x27;objet programme complet.
+   */
+  editProgramme(programme: any): void {
+    this.programmeForm &#x3D; {
+      id: programme.id,
+      titre: programme.titre,
+      description: programme.description || &#x27;&#x27;,
+      is_public: !!programme.is_public,
+      nutritionNotes: this.extractNutrition(programme.description || &#x27;&#x27;),
+      exercices: (programme.programme_exercices || []).map((line: any, index: number) &#x3D;&gt; ({
+        exercice_id: line.exercice_id || line.exercice?.id || 0,
+        ordre: index + 1,
+        series: line.series || 3,
+        reps: line.reps || &#x27;10&#x27;,
+      })),
+    };
+    if (!this.programmeForm.exercices.length) {
+      this.addExerciseLine();
+    }
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Supprime un programme d&#x27;entraînement.
+   * @param id Identifiant du programme.
+   */
+  deleteProgramme(id: number): void {
+    this.programmeService.deleteProgramme(id).subscribe({
+      next: () &#x3D;&gt; this.loadData(),
+      error: () &#x3D;&gt; undefined,
+    });
+  }
+
+  /**
+   * Change l&#x27;onglet actif entre la gestion des exercices et celle des programmes.
+   */
+  setSection(section: &#x27;exercises&#x27; | &#x27;programmes&#x27;): void {
+    this.activeSection &#x3D; section;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Calcule le nombre de ventes pour un programme donné en parcourant les contrats de type digital.
+   * @param programme Le programme à analyser.
+   */
+  getProgrammeSales(programme: any): number {
+    return this.contracts.filter((contract) &#x3D;&gt; contract.offer?.type_item &#x3D;&#x3D;&#x3D; &#x27;programme_digital&#x27; &amp;&amp; contract.offer?.name?.includes(programme.titre)).length;
+  }
+
+  /**
+   * Extrait le texte situé après le marqueur &#x27;Nutrition:&#x27; dans la description.
+   * @private
+   */
+  private extractNutrition(description: string): string {
+    const marker &#x3D; &#x27;Nutrition:&#x27;;
+    return description.includes(marker) ? description.split(marker)[1].trim() : &#x27;&#x27;;
+  }
+
+  /** Initialise un formulaire d&#x27;exercice vide. @private */
+  private createExerciseForm(): any {
+    return {
+      nom: &#x27;&#x27;,
+      description: &#x27;&#x27;,
+      categorie: &#x27;Muscu&#x27;,
+      mediaUrl: &#x27;&#x27;,
+    };
+  }
+
+  /**
+   * Valide et normalise une URL de média.
+   * @private
+   */
+  private normalizeMediaUrl(value: string): string | null {
+    const trimmedValue &#x3D; value?.trim();
+    if (!trimmedValue) {
+      return null;
+    }
+
+    try {
+      return new URL(trimmedValue).toString();
+    } catch {
+      return null;
+    }
+  }
+
+  /** Construit l&#x27;objet propre pour l&#x27;API d&#x27;exercices. @private */
+  private buildExercisePayload(): any {
+    return {
+      nom: this.exerciseForm.nom?.trim() || &#x27;&#x27;,
+      description: this.exerciseForm.description?.trim() || &#x27;&#x27;,
+      categorie: this.exerciseForm.categorie || &#x27;Muscu&#x27;,
+      mediaUrl: this.normalizeMediaUrl(this.exerciseForm.mediaUrl),
+      coachOwnerId: this.coachId,
+    };
+  }
+
+  /** Initialise un formulaire de programme vide avec une première ligne d&#x27;exercice. @private */
+  private createProgrammeForm(): any {
+    return {
+      titre: &#x27;&#x27;,
+      description: &#x27;&#x27;,
+      nutritionNotes: &#x27;&#x27;,
+      is_public: false,
+      exercices: [{ exercice_id: 0, ordre: 1, series: 3, reps: &#x27;10&#x27; }],
+    };
+  }
+
+  /** Insertion d&#x27;un exercice. @private */
+  private upsertExercise(exercise: any): void {
+    const normalized &#x3D; { ...exercise };
+    const existingIndex &#x3D; this.exercises.findIndex((entry) &#x3D;&gt; entry.id &#x3D;&#x3D;&#x3D; normalized.id);
+
+    if (existingIndex &gt;&#x3D; 0) {
+      this.exercises &#x3D; this.exercises.map((entry) &#x3D;&gt; (entry.id &#x3D;&#x3D;&#x3D; normalized.id ? normalized : entry));
+      return;
+    }
+
+    this.exercises &#x3D; [normalized, ...this.exercises];
+  }
+
+  /** Mise-à-jour de la fenêtre. @private */
+  private flushView(): void {
+    this.cdr.detectChanges();
+    setTimeout(() &#x3D;&gt; this.cdr.detectChanges(), 0);
+  }
+}
+
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;section class&#x3D;&quot;page-shell&quot;&gt;
+  &lt;section class&#x3D;&quot;section-switcher card&quot;&gt;
+    &lt;button type&#x3D;&quot;button&quot; [class.active]&#x3D;&quot;activeSection &#x3D;&#x3D;&#x3D; &#x27;exercises&#x27;&quot; (click)&#x3D;&quot;setSection(&#x27;exercises&#x27;)&quot;&gt;
+      Exercices
+    &lt;/button&gt;
+    &lt;button type&#x3D;&quot;button&quot; [class.active]&#x3D;&quot;activeSection &#x3D;&#x3D;&#x3D; &#x27;programmes&#x27;&quot; (click)&#x3D;&quot;setSection(&#x27;programmes&#x27;)&quot;&gt;
+      Programmes
+    &lt;/button&gt;
+  &lt;/section&gt;
+
+  @if (activeSection &#x3D;&#x3D;&#x3D; &#x27;exercises&#x27;) {
+    &lt;section class&#x3D;&quot;grid content-grid&quot;&gt;
+      &lt;article class&#x3D;&quot;card editor-card&quot;&gt;
+        &lt;div class&#x3D;&quot;card-head&quot;&gt;
+          &lt;div&gt;
+            &lt;p class&#x3D;&quot;eyebrow&quot;&gt;{{ exerciseForm.id ? &quot;Modifier l&#x27;exercice&quot; : &#x27;Nouvel exercice&#x27; }}&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;form-grid&quot;&gt;
+          &lt;label&gt;
+            &lt;span&gt;Nom&lt;/span&gt;
+            &lt;input [(ngModel)]&#x3D;&quot;exerciseForm.nom&quot; /&gt;
+          &lt;/label&gt;
+          &lt;label&gt;
+            &lt;span&gt;Categorie&lt;/span&gt;
+            &lt;select [(ngModel)]&#x3D;&quot;exerciseForm.categorie&quot;&gt;
+              @for (category of categories; track category) {
+                &lt;option [value]&#x3D;&quot;category&quot;&gt;{{ category }}&lt;/option&gt;
+              }
+            &lt;/select&gt;
+          &lt;/label&gt;
+          &lt;label class&#x3D;&quot;full&quot;&gt;
+            &lt;span&gt;Description et consignes&lt;/span&gt;
+            &lt;textarea [(ngModel)]&#x3D;&quot;exerciseForm.description&quot;&gt;&lt;/textarea&gt;
+          &lt;/label&gt;
+          &lt;label class&#x3D;&quot;full&quot;&gt;
+            &lt;span&gt;Media URL&lt;/span&gt;
+            &lt;input [(ngModel)]&#x3D;&quot;exerciseForm.mediaUrl&quot; placeholder&#x3D;&quot;https://...&quot; type&#x3D;&quot;url&quot; /&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+
+        @if (exerciseError) {
+          &lt;p class&#x3D;&quot;form-error&quot;&gt;{{ exerciseError }}&lt;/p&gt;
+        }
+
+        &lt;div class&#x3D;&quot;stack-actions&quot;&gt;
+          @if (exerciseForm.id) {
+            &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;cancelExerciseEdit()&quot;&gt;Retour&lt;/button&gt;
+          }
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;saveExercise()&quot; [disabled]&#x3D;&quot;isSavingExercise&quot;&gt;
+            {{ isSavingExercise ? &#x27;Enregistrement...&#x27; : &quot;Enregistrer l&#x27;exercice&quot; }}
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;card library-card&quot;&gt;
+        &lt;div class&#x3D;&quot;card-head&quot;&gt;
+          &lt;div&gt;
+            &lt;p class&#x3D;&quot;eyebrow&quot;&gt;Bibliotheque&lt;/p&gt;
+            &lt;h2&gt;{{ exercises.length }} exercice(s)&lt;/h2&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;list scroll-list&quot;&gt;
+          @for (exercise of exercises; track exercise.id) {
+            &lt;div class&#x3D;&quot;row content-row&quot;&gt;
+              &lt;div class&#x3D;&quot;content-main&quot;&gt;
+                &lt;div class&#x3D;&quot;badge-row&quot;&gt;
+                  &lt;span class&#x3D;&quot;type-badge&quot;&gt;{{ exercise.categorie }}&lt;/span&gt;
+                  @if (exercise.mediaUrl) {
+                    &lt;span class&#x3D;&quot;subtle-badge&quot;&gt;Media&lt;/span&gt;
+                  }
+                &lt;/div&gt;
+                &lt;strong&gt;{{ exercise.nom }}&lt;/strong&gt;
+                &lt;p&gt;{{ exercise.description || &#x27;Aucune consigne renseignee.&#x27; }}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class&#x3D;&quot;row-actions&quot;&gt;
+                &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;editExercise(exercise)&quot;&gt;Editer&lt;/button&gt;
+                &lt;button
+                  type&#x3D;&quot;button&quot;
+                  class&#x3D;&quot;icon-action danger-icon&quot;
+                  (click)&#x3D;&quot;deleteExercise(exercise.id)&quot;
+                  aria-label&#x3D;&quot;Supprimer l&#x27;exercice&quot;
+                  title&#x3D;&quot;Supprimer l&#x27;exercice&quot;
+                &gt;
+                  ×
+                &lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          }
+
+          @if (!exercises.length) {
+            &lt;p class&#x3D;&quot;empty-state&quot;&gt;Aucun exercice enregistre pour le moment.&lt;/p&gt;
+          }
+        &lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  }
+
+  @if (activeSection &#x3D;&#x3D;&#x3D; &#x27;programmes&#x27;) {
+    &lt;section class&#x3D;&quot;grid content-grid&quot;&gt;
+      &lt;article class&#x3D;&quot;card editor-card&quot;&gt;
+        &lt;div class&#x3D;&quot;card-head&quot;&gt;
+          &lt;div&gt;
+            &lt;p class&#x3D;&quot;eyebrow&quot;&gt;Programmes&lt;/p&gt;
+            &lt;h2&gt;{{ programmeForm.id ? &#x27;Modifier le programme&#x27; : &#x27;Nouveau programme&#x27; }}&lt;/h2&gt;
+            &lt;p class&#x3D;&quot;card-copy&quot;&gt;Assemble tes exercices, ajoute une note nutritionnelle et choisis si le programme est public.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;form-grid&quot;&gt;
+          &lt;label&gt;
+            &lt;span&gt;Titre&lt;/span&gt;
+            &lt;input [(ngModel)]&#x3D;&quot;programmeForm.titre&quot; /&gt;
+          &lt;/label&gt;
+          &lt;label class&#x3D;&quot;toggle&quot;&gt;
+            &lt;span&gt;Publier pour les prospects&lt;/span&gt;
+            &lt;div class&#x3D;&quot;toggle-control&quot;&gt;
+              &lt;input [(ngModel)]&#x3D;&quot;programmeForm.is_public&quot; type&#x3D;&quot;checkbox&quot; /&gt;
+            &lt;/div&gt;
+          &lt;/label&gt;
+          &lt;label class&#x3D;&quot;full&quot;&gt;
+            &lt;span&gt;Description&lt;/span&gt;
+            &lt;textarea [(ngModel)]&#x3D;&quot;programmeForm.description&quot;&gt;&lt;/textarea&gt;
+          &lt;/label&gt;
+          &lt;label class&#x3D;&quot;full&quot;&gt;
+            &lt;span&gt;Plan nutritionnel&lt;/span&gt;
+            &lt;textarea [(ngModel)]&#x3D;&quot;programmeForm.nutritionNotes&quot;&gt;&lt;/textarea&gt;
+          &lt;/label&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;line-builder&quot;&gt;
+          &lt;div class&#x3D;&quot;line-builder-head&quot;&gt;
+            &lt;h3&gt;Composition du programme&lt;/h3&gt;
+            &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;addExerciseLine()&quot;&gt;Ajouter un exercice&lt;/button&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;exercise-lines&quot;&gt;
+            @for (line of programmeForm.exercices; track $index) {
+              &lt;div class&#x3D;&quot;line&quot;&gt;
+                &lt;select [(ngModel)]&#x3D;&quot;line.exercice_id&quot;&gt;
+                  &lt;option [ngValue]&#x3D;&quot;0&quot;&gt;Choisir un exercice&lt;/option&gt;
+                  @for (exercise of exercises; track exercise.id) {
+                    &lt;option [ngValue]&#x3D;&quot;exercise.id&quot;&gt;{{ exercise.nom }}&lt;/option&gt;
+                  }
+                &lt;/select&gt;
+                &lt;input [(ngModel)]&#x3D;&quot;line.series&quot; min&#x3D;&quot;0&quot; type&#x3D;&quot;number&quot; placeholder&#x3D;&quot;Series&quot; /&gt;
+                &lt;input [(ngModel)]&#x3D;&quot;line.reps&quot; placeholder&#x3D;&quot;Reps&quot; /&gt;
+                &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;removeExerciseLine($index)&quot;&gt;Retirer&lt;/button&gt;
+              &lt;/div&gt;
+            }
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;stack-actions&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; (click)&#x3D;&quot;saveProgramme()&quot;&gt;Enregistrer le programme&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+
+      &lt;article class&#x3D;&quot;card library-card&quot;&gt;
+        &lt;div class&#x3D;&quot;card-head&quot;&gt;
+          &lt;div&gt;
+            &lt;p class&#x3D;&quot;eyebrow&quot;&gt;Catalogue&lt;/p&gt;
+            &lt;h2&gt;{{ programmes.length }} programme(s)&lt;/h2&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;list scroll-list&quot;&gt;
+          @for (programme of programmes; track programme.id) {
+            &lt;div class&#x3D;&quot;row content-row&quot;&gt;
+              &lt;div class&#x3D;&quot;content-main&quot;&gt;
+                &lt;div class&#x3D;&quot;badge-row&quot;&gt;
+                  &lt;span class&#x3D;&quot;type-badge&quot; [class.public-badge]&#x3D;&quot;programme.is_public&quot;&gt;
+                    {{ programme.is_public ? &#x27;Public&#x27; : &#x27;Prive&#x27; }}
+                  &lt;/span&gt;
+                  &lt;span class&#x3D;&quot;subtle-badge&quot;&gt;{{ getProgrammeSales(programme) }} vente(s)&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;strong&gt;{{ programme.titre }}&lt;/strong&gt;
+                &lt;p&gt;{{ programme.description || &#x27;Aucune description renseignee.&#x27; }}&lt;/p&gt;
+              &lt;/div&gt;
+              &lt;div class&#x3D;&quot;row-actions&quot;&gt;
+                &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;ghost&quot; (click)&#x3D;&quot;editProgramme(programme)&quot;&gt;Editer&lt;/button&gt;
+                &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;danger&quot; (click)&#x3D;&quot;deleteProgramme(programme.id)&quot;&gt;Supprimer&lt;/button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          }
+
+          @if (!programmes.length) {
+            &lt;p class&#x3D;&quot;empty-state&quot;&gt;Aucun programme enregistre pour le moment.&lt;/p&gt;
+          }
+        &lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+  }
+&lt;/section&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./coach-exercise-list.scss</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card,
+.section-switcher {
+  padding: 1.2rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1.4rem;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 60px -48px rgba(15, 23, 42, 0.3);
+}
+
+.card h2,
+.card h3,
+.card p {
+  margin: 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #0f6cbd;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.card-copy,
+.empty-state,
+.content-main p {
+  color: #64748b;
+}
+
+.section-switcher {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.section-switcher button {
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+.section-switcher button.active {
+  color: #fff;
+  background: linear-gradient(135deg, #0f6cbd, #0f766e);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1rem;
+}
+
+.editor-card {
+  background:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.12), transparent 34%),
+    rgba(255, 255, 255, 0.98);
+}
+
+.card-head,
+.row-actions,
+.line-builder-head,
+.stack-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.card-head {
+  margin-bottom: 1rem;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0f6cbd, #0f766e);
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.ghost {
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+.danger {
+  background: #dc2626;
+}
+
+.icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.danger-icon {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.form-grid label &gt; span {
+  color: #334155;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.95rem;
+  background: #fff;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.toggle {
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 100%;
+  padding: 0.35rem 0;
+}
+
+.toggle-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.toggle input {
+  width: auto;
+  margin: 0;
+  transform: translateY(0);
+}
+
+.form-error {
+  margin: 1rem 0 0;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.line-builder {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  padding: 1rem;
+  border: 1px solid #dbeafe;
+  border-radius: 1.1rem;
+  background: #f8fbff;
+}
+
+.exercise-lines,
+.list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.line,
+.content-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+.line {
+  padding: 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.line select {
+  flex: 1.3 1 0;
+}
+
+.line input {
+  flex: 0.7 1 0;
+}
+
+.stack-actions {
+  margin-top: 1.25rem;
+  justify-content: flex-start;
+}
+
+.library-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.scroll-list {
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+}
+
+.scroll-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.scroll-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.8);
+}
+
+.scroll-list::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.9);
+  border-radius: 999px;
+}
+
+.content-row {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.content-main {
+  min-width: 0;
+}
+
+.content-main strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.badge-row {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.6rem;
+}
+
+.type-badge,
+.subtle-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.type-badge {
+  color: #0f6cbd;
+  background: #dbeafe;
+}
+
+.type-badge.public-badge {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.subtle-badge {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+@media (max-width: 1100px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card-head,
+  .line-builder-head,
+  .line,
+  .content-row,
+  .row-actions,
+  .stack-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><section class="page-shell">  <section class="section-switcher card">    <button type="button" [class.active]="activeSection === \'exercises\'" (click)="setSection(\'exercises\')">      Exercices    </button>    <button type="button" [class.active]="activeSection === \'programmes\'" (click)="setSection(\'programmes\')">      Programmes    </button>  </section>  @if (activeSection === \'exercises\') {    <section class="grid content-grid">      <article class="card editor-card">        <div class="card-head">          <div>            <p class="eyebrow">{{ exerciseForm.id ? "Modifier l\'exercice" : \'Nouvel exercice\' }}</p>          </div>        </div>        <div class="form-grid">          <label>            <span>Nom</span>            <input [(ngModel)]="exerciseForm.nom" />          </label>          <label>            <span>Categorie</span>            <select [(ngModel)]="exerciseForm.categorie">              @for (category of categories; track category) {                <option [value]="category">{{ category }}</option>              }            </select>          </label>          <label class="full">            <span>Description et consignes</span>            <textarea [(ngModel)]="exerciseForm.description"></textarea>          </label>          <label class="full">            <span>Media URL</span>            <input [(ngModel)]="exerciseForm.mediaUrl" placeholder="https://..." type="url" />          </label>        </div>        @if (exerciseError) {          <p class="form-error">{{ exerciseError }}</p>        }        <div class="stack-actions">          @if (exerciseForm.id) {            <button type="button" class="ghost" (click)="cancelExerciseEdit()">Retour</button>          }          <button type="button" (click)="saveExercise()" [disabled]="isSavingExercise">            {{ isSavingExercise ? \'Enregistrement...\' : "Enregistrer l\'exercice" }}          </button>        </div>      </article>      <article class="card library-card">        <div class="card-head">          <div>            <p class="eyebrow">Bibliotheque</p>            <h2>{{ exercises.length }} exercice(s)</h2>          </div>        </div>        <div class="list scroll-list">          @for (exercise of exercises; track exercise.id) {            <div class="row content-row">              <div class="content-main">                <div class="badge-row">                  <span class="type-badge">{{ exercise.categorie }}</span>                  @if (exercise.mediaUrl) {                    <span class="subtle-badge">Media</span>                  }                </div>                <strong>{{ exercise.nom }}</strong>                <p>{{ exercise.description || \'Aucune consigne renseignee.\' }}</p>              </div>              <div class="row-actions">                <button type="button" class="ghost" (click)="editExercise(exercise)">Editer</button>                <button                  type="button"                  class="icon-action danger-icon"                  (click)="deleteExercise(exercise.id)"                  aria-label="Supprimer l\'exercice"                  title="Supprimer l\'exercice"                >                  ×                </button>              </div>            </div>          }          @if (!exercises.length) {            <p class="empty-state">Aucun exercice enregistre pour le moment.</p>          }        </div>      </article>    </section>  }  @if (activeSection === \'programmes\') {    <section class="grid content-grid">      <article class="card editor-card">        <div class="card-head">          <div>            <p class="eyebrow">Programmes</p>            <h2>{{ programmeForm.id ? \'Modifier le programme\' : \'Nouveau programme\' }}</h2>            <p class="card-copy">Assemble tes exercices, ajoute une note nutritionnelle et choisis si le programme est public.</p>          </div>        </div>        <div class="form-grid">          <label>            <span>Titre</span>            <input [(ngModel)]="programmeForm.titre" />          </label>          <label class="toggle">            <span>Publier pour les prospects</span>            <div class="toggle-control">              <input [(ngModel)]="programmeForm.is_public" type="checkbox" />            </div>          </label>          <label class="full">            <span>Description</span>            <textarea [(ngModel)]="programmeForm.description"></textarea>          </label>          <label class="full">            <span>Plan nutritionnel</span>            <textarea [(ngModel)]="programmeForm.nutritionNotes"></textarea>          </label>        </div>        <div class="line-builder">          <div class="line-builder-head">            <h3>Composition du programme</h3>            <button type="button" class="ghost" (click)="addExerciseLine()">Ajouter un exercice</button>          </div>          <div class="exercise-lines">            @for (line of programmeForm.exercices; track $index) {              <div class="line">                <select [(ngModel)]="line.exercice_id">                  <option [ngValue]="0">Choisir un exercice</option>                  @for (exercise of exercises; track exercise.id) {                    <option [ngValue]="exercise.id">{{ exercise.nom }}</option>                  }                </select>                <input [(ngModel)]="line.series" min="0" type="number" placeholder="Series" />                <input [(ngModel)]="line.reps" placeholder="Reps" />                <button type="button" class="ghost" (click)="removeExerciseLine($index)">Retirer</button>              </div>            }          </div>        </div>        <div class="stack-actions">          <button type="button" (click)="saveProgramme()">Enregistrer le programme</button>        </div>      </article>      <article class="card library-card">        <div class="card-head">          <div>            <p class="eyebrow">Catalogue</p>            <h2>{{ programmes.length }} programme(s)</h2>          </div>        </div>        <div class="list scroll-list">          @for (programme of programmes; track programme.id) {            <div class="row content-row">              <div class="content-main">                <div class="badge-row">                  <span class="type-badge" [class.public-badge]="programme.is_public">                    {{ programme.is_public ? \'Public\' : \'Prive\' }}                  </span>                  <span class="subtle-badge">{{ getProgrammeSales(programme) }} vente(s)</span>                </div>                <strong>{{ programme.titre }}</strong>                <p>{{ programme.description || \'Aucune description renseignee.\' }}</p>              </div>              <div class="row-actions">                <button type="button" class="ghost" (click)="editProgramme(programme)">Editer</button>                <button type="button" class="danger" (click)="deleteProgramme(programme.id)">Supprimer</button>              </div>            </div>          }          @if (!programmes.length) {            <p class="empty-state">Aucun programme enregistre pour le moment.</p>          }        </div>      </article>    </section>  }</section></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'CoachExerciseList'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CoachExerciseList.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

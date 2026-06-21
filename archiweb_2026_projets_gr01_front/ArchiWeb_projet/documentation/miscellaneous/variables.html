@@ -1,0 +1,1318 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content miscellaneous-variables">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Miscellaneous</li>
+  <li class="breadcrumb-item">Variables</li>
+</ol>
+
+<section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#adminGuard" title="src/app/core/guards/admin.guard.ts" ><b>adminGuard</b>&nbsp;&nbsp;&nbsp;(src/.../admin.guard.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#apiBaseUrlInterceptor" title="src/app/core/auth/api-base-url.interceptor.ts" ><b>apiBaseUrlInterceptor</b>&nbsp;&nbsp;&nbsp;(src/.../api-base-url.interceptor.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#appConfig" title="src/app/app.config.ts" ><b>appConfig</b>&nbsp;&nbsp;&nbsp;(src/.../app.config.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#authGuard" title="src/app/core/guards/auth.guard.ts" ><b>authGuard</b>&nbsp;&nbsp;&nbsp;(src/.../auth.guard.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#authInterceptor" title="src/app/core/auth/auth.interceptor.ts" ><b>authInterceptor</b>&nbsp;&nbsp;&nbsp;(src/.../auth.interceptor.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#clientGuard" title="src/app/core/guards/client.guard.ts" ><b>clientGuard</b>&nbsp;&nbsp;&nbsp;(src/.../client.guard.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#coachGuard" title="src/app/core/guards/coach.guard.ts" ><b>coachGuard</b>&nbsp;&nbsp;&nbsp;(src/.../coach.guard.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.development.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.development.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#prospectGuard" title="src/app/core/guards/prospect.guard.ts" ><b>prospectGuard</b>&nbsp;&nbsp;&nbsp;(src/.../prospect.guard.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#responsableGuard" title="src/app/core/guards/responsable.guard.ts" ><b>responsableGuard</b>&nbsp;&nbsp;&nbsp;(src/.../responsable.guard.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#routes" title="src/app/app.routes.ts" ><b>routes</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#serverRoutes" title="src/app/app.routes.server.ts" ><b>serverRoutes</b>&nbsp;&nbsp;&nbsp;(src/.../app.routes.server.ts)</a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <h3>src/app/core/guards/admin.guard.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="adminGuard"></a>
+                    <span class="name">
+                        <span ><b>adminGuard</b></span>
+                        <a href="#adminGuard"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>CanActivateFn</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(route, state) &#x3D;&gt; {
+  const router &#x3D; inject(Router);
+  const token &#x3D; localStorage.getItem(&#x27;token&#x27;);
+
+  if (token) {
+    try {
+      /** * Décodage manuel du payload JWT (deuxième segment du token).
+       * On utilise &#x60;atob&#x60; pour décoder la chaîne Base64.
+       */
+      const payloadBase64 &#x3D; token.split(&#x27;.&#x27;)[1];
+      const decodedToken &#x3D; JSON.parse(atob(payloadBase64));
+      
+      /** * Vérification de l&#x27;autorité :
+       * On vérifie soit l&#x27;ID numérique du rôle, soit son libellé textuel.
+       */
+      if (decodedToken.role_id &#x3D;&#x3D;&#x3D; 1 || decodedToken.role &#x3D;&#x3D;&#x3D; &#x27;ADMIN&#x27;) {
+        return true; // Accès autorisé
+      }
+    } catch (e) {
+      console.error(&#x27;Erreur lors du décodage du token dans le guard&#x27;, e);
+    }
+  }
+
+  /** * Journalisation de sécurité et redirection.
+   * On bloque l&#x27;accès et on renvoie l&#x27;intrus vers une zone sûre.
+   */
+  console.warn(&#x27;Accès refusé : Identifiants administrateur requis.&#x27;);
+  router.navigate([&#x27;/accueil&#x27;]); 
+  return false;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Guard de sécurité fonctionnel pour les routes réservées à l&#39;Administration.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/core/auth/api-base-url.interceptor.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="apiBaseUrlInterceptor"></a>
+                    <span class="name">
+                        <span ><b>apiBaseUrlInterceptor</b></span>
+                        <a href="#apiBaseUrlInterceptor"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>HttpInterceptorFn</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(req, next) &#x3D;&gt; {
+  if (!req.url.startsWith(&#x27;/api&#x27;)) {
+    return next(req);
+  }
+
+  // En dev local, on appelle directement l&#x27;API sur le port 3000.
+  // Cela evite les 500 du proxy Angular quand sa cible &#x60;api:3000&#x60;
+  // n&#x27;est resolvable que dans Docker.
+  if (shouldUseDirectLocalApi()) {
+    return forwardWithFallback(req, next, getLocalApiBaseUrls());
+  }
+
+  return next(req);
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Intercepteur HTTP pour la gestion automatique de l&#39;URL de base de l&#39;API.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.config.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appConfig"></a>
+                    <span class="name">
+                        <span ><b>appConfig</b></span>
+                        <a href="#appConfig"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../components/App.html" target="_self" >ApplicationConfig</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  providers: [
+    /**
+     * Listener global pour intercepter et traiter les erreurs d&#x27;exécution côté client.
+     */
+    provideBrowserGlobalErrorListeners(),
+
+    /**
+     * Configuration du routeur Angular.
+     * @see {@link routes} pour le détail des chemins.
+     */
+    provideRouter(
+      routes,
+      /** Bloque la navigation initiale jusqu&#x27;à ce que les guards soient résolus */
+      withEnabledBlockingInitialNavigation(),
+      /** Charge tous les modules lazy-loaded en tâche de fond après le démarrage */
+      withPreloading(PreloadAllModules)
+    ),
+
+    /**
+     * Fournisseur pour les requêtes HTTP.
+     * @description
+     * L&#x27;ordre des intercepteurs est important :
+     * 1. &#x60;apiBaseUrlInterceptor&#x60; définit l&#x27;adresse du serveur.
+     * 2. &#x60;authInterceptor&#x60; signe la requête avec le token de session.
+     */
+    provideHttpClient(
+      withInterceptors([
+        apiBaseUrlInterceptor, 
+        authInterceptor
+      ])
+    )
+  ]
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Configuration globale de l&#39;application (Standalone Architecture).
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/core/guards/auth.guard.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authGuard"></a>
+                    <span class="name">
+                        <span ><b>authGuard</b></span>
+                        <a href="#authGuard"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>CanActivateFn</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; {
+  /** Injection du service de routage pour la redirection */
+  const router &#x3D; inject(Router);
+  
+  /** Vérification de la présence du jeton dans le localStorage */
+  const token &#x3D;
+    localStorage.getItem(&#x27;access_token&#x27;) || localStorage.getItem(&#x27;token&#x27;);
+
+  if (token) {
+    /** L&#x27;utilisateur possède un ticket d&#x27;entrée, on le laisse passer */
+    return true;
+  }
+
+  /** * Aucun jeton trouvé : l&#x27;accès est refusé. 
+   * Redirection forcée vers la page de connexion.
+   */
+  router.navigate([&#x27;/login&#x27;]);
+  return false;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Gardien de navigation pour l&#39;Authentification Simple.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/core/auth/auth.interceptor.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="authInterceptor"></a>
+                    <span class="name">
+                        <span ><b>authInterceptor</b></span>
+                        <a href="#authInterceptor"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>HttpInterceptorFn</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(req, next) &#x3D;&gt; {
+
+  /** Récupération du token depuis le stockage local du navigateur */
+  const token &#x3D; localStorage.getItem(&#x27;access_token&#x27;) || localStorage.getItem(&#x27;token&#x27;);
+
+
+  /**
+   * Logique d&#x27;exclusion :
+   * On n&#x27;ajoute pas le header Authorization si :
+   * - Aucun token n&#x27;est présent.
+   * - La requête concerne l&#x27;authentification (Login ou Register), pour éviter des conflits.
+   */
+  if (!token || req.url.includes(&#x27;/api/auth/login&#x27;) || req.url.includes(&#x27;/api/auth/register&#x27;)) {
+    return next(req);
+  }
+
+  /**
+   * Clonage et Signature :
+   * Les requêtes HTTP Angular étant immuables, nous créons une copie 
+   * enrichie du header Authorization contenant le Bearer Token.
+   */
+  return next(
+    req.clone({
+      setHeaders: { Authorization: &#x60;Bearer ${token}&#x60; },
+    })
+  );
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Intercepteur HTTP d&#39;Authentification (Fonctionnel).
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/core/guards/client.guard.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clientGuard"></a>
+                    <span class="name">
+                        <span ><b>clientGuard</b></span>
+                        <a href="#clientGuard"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>CanActivateFn</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; {
+  /** Injection du routeur pour gérer les redirections */
+  const router &#x3D; inject(Router);
+  
+  /** Récupération du jeton sous ses différentes clés possibles */
+  const token &#x3D;
+    localStorage.getItem(&#x27;access_token&#x27;) || localStorage.getItem(&#x27;token&#x27;);
+
+  if (token) {
+    try {
+      /** Extraction de la partie centrale du JWT (Payload) */
+      const payloadBase64 &#x3D; token.split(&#x27;.&#x27;)[1];
+      /** Décodage Base64 vers JSON pour lire les permissions */
+      const decodedToken &#x3D; JSON.parse(atob(payloadBase64));
+
+      /** Vérification stricte du rôle (ID 3 correspondant au rôle Client en BDD) */
+      if (decodedToken.role_id &#x3D;&#x3D;&#x3D; 3 || decodedToken.role &#x3D;&#x3D;&#x3D; &#x27;CLIENT&#x27;) {
+        return true;
+      }
+    } catch (error) {
+      /** Capture des erreurs si le token est corrompu ou mal formé */
+      console.error(&#x27;Erreur decodage ClientGuard&#x27;, error);
+    }
+  }
+
+  /** Redirection de sécurité si les conditions ne sont pas remplies */
+  router.navigate([&#x27;/login&#x27;]);
+  return false;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Gardien de navigation spécifique au rôle CLIENT.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/core/guards/coach.guard.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="coachGuard"></a>
+                    <span class="name">
+                        <span ><b>coachGuard</b></span>
+                        <a href="#coachGuard"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>CanActivateFn</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(route, state) &#x3D;&gt; {
+  /** Injection du service Router pour la redirection en cas d&#x27;échec */
+  const router &#x3D; inject(Router);
+  
+  /** Récupération du jeton d&#x27;accès */
+  const token &#x3D; localStorage.getItem(&#x27;token&#x27;);
+
+  if (token) {
+    try {
+      /** Extraction et décodage du Payload Base64 du JWT */
+      const payloadBase64 &#x3D; token.split(&#x27;.&#x27;)[1];
+      const decodedToken &#x3D; JSON.parse(atob(payloadBase64));
+      
+      /** * Vérification des privilèges Coach.
+       * role_id &#x3D;&#x3D;&#x3D; 2 est la valeur de référence définie dans le script SQL d&#x27;initialisation.
+       */
+      if (decodedToken.role_id &#x3D;&#x3D;&#x3D; 2 || decodedToken.role &#x3D;&#x3D;&#x3D; &#x27;COACH&#x27;) {
+        return true;
+      }
+    } catch (e) {
+      /** Journalisation de l&#x27;erreur en cas de structure de token invalide */
+      console.error(&#x27;Erreur décodage CoachGuard&#x27;, e);
+    }
+  }
+
+  /** * Signalement d&#x27;accès non autorisé et redirection vers le portail de connexion.
+   */
+  console.warn(&#x27;Accès refusé : Espace Coach réservé.&#x27;);
+  router.navigate([&#x27;/login&#x27;]);
+  return false;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Gardien de navigation spécifique au rôle COACH.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.development.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  /** * Indicateur du mode de production. 
+   * Fixé à &#x60;false&#x60; pour activer les outils de débogage Angular.
+   */
+  production: false,
+
+  /** * URL racine de l&#x27;API NestJS locale.
+   * @default &#x27;http://localhost:3000&#x27;
+   */
+  apiUrl: &#x27;http://localhost:3000&#x27;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Configuration de l&#39;environnement de développement.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  /** * Indicateur du mode de production. 
+   * Positionné sur &#x60;true&#x60; pour désactiver les logs de debug et optimiser 
+   * les performances d&#x27;Angular.
+   */
+  production: true,
+
+  /** * URL racine de l&#x27;API NestJS en production.
+   * @note Dans un déploiement réel, cette URL devrait être celle de votre serveur distant 
+   * (ex: https://api.archiweb-projet.com).
+   */
+  apiUrl: &#x27;http://localhost:3000&#x27;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Configuration de l&#39;environnement de production.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/core/guards/prospect.guard.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="prospectGuard"></a>
+                    <span class="name">
+                        <span ><b>prospectGuard</b></span>
+                        <a href="#prospectGuard"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>CanActivateFn</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(route, state) &#x3D;&gt; {
+  /** Injection du service Router pour la redirection forcée */
+  const router &#x3D; inject(Router);
+  
+  /** Récupération du jeton d&#x27;authentification */
+  const token &#x3D; localStorage.getItem(&#x27;token&#x27;);
+
+  if (token) {
+    try {
+      /** Décodage manuel du JWT (partie 2 : payload) sans bibliothèque externe */
+      const payloadBase64 &#x3D; token.split(&#x27;.&#x27;)[1];
+      const decodedToken &#x3D; JSON.parse(atob(payloadBase64));
+      
+      /** * Vérification de l&#x27;appartenance au groupe Prospect.
+       * role_id &#x3D;&#x3D;&#x3D; 4 est la valeur de référence stockée en base de données.
+       */
+      if (decodedToken.role_id &#x3D;&#x3D;&#x3D; 4 || decodedToken.role &#x3D;&#x3D;&#x3D; &#x27;PROSPECT&#x27;) {
+        return true;
+      }
+    } catch (e) {
+      /** Gestion d&#x27;erreur si le token n&#x27;est pas au format JWT valide */
+      console.error(&#x27;Erreur décodage ProspectGuard&#x27;, e);
+    }
+  }
+
+  /** Signalement et redirection si l&#x27;utilisateur tente de forcer l&#x27;URL sans être prospect */
+  console.warn(&#x27;Accès refusé : Réservé aux nouveaux prospects.&#x27;);
+  router.navigate([&#x27;/login&#x27;]);
+  return false;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Gardien de navigation spécifique au rôle PROSPECT.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/core/guards/responsable.guard.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="responsableGuard"></a>
+                    <span class="name">
+                        <span ><b>responsableGuard</b></span>
+                        <a href="#responsableGuard"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>CanActivateFn</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>(route, state) &#x3D;&gt; {
+  /** Injection dynamique du service Router pour la redirection forcée */
+  const router &#x3D; inject(Router);
+  
+  /** Récupération du jeton d&#x27;accès utilisateur */
+  const token &#x3D; localStorage.getItem(&#x27;token&#x27;);
+
+  if (token) {
+    try {
+      /** Extraction et décodage du Payload du JWT (segment 1 après le header) */
+      const payloadBase64 &#x3D; token.split(&#x27;.&#x27;)[1];
+      const decodedToken &#x3D; JSON.parse(atob(payloadBase64));
+      
+      /** * Vérification des privilèges de gestion de salle.
+       * role_id &#x3D;&#x3D;&#x3D; 5 correspond au rôle &#x27;RESPONSABLE&#x27; défini dans le script SQL d&#x27;initialisation.
+       */
+      if (decodedToken.role_id &#x3D;&#x3D;&#x3D; 5 || decodedToken.role &#x3D;&#x3D;&#x3D; &#x27;RESPONSABLE&#x27;) {
+        return true;
+      }
+    } catch (e) {
+      /** Journalisation des erreurs techniques liées au format du token */
+      console.error(&#x27;Erreur décodage ResponsableGuard&#x27;, e);
+    }
+  }
+
+  /** Journalisation de la tentative d&#x27;accès non autorisé et redirection */
+  console.warn(&#x27;Accès refusé : Espace Responsable réservé.&#x27;);
+  router.navigate([&#x27;/login&#x27;]);
+  return false;
+}</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Gardien de navigation spécifique au rôle RESPONSABLE DE SALLE.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.routes.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="routes"></a>
+                    <span class="name">
+                        <span ><b>routes</b></span>
+                        <a href="#routes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.io/api/router/Routes" target="_blank" >Routes</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  /** Route vers la page de connexion */
+  {
+    path: &#x27;login&#x27;,
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/auth/pages/login/login&#x27;).then((m) &#x3D;&gt; m.Login)&quot;,
+  },
+  /** Route vers la page d&#x27;inscription */
+  {
+    path: &#x27;register&#x27;,
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/auth/pages/register/register&#x27;).then(\r\n\
+        (m) &#x3D;&gt; m.RegisterComponent,\r\n\
+      )&quot;,
+  },
+  /** Route vers la liste globale des clients (CRM) */
+  {
+    path: &#x27;clients&#x27;,
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/crm/pages/client-list/client-list&#x27;).then(\r\n\
+        (m) &#x3D;&gt; m.ClientList,\r\n\
+      )&quot;,
+      runGuardsAndResolvers: &#x27;paramsOrQueryParamsChange&#x27;,
+  },
+  /** Route vers le détail d&#x27;un client spécifique */
+  {
+    path: &#x27;clients/:id&#x27;,
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/crm/pages/client-detail/client-detail&#x27;).then(\r\n\
+        (m) &#x3D;&gt; m.ClientDetail,\r\n\
+      )&quot;,
+    runGuardsAndResolvers: &#x27;paramsOrQueryParamsChange&#x27;,
+  },
+  /** * Espace Client 
+   * @auth clientGuard
+   */
+  {
+    path: &#x27;client&#x27;,
+    canActivate: [clientGuard],
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/client/pages/client-layout/client-layout&#x27;).then(\r\n\
+        (m) &#x3D;&gt; m.ClientLayoutComponent,\r\n\
+      )&quot;,
+    children: [
+      { path: &#x27;&#x27;, redirectTo: &#x27;dashboard&#x27;, pathMatch: &#x27;full&#x27; },
+      {
+        path: &#x27;dashboard&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/client/pages/accueil-client/accueil&#x27;).then((m) &#x3D;&gt; m.Accueil)&quot;,
+      },
+      {
+        path: &#x27;profil&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/client/pages/profil-client/profil-client&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.ProfilClientComponent,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;planning&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/client/pages/client-training/client-training&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.ClientTrainingComponent)&quot;,
+      },
+      {
+        path: &#x27;entrainement&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/client/pages/client-planning/client-planning&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.ClientPlanningComponent,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;boutique&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/client/pages/client-shop/client-shop&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.ClientShopComponent,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;checkout&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/client/pages/client-checkout/client-checkout&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.ClientCheckoutComponent,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;messages&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/client/pages/client-messages/client-messages&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.ClientMessagesComponent,\r\n\
+          )&quot;,
+      },
+    ],
+  },
+  /** Redirections de confort pour les clients */
+  { path: &#x27;accueil&#x27;, redirectTo: &#x27;client/dashboard&#x27;, pathMatch: &#x27;full&#x27; },
+  { path: &#x27;profil&#x27;, redirectTo: &#x27;client/profil&#x27;, pathMatch: &#x27;full&#x27; },
+  /** * Espace Administration 
+   * @auth adminGuard
+   */
+  {
+    path: &#x27;admin&#x27;,
+    canActivate: [adminGuard],
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/admin/pages/admin-layout/admin-layout&#x27;).then(\r\n\
+        (m) &#x3D;&gt; m.AdminLayout,\r\n\
+      )&quot;,
+    children: [
+      { path: &#x27;&#x27;, redirectTo: &#x27;dashboard&#x27;, pathMatch: &#x27;full&#x27; },
+      {
+        path: &#x27;dashboard&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-dashboard/admin-dashboard&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminDashboard,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;users&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-user-list/admin-user-list&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminUserList,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;offers&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-offer-list/admin-offer-list&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminOfferList,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;events&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-event-list/admin-event-list&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminEventList,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;salles&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/shared/admin-responsable-salle-list/admin-responsable-salle-list&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.AdminResponsableSalleList)&quot;,
+      },
+      {
+        path: &#x27;clients&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-client-list/admin-client-list&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminClientList,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;tags&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-tag-list/admin-tag-list&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminTagList,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;billing&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-billing-list/admin-billing-list&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminBillingList,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;contracts&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-contract-list/admin-contract-list&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminContractList,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;exercises&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-exercise-list/admin-exercise-list&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminExerciseList,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;programmes&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/admin/components/admin-programme-list/admin-programme-list&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.AdminProgrammeList,\r\n\
+          )&quot;,
+      },
+    ],
+  },
+  /** * Espace Responsable de Salle 
+   * @auth responsableGuard
+   */
+  {
+    path: &#x27;responsable&#x27;,
+    canActivate: [responsableGuard],
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/responsable/pages/responsable-layout/responsable-layout&#x27;).then(\r\n\
+        (m) &#x3D;&gt; m.ResponsableLayout,\r\n\
+      )&quot;,
+    children: [
+      { path: &#x27;&#x27;, redirectTo: &#x27;dashboard&#x27;, pathMatch: &#x27;full&#x27; },
+      {
+        path: &#x27;dashboard&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/responsable/components/responsable-dashboard/responsable-dashboard&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.ResponsableDashboard)&quot;,
+      },
+      {
+        path: &#x27;salles&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/shared/admin-responsable-salle-list/admin-responsable-salle-list&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.AdminResponsableSalleList)&quot;,
+      },
+      {
+        path: &#x27;coaches&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/responsable/components/responsable-coach-list/responsable-coach-list&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.ResponsableCoachList)&quot;,
+      },
+      {
+        path: &#x27;clients&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/responsable/components/responsable-client-list/responsable-client-list&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.ResponsableClientList)&quot;,
+      },
+      {
+        path: &#x27;seances&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/responsable/components/responsable-planning/responsable-planning&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.ResponsablePlanning)&quot;,
+      },
+    ],
+  },
+  /** * Espace Coach 
+   * @auth coachGuard
+   */
+  {
+    path: &#x27;coach&#x27;,
+    canActivate: [coachGuard],
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/coach/pages/coach-layout/coach-layout&#x27;).then(\r\n\
+        (m) &#x3D;&gt; m.CoachLayout,\r\n\
+      )&quot;,
+    children: [
+      { path: &#x27;&#x27;, redirectTo: &#x27;dashboard&#x27;, pathMatch: &#x27;full&#x27; },
+      {
+        path: &#x27;dashboard&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/coach/components/coach-dashboard/coach-dashboard&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.CoachDashboard,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;clients&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/coach/components/coach-client-list/coach-client-list&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.CoachClientList)&quot;,
+      },
+      {
+        path: &#x27;agenda&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/coach/components/coach-calendar/coach-calendar&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.CoachCalendar,\r\n\
+          )&quot;,
+      },
+      {
+        path: &#x27;exercises&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/coach/components/coach-exercise-list/coach-exercise-list&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.CoachExerciseList)&quot;,
+      },
+      {
+        path: &#x27;tracking&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(\r\n\
+            &#x27;./features/coach/components/coach-tracking-view/coach-tracking-view&#x27;\r\n\
+          ).then((m) &#x3D;&gt; m.CoachTrackingView)&quot;,
+      },
+      {
+        path: &#x27;billing&#x27;,
+        loadComponent: () &#x3D;&gt;
+          &quot;import(&#x27;./features/coach/components/coach-billing/coach-billing&#x27;).then(\r\n\
+            (m) &#x3D;&gt; m.CoachBilling,\r\n\
+          )&quot;,
+      },
+    ],
+  },
+  /** Liste publique des offres */
+  {
+    path: &#x27;offers&#x27;,
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/offers/pages/offer-list/offer-list.component&#x27;).then(\r\n\
+        (m) &#x3D;&gt; m.OfferListComponent,\r\n\
+      )&quot;,
+  },
+  /** * Espace Prospect (Tunnel de vente) 
+   * @auth prospectGuard
+   */
+  {
+    path: &#x27;prospect&#x27;,
+    canActivate: [prospectGuard],
+    children: [
+      { path: &#x27;&#x27;, component: HomeProspectComponent },
+      { path: &#x27;home&#x27;, component: HomeProspectComponent },
+      { path: &#x27;search&#x27;, component: CoachSearchComponent },
+      { path: &#x27;offres&#x27;, component: ProspectOffresComponent },
+      { path: &#x27;coach/:name&#x27;, component: CoachProfileComponent },
+      { path: &#x27;gym/:id&#x27;, component: GymProfileComponent },
+      { path: &#x27;checkout&#x27;, component: CheckoutComponent },
+      { path: &#x27;checkout/success&#x27;, component: CheckoutSuccessComponent },
+    ],
+  },
+  /** Raccourci vers le profil client */
+  { path: &#x27;me&#x27;, redirectTo: &#x27;client/profil&#x27;, pathMatch: &#x27;full&#x27; },
+  /** Page d&#x27;atterrissage (Landing Page) */
+  {
+    path: &#x27;&#x27;,
+    loadComponent: () &#x3D;&gt;
+      &quot;import(&#x27;./features/accueil/pages/landing-page/landing-page.component&#x27;).then(\r\n\
+        (m) &#x3D;&gt; m.LandingPageComponent,\r\n\
+      )&quot;,
+  },
+  /** Gestion des routes inconnues (404) */
+  { path: &#x27;**&#x27;, redirectTo: &#x27;login&#x27; },
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Configuration principale des routes de l&#39;application.
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/app.routes.server.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="serverRoutes"></a>
+                    <span class="name">
+                        <span ><b>serverRoutes</b></span>
+                        <a href="#serverRoutes"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>ServerRoute[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+  {
+    /** * Sélecteur de chemin universel.
+     * S&#x27;applique à toutes les routes de l&#x27;application ArchiWeb.
+     */
+    path: &#x27;**&#x27;, 
+    
+    /** * Mode de rendu statique.
+     * Génère le HTML à l&#x27;avance pour éviter le rendu dynamique au runtime.
+     */
+    renderMode: RenderMode.Prerender
+  }
+]</code>
+                    </td>
+                </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Configuration des stratégies de rendu serveur (Angular SSR).
+*</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'miscellaneous-variables';
+            var COMPODOC_CURRENT_PAGE_URL = 'variables.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

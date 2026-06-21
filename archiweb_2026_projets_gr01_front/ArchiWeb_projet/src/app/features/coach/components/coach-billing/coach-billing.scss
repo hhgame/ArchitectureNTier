@@ -1,0 +1,502 @@
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.kpi-card,
+.card,
+.modal,
+.section-switcher {
+  padding: 1.2rem;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 1.4rem;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 24px 60px -48px rgba(15, 23, 42, 0.3);
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: #0f6cbd;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.kpi-grid,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.billing-grid {
+  grid-template-columns: 1.35fr 0.9fr;
+}
+
+.billing-shell {
+  display: block;
+}
+
+.kpi-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.kpi-card span,
+.kpi-card strong {
+  display: block;
+}
+
+.kpi-card span {
+  color: #64748b;
+}
+
+.kpi-card strong {
+  margin-top: 0.45rem;
+  font-size: 1.7rem;
+}
+
+.section-switcher {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.section-switcher button {
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+.section-switcher button.active {
+  color: #fff;
+  background: linear-gradient(135deg, #0f6cbd, #0f766e);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  padding: 0.85rem 1rem;
+  border: 0;
+  border-radius: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #0f6cbd, #0f766e);
+  cursor: pointer;
+}
+
+.ghost {
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+.danger {
+  background: #dc2626;
+}
+
+.icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.danger-icon {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.card-head,
+.card-actions,
+.row,
+.row-actions,
+.invoice-filter {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.card-head {
+  margin-bottom: 1rem;
+}
+
+.card-head h2,
+.card-head p,
+.offer-card h3,
+.offer-card p {
+  margin: 0;
+}
+
+.highlight-card {
+  background:
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.12), transparent 34%),
+    rgba(255, 255, 255, 0.98);
+}
+
+.sale-copy {
+  margin-top: 0.45rem;
+  max-width: 34rem;
+}
+
+.sale-actions {
+  margin-top: 1.25rem;
+  justify-content: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-grid label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-grid label > span,
+.preview-label {
+  color: #334155;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.95rem;
+  background: #fff;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.row {
+  padding: 1rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.row strong,
+.row p {
+  margin: 0;
+}
+
+.row p,
+.card-copy {
+  color: #64748b;
+}
+
+.compact-row {
+  align-items: flex-start;
+}
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.offer-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1.2rem;
+  background: linear-gradient(180deg, rgba(248, 250, 252, 0.98), rgba(255, 255, 255, 0.98));
+
+  p {
+    color: #64748b;
+  }
+}
+
+.offer-top,
+.offer-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.offer-type,
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.offer-type {
+  color: #0f6cbd;
+  background: #dbeafe;
+}
+
+.offer-meta {
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.contract-row {
+  display: grid;
+  grid-template-columns: minmax(260px, 1.4fr) minmax(220px, 260px) auto;
+  align-items: center;
+}
+
+.contract-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 220px;
+  align-items: flex-start;
+  color: #475569;
+}
+
+.status-pill {
+  width: fit-content;
+  color: #0f766e;
+  background: #ccfbf1;
+  text-transform: capitalize;
+}
+
+.status-pill.expired {
+  color: #9a3412;
+  background: #ffedd5;
+}
+
+.contract-primary {
+  min-width: 0;
+}
+
+.contract-search {
+  flex: 1 1 420px;
+  min-width: 320px;
+  max-width: 560px;
+}
+
+.contract-status-filter {
+  flex: 0 0 240px;
+  max-width: 240px;
+}
+
+.contract-filters {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.contract-list-scroll {
+  max-height: 62vh;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+}
+
+.contract-list-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.contract-list-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.8);
+}
+
+.contract-list-scroll::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.9);
+  border-radius: 999px;
+}
+
+.invoice-filter {
+  margin-bottom: 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.invoice-filter select {
+  flex: 1 1 320px;
+  max-width: 480px;
+}
+
+.invoice-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.invoice-total-inline {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0 0.25rem;
+  color: #475569;
+}
+
+.invoice-total-inline strong {
+  color: #0f172a;
+  font-size: 1.2rem;
+}
+
+.invoice-list-scroll {
+  max-height: 56vh;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+}
+
+.invoice-list-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.invoice-list-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.8);
+}
+
+.invoice-list-scroll::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.9);
+  border-radius: 999px;
+}
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.reading-item,
+.preview-card {
+  display: grid;
+  gap: 0.45rem;
+  padding: 1rem;
+  border: 1px solid #dbeafe;
+  border-radius: 1rem;
+  background: #f8fbff;
+}
+
+.reading-item span {
+  color: #64748b;
+}
+
+.reading-item strong,
+.preview-card strong {
+  font-size: 1.3rem;
+}
+
+.total-only {
+  height: 100%;
+  align-content: center;
+  justify-items: start;
+  min-height: 100%;
+}
+
+.card-copy {
+  margin: 1rem 0 0;
+}
+
+.empty-state {
+  margin: 0;
+  color: #64748b;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 1000;
+}
+
+.modal {
+  width: min(860px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.modal header,
+.modal footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (max-width: 1100px) {
+  .kpi-grid,
+  .offer-grid,
+  .grid,
+  .billing-grid,
+  .reading-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 980px) {
+  .page-header,
+  .card-head,
+  .card-actions,
+  .row-actions,
+  .invoice-filter,
+  .modal header,
+  .modal footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contract-row {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+}

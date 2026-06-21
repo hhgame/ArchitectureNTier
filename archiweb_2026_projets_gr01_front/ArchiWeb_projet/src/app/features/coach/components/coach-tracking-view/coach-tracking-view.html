@@ -1,0 +1,130 @@
+<section class="page-shell">
+  <section class="grid">
+    <article class="card">
+      <h2>Selection du client</h2>
+      <select [(ngModel)]="selectedClientId" (ngModelChange)="selectClient($event)">
+        <option [ngValue]="0">Choisir un client</option>
+        @for (client of clients; track client.user_id) {
+          <option [ngValue]="client.user_id">{{ client.user.prenom }} {{ client.user.nom }}</option>
+        }
+      </select>
+
+      <div class="tracking-stats">
+        <div>
+          <span>Distance</span>
+          <strong>{{ trackingStats?.distance || trackingStats?.distance_hebdo || 0 }} km</strong>
+        </div>
+        <div>
+          <span>Frequence cardiaque</span>
+          <strong>{{ trackingStats?.heartRate || trackingStats?.fc_moyenne || 0 }} bpm</strong>
+        </div>
+        <div>
+          <span>Calories</span>
+          <strong>{{ trackingStats?.calories || 0 }}</strong>
+        </div>
+        <div>
+          <span>Temps</span>
+          <strong>{{ trackingStats?.time || trackingStats?.temps || 0 }} min</strong>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Synchroniser une activite</h2>
+      <div class="form-grid">
+        <label>
+          <span>Source</span>
+          <select [(ngModel)]="syncForm.source">
+            <option value="garmin">Garmin</option>
+            <option value="strava">Strava</option>
+            <option value="apple_health">Apple Health</option>
+          </select>
+        </label>
+        <label>
+          <span>Distance</span>
+          <input [(ngModel)]="syncForm.distance" type="number" min="0" />
+        </label>
+        <label>
+          <span>Frequence cardiaque</span>
+          <input [(ngModel)]="syncForm.heartRate" type="number" min="0" />
+        </label>
+        <label>
+          <span>Calories</span>
+          <input [(ngModel)]="syncForm.calories" type="number" min="0" />
+        </label>
+      </div>
+      <button type="button" (click)="syncTracking()">Synchroniser</button>
+    </article>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2>Messagerie securisee</h2>
+      <div class="form-grid">
+        <label class="full">
+          <span>Message</span>
+          <textarea [(ngModel)]="messageForm.content"></textarea>
+        </label>
+      </div>
+      <button type="button" (click)="sendMessage()">Envoyer</button>
+
+      <div class="list">
+        @for (message of messages; track message.id) {
+          <div class="message">
+            <strong>{{ getMessageAuthorLabel(message) }}</strong>
+            <p>{{ message.message_content || message.content }}</p>
+            <span>{{ (message.sentAt || message.sent_at) | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+        }
+      </div>
+    </article>
+
+    <article class="card">
+      <h2>Partenariats coach</h2>
+      <div class="form-grid">
+        <label>
+          <span>Coach partenaire</span>
+          <select [(ngModel)]="partnershipForm.coachId">
+            <option [ngValue]="0">Choisir un coach</option>
+            @for (coach of coaches; track coach.id) {
+              <option [ngValue]="coach.id">{{ coach.prenom }} {{ coach.nom }}</option>
+            }
+          </select>
+        </label>
+        <label>
+          <span>Type</span>
+          <select [(ngModel)]="partnershipForm.type">
+            <option value="sous_traitance">Sous-traitance</option>
+            <option value="partage_revenus">Partage de revenus</option>
+            <option value="agenda_partage">Agenda partage</option>
+          </select>
+        </label>
+        <label>
+          <span>Part revenue (%)</span>
+          <input [(ngModel)]="partnershipForm.revenueShare" type="number" min="0" max="100" />
+        </label>
+        <label class="toggle">
+          <input [(ngModel)]="partnershipForm.sharedAgenda" type="checkbox" />
+          <span>Agenda partage</span>
+        </label>
+        <label class="full">
+          <span>Notes</span>
+          <textarea [(ngModel)]="partnershipForm.notes"></textarea>
+        </label>
+      </div>
+      <button type="button" (click)="savePartnership()">Enregistrer le partenariat</button>
+
+      <div class="list">
+        @for (partnership of partnerships; track partnership.id) {
+          <div class="row">
+            <div>
+              <strong>{{ partnership.coachName }}</strong>
+              <p>{{ partnership.type }} - {{ partnership.revenueShare }}% - {{ partnership.sharedAgenda ? 'Agenda partage' : 'Agenda prive' }}</p>
+            </div>
+            <button type="button" class="danger" (click)="deletePartnership(partnership.id)">Supprimer</button>
+          </div>
+        }
+      </div>
+    </article>
+  </section>
+</section>

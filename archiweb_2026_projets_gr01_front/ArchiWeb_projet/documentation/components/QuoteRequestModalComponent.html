@@ -1,0 +1,844 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  QuoteRequestModalComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/prospect/components/quote-request-modal/quote-request-modal.component.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant Modal pour la demande de devis (Quote Request).</p>
+<ul>
+<li>@description
+Ce composant affiche une fenêtre modale permettant à un utilisateur (prospect/client)
+de formuler une demande de devis personnalisé auprès d&#39;un coach spécifique.
+Il recueille l&#39;objectif principal de l&#39;utilisateur ainsi que la fréquence d&#39;entraînement souhaitée.</li>
+</ul>
+
+    </p>
+
+
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-quote-request-modal</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./quote-request-modal.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#frequency" >frequency</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Readonly</span>
+                                <a href="#frequencyOptions" >frequencyOptions</a>
+                            </li>
+                            <li>
+                                <a href="#objective" >objective</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#onClose" >onClose</a>
+                            </li>
+                            <li>
+                                <a href="#submitQuote" >submitQuote</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Inputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#coachName" >coachName</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Outputs</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#close" >close</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+        </tbody>
+    </table>
+</section>
+
+
+    <section data-compodoc="block-inputs">
+    <h3 id="inputs">Inputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="coachName"></a>
+                        <b>coachName</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Coach Mock&#x27;</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/features/prospect/components/quote-request-modal/quote-request-modal.component.ts:27</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Nom du coach à qui la demande de devis est adressée.
+Transmis par le composant parent. Par défaut : &#39;Coach Mock&#39;.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+    <section data-compodoc="block-outputs">
+    <h3 id="outputs">Outputs</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <a name="close"></a>
+                        <b>close</b>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://angular.io/api/core/EventEmitter" target="_blank" >EventEmitter</a></code>
+
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-2" colspan="2">
+                                    <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/features/prospect/components/quote-request-modal/quote-request-modal.component.ts:32</a></div>
+                            </td>
+                        </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <div class="io-description"><p>Événement émis lors de la fermeture de la modale.
+Émet <code>true</code> si le devis a été soumis avec succès, ou <code>false</code> si l&#39;action a été annulée.</p>
+</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onClose"></a>
+                    <span class="name">
+                        <span ><b>onClose</b></span>
+                        <a href="#onClose"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onClose()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="49"
+                                    class="link-to-prism">src/app/features/prospect/components/quote-request-modal/quote-request-modal.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Gère l&#39;annulation et la fermeture de la modale.</p>
+<ul>
+<li>@description
+Émet l&#39;événement <code>close</code> avec la valeur <code>false</code> pour indiquer au parent
+qu&#39;aucune soumission n&#39;a eu lieu.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="submitQuote"></a>
+                    <span class="name">
+                        <span ><b>submitQuote</b></span>
+                        <a href="#submitQuote"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>submitQuote()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="60"
+                                    class="link-to-prism">src/app/features/prospect/components/quote-request-modal/quote-request-modal.component.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Valide et soumet la demande de devis.</p>
+<ul>
+<li>@description
+Construit le payload contenant les informations saisies (nom du coach, objectif,
+fréquence, date de soumission) et le trace dans la console (simulation d&#39;appel API).
+Émet ensuite l&#39;événement <code>close</code> avec la valeur <code>true</code> pour fermer la modale sur un succès.</li>
+</ul>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="frequency"></a>
+                    <span class="name">
+                        <span ><b>frequency</b></span>
+                        <a href="#frequency"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#QuoteFrequency" target="_self" >QuoteFrequency</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;2x/semaine&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/features/prospect/components/quote-request-modal/quote-request-modal.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de donnée : Fréquence d&#39;entraînement actuellement sélectionnée (par défaut : 2x/semaine).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="frequencyOptions"></a>
+                    <span class="name">
+                            <span class="modifier">Readonly</span>
+                        <span ><b>frequencyOptions</b></span>
+                        <a href="#frequencyOptions"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../miscellaneous/typealiases.html#QuoteFrequency" target="_self" >QuoteFrequency[]</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[&#x27;1x/semaine&#x27;, &#x27;2x/semaine&#x27;, &#x27;3x ou plus&#x27;]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/features/prospect/components/quote-request-modal/quote-request-modal.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste en lecture seule des options de fréquences disponibles pour le menu déroulant.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="objective"></a>
+                    <span class="name">
+                        <span ><b>objective</b></span>
+                        <a href="#objective"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/features/prospect/components/quote-request-modal/quote-request-modal.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de donnée : Objectif sportif saisi par l&#39;utilisateur dans le champ de texte.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { CommonModule } from &#x27;@angular/common&#x27;;
+import { Component, EventEmitter, Input, Output } from &#x27;@angular/core&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+
+/**
+ * Type définissant les options de fréquence d&#x27;entraînement pour une demande de devis.
+ */
+type QuoteFrequency &#x3D; &#x27;1x/semaine&#x27; | &#x27;2x/semaine&#x27; | &#x27;3x ou plus&#x27;;
+
+/**
+ * Composant Modal pour la demande de devis (Quote Request).
+ * * @description
+ * Ce composant affiche une fenêtre modale permettant à un utilisateur (prospect/client)
+ * de formuler une demande de devis personnalisé auprès d&#x27;un coach spécifique.
+ * Il recueille l&#x27;objectif principal de l&#x27;utilisateur ainsi que la fréquence d&#x27;entraînement souhaitée.
+ */
+@Component({
+  selector: &#x27;app-quote-request-modal&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: &#x27;./quote-request-modal.component.html&#x27;
+})
+export class QuoteRequestModalComponent {
+  /** * Nom du coach à qui la demande de devis est adressée. 
+   * Transmis par le composant parent. Par défaut : &#x27;Coach Mock&#x27;.
+   */
+  @Input() coachName: string &#x3D; &#x27;Coach Mock&#x27;;
+
+  /** * Événement émis lors de la fermeture de la modale.
+   * Émet &#x60;true&#x60; si le devis a été soumis avec succès, ou &#x60;false&#x60; si l&#x27;action a été annulée.
+   */
+  @Output() close &#x3D; new EventEmitter&lt;boolean&gt;();
+
+  /** Modèle de donnée : Objectif sportif saisi par l&#x27;utilisateur dans le champ de texte. */
+  objective: string &#x3D; &#x27;&#x27;;
+  
+  /** Modèle de donnée : Fréquence d&#x27;entraînement actuellement sélectionnée (par défaut : 2x/semaine). */
+  frequency: QuoteFrequency &#x3D; &#x27;2x/semaine&#x27;;
+  
+  /** Liste en lecture seule des options de fréquences disponibles pour le menu déroulant. */
+  readonly frequencyOptions: QuoteFrequency[] &#x3D; [&#x27;1x/semaine&#x27;, &#x27;2x/semaine&#x27;, &#x27;3x ou plus&#x27;];
+
+  /**
+   * Gère l&#x27;annulation et la fermeture de la modale.
+   * * @description
+   * Émet l&#x27;événement &#x60;close&#x60; avec la valeur &#x60;false&#x60; pour indiquer au parent 
+   * qu&#x27;aucune soumission n&#x27;a eu lieu.
+   */
+  onClose(): void {
+    this.close.emit(false);
+  }
+
+  /**
+   * Valide et soumet la demande de devis.
+   * * @description
+   * Construit le payload contenant les informations saisies (nom du coach, objectif, 
+   * fréquence, date de soumission) et le trace dans la console (simulation d&#x27;appel API).
+   * Émet ensuite l&#x27;événement &#x60;close&#x60; avec la valeur &#x60;true&#x60; pour fermer la modale sur un succès.
+   */
+  submitQuote(): void {
+    console.log(&#x27;Quote request payload:&#x27;, {
+      coachName: this.coachName,
+      objective: this.objective,
+      frequency: this.frequency,
+      submittedAt: new Date().toISOString()
+    });
+
+    this.close.emit(true);
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;fixed inset-0 z-50 bg-black/60 backdrop-blur-sm&quot; (click)&#x3D;&quot;onClose()&quot;&gt;
+  &lt;div class&#x3D;&quot;flex min-h-full items-center justify-center p-4 sm:p-6&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+    &lt;section
+      class&#x3D;&quot;w-full max-w-xl rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-5 shadow-2xl backdrop-blur-xl sm:p-6&quot;
+      role&#x3D;&quot;dialog&quot;
+      aria-modal&#x3D;&quot;true&quot;
+      [attr.aria-label]&#x3D;&quot;&#x27;Souscription pour &#x27; + coachName&quot;
+    &gt;
+      &lt;header class&#x3D;&quot;mb-5 flex items-start justify-between gap-4&quot;&gt;
+        &lt;div&gt;
+          &lt;h2 class&#x3D;&quot;text-xl font-semibold text-[var(--text)] sm:text-2xl&quot;&gt;Souscription personnalisee&lt;/h2&gt;
+          &lt;p class&#x3D;&quot;mt-1 text-sm text-[var(--muted)]&quot;&gt;Pour {{ coachName }}&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;button
+          type&#x3D;&quot;button&quot;
+          class&#x3D;&quot;inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--glass-border)] text-[var(--muted)] transition hover:bg-white/30 hover:text-[var(--text)]&quot;
+          aria-label&#x3D;&quot;Fermer la modale&quot;
+          (click)&#x3D;&quot;onClose()&quot;
+        &gt;
+          &lt;span aria-hidden&#x3D;&quot;true&quot; class&#x3D;&quot;text-xl leading-none&quot;&gt;&amp;times;&lt;/span&gt;
+        &lt;/button&gt;
+      &lt;/header&gt;
+
+      &lt;form class&#x3D;&quot;space-y-5&quot; (ngSubmit)&#x3D;&quot;submitQuote()&quot;&gt;
+        &lt;div&gt;
+          &lt;label for&#x3D;&quot;objective&quot; class&#x3D;&quot;mb-2 block text-sm font-medium text-[var(--text)]&quot;&gt;Objectif sportif&lt;/label&gt;
+          &lt;textarea
+            id&#x3D;&quot;objective&quot;
+            name&#x3D;&quot;objective&quot;
+            [(ngModel)]&#x3D;&quot;objective&quot;
+            rows&#x3D;&quot;5&quot;
+            placeholder&#x3D;&quot;Ex: Perdre 5kg, preparer un 10km, ameliorer ma mobilite...&quot;
+            class&#x3D;&quot;w-full rounded-xl border border-[var(--glass-border)] bg-white/40 px-4 py-3 text-sm text-[var(--text)] outline-none placeholder:text-[var(--muted)] transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/30&quot;
+            required
+          &gt;&lt;/textarea&gt;
+        &lt;/div&gt;
+
+        &lt;div&gt;
+          &lt;label for&#x3D;&quot;frequency&quot; class&#x3D;&quot;mb-2 block text-sm font-medium text-[var(--text)]&quot;&gt;Frequence souhaitee&lt;/label&gt;
+          &lt;select
+            id&#x3D;&quot;frequency&quot;
+            name&#x3D;&quot;frequency&quot;
+            [(ngModel)]&#x3D;&quot;frequency&quot;
+            class&#x3D;&quot;w-full rounded-xl border border-[var(--glass-border)] bg-white/40 px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/30&quot;
+            required
+          &gt;
+            &lt;option *ngFor&#x3D;&quot;let option of frequencyOptions&quot; [ngValue]&#x3D;&quot;option&quot;&gt;{{ option }}&lt;/option&gt;
+          &lt;/select&gt;
+        &lt;/div&gt;
+
+        &lt;footer class&#x3D;&quot;flex items-center justify-end gap-3 pt-2&quot;&gt;
+          &lt;button
+            type&#x3D;&quot;button&quot;
+            class&#x3D;&quot;rounded-xl px-4 py-2.5 text-sm font-medium text-[var(--muted)] transition hover:bg-white/25 hover:text-[var(--text)]&quot;
+            (click)&#x3D;&quot;onClose()&quot;
+          &gt;
+            Annuler
+          &lt;/button&gt;
+
+          &lt;button
+            type&#x3D;&quot;submit&quot;
+            class&#x3D;&quot;rounded-xl bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95&quot;
+          &gt;
+            Envoyer la demande
+          &lt;/button&gt;
+        &lt;/footer&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm" (click)="onClose()">  <div class="flex min-h-full items-center justify-center p-4 sm:p-6" (click)="$event.stopPropagation()">    <section      class="w-full max-w-xl rounded-2xl border border-[var(--glass-border)] bg-[var(--glass)] p-5 shadow-2xl backdrop-blur-xl sm:p-6"      role="dialog"      aria-modal="true"      [attr.aria-label]="\'Souscription pour \' + coachName"    >      <header class="mb-5 flex items-start justify-between gap-4">        <div>          <h2 class="text-xl font-semibold text-[var(--text)] sm:text-2xl">Souscription personnalisee</h2>          <p class="mt-1 text-sm text-[var(--muted)]">Pour {{ coachName }}</p>        </div>        <button          type="button"          class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--glass-border)] text-[var(--muted)] transition hover:bg-white/30 hover:text-[var(--text)]"          aria-label="Fermer la modale"          (click)="onClose()"        >          <span aria-hidden="true" class="text-xl leading-none">&times;</span>        </button>      </header>      <form class="space-y-5" (ngSubmit)="submitQuote()">        <div>          <label for="objective" class="mb-2 block text-sm font-medium text-[var(--text)]">Objectif sportif</label>          <textarea            id="objective"            name="objective"            [(ngModel)]="objective"            rows="5"            placeholder="Ex: Perdre 5kg, preparer un 10km, ameliorer ma mobilite..."            class="w-full rounded-xl border border-[var(--glass-border)] bg-white/40 px-4 py-3 text-sm text-[var(--text)] outline-none placeholder:text-[var(--muted)] transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/30"            required          ></textarea>        </div>        <div>          <label for="frequency" class="mb-2 block text-sm font-medium text-[var(--text)]">Frequence souhaitee</label>          <select            id="frequency"            name="frequency"            [(ngModel)]="frequency"            class="w-full rounded-xl border border-[var(--glass-border)] bg-white/40 px-4 py-3 text-sm text-[var(--text)] outline-none transition focus:border-[var(--primary)] focus:ring-2 focus:ring-[var(--primary)]/30"            required          >            <option *ngFor="let option of frequencyOptions" [ngValue]="option">{{ option }}</option>          </select>        </div>        <footer class="flex items-center justify-end gap-3 pt-2">          <button            type="button"            class="rounded-xl px-4 py-2.5 text-sm font-medium text-[var(--muted)] transition hover:bg-white/25 hover:text-[var(--text)]"            (click)="onClose()"          >            Annuler          </button>          <button            type="submit"            class="rounded-xl bg-[var(--primary)] px-5 py-2.5 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:opacity-95"          >            Envoyer la demande          </button>        </footer>      </form>    </section>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'QuoteRequestModalComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'QuoteRequestModalComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

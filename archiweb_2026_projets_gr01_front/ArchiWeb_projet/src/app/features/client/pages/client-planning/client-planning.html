@@ -1,0 +1,207 @@
+<section class="page">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Programmes</p>
+      <h1>Disponibilités des coachs</h1>
+      <p>
+        Retrouvez les coachs disponibles, parcourez leurs créneaux par moment de la journée
+        et réservez directement la séance qui vous convient.
+      </p>
+    </div>
+  </header>
+
+  <p class="notice" *ngIf="notice">{{ notice | safeChars }}</p>
+  <section class="card" *ngIf="loading">Chargement des disponibilités...</section>
+
+  <ng-container *ngIf="!loading">
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-label">Coachs visibles</span>
+        <strong>{{ coachAvailabilityCards.length }}</strong>
+        <p>Disponibilités regroupées par coach</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Créneaux ouverts</span>
+        <strong>{{ planningStats.visibleSlots }}</strong>
+        <p>Après vos filtres du moment</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Mes réservations</span>
+        <strong>{{ planningStats.upcomingBookings }}</strong>
+        <p>Séances à venir confirmées</p>
+      </article>
+
+      <article class="stat-card">
+        <span class="stat-label">Collectifs ouverts</span>
+        <strong>{{ planningStats.collectiveSessions }}</strong>
+        <p>Cours de groupe encore réservables</p>
+      </article>
+    </section>
+
+    <section class="card warning" *ngIf="!loadError && !hasActiveBookingRights">
+      <p class="warning-text">
+        Une offre active est nécessaire pour réserver un créneau disponible.
+      </p>
+    </section>
+
+    <section class="card filters-card">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Filtres</p>
+          <h2>Affiner les disponibilités</h2>
+        </div>
+        <button class="text-btn" type="button" (click)="resetFilters()">Réinitialiser</button>
+      </div>
+
+      <div class="type-switch">
+        <button
+          type="button"
+          class="chip"
+          [class.active]="selectedType === 'all'"
+          (click)="setTypeFilter('all')"
+        >
+          Toutes
+        </button>
+        <button
+          type="button"
+          class="chip"
+          [class.active]="selectedType === 'seance_individuelle'"
+          (click)="setTypeFilter('seance_individuelle')"
+        >
+          Individuelles
+        </button>
+        <button
+          type="button"
+          class="chip"
+          [class.active]="selectedType === 'seance_collective'"
+          (click)="setTypeFilter('seance_collective')"
+        >
+          Collectives
+        </button>
+      </div>
+
+      <div class="filter-grid">
+        <label class="field">
+          <span>Coach</span>
+          <select [ngModel]="selectedCoachId" (ngModelChange)="setCoachFilter($event)">
+            <option *ngFor="let coach of coachFilters" [value]="coach.id">
+              {{ coach.label | safeChars }}
+            </option>
+          </select>
+        </label>
+
+        <label class="toggle-field">
+          <input
+            type="checkbox"
+            [ngModel]="hideFullSessions"
+            (ngModelChange)="setHideFullSessions($event)"
+          />
+          <span>Masquer les créneaux complets</span>
+        </label>
+      </div>
+
+      <div class="day-strip" *ngIf="dayFilters.length > 1">
+        <button
+          type="button"
+          class="day-chip"
+          *ngFor="let day of dayFilters"
+          [class.active]="selectedDayKey === day.key"
+          (click)="setDayFilter(day.key)"
+        >
+          <span>{{ day.shortLabel | safeChars }}</span>
+          <strong>{{ day.count }}</strong>
+        </button>
+      </div>
+    </section>
+
+    <section class="coach-availability">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Coachs</p>
+          <h2>Choisissez un coach puis un créneau</h2>
+        </div>
+        <p class="section-caption">{{ coachAvailabilityCards.length }} coach(s) disponible(s)</p>
+      </div>
+
+      <ng-container *ngIf="coachAvailabilityCards.length; else emptyPlanning">
+        <article class="card coach-card" *ngFor="let coach of coachAvailabilityCards">
+          <div class="coach-card-head">
+            <div class="coach-brand">
+              <div class="coach-monogram">{{ getCoachInitials(coach.coachName) }}</div>
+              <div>
+                <p class="eyebrow">Coach certifié</p>
+                <h3>{{ coach.coachName | safeChars }}</h3>
+                <p class="coach-location">{{ coach.location | safeChars }}</p>
+                <p class="coach-summary">{{ coach.summary | safeChars }}</p>
+              </div>
+            </div>
+
+            <div class="coach-aside">
+              <div class="coach-badges">
+                <span class="coach-badge">{{ coach.totalSlots }} créneau(x)</span>
+                <span class="coach-badge" *ngIf="coach.collectiveCount">
+                  {{ coach.collectiveCount }} collectif(s)
+                </span>
+              </div>
+
+              <button
+                type="button"
+                class="coach-reserve-btn"
+                [class.is-booked]="getCoachActionLabel(coach) === 'Annuler ma reservation'"
+                [class.is-disabled]="isCoachActionDisabled(coach)"
+                [disabled]="isCoachActionDisabled(coach)"
+                (click)="submitCoachSelection(coach)"
+              >
+                {{ getCoachActionLabel(coach) }}
+              </button>
+            </div>
+          </div>
+
+          <div class="schedule-grid">
+            <div class="schedule-row" *ngFor="let row of coach.rows">
+              <span class="schedule-label">{{ row.label }}</span>
+
+              <ng-container *ngIf="row.slots.length; else noSlots">
+                <div class="schedule-pills">
+                  <button
+                    type="button"
+                    class="schedule-pill"
+                    *ngFor="let event of row.slots"
+                    [class.is-open]="!isUnavailableSlot(event) && !isReservedSlot(event)"
+                    [class.is-booked]="isReservedSlot(event)"
+                    [class.is-full]="isUnavailableSlot(event)"
+                    [class.is-collective]="event.type_event === 'seance_collective'"
+                    [class.is-selected]="isSelectedCoachSlot(coach, event)"
+                    [disabled]="isUnavailableSlot(event) && !isReservedSlot(event)"
+                    (click)="selectCoachSlot(coach, event)"
+                  >
+                    <span>{{ getAvailabilityDayLabel(event) | safeChars }}</span>
+                    <strong>{{ getAvailabilityTimeLabel(event) }}</strong>
+                    <small>{{ getTypeLabel(event) }}</small>
+                    <small>{{ getAvailabilityLabel(event) | safeChars }}</small>
+                  </button>
+                </div>
+              </ng-container>
+
+              <ng-template #noSlots>
+                <div class="schedule-pills">
+                  <span class="schedule-pill is-empty">Aucun créneau</span>
+                </div>
+              </ng-template>
+            </div>
+          </div>
+        </article>
+      </ng-container>
+    </section>
+
+    <ng-template #emptyPlanning>
+      <section class="card empty-card">
+        <p class="empty">
+          Aucun créneau ne correspond aux filtres sélectionnés pour le moment.
+        </p>
+      </section>
+    </ng-template>
+  </ng-container>
+</section>

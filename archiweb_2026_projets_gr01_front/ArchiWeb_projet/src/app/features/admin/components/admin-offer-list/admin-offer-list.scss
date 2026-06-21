@@ -1,0 +1,77 @@
+@import '../../style.scss';
+
+.offers-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px;
+}
+
+.premium-card {
+  display: flex; flex-direction: column; padding: 30px; border: 1px solid #e2e8f0; border-radius: 20px; background: white; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer;
+
+  &:hover {
+    border-color: #3b82f6; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05); transform: translateY(-5px);
+  }
+
+  .badge-row {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+  }
+
+  h3 {
+    margin: 0; font-size: 1.2rem; color: #1e293b;
+  }
+
+  .desc {
+    overflow: hidden; height: 40px; margin: 10px 0 20px; font-size: 0.9rem; color: #64748b;
+  }
+
+  .price-box {
+    margin-top: auto;
+
+    .currency {
+      font-size: 1.8rem; font-weight: 800; color: #3b82f6;
+    }
+
+    .vat {
+      margin-left: 10px; font-size: 0.75rem; color: #94a3b8;
+    }
+  }
+
+  .footer {
+    display: flex; justify-content: space-between; padding-top: 20px; border-top: 1px solid #f1f5f9; margin-top: 20px; font-size: 0.85rem; color: #475569;
+
+    .status.active {
+      font-weight: 700; color: #10b981;
+    }
+  }
+}
+
+.badge-type {
+  padding: 6px 12px; border-radius: 8px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+
+  &.pack_seance {
+    color: #166534; background: #dcfce7;
+  }
+
+  &.abonnement {
+    color: #1e40af; background: #dbeafe;
+  }
+}
+
+.toggle-container {
+  display: flex; align-items: center; gap: 12px; cursor: pointer;
+
+  .toggle-track {
+    position: relative; width: 44px; height: 24px; border-radius: 20px; background: #e2e8f0; transition: 0.3s;
+
+    &.active {
+      background: #10b981;
+
+      .toggle-handle {
+        transform: translateX(20px);
+      }
+    }
+  }
+
+  .toggle-handle {
+    position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: white; transition: 0.3s;
+  }
+}

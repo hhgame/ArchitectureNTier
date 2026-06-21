@@ -1,0 +1,1766 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>archi-web-projet documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">archi-web-projet documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  AdminContractList</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/features/admin/components/admin-contract-list/admin-contract-list.ts</code>
+</p>
+
+
+    <p class="comment">
+        <h3>Description</h3>
+    </p>
+    <p class="comment">
+        <p>Composant de gestion des Contrats et des Souscriptions.</p>
+<ul>
+<li>@description
+Ce composant permet à l&#39;administrateur de :</li>
+</ul>
+<ul>
+<li>Visualiser l&#39;ensemble des contrats de la plateforme.</li>
+<li>Créer de nouvelles ventes (souscriptions) avec typage strict.</li>
+<li>Vérifier dynamiquement via l&#39;API si un contrat est déjà facturé.</li>
+<li>Déclencher la facturation officielle d&#39;un contrat.</li>
+</ul>
+
+    </p>
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                    <code><a href="https://angular.io/api/core/OnInit" target="_blank" >OnInit</a></code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-admin-contract-list</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">standalone</td>
+                <td class="col-md-9"><code>true</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">imports</td>
+                <td class="col-md-9">
+                                <code><a href="https://angular.io/api/common/CommonModule" target="_blank" >CommonModule</a></code>
+                                <code><a href="https://angular.io/api/forms/FormsModule" target="_blank" >FormsModule</a></code>
+                </td>
+            </tr>
+
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./admin-contract-list.html</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrl</td>
+                <td class="col-md-9"><code>./admin-contract-list.scss</code></td>
+            </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#allContracts" >allContracts</a>
+                            </li>
+                            <li>
+                                <a href="#clients" >clients</a>
+                            </li>
+                            <li>
+                                <a href="#filteredContracts" >filteredContracts</a>
+                            </li>
+                            <li>
+                                <a href="#isCreateModalOpen" >isCreateModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#isDetailModalOpen" >isDetailModalOpen</a>
+                            </li>
+                            <li>
+                                <a href="#loading" >loading</a>
+                            </li>
+                            <li>
+                                <a href="#newContractPayload" >newContractPayload</a>
+                            </li>
+                            <li>
+                                <a href="#offers" >offers</a>
+                            </li>
+                            <li>
+                                <a href="#searchTerm" >searchTerm</a>
+                            </li>
+                            <li>
+                                <a href="#selectedContract" >selectedContract</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#createContract" >createContract</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#decodeUtf8" >decodeUtf8</a>
+                            </li>
+                            <li>
+                                <a href="#loadAllData" >loadAllData</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onSearch" >onSearch</a>
+                            </li>
+                            <li>
+                                <a href="#openDetails" >openDetails</a>
+                            </li>
+                            <li>
+                                <a href="#triggerBilling" >triggerBilling</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(contractService: <a href="../injectables/ContractBillingService.html" target="_self">ContractBillingService</a>, clientService: <a href="../injectables/ClientService.html" target="_self">ClientService</a>, offerService: <a href="../injectables/OfferService.html" target="_self">OfferService</a>, cdr: <a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank">ChangeDetectorRef</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="77" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:77</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div class="io-description"><p>Constructeur du composant AdminContractList.</p>
+<ul>
+<li>@param {ContractBillingService} contractService Service gérant les contrats et la facturation.</li>
+</ul>
+</div>
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                                    <td>Description</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>contractService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ContractBillingService.html" target="_self" >ContractBillingService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service gérant les contrats et la facturation.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>clientService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ClientService.html" target="_self" >ClientService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service permettant de récupérer la liste des clients.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>offerService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/OfferService.html" target="_self" >OfferService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service permettant de récupérer la liste des offres disponibles.</p>
+
+                                                        </td>
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://angular.io/api/core/ChangeDetectorRef" target="_blank" >ChangeDetectorRef</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                        <td>
+                                                                <p>Service pour forcer la détection des changements (utile pour l&#39;asynchrone).</p>
+
+                                                        </td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createContract"></a>
+                    <span class="name">
+                        <span ><b>createContract</b></span>
+                        <a href="#createContract"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createContract()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="176"
+                                    class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:176</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Enregistre une nouvelle souscription de contrat vers le backend.
+Vérifie la complétion des champs et effectue une conversion explicite en Number
+pour respecter le typage strict attendu par le DTO NestJS.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="decodeUtf8"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>decodeUtf8</b></span>
+                        <a href="#decodeUtf8"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>decodeUtf8(str: string | undefined)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="257"
+                                    class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:257</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Utilitaire privé pour décoder les chaînes de caractères UTF-8 mal formatées
+en provenance de la base de données (ex: accents dans les noms/offres).</p>
+<ul>
+<li>@private</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>str</td>
+                                            <td>
+                                                        <code>string | undefined</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>La chaîne de caractères à décoder.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                <p>La chaîne décodée correctement, ou la chaîne originale en cas d&#39;erreur.</p>
+
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loadAllData"></a>
+                    <span class="name">
+                        <span ><b>loadAllData</b></span>
+                        <a href="#loadAllData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>loadAllData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="106"
+                                    class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:106</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Charge la liste des contrats, des clients et des offres.
+Lance ensuite une vérification asynchrone individuelle pour savoir si chaque contrat
+a déjà fait l&#39;objet d&#39;une facture.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="97"
+                                    class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Méthode du cycle de vie Angular appelée à l&#39;initialisation.
+Déclenche le chargement global de toutes les données nécessaires à la page.</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSearch"></a>
+                    <span class="name">
+                        <span ><b>onSearch</b></span>
+                        <a href="#onSearch"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSearch()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="162"
+                                    class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:162</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Filtre dynamiquement la liste des contrats affichés en fonction du texte saisi
+dans la barre de recherche (recherche sur le client, l&#39;offre ou l&#39;ID du contrat).</p>
+</div>
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openDetails"></a>
+                    <span class="name">
+                        <span ><b>openDetails</b></span>
+                        <a href="#openDetails"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openDetails(contract: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="244"
+                                    class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:244</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Ouvre la modale de visualisation affichant les détails complets d&#39;un contrat spécifique.</p>
+<ul>
+<li>@param {any} contract L&#39;objet contenant les détails du contrat à afficher.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>contract</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet contenant les détails du contrat à afficher.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="triggerBilling"></a>
+                    <span class="name">
+                        <span ><b>triggerBilling</b></span>
+                        <a href="#triggerBilling"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>triggerBilling(event: <a href="https://angular.io/api/router/Event" target="_blank">Event</a>, contract: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="214"
+                                    class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:214</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+                        <div class="io-description"><p>Déclenche l&#39;appel API pour générer la facture officielle liée à un contrat.
+Stoppe la propagation de l&#39;événement de clic pour éviter d&#39;ouvrir la ligne du tableau.</p>
+<ul>
+<li>@param {Event} event L&#39;événement JavaScript de clic.</li>
+</ul>
+</div>
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Description</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://angular.io/api/router/Event" target="_blank" >Event</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;événement JavaScript de clic.</p>
+
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                                <td>contract</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                            <td>
+                                                    <p>L&#39;objet contrat sélectionné pour la facturation.</p>
+
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="allContracts"></a>
+                    <span class="name">
+                        <span ><b>allContracts</b></span>
+                        <a href="#allContracts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:29</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste brute de tous les contrats récupérés depuis l&#39;API.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clients"></a>
+                    <span class="name">
+                        <span ><b>clients</b></span>
+                        <a href="#clients"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:39</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des clients formatée pour le menu déroulant de création de contrat.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filteredContracts"></a>
+                    <span class="name">
+                        <span ><b>filteredContracts</b></span>
+                        <a href="#filteredContracts"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:34</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des contrats filtrée par la barre de recherche (affichée dans le tableau).</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isCreateModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isCreateModalOpen</b></span>
+                        <a href="#isCreateModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:54</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle la visibilité de la modale de création d&#39;un nouveau contrat.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isDetailModalOpen"></a>
+                    <span class="name">
+                        <span ><b>isDetailModalOpen</b></span>
+                        <a href="#isDetailModalOpen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:59</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contrôle la visibilité de la modale des détails d&#39;un contrat spécifique.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loading"></a>
+                    <span class="name">
+                        <span ><b>loading</b></span>
+                        <a href="#loading"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:49</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Indicateur de chargement principal du tableau.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="newContractPayload"></a>
+                    <span class="name">
+                        <span ><b>newContractPayload</b></span>
+                        <a href="#newContractPayload"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    client_id: null,
+    item_id: null
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="74" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:74</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Modèle de données stockant les sélections du formulaire pour créer un nouveau contrat.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="offers"></a>
+                    <span class="name">
+                        <span ><b>offers</b></span>
+                        <a href="#offers"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[]</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:44</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Liste des offres formatée pour le menu déroulant de création de contrat.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="searchTerm"></a>
+                    <span class="name">
+                        <span ><b>searchTerm</b></span>
+                        <a href="#searchTerm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:64</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Terme de recherche saisi par l&#39;utilisateur.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedContract"></a>
+                    <span class="name">
+                        <span ><b>selectedContract</b></span>
+                        <a href="#selectedContract"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>null</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/features/admin/components/admin-contract-list/admin-contract-list.ts:69</a></div>
+                        </td>
+                    </tr>
+
+            <tr>
+                <td class="col-md-4">
+                    <div class="io-description"><p>Contient les données détaillées du contrat sélectionné pour l&#39;affichage dans la modale de détails.</p>
+</div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, ChangeDetectorRef } from &#x27;@angular/core&#x27;;
+import { CommonModule } from &#x27;@angular/common&#x27;;
+import { FormsModule } from &#x27;@angular/forms&#x27;;
+import { ContractBillingService } from &#x27;../../../../core/services/RequetesServices/contract-billing.service&#x27;;
+import { ClientService } from &#x27;../../../../core/services/RequetesServices/client.service&#x27;;
+import { OfferService } from &#x27;../../../../core/services/RequetesServices/offer.service&#x27;;
+
+/**
+ * Composant de gestion des Contrats et des Souscriptions.
+ * * @description
+ * Ce composant permet à l&#x27;administrateur de :
+ * - Visualiser l&#x27;ensemble des contrats de la plateforme.
+ * - Créer de nouvelles ventes (souscriptions) avec typage strict.
+ * - Vérifier dynamiquement via l&#x27;API si un contrat est déjà facturé.
+ * - Déclencher la facturation officielle d&#x27;un contrat.
+ */
+@Component({
+  selector: &#x27;app-admin-contract-list&#x27;,
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: &#x27;./admin-contract-list.html&#x27;,
+  styleUrl: &#x27;./admin-contract-list.scss&#x27;
+})
+export class AdminContractList implements OnInit {
+  
+  /** * Liste brute de tous les contrats récupérés depuis l&#x27;API.
+   * @type {any[]} 
+   */
+  allContracts: any[] &#x3D; [];
+
+  /** * Liste des contrats filtrée par la barre de recherche (affichée dans le tableau).
+   * @type {any[]} 
+   */
+  filteredContracts: any[] &#x3D; [];
+
+  /** * Liste des clients formatée pour le menu déroulant de création de contrat.
+   * @type {any[]} 
+   */
+  clients: any[] &#x3D; [];
+
+  /** * Liste des offres formatée pour le menu déroulant de création de contrat.
+   * @type {any[]} 
+   */
+  offers: any[] &#x3D; [];
+
+  /** * Indicateur de chargement principal du tableau.
+   * @type {boolean} 
+   */
+  loading: boolean &#x3D; true;
+
+  /** * Contrôle la visibilité de la modale de création d&#x27;un nouveau contrat.
+   * @type {boolean} 
+   */
+  isCreateModalOpen: boolean &#x3D; false;
+
+  /** * Contrôle la visibilité de la modale des détails d&#x27;un contrat spécifique.
+   * @type {boolean} 
+   */
+  isDetailModalOpen: boolean &#x3D; false;
+
+  /** * Terme de recherche saisi par l&#x27;utilisateur.
+   * @type {string} 
+   */
+  searchTerm: string &#x3D; &#x27;&#x27;;
+
+  /** * Contient les données détaillées du contrat sélectionné pour l&#x27;affichage dans la modale de détails.
+   * @type {any | null} 
+   */
+  selectedContract: any &#x3D; null;
+
+  /** * Modèle de données stockant les sélections du formulaire pour créer un nouveau contrat.
+   * @type {{client_id: number | null, item_id: number | null}} 
+   */
+  newContractPayload &#x3D; {
+    client_id: null,
+    item_id: null
+  };
+
+  /**
+   * Constructeur du composant AdminContractList.
+   * * @param {ContractBillingService} contractService Service gérant les contrats et la facturation.
+   * @param {ClientService} clientService Service permettant de récupérer la liste des clients.
+   * @param {OfferService} offerService Service permettant de récupérer la liste des offres disponibles.
+   * @param {ChangeDetectorRef} cdr Service pour forcer la détection des changements (utile pour l&#x27;asynchrone).
+   */
+  constructor(
+    private contractService: ContractBillingService,
+    private clientService: ClientService,
+    private offerService: OfferService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  /**
+   * Méthode du cycle de vie Angular appelée à l&#x27;initialisation.
+   * Déclenche le chargement global de toutes les données nécessaires à la page.
+   */
+  ngOnInit(): void {
+    this.loadAllData();
+  }
+
+  /**
+   * Charge la liste des contrats, des clients et des offres.
+   * Lance ensuite une vérification asynchrone individuelle pour savoir si chaque contrat 
+   * a déjà fait l&#x27;objet d&#x27;une facture.
+   */
+  loadAllData(): void {
+    this.loading &#x3D; true;
+    
+    // Récupération des contrats existants
+    this.contractService.getContracts().subscribe({
+      next: (data) &#x3D;&gt; {
+        // 1. Initialisation des contrats avec un état de chargement pour le statut de facturation
+        this.allContracts &#x3D; data.map(c &#x3D;&gt; ({
+          ...c,
+          clientName: c.client ? &#x60;${this.decodeUtf8(c.client.prenom)} ${this.decodeUtf8(c.client.nom)}&#x60; : &#x27;Inconnu&#x27;,
+          offerName: c.offer ? this.decodeUtf8(c.offer.name) : &#x27;Offre inconnue&#x27;,
+          isInvoiced: false, 
+          statusLoading: true 
+        }));
+        
+        this.filteredContracts &#x3D; [...this.allContracts];
+        this.loading &#x3D; false;
+        this.cdr.detectChanges();
+
+        // 2. Vérification asynchrone auprès de l&#x27;API pour chaque contrat
+        this.allContracts.forEach(contract &#x3D;&gt; {
+          this.contractService.checkInvoiceStatus(contract.id).subscribe({
+            next: (res) &#x3D;&gt; {
+              contract.isInvoiced &#x3D; res.isInvoiced;
+              contract.statusLoading &#x3D; false;
+              this.cdr.detectChanges();
+            },
+            error: () &#x3D;&gt; {
+              contract.statusLoading &#x3D; false;
+            }
+          });
+        });
+      }
+    });
+
+    // Récupération des clients pour le formulaire de création
+    this.clientService.getClients().subscribe(res &#x3D;&gt; {
+      this.clients &#x3D; res.map(c &#x3D;&gt; ({
+        id: c.user_id,
+        fullName: &#x60;${this.decodeUtf8(c.user.prenom)} ${this.decodeUtf8(c.user.nom)}&#x60;
+      }));
+    });
+
+    // Récupération des offres pour le formulaire de création
+    this.offerService.getAllAdmin().subscribe(res &#x3D;&gt; {
+      this.offers &#x3D; res.map(o &#x3D;&gt; ({
+        id: o.id,
+        label: &#x60;${this.decodeUtf8(o.name)} (${o.price}€)&#x60;
+      }));
+    });
+  }
+
+  /**
+   * Filtre dynamiquement la liste des contrats affichés en fonction du texte saisi
+   * dans la barre de recherche (recherche sur le client, l&#x27;offre ou l&#x27;ID du contrat).
+   */
+  onSearch(): void {
+    const term &#x3D; this.searchTerm.toLowerCase().trim();
+    this.filteredContracts &#x3D; this.allContracts.filter(c &#x3D;&gt; 
+      c.clientName.toLowerCase().includes(term) || 
+      c.offerName.toLowerCase().includes(term) ||
+      c.id.toString().includes(term)
+    );
+  }
+
+  /**
+   * Enregistre une nouvelle souscription de contrat vers le backend.
+   * Vérifie la complétion des champs et effectue une conversion explicite en Number
+   * pour respecter le typage strict attendu par le DTO NestJS.
+   */
+  createContract(): void {
+    if (!this.newContractPayload.client_id || !this.newContractPayload.item_id) {
+      alert(&quot;Veuillez remplir tous les champs.&quot;);
+      return;
+    }
+
+    // CORRECTION : Forcer la conversion en nombre entier pour contourner l&#x27;erreur de validation NestJS
+    const formattedPayload &#x3D; {
+      client_id: Number(this.newContractPayload.client_id),
+      item_id: Number(this.newContractPayload.item_id)
+    };
+
+    this.contractService.createContract(formattedPayload).subscribe({
+      next: () &#x3D;&gt; {
+        alert(&quot;Contrat créé avec succès !&quot;);
+        this.isCreateModalOpen &#x3D; false;
+        
+        // Réinitialisation du formulaire pour le prochain usage
+        this.newContractPayload &#x3D; { client_id: null, item_id: null };
+        
+        this.loadAllData();
+      },
+      error: (err) &#x3D;&gt; {
+        // Affiche directement les messages d&#x27;erreur du backend pour aider au débogage
+        const errorMessage &#x3D; Array.isArray(err.error?.message) 
+          ? err.error.message.join(&#x27;\n&#x27;) 
+          : (err.error?.message || &quot;Erreur de création&quot;);
+        alert(&quot;Erreur :\n&quot; + errorMessage);
+      }
+    });
+  }
+
+  /**
+   * Déclenche l&#x27;appel API pour générer la facture officielle liée à un contrat.
+   * Stoppe la propagation de l&#x27;événement de clic pour éviter d&#x27;ouvrir la ligne du tableau.
+   * * @param {Event} event L&#x27;événement JavaScript de clic.
+   * @param {any} contract L&#x27;objet contrat sélectionné pour la facturation.
+   */
+  triggerBilling(event: Event, contract: any): void {
+    event.stopPropagation();
+
+    if (contract.isInvoiced) {
+      alert(&quot;Ce contrat est déjà facturé !&quot;);
+      return;
+    }
+
+    if (confirm(&#x60;Générer la facture définitive pour ${contract.clientName} ?&#x60;)) {
+      contract.statusLoading &#x3D; true; 
+      
+      this.contractService.generateInvoice(contract.id).subscribe({
+        next: () &#x3D;&gt; {
+          alert(&quot;Facture générée avec succès !&quot;);
+          contract.isInvoiced &#x3D; true;
+          contract.statusLoading &#x3D; false;
+          this.cdr.detectChanges();
+        },
+        error: (err) &#x3D;&gt; {
+          alert(&quot;Erreur : &quot; + (err.error?.message || &quot;Action impossible&quot;));
+          contract.statusLoading &#x3D; false;
+        }
+      });
+    }
+  }
+
+  /**
+   * Ouvre la modale de visualisation affichant les détails complets d&#x27;un contrat spécifique.
+   * * @param {any} contract L&#x27;objet contenant les détails du contrat à afficher.
+   */
+  openDetails(contract: any): void {
+    this.selectedContract &#x3D; contract;
+    this.isDetailModalOpen &#x3D; true;
+    this.cdr.detectChanges();
+  }
+
+  /**
+   * Utilitaire privé pour décoder les chaînes de caractères UTF-8 mal formatées
+   * en provenance de la base de données (ex: accents dans les noms/offres).
+   * * @private
+   * @param {string | undefined} str La chaîne de caractères à décoder.
+   * @returns {string} La chaîne décodée correctement, ou la chaîne originale en cas d&#x27;erreur.
+   */
+  private decodeUtf8(str: string | undefined): string {
+    if (!str) return &#x27;&#x27;;
+    try { 
+      return decodeURIComponent(escape(str)); 
+    } catch { 
+      return str; 
+    }
+  }
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;view-container&quot;&gt;
+  &lt;header class&#x3D;&quot;main-header&quot;&gt;
+    &lt;div class&#x3D;&quot;header-left&quot;&gt;
+      &lt;h1&gt;Contrats &amp; Souscriptions&lt;/h1&gt;
+      &lt;p&gt;Suivi des engagements et facturation officielle&lt;/p&gt;
+    &lt;/div&gt;
+    
+    &lt;div class&#x3D;&quot;header-actions&quot;&gt;
+      &lt;div class&#x3D;&quot;search-bar&quot;&gt;
+        &lt;span class&#x3D;&quot;search-icon&quot;&gt;🔍&lt;/span&gt;
+        &lt;input 
+          type&#x3D;&quot;text&quot; 
+          [(ngModel)]&#x3D;&quot;searchTerm&quot; 
+          (input)&#x3D;&quot;onSearch()&quot; 
+          placeholder&#x3D;&quot;Rechercher un adhérent ou une offre...&quot;&gt;
+      &lt;/div&gt;
+      
+      &lt;button class&#x3D;&quot;btn-primary-gradient&quot; (click)&#x3D;&quot;isCreateModalOpen &#x3D; true&quot;&gt;
+        &lt;span class&#x3D;&quot;icon&quot;&gt;✨&lt;/span&gt; Nouvelle Vente
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/header&gt;
+
+  &lt;div class&#x3D;&quot;table-card&quot; *ngIf&#x3D;&quot;!loading&quot;&gt;
+    &lt;table class&#x3D;&quot;premium-table&quot;&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th&gt;ID&lt;/th&gt;
+          &lt;th&gt;Client&lt;/th&gt;
+          &lt;th&gt;Offre / Produit&lt;/th&gt;
+          &lt;th&gt;Date d&#x27;achat&lt;/th&gt;
+          &lt;th&gt;Statut&lt;/th&gt;
+          &lt;th class&#x3D;&quot;actions-col&quot;&gt;Comptabilité&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr *ngFor&#x3D;&quot;let contract of filteredContracts&quot; (click)&#x3D;&quot;openDetails(contract)&quot; [class.already-billed]&#x3D;&quot;contract.isInvoiced&quot;&gt;
+          &lt;td class&#x3D;&quot;text-muted&quot;&gt;#{{ contract.id }}&lt;/td&gt;
+          &lt;td&gt;
+            &lt;div class&#x3D;&quot;client-info&quot;&gt;
+              &lt;span class&#x3D;&quot;name&quot;&gt;{{ contract.clientName }}&lt;/span&gt;
+              &lt;span class&#x3D;&quot;sub&quot;&gt;ID: {{ contract.client_id }}&lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;offer-pill&quot;&gt;{{ contract.offerName }}&lt;/span&gt;&lt;/td&gt;
+          &lt;td class&#x3D;&quot;text-date&quot;&gt;{{ contract.date_achat | date:&#x27;dd MMM yyyy&#x27; }}&lt;/td&gt;
+          &lt;td&gt;
+            &lt;span [class]&#x3D;&quot;&#x27;badge-status &#x27; + contract.statut&quot;&gt;{{ contract.statut | uppercase }}&lt;/span&gt;
+          &lt;/td&gt;
+          &lt;td class&#x3D;&quot;actions-cell&quot; (click)&#x3D;&quot;$event.stopPropagation()&quot;&gt;
+            &lt;div class&#x3D;&quot;btn-group&quot;&gt;
+              
+              &lt;button class&#x3D;&quot;btn-icon-only view&quot; (click)&#x3D;&quot;openDetails(contract)&quot; title&#x3D;&quot;Consulter le dossier&quot;&gt;👁️&lt;/button&gt;
+              
+              &lt;span *ngIf&#x3D;&quot;contract.statusLoading&quot; class&#x3D;&quot;text-muted loading-text&quot;&gt;Vérification...&lt;/span&gt;
+
+              &lt;button 
+                *ngIf&#x3D;&quot;!contract.statusLoading &amp;&amp; !contract.isInvoiced&quot; 
+                class&#x3D;&quot;btn-billing-glow&quot; 
+                (click)&#x3D;&quot;triggerBilling($event, contract)&quot;&gt;
+                &lt;span class&#x3D;&quot;btn-icon&quot;&gt;🧾&lt;/span&gt; Facturer
+              &lt;/button&gt;
+              
+              &lt;div *ngIf&#x3D;&quot;!contract.statusLoading &amp;&amp; contract.isInvoiced&quot; class&#x3D;&quot;facture-badge-done&quot;&gt;
+                &lt;span class&#x3D;&quot;check&quot;&gt;✔&lt;/span&gt; Archivé
+              &lt;/div&gt;
+
+            &lt;/div&gt;
+          &lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;isCreateModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window shadow-xl&quot;&gt;
+    &lt;header class&#x3D;&quot;modal-header&quot;&gt;
+      &lt;div class&#x3D;&quot;header-content&quot;&gt;
+        &lt;div class&#x3D;&quot;icon-box&quot;&gt;💰&lt;/div&gt;
+        &lt;h2&gt;Nouvelle Souscription&lt;/h2&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn-close-circle&quot; (click)&#x3D;&quot;isCreateModalOpen &#x3D; false&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;/header&gt;
+    &lt;div class&#x3D;&quot;modal-body&quot;&gt;
+      &lt;div class&#x3D;&quot;field&quot;&gt;
+        &lt;label&gt;Sélectionner le Client bénéficiaire&lt;/label&gt;
+        &lt;select [(ngModel)]&#x3D;&quot;newContractPayload.client_id&quot; class&#x3D;&quot;premium-select&quot;&gt;
+          &lt;option [ngValue]&#x3D;&quot;null&quot;&gt;-- Choisir un adhérent --&lt;/option&gt;
+          &lt;option *ngFor&#x3D;&quot;let c of clients&quot; [ngValue]&#x3D;&quot;c.id&quot;&gt;{{ c.fullName }}&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;field&quot;&gt;
+        &lt;label&gt;Offre / Produit PulseFit&lt;/label&gt;
+        &lt;select [(ngModel)]&#x3D;&quot;newContractPayload.item_id&quot; class&#x3D;&quot;premium-select&quot;&gt;
+          &lt;option [ngValue]&#x3D;&quot;null&quot;&gt;-- Choisir une offre --&lt;/option&gt;
+          &lt;option *ngFor&#x3D;&quot;let o of offers&quot; [ngValue]&#x3D;&quot;o.id&quot;&gt;{{ o.label }}&lt;/option&gt;
+        &lt;/select&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;footer class&#x3D;&quot;modal-footer&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-ghost&quot; (click)&#x3D;&quot;isCreateModalOpen &#x3D; false&quot;&gt;Annuler&lt;/button&gt;
+      &lt;button class&#x3D;&quot;btn-primary-gradient&quot; (click)&#x3D;&quot;createContract()&quot;&gt;Enregistrer la vente&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;modal-overlay&quot; *ngIf&#x3D;&quot;isDetailModalOpen&quot;&gt;
+  &lt;div class&#x3D;&quot;modal-window shadow-xl&quot;&gt;
+    
+    &lt;header class&#x3D;&quot;modal-header premium-detail-header&quot;&gt;
+      &lt;div class&#x3D;&quot;header-content&quot;&gt;
+        &lt;div class&#x3D;&quot;icon-box-detail&quot;&gt;📁&lt;/div&gt;
+        &lt;div class&#x3D;&quot;title-wrapper&quot;&gt;
+          &lt;h2&gt;Dossier d&#x27;Abonnement&lt;/h2&gt;
+          &lt;span class&#x3D;&quot;badge-id&quot;&gt;Contrat n°{{ selectedContract?.id }}&lt;/span&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;button class&#x3D;&quot;btn-close-circle&quot; (click)&#x3D;&quot;isDetailModalOpen &#x3D; false&quot;&gt;&amp;times;&lt;/button&gt;
+    &lt;/header&gt;
+
+    &lt;div class&#x3D;&quot;modal-body&quot; *ngIf&#x3D;&quot;selectedContract&quot;&gt;
+      &lt;div class&#x3D;&quot;detail-grid&quot;&gt;
+        &lt;div class&#x3D;&quot;info-item&quot;&gt;
+          &lt;label&gt;Adhérent&lt;/label&gt;
+          &lt;p&gt;{{ selectedContract.clientName }}&lt;/p&gt;
+          &lt;small class&#x3D;&quot;text-muted&quot;&gt;{{ selectedContract.client?.email }}&lt;/small&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;info-item&quot;&gt;
+          &lt;label&gt;Prestation&lt;/label&gt;
+          &lt;p&gt;{{ selectedContract.offerName }}&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;hr class&#x3D;&quot;full-width&quot;&gt;
+        &lt;div class&#x3D;&quot;info-item&quot;&gt;
+          &lt;label&gt;Séances Consommées&lt;/label&gt;
+          &lt;p class&#x3D;&quot;highlight&quot;&gt;{{ selectedContract.seances_restantes }} / {{ selectedContract.seances_totales }} restantes&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;info-item&quot;&gt;
+          &lt;label&gt;Date Expiration&lt;/label&gt;
+          &lt;p&gt;{{ selectedContract.date_expiration ? (selectedContract.date_expiration | date:&#x27;dd/MM/yyyy&#x27;) : &#x27;Contrat permanent&#x27; }}&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    
+    &lt;footer class&#x3D;&quot;modal-footer&quot;&gt;
+      &lt;button class&#x3D;&quot;btn-primary-gradient&quot; (click)&#x3D;&quot;isDetailModalOpen &#x3D; false&quot;&gt;Fermer le dossier&lt;/button&gt;
+    &lt;/footer&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </div>
+
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis-network.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="view-container">  <header class="main-header">    <div class="header-left">      <h1>Contrats & Souscriptions</h1>      <p>Suivi des engagements et facturation officielle</p>    </div>        <div class="header-actions">      <div class="search-bar">        <span class="search-icon">🔍</span>        <input           type="text"           [(ngModel)]="searchTerm"           (input)="onSearch()"           placeholder="Rechercher un adhérent ou une offre...">      </div>            <button class="btn-primary-gradient" (click)="isCreateModalOpen = true">        <span class="icon">✨</span> Nouvelle Vente      </button>    </div>  </header>  <div class="table-card" *ngIf="!loading">    <table class="premium-table">      <thead>        <tr>          <th>ID</th>          <th>Client</th>          <th>Offre / Produit</th>          <th>Date d\'achat</th>          <th>Statut</th>          <th class="actions-col">Comptabilité</th>        </tr>      </thead>      <tbody>        <tr *ngFor="let contract of filteredContracts" (click)="openDetails(contract)" [class.already-billed]="contract.isInvoiced">          <td class="text-muted">#{{ contract.id }}</td>          <td>            <div class="client-info">              <span class="name">{{ contract.clientName }}</span>              <span class="sub">ID: {{ contract.client_id }}</span>            </div>          </td>          <td><span class="offer-pill">{{ contract.offerName }}</span></td>          <td class="text-date">{{ contract.date_achat | date:\'dd MMM yyyy\' }}</td>          <td>            <span [class]="\'badge-status \' + contract.statut">{{ contract.statut | uppercase }}</span>          </td>          <td class="actions-cell" (click)="$event.stopPropagation()">            <div class="btn-group">                            <button class="btn-icon-only view" (click)="openDetails(contract)" title="Consulter le dossier">👁️</button>                            <span *ngIf="contract.statusLoading" class="text-muted loading-text">Vérification...</span>              <button                 *ngIf="!contract.statusLoading && !contract.isInvoiced"                 class="btn-billing-glow"                 (click)="triggerBilling($event, contract)">                <span class="btn-icon">🧾</span> Facturer              </button>                            <div *ngIf="!contract.statusLoading && contract.isInvoiced" class="facture-badge-done">                <span class="check">✔</span> Archivé              </div>            </div>          </td>        </tr>      </tbody>    </table>  </div></div><div class="modal-overlay" *ngIf="isCreateModalOpen">  <div class="modal-window shadow-xl">    <header class="modal-header">      <div class="header-content">        <div class="icon-box">💰</div>        <h2>Nouvelle Souscription</h2>      </div>      <button class="btn-close-circle" (click)="isCreateModalOpen = false">&times;</button>    </header>    <div class="modal-body">      <div class="field">        <label>Sélectionner le Client bénéficiaire</label>        <select [(ngModel)]="newContractPayload.client_id" class="premium-select">          <option [ngValue]="null">-- Choisir un adhérent --</option>          <option *ngFor="let c of clients" [ngValue]="c.id">{{ c.fullName }}</option>        </select>      </div>      <div class="field">        <label>Offre / Produit PulseFit</label>        <select [(ngModel)]="newContractPayload.item_id" class="premium-select">          <option [ngValue]="null">-- Choisir une offre --</option>          <option *ngFor="let o of offers" [ngValue]="o.id">{{ o.label }}</option>        </select>      </div>    </div>    <footer class="modal-footer">      <button class="btn-ghost" (click)="isCreateModalOpen = false">Annuler</button>      <button class="btn-primary-gradient" (click)="createContract()">Enregistrer la vente</button>    </footer>  </div></div><div class="modal-overlay" *ngIf="isDetailModalOpen">  <div class="modal-window shadow-xl">        <header class="modal-header premium-detail-header">      <div class="header-content">        <div class="icon-box-detail">📁</div>        <div class="title-wrapper">          <h2>Dossier d\'Abonnement</h2>          <span class="badge-id">Contrat n°{{ selectedContract?.id }}</span>        </div>      </div>      <button class="btn-close-circle" (click)="isDetailModalOpen = false">&times;</button>    </header>    <div class="modal-body" *ngIf="selectedContract">      <div class="detail-grid">        <div class="info-item">          <label>Adhérent</label>          <p>{{ selectedContract.clientName }}</p>          <small class="text-muted">{{ selectedContract.client?.email }}</small>        </div>        <div class="info-item">          <label>Prestation</label>          <p>{{ selectedContract.offerName }}</p>        </div>        <hr class="full-width">        <div class="info-item">          <label>Séances Consommées</label>          <p class="highlight">{{ selectedContract.seances_restantes }} / {{ selectedContract.seances_totales }} restantes</p>        </div>        <div class="info-item">          <label>Date Expiration</label>          <p>{{ selectedContract.date_expiration ? (selectedContract.date_expiration | date:\'dd/MM/yyyy\') : \'Contrat permanent\' }}</p>        </div>      </div>    </div>        <footer class="modal-footer">      <button class="btn-primary-gradient" (click)="isDetailModalOpen = false">Fermer le dossier</button>    </footer>  </div></div></div>'
+    var COMPONENTS = [{'name': 'Accueil', 'selector': 'app-accueil'},{'name': 'AdminBillingList', 'selector': 'app-admin-billing-list'},{'name': 'AdminClientList', 'selector': 'app-admin-client-list'},{'name': 'AdminContractList', 'selector': 'app-admin-contract-list'},{'name': 'AdminDashboard', 'selector': 'app-admin-dashboard'},{'name': 'AdminEventList', 'selector': 'app-admin-event-list'},{'name': 'AdminExerciseList', 'selector': 'app-admin-exercise-list'},{'name': 'AdminLayout', 'selector': 'app-admin-layout'},{'name': 'AdminOfferList', 'selector': 'app-admin-offer-list'},{'name': 'AdminProgrammeList', 'selector': 'app-admin-programme-list'},{'name': 'AdminResponsableSalleList', 'selector': 'app-admin-salle-list'},{'name': 'AdminTagList', 'selector': 'app-admin-tag-list'},{'name': 'AdminUserList', 'selector': 'app-admin-user-list'},{'name': 'App', 'selector': 'app-root'},{'name': 'CheckoutComponent', 'selector': 'app-checkout'},{'name': 'CheckoutSuccessComponent', 'selector': 'app-checkout-success'},{'name': 'ClientCheckoutComponent', 'selector': 'app-client-checkout'},{'name': 'ClientDetail', 'selector': 'app-client-detail'},{'name': 'ClientLayoutComponent', 'selector': 'app-client-layout'},{'name': 'ClientList', 'selector': 'app-client-list'},{'name': 'ClientMessagesComponent', 'selector': 'app-client-messages'},{'name': 'ClientPlanningComponent', 'selector': 'app-client-planning'},{'name': 'ClientShopComponent', 'selector': 'app-client-shop'},{'name': 'ClientTrainingComponent', 'selector': 'app-client-training'},{'name': 'CoachBilling', 'selector': 'app-coach-billing'},{'name': 'CoachCalendar', 'selector': 'app-coach-calendar'},{'name': 'CoachClientList', 'selector': 'app-coach-client-list'},{'name': 'CoachDashboard', 'selector': 'app-coach-dashboard'},{'name': 'CoachExerciseList', 'selector': 'app-coach-exercise-list'},{'name': 'CoachLayout', 'selector': 'app-coach-layout'},{'name': 'CoachProfileComponent', 'selector': 'app-coach-profile'},{'name': 'CoachSearchComponent', 'selector': 'app-coach-search'},{'name': 'CoachTrackingView', 'selector': 'app-coach-tracking-view'},{'name': 'GymProfileComponent', 'selector': 'app-gym-profile'},{'name': 'HomeProspectComponent', 'selector': 'app-home-prospect'},{'name': 'LandingPageComponent', 'selector': 'app-landing-page'},{'name': 'Login', 'selector': 'app-login'},{'name': 'OfferListComponent', 'selector': 'app-offer-list'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProfilClientComponent', 'selector': 'app-profil-client'},{'name': 'ProspectOffresComponent', 'selector': 'app-prospect-offres'},{'name': 'QuoteRequestModalComponent', 'selector': 'app-quote-request-modal'},{'name': 'RegisterComponent', 'selector': 'app-register'},{'name': 'ResponsableClientList', 'selector': 'app-responsable-client-list'},{'name': 'ResponsableCoachList', 'selector': 'app-responsable-coach-list'},{'name': 'ResponsableDashboard', 'selector': 'app-responsable-dashboard'},{'name': 'ResponsableLayout', 'selector': 'app-responsable-layout'},{'name': 'ResponsablePlanning', 'selector': 'app-responsable-planning'}];
+    var DIRECTIVES = [];
+    var ACTUAL_COMPONENT = {'name': 'AdminContractList'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'AdminContractList.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
