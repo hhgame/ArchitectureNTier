@@ -1,7 +1,6 @@
 version: '3.8'
 
 services:
-  # --- Service 1 : Base de Données ---
   db:
     image: mysql:8.0
     container_name: archiweb-mysql
@@ -12,32 +11,22 @@ services:
     ports:
       - "${DB_PORT_EXTERNAL}:3306"
     volumes:
-      # L'initialisation classique de Docker (ne sert que si la BDD est 100% vide)
       - ./archiweb_2026_projets_gr01_bdd:/docker-entrypoint-initdb.d
       - mysql_data:/var/lib/mysql
-
-  # ==========================================================
-  # 🟢 NOUVEAU : LE GESTIONNAIRE DE MISES À JOUR AUTOMATIQUE (Flyway)
-  # ==========================================================
   db-updater:
     image: flyway/flyway:10-alpine
     container_name: archiweb-db-updater
     depends_on:
       - db
     environment:
-      # On se connecte à ton conteneur "db"
       FLYWAY_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE}
       FLYWAY_USER: root
       FLYWAY_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       FLYWAY_CONNECT_RETRIES: 60
     command: migrate
     volumes:
-      # ⚠️ IMPORTANT : Flyway ira lire ce sous-dossier "/sql" spécifiquement
       - ./archiweb_2026_projets_gr01_bdd/sql:/flyway/sql
 
-  # ==========================================================
-  # 🔵 NOUVEAU : LE SYSTÈME DE SAUVEGARDE AUTOMATIQUE (Backups)
-  # ==========================================================
   db-backup:
     image: fradelg/mysql-cron-backup
     container_name: archiweb-db-backup
@@ -54,7 +43,6 @@ services:
     volumes:
       - ./archiweb_backups:/backup
   
-  # --- Service 2 : Backend API ---
   api:
     build: ./archiweb_2026_projets_gr01_api/archi-web_api 
     container_name: archiweb-api
@@ -72,8 +60,7 @@ services:
     volumes:
       - ./archiweb_2026_projets_gr01_api/archi-web_api:/app
       - /app/node_modules
-
-  # --- Service 3 : Frontend Angular ---
+      
   frontend:
     build: ./archiweb_2026_projets_gr01_front/ArchiWeb_projet
     container_name: archiweb-front
